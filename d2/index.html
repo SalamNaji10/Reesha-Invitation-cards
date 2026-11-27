@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>دعوة زفاف: أدهم & سعاد ✨</title>
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="دعوة زفاف: أدهم & سعاد ✨">
+  <meta property="og:description" content="يتشرف آل الشامي وآل الخطيب بدعوتكم لحضور حفل الزفاف. اضغط لفتح البطاقة التفاعلية.">
+  <meta property="og:type" content="website">
+
+  <!-- الخطوط العربية والإنجليزية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Tajawal', sans-serif;
+      background-color: #02040a;
+      color: #ffffff;
+      user-select: none;
+    }
+
+    /* خلفية النجوم والشهب الحية */
+    #spaceCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .app-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      perspective: 1400px;
+    }
+
+    /* ==========================================
+       1. حاوية القمر
+       ========================================== */
+    .moon-card-container {
+      position: relative;
+      width: 92vw;
+      max-width: 490px;
+      height: 92vw;
+      max-height: 490px;
+      border-radius: 50%;
+      box-shadow: 0 0 60px rgba(255, 255, 255, 0.2);
+    }
+
+    /* غلاف القمر */
+    .moon-cover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+      transform-origin: bottom center;
+      transition: transform 3.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 2s ease;
+      overflow: hidden;
+      box-shadow: 0 0 50px rgba(255, 255, 255, 0.3);
+    }
+
+    .moon-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* انطواء القمر للأسفل */
+    .app-container.is-open .moon-cover {
+      transform: rotateX(-165deg) translateY(-15px);
+      box-shadow: 0 -15px 40px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    /* ==========================================
+       2. بطاقة الدعوة الداخلية
+       ========================================== */
+    .card-content-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 30px 50px 30px;
+      text-align: center;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.1);
+      overflow-x: hidden;
+    }
+
+    .card-content-inner::-webkit-scrollbar { display: none; }
+    .card-content-inner { -ms-overflow-style: none; scrollbar-width: none; }
+    .card-content-inner.locked { overflow-y: hidden !important; touch-action: none; }
+
+    .center-spacer {
+      height: 22vh;
+      min-height: 120px;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .moon-badge {
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.8));
+    }
+
+    .family-names {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 25px;
+      letter-spacing: 0.8px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .opening-quote {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.35rem;
+      color: #ffffff;
+      line-height: 1.8;
+      margin: 20px 0 30px 0;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 1);
+    }
+
+    .divider {
+      height: 1px;
+      width: 65%;
+      margin: 30px auto;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+    }
+
+    .couples-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #fef08a;
+      text-shadow: 0 0 15px rgba(254, 240, 138, 0.5), 0 2px 10px rgba(0,0,0,1);
+      margin: 20px 0 15px 0;
+    }
+
+    .invite-text {
+      font-size: 1.1rem;
+      color: #ffffff;
+      margin-bottom: 35px;
+      font-weight: 500;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 1);
+    }
+
+    .glass-details-box {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      padding: 25px 20px;
+      margin: 25px 0 35px 0;
+      width: 100%;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    .detail-item {
+      margin: 18px 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 1);
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 290px;
+      margin-top: 15px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 30px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      background: rgba(0, 0, 0, 0.6);
+      color: #ffffff;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .whatsapp-svg-icon {
+      width: 22px;
+      height: 22px;
+      fill: #e2e8f0;
+    }
+
+    .btn-close {
+      background: transparent;
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: none;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .signature {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.3rem;
+      color: #e2e8f0;
+      margin: 35px 0 20px 0;
+      direction: ltr;
+      text-shadow: 0 2px 6px rgba(0,0,0,1);
+    }
+
+    #hiddenVideo { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas النجوم والشهب وانفجارات النقر -->
+  <canvas id="spaceCanvas"></canvas>
+
+  <div class="app-container" id="appContainer">
+
+    <div class="moon-card-container">
+
+      <!-- غلاف القمر -->
+      <div class="moon-cover" id="moonCover">
+        <img src="Moon.png" alt="Moon" onerror="this.src='Moon.jpg'">
+      </div>
+
+      <!-- محتوى الدعوة الداخلي -->
+      <div class="card-content-inner locked" id="scrollArea">
+
+        <div class="center-spacer"></div>
+
+        <div class="moon-badge">✨</div>
+        <div class="family-names">آل الشامي & آل الخطيب</div>
+        
+        <div class="opening-quote">
+          "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"
+        </div>
+        
+        <div class="divider"></div>
+        
+        <div class="couples-title">أدهم & سعاد</div>
+        <div class="invite-text">يتشرفون بدعوتكم لمشاركتهم فرحة زفافهم الميمون</div>
+
+        <div class="glass-details-box">
+          <div class="detail-item">
+            <span>📅</span>
+            <span>السبت، 12 ديسمبر 2026</span>
+          </div>
+          <div class="detail-item">
+            <span>⏰</span>
+            <span>الساعة 8:00 مساءً</span>
+          </div>
+          <div class="detail-item">
+            <span>📍</span>
+            <span>صالة الماسة للمناسبات - دمشق</span>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <a class="btn" id="btnMaps" href="https://maps.google.com" target="_blank">
+            🗺️ خريطة الموقع (صالة الماسة)
+          </a>
+          
+          <a class="btn btn-whatsapp" id="btnWhatsapp" href="https://wa.me/?text=يشرفني%20تأكيد%20حضور%20حفل%20زفاف%20أدهم%20وسعاد" target="_blank">
+            <svg class="whatsapp-svg-icon" viewBox="0 0 24 24">
+              <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984 0 1.762.459 3.48 1.332 5.001l-1.416 5.166 5.283-1.386c1.472.803 3.129 1.226 4.787 1.227h.004c5.505 0 9.988-4.477 9.99-9.984 0-2.668-1.038-5.177-2.925-7.064s-4.397-2.942-7.065-2.942zm5.837 14.195c-.244.688-1.42 1.314-1.957 1.392-.516.075-1.183.107-3.414-.814-2.854-1.178-4.693-4.08-4.836-4.271-.143-.191-1.161-1.545-1.161-2.948 0-1.402.735-2.091.996-2.378.261-.287.568-.359.757-.359.189 0 .378.002.544.011.176.009.412-.067.644.49.244.587.829 2.023.901 2.169.072.146.12.316.024.507-.096.191-.144.311-.287.481-.143.17-.302.38-.431.51-.143.143-.292.299-.126.585.167.286.741 1.223 1.589 1.979 1.091.973 2.013 1.274 2.299 1.417.286.143.454.12.622-.072.168-.191.718-.838.909-1.125.191-.287.383-.239.646-.143.263.096 1.674.789 1.961.932.287.143.478.215.55.335.072.12.072.693-.172 1.381z"/>
+            </svg>
+            تأكيد الحضور عبر الواتساب
+          </a>
+
+          <button class="btn btn-close" id="btnClose">
+            ✕ إغلاق الدعوة
+          </button>
+        </div>
+
+        <div class="signature">Designed by: Salam</div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <video id="hiddenVideo" preload="auto" src="music.mp4"></video>
+  <audio id="clickSound" preload="auto" src="click.mp3"></audio>
+
+  <script>
+    /* ==========================================
+       1. محاكي النجوم والشهب المتنوعة وانفجار النقل
+       ========================================== */
+    const canvas = document.getElementById('spaceCanvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+    let shootingStars = [];
+    let clickParticles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initStars();
+    }
+
+    function initStars() {
+      stars = [];
+      const count = Math.floor((canvas.width * canvas.height) / 1800);
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 1.8 + 0.4,
+          alpha: Math.random(),
+          speed: Math.random() * 0.02 + 0.008,
+          dir: Math.random() > 0.5 ? 1 : -1
+        });
+      }
+    }
+
+    // 1.1 انفجار النجوم الصغيرة عند ضغطة المستخدم
+    function createBurst(x, y) {
+      const particleCount = 25;
+      for (let i = 0; i < particleCount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4.5 + 1.5;
+        clickParticles.push({
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          radius: Math.random() * 2.5 + 1,
+          alpha: 1,
+          decay: Math.random() * 0.025 + 0.015,
+          color: Math.random() > 0.4 ? '#ffffff' : '#fef08a'
+        });
+      }
+    }
+
+    // 1.2 إنتاج شهاب بعشوائية الاتجاه والسرعة
+    function addShootingStar(startX, startY) {
+      // سرعات عشوائية متدرجة من 3.5 (بطيء جداً) إلى 18 (سريع جداً)
+      const speed = Math.random() * 14.5 + 3.5;
+      
+      // اختيار الاتجاه عشوائياً:
+      // 0: مائل من اليسار إلى اليمين
+      // 1: مائل من اليمين إلى اليسار
+      // 2: من الأعلى للأسفل مباشرة
+      const directionType = Math.floor(Math.random() * 3);
+      let angle;
+
+      if (directionType === 0) {
+        angle = Math.PI / 4 + (Math.random() * 0.2 - 0.1); // ~45 درجة
+      } else if (directionType === 1) {
+        angle = (3 * Math.PI) / 4 + (Math.random() * 0.2 - 0.1); // ~135 درجة
+      } else {
+        angle = Math.PI / 2 + (Math.random() * 0.3 - 0.15); // عمودي شبه مستقيم
+      }
+
+      // تحديد نُقطة البداية بناءً على الاتجاه إذا لم تكن محددة من النقر
+      let x = startX;
+      let y = startY;
+
+      if (x === undefined || y === undefined) {
+        if (directionType === 1) {
+          x = Math.random() * canvas.width * 0.5 + canvas.width * 0.5;
+          y = Math.random() * canvas.height * 0.3;
+        } else {
+          x = Math.random() * canvas.width * 0.7;
+          y = Math.random() * canvas.height * 0.3;
+        }
+      }
+
+      shootingStars.push({
+        x: x,
+        y: y,
+        dx: Math.cos(angle) * speed,
+        dy: Math.sin(angle) * speed,
+        length: (speed / 18) * 80 + 40, // طول الذيل يتناسب تلقائياً مع السرعة
+        life: 1,
+        decay: Math.random() * 0.012 + 0.008
+      });
+    }
+
+    // إطلاق شهب عابرة في الخلفية أوتوماتيكياً بانتظام
+    setInterval(() => {
+      if (Math.random() < 0.65) {
+        addShootingStar();
+      }
+    }, 1800);
+
+    function drawScene() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      // أ. رسم النجوم اللامعة
+      stars.forEach(s => {
+        s.alpha += s.speed * s.dir;
+        if (s.alpha >= 1) { s.alpha = 1; s.dir = -1; }
+        if (s.alpha <= 0.1) { s.alpha = 0.1; s.dir = 1; s.x = Math.random() * canvas.width; s.y = Math.random() * canvas.height; }
+        
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+        ctx.shadowBlur = s.radius * 2;
+        ctx.shadowColor = '#ffffff';
+        ctx.fill();
+      });
+
+      // ب. رسم وتحديث شرارات انفجار النجوم الصغيرة عند النقر
+      for (let i = clickParticles.length - 1; i >= 0; i--) {
+        let p = clickParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          clickParticles.splice(i, 1);
+          continue;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = p.color;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      // ج. رسم وتحديث الشهب العابرة ذات السرعة والاتجاهات المتنوعة
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        let st = shootingStars[i];
+        
+        st.x += st.dx;
+        st.y += st.dy;
+        st.life -= st.decay;
+
+        if (st.life <= 0 || st.x < -100 || st.x > canvas.width + 100 || st.y > canvas.height + 100) {
+          shootingStars.splice(i, 1);
+          continue;
+        }
+
+        let speedLen = Math.hypot(st.dx, st.dy);
+        let tailX = st.x - (st.dx / speedLen) * st.length;
+        let tailY = st.y - (st.dy / speedLen) * st.length;
+
+        let gradient = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+        gradient.addColorStop(0, `rgba(255, 255, 255, ${st.life})`);
+        gradient.addColorStop(0.35, `rgba(254, 240, 138, ${st.life * 0.85})`);
+        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(tailX, tailY);
+        ctx.strokeStyle = gradient;
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = '#ffffff';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${st.life})`;
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawScene);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    
+    // عند النقر: إطلاق شرارات نجوم + شهاب باتجاه وسرعة عشوائية
+    window.addEventListener('pointerdown', (e) => {
+      createBurst(e.clientX, e.clientY);
+      addShootingStar(e.clientX, e.clientY);
+    });
+
+    resizeCanvas();
+    drawScene();
+
+    /* ==========================================
+       2. البرمجة والتفاعلات والأصوات
+       ========================================== */
+    const appContainer = document.getElementById('appContainer');
+    const moonCover = document.getElementById('moonCover');
+    const scrollArea = document.getElementById('scrollArea');
+    const btnClose = document.getElementById('btnClose');
+    const btnMaps = document.getElementById('btnMaps');
+    const btnWhatsapp = document.getElementById('btnWhatsapp');
+    const hiddenVideo = document.getElementById('hiddenVideo');
+    const clickSound = document.getElementById('clickSound');
+
+    let autoScrollInterval = null;
+    let autoScrollTimeout = null;
+
+    hiddenVideo.onended = function() {
+      setTimeout(() => {
+        hiddenVideo.currentTime = 0;
+        hiddenVideo.play().catch(() => {});
+      }, 500);
+    };
+
+    moonCover.addEventListener('click', () => {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(() => {});
+
+      appContainer.classList.add('is-open');
+
+      hiddenVideo.currentTime = 0;
+      hiddenVideo.play().catch(() => {});
+
+      autoScrollTimeout = setTimeout(startAutoScroll, 4200);
+    });
+
+    function startAutoScroll() {
+      scrollArea.classList.add('locked');
+      
+      autoScrollInterval = setInterval(() => {
+        const maxScroll = scrollArea.scrollHeight - scrollArea.clientHeight;
+        if (scrollArea.scrollTop < maxScroll - 2) {
+          scrollArea.scrollTop += 1;
+        } else {
+          clearInterval(autoScrollInterval);
+          scrollArea.classList.remove('locked');
+        }
+      }, 35);
+    }
+
+    function closeCard() {
+      appContainer.classList.remove('is-open');
+
+      hiddenVideo.pause();
+      hiddenVideo.currentTime = 0;
+
+      clearTimeout(autoScrollTimeout);
+      clearInterval(autoScrollInterval);
+
+      setTimeout(() => {
+        scrollArea.scrollTop = 0;
+        scrollArea.classList.add('locked');
+      }, 500);
+    }
+
+    btnClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeCard();
+    });
+
+    btnMaps.addEventListener('click', (e) => e.stopPropagation());
+    btnWhatsapp.addEventListener('click', (e) => e.stopPropagation());
+  </script>
+</body>
+</html>

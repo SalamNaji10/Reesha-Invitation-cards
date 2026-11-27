@@ -1,0 +1,5315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ريشة (REESHA) - تصميم دعوات رقمية فاخرة وتفاعلية لحفلات الزفاف والخطوبة والتخرج والمناسبات الخاصة." />
+  <title>ريشة | REESHA — للدعوات الرقمية الفاخرة</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232A0E17'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23C9A25D' stroke-width='2.5'/%3E%3Ctext x='26' y='43' text-anchor='middle' fill='%23E6C994' font-family='Georgia,serif' font-size='30' font-weight='bold'%3ES%3C/text%3E%3Ctext x='39' y='47' text-anchor='middle' fill='%23C9A25D' font-family='Georgia,serif' font-size='27' font-weight='bold'%3ER%3C/text%3E%3Cpath d='M42 21 C46 12,53 8,59 6 C57 13,53 18,47 21 Z' fill='%23E6C994'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('reesha_theme');
+        document.documentElement.setAttribute(
+          'data-theme',
+          savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light'
+        );
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <style>
+    /* ==========================================================================
+       1. DUAL THEME DESIGN TOKENS (LIGHT & DARK)
+       ========================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg-primary: #FAF6F0;
+      --bg-secondary: #D2B996;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-strong: rgba(255, 255, 255, 0.96);
+      --bg-drawer: rgba(250, 246, 240, 0.98);
+      --text-primary: #3D251E;
+      --text-muted: #7A5C52;
+      --text-on-accent: #FAF6F0;
+      --text-on-burgundy: #FAF6F0;
+      --gold-primary: #C9A25D;
+      --gold-dark: #8E6533;
+      --gold-light: #E8CFA0;
+      --accent-burgundy: #4A151B;
+      --border-gold: rgba(201, 162, 93, 0.35);
+      --border-gold-strong: rgba(142, 101, 51, 0.55);
+      --shadow-navbar: 0 8px 30px rgba(61, 37, 30, 0.08);
+      --shadow-drawer: -12px 0 40px rgba(61, 37, 30, 0.16);
+      --shadow-toast: 0 14px 36px rgba(61, 37, 30, 0.18);
+      --glow-gold: 0 4px 18px rgba(201, 162, 93, 0.30);
+      --overlay-backdrop: rgba(61, 37, 30, 0.42);
+      --preloader-vignette: radial-gradient(circle at center, rgba(210, 185, 150, 0) 48%, rgba(210, 185, 150, 0.85) 85%, #D2B996 100%);
+      --gold-gradient: linear-gradient(135deg, #8E6533 0%, #C9A25D 50%, #E8CFA0 100%);
+      --hover-surface: rgba(201, 162, 93, 0.12);
+      --color-transparent: rgba(255, 255, 255, 0);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #141010;
+      --bg-secondary: #1F1716;
+      --bg-surface: rgba(28, 22, 22, 0.90);
+      --bg-surface-strong: rgba(28, 22, 22, 0.97);
+      --bg-drawer: rgba(20, 16, 16, 0.98);
+      --text-primary: #F5EDE2;
+      --text-muted: #B8A89A;
+      --text-on-accent: #141010;
+      --text-on-burgundy: #F5EDE2;
+      --gold-primary: #D4AF6A;
+      --gold-dark: #A67C37;
+      --gold-light: #F5E2B8;
+      --accent-burgundy: #330D12;
+      --border-gold: rgba(212, 175, 106, 0.30);
+      --border-gold-strong: rgba(212, 175, 106, 0.55);
+      --shadow-navbar: 0 8px 32px rgba(0, 0, 0, 0.45);
+      --shadow-drawer: -12px 0 40px rgba(0, 0, 0, 0.65);
+      --shadow-toast: 0 14px 36px rgba(0, 0, 0, 0.60);
+      --glow-gold: 0 4px 20px rgba(212, 175, 106, 0.25);
+      --overlay-backdrop: rgba(0, 0, 0, 0.68);
+      --preloader-vignette: radial-gradient(circle at center, rgba(31, 23, 22, 0) 42%, rgba(31, 23, 22, 0.85) 80%, #1F1716 100%);
+      --gold-gradient: linear-gradient(135deg, #A67C37 0%, #D4AF6A 50%, #F5E2B8 100%);
+      --hover-surface: rgba(212, 175, 106, 0.14);
+      --color-transparent: rgba(20, 16, 16, 0);
+    }
+
+    /* ==========================================================================
+       2. GLOBAL BASE & ACCESSIBILITY FOUNDATION
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      overflow-x: hidden;
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+      min-height: 100vh;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body.preloader-active {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      background: var(--color-transparent);
+      border: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-primary);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
+       3. BRAND LOGO PRELOADER SPLASH SCREEN
+       ========================================================================== */
+    .reesha-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      will-change: transform, opacity;
+      transition: background-color 0.35s ease;
+    }
+
+    .reesha-preloader.is-hidden {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .preloader-content {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: min(360px, 82vw);
+      width: 100%;
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    .preloader-logo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .preloader-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 96%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 96%);
+    }
+
+    .preloader-logo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: var(--preloader-vignette);
+      pointer-events: none;
+    }
+
+    .preloader-svg-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      gap: 0.45rem;
+      width: 100%;
+      height: 100%;
+    }
+
+    .preloader-svg-fallback.is-visible {
+      display: flex;
+    }
+
+    .preloader-fallback-ar {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.4rem, 7vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .preloader-fallback-en {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.15rem, 3.5vw, 1.5rem);
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--text-primary);
+    }
+
+    .preloader-fallback-sub {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       4. STICKY GLASSMORPHIC NAVBAR
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background-color: var(--bg-surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-navbar);
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .navbar-container {
+      width: 100%;
+      max-width: 1380px;
+      margin-inline: auto;
+      padding: 0.65rem clamp(1rem, 3vw, 2.25rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 74px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+      padding: 0.25rem 0;
+      transition: transform 0.3s ease;
+    }
+
+    .brand-link:hover {
+      transform: translateY(-1px);
+    }
+
+    .brand-emblem-svg {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.05;
+    }
+
+    .brand-title-ar {
+      font-family: 'Amiri', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-title-en {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--gold-dark);
+      margin-top: 0.1rem;
+    }
+
+    [data-theme="dark"] .brand-title-en {
+      color: var(--gold-primary);
+    }
+
+    .navbar-nav {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(1rem, 2.2vw, 2.25rem);
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: clamp(1rem, 2vw, 2rem);
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      padding: 0.45rem 0.25rem;
+      white-space: nowrap;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold-gradient);
+      border-radius: 999px;
+      transition: width 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--gold-dark);
+    }
+
+    [data-theme="dark"] .nav-link:hover,
+    [data-theme="dark"] .nav-link.is-active {
+      color: var(--gold-light);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      width: 100%;
+    }
+
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .navbar-socials {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      padding-inline-end: 0.5rem;
+      border-inline-end: 1px solid var(--border-gold);
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface-strong);
+      color: var(--gold-dark);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+    }
+
+    [data-theme="dark"] .social-btn {
+      color: var(--gold-primary);
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-primary);
+      box-shadow: var(--glow-gold);
+      background-color: var(--hover-surface);
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .theme-toggle-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface-strong);
+      color: var(--gold-dark);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    [data-theme="dark"] .theme-toggle-btn {
+      color: var(--gold-light);
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--gold-primary);
+      box-shadow: var(--glow-gold);
+      background-color: var(--hover-surface);
+    }
+
+    .theme-icon {
+      width: 20px;
+      height: 20px;
+      position: absolute;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    [data-theme="light"] .theme-icon-sun {
+      opacity: 0;
+      transform: rotate(-90deg) scale(0.5);
+    }
+
+    [data-theme="light"] .theme-icon-moon {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    [data-theme="dark"] .theme-icon-sun {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    [data-theme="dark"] .theme-icon-moon {
+      opacity: 0;
+      transform: rotate(90deg) scale(0.5);
+    }
+
+    .hamburger-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface-strong);
+      color: var(--text-primary);
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .hamburger-btn:hover {
+      border-color: var(--gold-primary);
+      background-color: var(--hover-surface);
+    }
+
+    .hamburger-lines {
+      width: 22px;
+      height: 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hamburger-line {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-primary);
+      border-radius: 999px;
+      transition: transform 0.32s ease, opacity 0.25s ease;
+      transform-origin: center;
+    }
+
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger-btn[aria-expanded="true"] .hamburger-line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ==========================================================================
+       5. RESPONSIVE MOBILE / TABLET DRAWER
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1090;
+      background-color: var(--overlay-backdrop);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1100;
+      width: min(330px, 85vw);
+      background-color: var(--bg-drawer);
+      border-inline-end: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-drawer);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem 2rem;
+      transform: translateX(-105%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+      overflow-y: auto;
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .drawer-close-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-gold);
+      color: var(--text-primary);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .drawer-close-btn:hover {
+      background-color: var(--hover-surface);
+      border-color: var(--gold-primary);
+    }
+
+    .drawer-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-block: 1.5rem;
+    }
+
+    .drawer-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      border: 1px solid var(--color-transparent);
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .drawer-nav-link:hover,
+    .drawer-nav-link.is-active {
+      background-color: var(--hover-surface);
+      border-color: var(--border-gold);
+      color: var(--gold-dark);
+      transform: translateX(-4px);
+    }
+
+    [data-theme="dark"] .drawer-nav-link:hover,
+    [data-theme="dark"] .drawer-nav-link.is-active {
+      color: var(--gold-light);
+    }
+
+    .drawer-footer {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .drawer-socials-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .drawer-socials {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .drawer-socials .social-btn {
+      width: 44px;
+      height: 44px;
+    }
+
+    /* ==========================================================================
+       6. TOAST NOTIFICATION
+       ========================================================================== */
+    .reesha-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translate(-50%, 120%);
+      z-index: 2000;
+      background-color: var(--bg-surface-strong);
+      color: var(--text-primary);
+      border: 1px solid var(--gold-primary);
+      border-radius: 14px;
+      padding: 0.85rem 1.35rem;
+      box-shadow: var(--shadow-toast);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      max-width: min(92vw, 420px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .reesha-toast.is-visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .reesha-toast-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--gold-primary);
+    }
+
+    .reesha-toast-text {
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    @media (min-width: 992px) {
+      .navbar-nav,
+      .navbar-socials {
+        display: flex;
+      }
+
+      .hamburger-btn {
+        display: none;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .brand-emblem-svg {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand-title-ar {
+        font-size: 1.3rem;
+      }
+
+      .brand-title-en {
+        font-size: 0.6rem;
+        letter-spacing: 0.18em;
+      }
+    }
+
+    /* ==========================================================================
+       PHASE 2: INTERACTIVE HERO SECTION (.reesha-hero)
+       ========================================================================== */
+    .reesha-hero {
+      position: relative;
+      width: 100%;
+      min-height: calc(100vh - 76px);
+      display: flex;
+      align-items: center;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      padding: clamp(2.75rem, 6vw, 5.5rem) clamp(1.1rem, 4vw, 3rem);
+      overflow-x: clip;
+      isolation: isolate;
+    }
+
+    .reesha-hero__ambient {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .reesha-hero__glow {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-light) 0%, transparent 68%);
+      filter: blur(42px);
+      opacity: 0.24;
+    }
+
+    .reesha-hero__glow--start {
+      width: clamp(240px, 38vw, 520px);
+      height: clamp(240px, 38vw, 520px);
+      top: -12%;
+      inset-inline-start: -8%;
+    }
+
+    .reesha-hero__glow--end {
+      width: clamp(220px, 34vw, 460px);
+      height: clamp(220px, 34vw, 460px);
+      bottom: -14%;
+      inset-inline-end: -6%;
+      background: radial-gradient(circle, var(--gold-primary) 0%, transparent 70%);
+      opacity: 0.2;
+    }
+
+    .reesha-hero__pattern {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--border-gold) 1px, transparent 1px);
+      background-size: 28px 28px;
+      opacity: 0.22;
+    }
+
+    .reesha-hero__container {
+      width: 100%;
+      max-width: 1280px;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      align-items: center;
+      gap: clamp(2.25rem, 5vw, 4.5rem);
+    }
+
+    .reesha-hero__content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    .reesha-hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-surface);
+      color: var(--gold-dark);
+      font-size: clamp(0.8rem, 1.4vw, 0.92rem);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 6px 18px -8px var(--border-gold);
+    }
+
+    .reesha-hero__eyebrow-icon {
+      width: 1rem;
+      height: 1rem;
+      color: var(--gold-primary);
+      flex-shrink: 0;
+    }
+
+    .reesha-hero__title {
+      margin: 0 0 1.15rem;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(2.1rem, 4.5vw, 3.6rem);
+      line-height: 1.28;
+      color: var(--text-primary);
+      max-width: 17ch;
+    }
+
+    .reesha-hero__subtitle {
+      margin: 0 0 2.1rem;
+      font-size: clamp(1rem, 1.65vw, 1.16rem);
+      line-height: 1.85;
+      color: var(--text-muted);
+      max-width: 52ch;
+    }
+
+    .reesha-hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.95rem;
+      width: 100%;
+    }
+
+    .reesha-hero__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 48px;
+      padding: 0.78rem 1.75rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s ease,
+        background 0.28s ease,
+        border-color 0.28s ease,
+        color 0.28s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .reesha-hero__btn--primary {
+      border: 1px solid var(--gold-primary);
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 52%, var(--gold-dark) 100%);
+      color: var(--accent-burgundy);
+      box-shadow: 0 10px 26px -8px var(--gold-dark);
+    }
+
+    .reesha-hero__btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -8px var(--gold-dark);
+    }
+
+    .reesha-hero__btn--primary:active {
+      transform: translateY(0);
+    }
+
+    .reesha-hero__btn-icon {
+      width: 1.1rem;
+      height: 1.1rem;
+      transition: transform 0.28s ease;
+    }
+
+    .reesha-hero__btn--primary:hover .reesha-hero__btn-icon {
+      transform: translateX(-4px);
+    }
+
+    .reesha-hero__btn--secondary {
+      border: 1.5px solid var(--gold-dark);
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .reesha-hero__btn--secondary:hover {
+      transform: translateY(-2px);
+      background: var(--bg-surface);
+      border-color: var(--gold-primary);
+      box-shadow: 0 10px 24px -10px var(--border-gold);
+    }
+
+    .reesha-hero__btn--secondary:active {
+      transform: translateY(0);
+    }
+
+    .reesha-hero__showcase {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .reesha-hero__frame {
+      position: relative;
+      width: 100%;
+      max-width: 490px;
+      padding: clamp(2.4rem, 5vw, 3.25rem) clamp(1.25rem, 3.5vw, 2.25rem) 1.5rem;
+      border-radius: 24px;
+      background: var(--accent-burgundy);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 26px 60px -18px var(--border-gold);
+    }
+
+    .reesha-hero__frame-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      border-color: var(--gold-primary);
+      border-style: solid;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .reesha-hero__frame-corner--tr {
+      top: 12px;
+      inset-inline-start: 12px;
+      border-width: 1.5px 1.5px 0 0;
+      border-start-start-radius: 8px;
+    }
+
+    .reesha-hero__frame-corner--bl {
+      bottom: 12px;
+      inset-inline-end: 12px;
+      border-width: 0 0 1.5px 1.5px;
+      border-end-end-radius: 8px;
+    }
+
+    .reesha-hero__stage {
+      position: relative;
+      width: 100%;
+      padding-top: 2.2rem;
+      perspective: 1200px;
+    }
+
+    .reesha-hero__envelope-float {
+      width: 100%;
+      animation: reeshaEnvelopeFloat 5.5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .reesha-hero__envelope {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      margin-inline: auto;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      border-radius: 10px;
+      box-shadow: 0 22px 42px -12px var(--accent-burgundy);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .reesha-hero__envelope:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 6px;
+    }
+
+    .reesha-hero__envelope-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 10px;
+      background: linear-gradient(180deg, var(--gold-dark) 0%, var(--bg-primary) 100%);
+      border: 1px solid var(--border-gold);
+      opacity: 0.95;
+      transform: translateZ(-4px);
+    }
+
+    .reesha-hero__card {
+      position: absolute;
+      inset-inline: 6%;
+      bottom: 8%;
+      height: 86%;
+      z-index: 2;
+      border-radius: 8px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--gold-primary);
+      padding: 0.55rem;
+      box-shadow: 0 8px 24px -6px var(--border-gold);
+      transform: translateY(4%) translateZ(2px);
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+      pointer-events: none;
+    }
+
+    .reesha-hero__card-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 5px;
+      border: 1px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: clamp(0.45rem, 1.8vw, 1.1rem) 0.65rem;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-primary) 100%);
+    }
+
+    .reesha-hero__card-crest {
+      width: 44px;
+      height: 20px;
+      margin-bottom: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    .reesha-hero__card-title {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(1rem, 2.3vw, 1.38rem);
+      line-height: 1.28;
+      color: var(--text-primary);
+    }
+
+    .reesha-hero__card-desc {
+      font-size: clamp(0.72rem, 1.4vw, 0.86rem);
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin: 0.35rem 0 0.4rem;
+      max-width: 30ch;
+    }
+
+    .reesha-hero__card-meta {
+      margin-top: auto;
+      font-family: 'Cinzel', 'Georgia', serif;
+      font-size: clamp(0.48rem, 0.95vw, 0.6rem);
+      letter-spacing: 0.16em;
+      color: var(--gold-dark);
+    }
+
+    .reesha-hero__envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      pointer-events: none;
+      transform: translateZ(16px);
+      filter: drop-shadow(0 -2px 6px var(--border-gold));
+    }
+
+    .reesha-hero__flap {
+      position: absolute;
+      top: 0;
+      inset-inline: 0;
+      height: 62%;
+      z-index: 5;
+      transform-origin: top center;
+      transform: rotateX(0deg) translateZ(18px);
+      transition:
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        z-index 0s linear 0.35s;
+      pointer-events: none;
+    }
+
+    .reesha-hero__flap-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 12px var(--border-gold));
+    }
+
+    .reesha-hero__seal {
+      position: absolute;
+      top: 53%;
+      left: 50%;
+      z-index: 6;
+      width: clamp(66px, 16vw, 86px);
+      height: clamp(66px, 16vw, 86px);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      transform: translate(-50%, -50%) translateZ(22px) scale(1);
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.3s ease;
+      filter:
+        drop-shadow(0 10px 16px var(--accent-burgundy))
+        drop-shadow(0 2px 4px var(--gold-dark));
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .reesha-hero__seal:hover {
+      transform: translate(-50%, -50%) translateZ(22px) scale(1.07);
+    }
+
+    .reesha-hero__seal:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+    }
+
+    .reesha-hero__seal-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .reesha-hero__seal-monogram {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', 'Georgia', serif;
+      font-weight: 700;
+      font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+      line-height: 1;
+      color: var(--accent-burgundy);
+      text-shadow:
+        0 1px 0 var(--gold-light),
+        0 -1px 1px var(--gold-dark);
+      pointer-events: none;
+      user-select: none;
+      direction: ltr;
+    }
+
+    .reesha-hero__seal-s {
+      transform: translate(2px, -2px);
+    }
+
+    .reesha-hero__seal-r {
+      transform: translate(-3px, 3px);
+    }
+
+    .reesha-hero__envelope.is-open .reesha-hero__flap {
+      transform: rotateX(175deg) translateZ(-8px);
+      z-index: 1;
+      transition:
+        transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+        z-index 0s linear 0.18s;
+    }
+
+    .reesha-hero__envelope.is-open .reesha-hero__card {
+      z-index: 4;
+      transform: translateY(-46%) translateZ(12px) scale(1.02);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+    }
+
+    .reesha-hero__envelope.is-open .reesha-hero__seal {
+      transform: translate(-50%, 16%) translateZ(22px) scale(0.84);
+    }
+
+    .reesha-hero__envelope.is-open .reesha-hero__seal:hover {
+      transform: translate(-50%, 16%) translateZ(22px) scale(0.9);
+    }
+
+    .reesha-hero__hint {
+      margin: 1.15rem 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    .reesha-hero__hint-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      box-shadow: 0 0 8px var(--gold-light);
+      animation: reeshaPulseDot 2s ease-in-out infinite;
+    }
+
+    @keyframes reeshaEnvelopeFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes reeshaPulseDot {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+      50% {
+        transform: scale(1.35);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .reesha-hero {
+        min-height: auto;
+        padding-block: clamp(2.5rem, 7vw, 4rem);
+      }
+
+      .reesha-hero__container {
+        grid-template-columns: 1fr;
+        gap: 2.75rem;
+      }
+
+      .reesha-hero__content {
+        align-items: center;
+        text-align: center;
+      }
+
+      .reesha-hero__title {
+        max-width: 20ch;
+      }
+
+      .reesha-hero__actions {
+        justify-content: center;
+      }
+
+      .reesha-hero__frame {
+        max-width: 440px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .reesha-hero {
+        padding-inline: 1rem;
+      }
+
+      .reesha-hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .reesha-hero__btn {
+        width: 100%;
+      }
+
+      .reesha-hero__frame {
+        padding: 2.2rem 1rem 1.25rem;
+        border-radius: 18px;
+      }
+
+      .reesha-hero__stage {
+        padding-top: 2.6rem;
+      }
+    }
+
+    /* ==========================================================================
+       PHASE 3: INTERACTIVE TEMPLATE GALLERY & LIVE PREVIEW MODAL
+       ========================================================================== */
+    .reesha-gallery {
+      position: relative;
+      width: 100%;
+      overflow-x: hidden;
+      padding: clamp(3.5rem, 7vw, 6.5rem) clamp(0.75rem, 3vw, 2rem);
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .reesha-gallery__decor-top {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      height: 3px;
+      background: var(--gold-gradient);
+      opacity: 0.75;
+      pointer-events: none;
+    }
+
+    .reesha-gallery__container {
+      width: 100%;
+      max-width: 1240px;
+      margin-inline: auto;
+    }
+
+    .reesha-gallery__header {
+      text-align: center;
+      max-width: 700px;
+      margin-inline: auto;
+      margin-block-end: clamp(2rem, 4vw, 3rem);
+    }
+
+    .reesha-gallery__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-size: clamp(0.82rem, 2vw, 0.95rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-dark);
+      margin-block-end: 0.65rem;
+    }
+
+    .reesha-gallery__eyebrow-line {
+      display: inline-block;
+      width: clamp(1.5rem, 4vw, 2.75rem);
+      height: 1px;
+      background: var(--gold-gradient);
+    }
+
+    .reesha-gallery__title {
+      margin: 0 0 0.85rem;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(1.85rem, 4.5vw, 2.9rem);
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .reesha-gallery__subtitle {
+      margin: 0;
+      font-size: clamp(0.92rem, 2.2vw, 1.08rem);
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+
+    .reesha-gallery__filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-block-end: clamp(1.75rem, 4vw, 2.75rem);
+    }
+
+    .reesha-gallery__filter-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: clamp(0.84rem, 2vw, 0.95rem);
+      font-weight: 600;
+      transition:
+        background-color 0.28s ease,
+        border-color 0.28s ease,
+        color 0.28s ease,
+        transform 0.25s ease,
+        box-shadow 0.28s ease;
+    }
+
+    .reesha-gallery__filter-btn:hover {
+      background-color: var(--hover-surface);
+      border-color: var(--border-gold-strong);
+      transform: translateY(-2px);
+    }
+
+    .reesha-gallery__filter-btn.is-active {
+      background: var(--gold-gradient);
+      border-color: var(--gold-primary);
+      color: var(--text-on-accent);
+      box-shadow: var(--glow-gold);
+    }
+
+    .reesha-gallery__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      width: 100%;
+    }
+
+    @media (min-width: 992px) {
+      .reesha-gallery__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.75rem;
+      }
+    }
+
+    .reesha-gallery__empty {
+      text-align: center;
+      padding: 3rem 1rem;
+      border: 1px dashed var(--border-gold-strong);
+      border-radius: 16px;
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .reesha-gallery__card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 0.4rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface);
+      box-shadow: var(--shadow-navbar);
+      transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+    }
+
+    @media (min-width: 768px) {
+      .reesha-gallery__card {
+        padding: 0.6rem;
+        border-radius: 20px;
+      }
+    }
+
+    .reesha-gallery__card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-gold-strong);
+      box-shadow: var(--glow-gold);
+    }
+
+    .reesha-gallery__card-inner {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-width: 0;
+      padding: 0.55rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface-strong);
+    }
+
+    @media (min-width: 768px) {
+      .reesha-gallery__card-inner {
+        padding: 1rem;
+        border-radius: 14px;
+      }
+    }
+
+    .reesha-gallery__card-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.35rem;
+      padding-block-start: 0.15rem;
+      padding-block-end: 0.65rem;
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .reesha-gallery__card-body {
+        gap: 0.45rem;
+        padding-block-end: 0.9rem;
+      }
+    }
+
+    .reesha-gallery__card-title {
+      margin: 0;
+      width: 100%;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(0.92rem, 3.3vw, 1.32rem);
+      line-height: 1.3;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .reesha-gallery__card-desc {
+      margin: 0;
+      width: 100%;
+      font-size: clamp(0.74rem, 2.5vw, 0.9rem);
+      line-height: 1.45;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .reesha-gallery__cta {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      width: 100%;
+      max-width: 185px;
+      margin-block-start: 0.25rem;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--gold-dark);
+      border-radius: 999px;
+      background: var(--gold-gradient);
+      color: var(--text-on-accent);
+      font-size: clamp(0.78rem, 2.7vw, 0.92rem);
+      font-weight: 700;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+    }
+
+    .reesha-gallery__cta:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glow-gold);
+      filter: brightness(1.05);
+    }
+
+    .reesha-gallery__cta-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .reesha-gallery__cover {
+      position: relative;
+      margin-block-start: auto;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-primary);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .reesha-gallery__cover-strip {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      height: 4px;
+      background: var(--gold-gradient);
+      z-index: 2;
+    }
+
+    .reesha-gallery__cover[data-accent="burgundy"] .reesha-gallery__cover-strip {
+      background: var(--accent-burgundy);
+    }
+
+    .reesha-gallery__cover-tag {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-start: 0.5rem;
+      z-index: 3;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface-strong);
+      color: var(--gold-dark);
+      font-size: clamp(0.62rem, 2vw, 0.74rem);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .reesha-gallery__cover-monogram {
+      position: absolute;
+      inset-block-start: 0.45rem;
+      inset-inline-end: 0.5rem;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: clamp(22px, 5vw, 28px);
+      height: clamp(22px, 5vw, 28px);
+      border-radius: 50%;
+      border: 1px solid var(--gold-primary);
+      background-color: var(--bg-surface-strong);
+      color: var(--gold-dark);
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.55rem, 1.8vw, 0.7rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .reesha-gallery__cover-svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reesha-gallery__card:hover .reesha-gallery__cover-svg {
+      transform: scale(1.04);
+    }
+
+    .reesha-svg-bg {
+      fill: var(--bg-secondary);
+    }
+
+    .reesha-svg-card {
+      fill: var(--bg-surface-strong);
+      stroke: var(--border-gold-strong);
+    }
+
+    .reesha-svg-card-dark {
+      fill: var(--accent-burgundy);
+      stroke: var(--gold-primary);
+    }
+
+    .reesha-svg-gold-fill {
+      fill: var(--gold-primary);
+    }
+
+    .reesha-svg-gold-light {
+      fill: var(--gold-light);
+    }
+
+    .reesha-svg-gold-stroke {
+      stroke: var(--gold-primary);
+    }
+
+    .reesha-svg-gold-dark-stroke {
+      stroke: var(--gold-dark);
+    }
+
+    .reesha-svg-muted-line {
+      stroke: var(--border-gold-strong);
+    }
+
+    .reesha-svg-text-primary {
+      fill: var(--text-primary);
+      font-family: 'Amiri', serif;
+    }
+
+    .reesha-svg-text-cinzel {
+      fill: var(--gold-dark);
+      font-family: 'Cinzel', serif;
+    }
+
+    .reesha-svg-text-light {
+      fill: var(--text-on-burgundy);
+      font-family: 'Amiri', serif;
+    }
+
+    /* ==========================================================================
+       LIVE PREVIEW MODAL (.reesha-modal)
+       ========================================================================== */
+    .reesha-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.45rem, 2vw, 1.5rem);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .reesha-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .reesha-modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: var(--overlay-backdrop);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .reesha-modal__dialog {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 1240px;
+      height: min(92vh, 880px);
+      max-height: 92dvh;
+      border-radius: 18px;
+      border: 1px solid var(--border-gold-strong);
+      background-color: var(--bg-surface-strong);
+      box-shadow: var(--glow-gold);
+      overflow: hidden;
+      transform: scale(0.96) translateY(10px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reesha-modal.is-open .reesha-modal__dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .reesha-modal__toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.75rem 1rem;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .reesha-modal__title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .reesha-modal__badge {
+      flex-shrink: 0;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: var(--gold-gradient);
+      color: var(--text-on-accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .reesha-modal__title {
+      margin: 0;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(1rem, 2.5vw, 1.28rem);
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .reesha-modal__controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .reesha-modal__switcher {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface);
+    }
+
+    .reesha-modal__view-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 36px;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .reesha-modal__view-btn.is-active {
+      background: var(--gold-gradient);
+      color: var(--text-on-accent);
+    }
+
+    .reesha-modal__icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .reesha-modal__external {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .reesha-modal__external:hover {
+      background-color: var(--hover-surface);
+      border-color: var(--gold-primary);
+    }
+
+    .reesha-modal__close {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1.65rem;
+      line-height: 1;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .reesha-modal__close:hover {
+      background-color: var(--accent-burgundy);
+      color: var(--text-on-burgundy);
+      border-color: var(--gold-primary);
+      transform: rotate(90deg);
+    }
+
+    .reesha-modal__stage {
+      flex: 1 1 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.5rem, 2vw, 1.25rem);
+      background-color: var(--bg-primary);
+      overflow: auto;
+    }
+
+    .reesha-modal__frame-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-height: 100%;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.35s ease;
+    }
+
+    .reesha-modal__frame-shell.is-mobile {
+      width: 360px;
+      max-width: 100%;
+      padding: 0.55rem 0.45rem;
+      border-radius: 30px;
+      border: 2px solid var(--border-gold-strong);
+      background-color: var(--bg-surface-strong);
+      box-shadow: var(--glow-gold);
+    }
+
+    .reesha-modal__frame-shell.is-desktop {
+      width: 100%;
+      max-width: 100%;
+      padding: 0;
+      border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface-strong);
+    }
+
+    .reesha-modal__bezel-top,
+    .reesha-modal__bezel-bottom {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .reesha-modal__frame-shell.is-mobile .reesha-modal__bezel-top {
+      display: flex;
+      gap: 0.5rem;
+      height: 20px;
+      margin-block-end: 0.35rem;
+    }
+
+    .reesha-modal__frame-shell.is-mobile .reesha-modal__bezel-bottom {
+      display: flex;
+      height: 16px;
+      margin-block-start: 0.35rem;
+    }
+
+    .reesha-modal__bezel-speaker {
+      width: 46px;
+      height: 5px;
+      border-radius: 999px;
+      background-color: var(--border-gold-strong);
+    }
+
+    .reesha-modal__bezel-cam {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--gold-primary);
+    }
+
+    .reesha-modal__bezel-bar {
+      width: 96px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-gold-strong);
+    }
+
+    .reesha-modal__iframe-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-secondary);
+    }
+
+    .reesha-modal__frame-shell.is-desktop .reesha-modal__iframe-wrap {
+      border-radius: 11px;
+      border: none;
+    }
+
+    .reesha-modal__iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background-color: var(--bg-primary);
+    }
+
+    .reesha-modal__loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background-color: var(--bg-secondary);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      z-index: 2;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .reesha-modal__loader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .reesha-modal__spinner {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border-gold);
+      border-top-color: var(--gold-primary);
+      animation: reeshaSpin 0.85s linear infinite;
+    }
+
+    @keyframes reeshaSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 575px) {
+      .reesha-modal__toolbar {
+        padding: 0.6rem 0.75rem;
+      }
+
+      .reesha-modal__btn-label,
+      .reesha-modal__external span {
+        display: none;
+      }
+
+      .reesha-modal__external {
+        width: 40px;
+        padding: 0;
+      }
+    }
+
+    /* ==========================================================================
+       PHASE 4: WHY REESHA (#features) & 3-STEP ORDERING PROCESS (#steps)
+       ========================================================================== */
+    .reesha-features {
+      position: relative;
+      width: 100%;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      padding: clamp(4.5rem, 7vw, 7rem) clamp(1rem, 4vw, 2.5rem);
+      overflow-x: hidden;
+    }
+
+    .reesha-features__divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      max-width: 1180px;
+      margin-inline: auto;
+      color: var(--gold-primary);
+    }
+
+    .reesha-features__divider--top {
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .reesha-features__divider--bottom {
+      margin-top: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .reesha-features__divider-line {
+      flex: 1 1 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--border-gold-strong) 50%, transparent 100%);
+      opacity: 0.75;
+    }
+
+    .reesha-features__divider-ornament {
+      width: 48px;
+      height: 24px;
+      flex-shrink: 0;
+      color: var(--gold-primary);
+    }
+
+    .reesha-features__container {
+      position: relative;
+      max-width: 1240px;
+      margin-inline: auto;
+    }
+
+    .reesha-features__header {
+      text-align: center;
+      max-width: 680px;
+      margin-inline: auto;
+      margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+    }
+
+    .reesha-features__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-primary);
+      padding: 0.35rem 1rem;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      margin-bottom: 1rem;
+    }
+
+    .reesha-features__title {
+      margin: 0 0 0.85rem;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .reesha-features__subtitle {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+      line-height: 1.85;
+      color: var(--text-muted);
+    }
+
+    .reesha-features__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 600px) {
+      .reesha-features__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .reesha-features__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .reesha-features__card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      height: 100%;
+      padding: 2.25rem 1.5rem 2rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        box-shadow 0.38s ease;
+      overflow: hidden;
+    }
+
+    .reesha-features__card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid var(--border-gold);
+      border-radius: 11px;
+      opacity: 0.38;
+      pointer-events: none;
+      transition: opacity 0.35s ease, border-color 0.35s ease;
+    }
+
+    .reesha-features__card:hover {
+      transform: translateY(-6px);
+      background-color: var(--bg-surface-strong);
+      border-color: var(--border-gold-strong);
+      box-shadow: var(--glow-gold);
+    }
+
+    .reesha-features__card:hover::before {
+      opacity: 0.85;
+      border-color: var(--border-gold-strong);
+    }
+
+    .reesha-features__medallion {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      color: var(--gold-primary);
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-gold-strong);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 4px var(--bg-surface), var(--glow-gold);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .reesha-features__medallion::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border: 1px dashed var(--border-gold);
+      border-radius: 50%;
+      opacity: 0.65;
+      transition: transform 0.6s ease, opacity 0.35s ease;
+    }
+
+    .reesha-features__card:hover .reesha-features__medallion {
+      transform: scale(1.06);
+      color: var(--gold-light);
+      border-color: var(--gold-primary);
+    }
+
+    .reesha-features__card:hover .reesha-features__medallion::after {
+      transform: rotate(28deg);
+      opacity: 1;
+    }
+
+    .reesha-features__icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    .reesha-features__card-title {
+      margin: 0 0 0.75rem;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .reesha-features__card-desc {
+      margin: 0 0 1.35rem;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+    }
+
+    .reesha-features__card-accent {
+      display: block;
+      width: 44px;
+      height: 2px;
+      margin-top: auto;
+      background-color: var(--gold-primary);
+      border-radius: 999px;
+      opacity: 0.55;
+      transition: width 0.35s ease, opacity 0.35s ease;
+    }
+
+    .reesha-features__card:hover .reesha-features__card-accent {
+      width: 72px;
+      opacity: 1;
+    }
+
+    .reesha-steps {
+      position: relative;
+      width: 100%;
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      padding: clamp(4.5rem, 7.5vw, 7.5rem) clamp(1rem, 4vw, 2.5rem);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      box-shadow:
+        inset 0 6px 0 -5px var(--border-gold-strong),
+        inset 0 -6px 0 -5px var(--border-gold-strong);
+      overflow-x: hidden;
+    }
+
+    .reesha-steps__ambient {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 70% 55% at 50% 42%, var(--hover-surface) 0%, transparent 72%);
+      opacity: 0.9;
+    }
+
+    .reesha-steps__container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin-inline: auto;
+    }
+
+    .reesha-steps__header {
+      text-align: center;
+      max-width: 700px;
+      margin-inline: auto;
+      margin-bottom: clamp(2.75rem, 5.5vw, 4.25rem);
+    }
+
+    .reesha-steps__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-primary);
+      padding: 0.35rem 1.05rem;
+      border: 1px solid var(--border-gold-strong);
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      margin-bottom: 1rem;
+    }
+
+    .reesha-steps__title {
+      margin: 0 0 0.85rem;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .reesha-steps__subtitle {
+      margin: 0;
+      font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+      line-height: 1.85;
+      color: var(--text-muted);
+    }
+
+    .reesha-steps__timeline {
+      position: relative;
+    }
+
+    .reesha-steps__connector {
+      position: absolute;
+      top: 24px;
+      bottom: 24px;
+      right: 27px;
+      width: 2px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .reesha-steps__connector-line {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--gold-dark) 12%,
+        var(--gold-primary) 50%,
+        var(--gold-dark) 88%,
+        transparent 100%
+      );
+      opacity: 0.65;
+    }
+
+    .reesha-steps__list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .reesha-steps__item {
+      position: relative;
+      display: flex;
+    }
+
+    .reesha-steps__card {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 1.15rem;
+      padding: 1.65rem 1.35rem;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      box-shadow: var(--shadow-navbar);
+      transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        box-shadow 0.38s ease;
+    }
+
+    .reesha-steps__card::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--border-gold);
+      border-radius: 11px;
+      opacity: 0.4;
+      pointer-events: none;
+      transition: opacity 0.35s ease, border-color 0.35s ease;
+    }
+
+    .reesha-steps__card:hover {
+      transform: translateY(-5px);
+      background-color: var(--bg-surface-strong);
+      border-color: var(--border-gold-strong);
+      box-shadow: var(--glow-gold);
+    }
+
+    .reesha-steps__card:hover::after {
+      opacity: 0.85;
+      border-color: var(--border-gold-strong);
+    }
+
+    .reesha-steps__badge-wrap {
+      position: relative;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .reesha-steps__badge {
+      width: 54px;
+      height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      color: var(--text-on-accent);
+      background: var(--gold-gradient);
+      border: 1px solid var(--gold-light);
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 5px var(--bg-secondary),
+        0 0 0 6px var(--border-gold-strong),
+        var(--glow-gold);
+      transition: transform 0.35s ease;
+    }
+
+    .reesha-steps__card:hover .reesha-steps__badge {
+      transform: scale(1.07);
+    }
+
+    .reesha-steps__content {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .reesha-steps__card-title {
+      margin: 0 0 0.65rem;
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .reesha-steps__card-desc {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: var(--text-muted);
+    }
+
+    .reesha-steps__corner-tl,
+    .reesha-steps__corner-br {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      opacity: 0.65;
+      transition: opacity 0.35s ease;
+    }
+
+    .reesha-steps__corner-tl {
+      top: 10px;
+      right: 10px;
+      border-top: 1.5px solid var(--gold-primary);
+      border-right: 1.5px solid var(--gold-primary);
+      border-top-right-radius: 4px;
+    }
+
+    .reesha-steps__corner-br {
+      bottom: 10px;
+      left: 10px;
+      border-bottom: 1.5px solid var(--gold-primary);
+      border-left: 1.5px solid var(--gold-primary);
+      border-bottom-left-radius: 4px;
+    }
+
+    .reesha-steps__card:hover .reesha-steps__corner-tl,
+    .reesha-steps__card:hover .reesha-steps__corner-br {
+      opacity: 1;
+    }
+
+    @media (max-width: 899px) {
+      .reesha-steps__connector {
+        right: 26px;
+      }
+
+      .reesha-steps__card {
+        padding: 1.4rem 1.15rem;
+        gap: 1rem;
+      }
+
+      .reesha-steps__badge {
+        width: 48px;
+        height: 48px;
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .reesha-steps__connector {
+        top: 32px;
+        bottom: auto;
+        right: 14%;
+        left: 14%;
+        width: auto;
+        height: 2px;
+      }
+
+      .reesha-steps__connector-line {
+        background: linear-gradient(
+          270deg,
+          transparent 0%,
+          var(--gold-dark) 12%,
+          var(--gold-primary) 50%,
+          var(--gold-dark) 88%,
+          transparent 100%
+        );
+      }
+
+      .reesha-steps__list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+        align-items: stretch;
+      }
+
+      .reesha-steps__card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 1.75rem 2.25rem;
+        margin-top: 32px;
+      }
+
+      .reesha-steps__badge-wrap {
+        margin-top: -32px;
+        margin-bottom: 1.45rem;
+      }
+
+      .reesha-steps__badge {
+        width: 64px;
+        height: 64px;
+        font-size: 1.35rem;
+      }
+
+      .reesha-steps__card-title {
+        font-size: 1.45rem;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 5A: QUICK ORDER FORM (#order)
+       ========================================================================== */
+    .reesha-order {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      padding: 84px 16px 96px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .reesha-order__container {
+      max-width: 760px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .reesha-order__card {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-gold-strong);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: var(--glow-gold);
+    }
+
+    .reesha-order__inner-frame {
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 36px 32px;
+      background-color: var(--bg-surface);
+    }
+
+    .reesha-order__header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .reesha-order__eyebrow {
+      display: inline-block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gold-dark);
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    .reesha-order__title {
+      font-family: 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      color: var(--text-primary);
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+
+    .reesha-order__subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin: 0 auto;
+      max-width: 540px;
+      line-height: 1.7;
+    }
+
+    .reesha-order__form {
+      width: 100%;
+    }
+
+    .reesha-order__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .reesha-order__field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .reesha-order__field--full {
+      grid-column: 1 / -1;
+    }
+
+    .reesha-order__label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .reesha-order__required {
+      color: #c93b3b;
+      margin-inline-start: 2px;
+    }
+
+    .reesha-order__input,
+    .reesha-order__select,
+    .reesha-order__textarea {
+      width: 100%;
+      min-height: 48px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      background-color: var(--bg-surface-strong);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 12px 16px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      outline: none;
+    }
+
+    .reesha-order__input::placeholder,
+    .reesha-order__textarea::placeholder {
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    .reesha-order__input:hover,
+    .reesha-order__select:hover,
+    .reesha-order__textarea:hover {
+      border-color: var(--border-gold-strong);
+    }
+
+    .reesha-order__input:focus-visible,
+    .reesha-order__select:focus-visible,
+    .reesha-order__textarea:focus-visible {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px var(--hover-surface), var(--glow-gold);
+    }
+
+    .reesha-order__input[aria-invalid="true"],
+    .reesha-order__select[aria-invalid="true"],
+    .reesha-order__textarea[aria-invalid="true"] {
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px var(--hover-surface);
+    }
+
+    .reesha-order__select-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .reesha-order__select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-inline-end: 42px;
+      cursor: pointer;
+    }
+
+    .reesha-order__select-icon {
+      position: absolute;
+      inset-inline-end: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-primary);
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reesha-order__input--date {
+      text-align: right;
+    }
+
+    .reesha-order__textarea {
+      resize: vertical;
+      min-height: 104px;
+      line-height: 1.65;
+    }
+
+    .reesha-order__error {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-on-burgundy);
+      background-color: var(--accent-burgundy);
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 6px 12px;
+      line-height: 1.45;
+    }
+
+    .reesha-order__actions {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .reesha-order__submit {
+      width: 100%;
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border: 1px solid var(--border-gold-strong);
+      border-radius: 999px;
+      background: var(--gold-gradient);
+      color: var(--text-on-accent);
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: var(--glow-gold);
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .reesha-order__submit:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+    }
+
+    .reesha-order__submit:active {
+      transform: translateY(0);
+    }
+
+    .reesha-order__submit-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reesha-order__confirmation {
+      margin-top: 28px;
+      padding: 22px;
+      border-radius: 16px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-gold-strong);
+    }
+
+    .reesha-order__confirmation-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .reesha-order__confirmation-badge {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--gold-gradient);
+      color: var(--text-on-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .reesha-order__confirmation-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 4px;
+    }
+
+    .reesha-order__confirmation-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .reesha-order__summary {
+      margin: 0 0 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background-color: var(--bg-surface-strong);
+      border: 1px solid var(--border-gold);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    .reesha-order__confirmation-actions {
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .reesha-order__copy-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .reesha-order__copy-btn:hover {
+      background-color: var(--hover-surface);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       SECTION 5B: ROYAL BURGUNDY FOOTER (#main-footer)
+       ========================================================================== */
+    .reesha-main-footer {
+      background-color: var(--accent-burgundy);
+      border-top: 1px solid var(--border-gold);
+      color: var(--text-on-burgundy);
+      padding: 48px 16px 12px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .reesha-main-footer__container {
+      max-width: 1180px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .reesha-main-footer__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 12px;
+    }
+
+    .reesha-main-footer__nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 22px;
+    }
+
+    .reesha-main-footer__nav-link {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-on-burgundy);
+      padding: 6px 2px;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .reesha-main-footer__nav-link:hover {
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .reesha-main-footer__nav-link:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .reesha-main-footer__cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .reesha-main-footer__whatsapp-pill {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: var(--gold-gradient);
+      border: 1px solid var(--border-gold-strong);
+      color: var(--text-on-accent);
+      font-size: 0.96rem;
+      font-weight: 700;
+      box-shadow: var(--glow-gold);
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .reesha-main-footer__whatsapp-pill:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+
+    .reesha-main-footer__whatsapp-pill:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
+    }
+
+    .reesha-main-footer__socials {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reesha-main-footer__social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .reesha-main-footer__social-btn:hover {
+      background-color: var(--hover-surface);
+      border-color: var(--gold-light);
+      color: var(--text-on-burgundy);
+      transform: translateY(-2px);
+    }
+
+    .reesha-main-footer__social-btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 768px) {
+      .reesha-order {
+        padding: 64px 14px 72px;
+      }
+
+      .reesha-order__inner-frame {
+        padding: 26px 18px;
+      }
+
+      .reesha-order__grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .reesha-main-footer__top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .reesha-main-footer__nav,
+      .reesha-main-footer__cta-group {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .reesha-order__card {
+        padding: 7px;
+        border-radius: 18px;
+      }
+
+      .reesha-order__inner-frame {
+        padding: 22px 14px;
+        border-radius: 12px;
+      }
+
+      .reesha-main-footer__whatsapp-pill {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reesha-hero__envelope-float,
+      .reesha-hero__hint-dot {
+        animation: none;
+      }
+
+      .reesha-hero__flap,
+      .reesha-hero__card,
+      .reesha-hero__seal,
+      .reesha-hero__btn,
+      .reesha-features__card,
+      .reesha-features__medallion,
+      .reesha-features__medallion::after,
+      .reesha-features__card-accent,
+      .reesha-steps__card,
+      .reesha-steps__badge {
+        transition: none;
+      }
+    }
+
+    /* ==========================================================================
+       OFFICIAL VERBATIM SIGNATURE STYLES (.reesha-footer)
+       ========================================================================== */
+    .reesha-footer {
+      --sig-gold-dark: #C59B48;
+      --sig-gold-mid: #E6C994;
+      --sig-gold-light: #F5E2B8;
+      --sig-text-muted: #E8CFA0;
+
+      width: 100%;
+      padding: 36px 16px 28px;
+      margin-top: 28px;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-top: 1px solid rgba(201, 162, 93, 0.28);
+    }
+
+    .reesha-signature-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      opacity: 0.92;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .reesha-signature-link:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .reesha-svg-logo {
+      width: 145px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .reesha-credit-note {
+      margin-top: 6px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 11px;
+      color: var(--sig-text-muted);
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body class="preloader-active">
+  <!-- ========================================================================
+       BRAND LOGO PRELOADER SPLASH SCREEN
+       ======================================================================== -->
+  <div id="reesha-preloader" class="reesha-preloader" role="status" aria-label="جاري تحميل موقع ريشة">
+    <div class="preloader-content" id="preloader-content">
+      <div class="preloader-logo-frame">
+        <img
+          id="preloader-logo-img"
+          class="preloader-logo-img"
+          src="logo.jpeg"
+          alt="شعار ريشة للدعوات الرقمية - REESHA Digital Invitations"
+        />
+        <div id="preloader-svg-fallback" class="preloader-svg-fallback" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="110" height="110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="preloaderGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color: var(--gold-dark)" />
+                <stop offset="50%" style="stop-color: var(--gold-primary)" />
+                <stop offset="100%" style="stop-color: var(--gold-light)" />
+              </linearGradient>
+            </defs>
+            <path d="M24 44 L60 18 L96 44 V90 H24 Z" stroke="url(#preloaderGoldGrad)" stroke-width="2.4" stroke-linejoin="round" />
+            <path d="M24 44 L48 64 M96 44 L72 64 M24 90 L48 68 M96 90 L72 68" stroke="url(#preloaderGoldGrad)" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M62 52 C68 30, 82 14, 98 10 C96 26, 86 42, 66 54" stroke="url(#preloaderGoldGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M58 60 L92 16" stroke="url(#preloaderGoldGrad)" stroke-width="1.6" stroke-linecap="round" />
+            <text x="60" y="76" text-anchor="middle" font-family="Cinzel, serif" font-size="34" font-weight="700" fill="url(#preloaderGoldGrad)">SR</text>
+          </svg>
+          <span class="preloader-fallback-ar">ريشة</span>
+          <span class="preloader-fallback-en">REESHA</span>
+          <span class="preloader-fallback-sub">DIGITAL INVITATIONS • للدعوات الرقمية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       STICKY GLASSMORPHIC NAVBAR
+       ======================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="navbar-container">
+      <a href="#hero" class="brand-link" data-scroll-target="#hero" aria-label="ريشة - العودة إلى الرئيسية">
+        <svg class="brand-emblem-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="navbarGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color: var(--gold-dark)" />
+              <stop offset="50%" style="stop-color: var(--gold-primary)" />
+              <stop offset="100%" style="stop-color: var(--gold-light)" />
+            </linearGradient>
+          </defs>
+          <path d="M12 24 L32 10 L52 24 V50 H12 Z" stroke="url(#navbarGoldGrad)" stroke-width="1.9" stroke-linejoin="round" />
+          <path d="M12 24 L25 35 M52 24 L39 35 M12 50 L25 38 M52 50 L39 38" stroke="url(#navbarGoldGrad)" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M33 28 C37 16, 45 8, 55 5 C53 14, 48 23, 36 30" stroke="url(#navbarGoldGrad)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M31 33 L51 9" stroke="url(#navbarGoldGrad)" stroke-width="1.2" stroke-linecap="round" />
+          <text x="31" y="42" text-anchor="middle" font-family="Cinzel, serif" font-size="18" font-weight="700" fill="url(#navbarGoldGrad)">S</text>
+          <text x="35" y="45" text-anchor="middle" font-family="Cinzel, serif" font-size="17" font-weight="700" fill="url(#navbarGoldGrad)">R</text>
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-title-ar">ريشة</span>
+          <span class="brand-title-en">REESHA</span>
+        </span>
+      </a>
+
+      <nav class="navbar-nav" aria-label="التنقل الرئيسي">
+        <ul class="nav-list">
+          <li><a href="#hero" class="nav-link is-active" data-scroll-target="#hero">الرئيسية</a></li>
+          <li><a href="#gallery" class="nav-link" data-scroll-target="#gallery">معرض القوالب</a></li>
+          <li><a href="#features" class="nav-link" data-scroll-target="#features">المميزات</a></li>
+          <li><a href="#steps" class="nav-link" data-scroll-target="#steps">خطوات الطلب</a></li>
+          <li><a href="#order" class="nav-link" data-scroll-target="#order">اطلب دعوتك</a></li>
+        </ul>
+      </nav>
+
+      <div class="navbar-actions">
+        <div class="navbar-socials" aria-label="حسابات التواصل الاجتماعي">
+          <a href="#order" class="social-btn" data-social="instagram" aria-label="حساب إنستغرام ريشة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="#order" class="social-btn" data-social="facebook" aria-label="صفحة فيسبوك ريشة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3.2l.8-4H12V7a1 1 0 0 1 1-1h2V3z" />
+            </svg>
+          </a>
+          <a href="#order" class="social-btn" data-social="whatsapp" aria-label="تواصل واتساب ريشة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 20l1.4-4.2A8.5 8.5 0 1 1 8 19.3L3 20z" />
+              <path d="M9.4 8.8c.3-.6.6-.6.9-.6h.7c.2 0 .5.1.6.4l.8 1.9c.1.3 0 .6-.2.8l-.5.6c-.1.2-.2.4 0 .7.4.7 1.1 1.5 1.8 2 .3.2.5.1.7 0l.7-.6c.2-.2.5-.3.8-.1l1.8.9c.3.2.4.4.4.7 0 .7-.4 1.4-1.1 1.7-.7.3-1.7.3-3.1-.3-1.8-.8-3.6-2.5-4.5-4.3-.6-1.2-.6-2.2-.2-2.9z" />
+            </svg>
+          </a>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle-btn"
+          class="theme-toggle-btn"
+          aria-label="تبديل المظهر الفاتح والداكن"
+          aria-pressed="false"
+        >
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          id="hamburger-btn"
+          class="hamburger-btn"
+          aria-label="فتح قائمة التنقل"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span class="hamburger-lines" aria-hidden="true">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       RESPONSIVE MOBILE / TABLET DRAWER
+       ======================================================================== -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer" aria-label="القائمة الجانبية" aria-hidden="true">
+    <div>
+      <div class="drawer-header">
+        <a href="#hero" class="brand-link" data-scroll-target="#hero" aria-label="ريشة">
+          <span class="brand-wordmark">
+            <span class="brand-title-ar">ريشة</span>
+            <span class="brand-title-en">REESHA</span>
+          </span>
+        </a>
+        <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label="إغلاق القائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="روابط التنقل للموبايل">
+        <ul class="drawer-nav-list">
+          <li><a href="#hero" class="drawer-nav-link is-active" data-scroll-target="#hero">الرئيسية</a></li>
+          <li><a href="#gallery" class="drawer-nav-link" data-scroll-target="#gallery">معرض القوالب</a></li>
+          <li><a href="#features" class="drawer-nav-link" data-scroll-target="#features">المميزات</a></li>
+          <li><a href="#steps" class="drawer-nav-link" data-scroll-target="#steps">خطوات الطلب</a></li>
+          <li><a href="#order" class="drawer-nav-link" data-scroll-target="#order">اطلب دعوتك</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="drawer-footer">
+      <span class="drawer-socials-label">تواصل معنا عبر المنصات الرسمية</span>
+      <div class="drawer-socials">
+        <a href="#order" class="social-btn" data-social="instagram" aria-label="حساب إنستغرام ريشة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+        <a href="#order" class="social-btn" data-social="facebook" aria-label="صفحة فيسبوك ريشة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3.2l.8-4H12V7a1 1 0 0 1 1-1h2V3z" />
+          </svg>
+        </a>
+        <a href="#order" class="social-btn" data-social="whatsapp" aria-label="تواصل واتساب ريشة">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 20l1.4-4.2A8.5 8.5 0 1 1 8 19.3L3 20z" />
+            <path d="M9.4 8.8c.3-.6.6-.6.9-.6h.7c.2 0 .5.1.6.4l.8 1.9c.1.3 0 .6-.2.8l-.5.6c-.1.2-.2.4 0 .7.4.7 1.1 1.5 1.8 2 .3.2.5.1.7 0l.7-.6c.2-.2.5-.3.8-.1l1.8.9c.3.2.4.4.4.7 0 .7-.4 1.4-1.1 1.7-.7.3-1.7.3-3.1-.3-1.8-.8-3.6-2.5-4.5-4.3-.6-1.2-.6-2.2-.2-2.9z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       MAIN CONTENT (SECTIONS 2 - 5)
+       ======================================================================== -->
+  <main id="reesha-main">
+    <!-- [START SECTION 2: HERO] -->
+    <section id="hero" class="reesha-hero" aria-labelledby="hero-heading">
+      <div class="reesha-hero__ambient" aria-hidden="true">
+        <span class="reesha-hero__glow reesha-hero__glow--start"></span>
+        <span class="reesha-hero__glow reesha-hero__glow--end"></span>
+        <span class="reesha-hero__pattern"></span>
+      </div>
+
+      <div class="reesha-hero__container">
+        <div class="reesha-hero__content">
+          <div class="reesha-hero__eyebrow" data-hero-anim>
+            <svg class="reesha-hero__eyebrow-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M20.24 3.76a6 6 0 0 0-8.49 0L5 10.5V19h8.5l6.74-6.75a6 6 0 0 0 0-8.49Z"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M16 8 2 22M17.5 15H9"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>دعوات رقمية تفاعلية مخصصة لجميع المناسبات</span>
+          </div>
+
+          <h1 id="hero-heading" class="reesha-hero__title" data-hero-anim>
+            دعواتكم الرقمية.. حكاية تبدأ بلمسة
+          </h1>
+
+          <p class="reesha-hero__subtitle" data-hero-anim>
+            نصمّم دعوات إلكترونية تفاعلية مخصصة لمناسباتكم السعيدة بلمسات فنية، أختام شمعية ثلاثية الأبعاد، وتجربة فتح ساحرة تليق بضيوفكم.
+          </p>
+
+          <div class="reesha-hero__actions" data-hero-anim>
+            <button
+              type="button"
+              id="hero-explore-btn"
+              class="reesha-hero__btn reesha-hero__btn--primary"
+              data-scroll-target="#gallery"
+            >
+              <span>استكشف القوالب</span>
+              <svg class="reesha-hero__btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M15 18l-6-6 6-6"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="hero-order-btn"
+              class="reesha-hero__btn reesha-hero__btn--secondary"
+              data-scroll-target="#order"
+            >
+              <span>اطلب تصميمك الخاص</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="reesha-hero__showcase" data-hero-anim>
+          <div class="reesha-hero__frame">
+            <span class="reesha-hero__frame-corner reesha-hero__frame-corner--tr" aria-hidden="true"></span>
+            <span class="reesha-hero__frame-corner reesha-hero__frame-corner--bl" aria-hidden="true"></span>
+
+            <div class="reesha-hero__stage">
+              <div class="reesha-hero__envelope-float">
+                <div
+                  id="hero-envelope"
+                  class="reesha-hero__envelope"
+                  role="button"
+                  tabindex="0"
+                  aria-expanded="false"
+                  aria-controls="hero-invitation-card"
+                  aria-label="افتح المظروف التفاعلي لمعاينة دعوة ريشة"
+                >
+                  <div class="reesha-hero__envelope-back" aria-hidden="true"></div>
+
+                  <div id="hero-invitation-card" class="reesha-hero__card">
+                    <div class="reesha-hero__card-inner">
+                      <svg class="reesha-hero__card-crest" viewBox="0 0 48 24" fill="none" aria-hidden="true">
+                        <path d="M4 12h14M30 12h14" stroke="var(--gold-dark)" stroke-width="0.9" opacity="0.7" />
+                        <path
+                          d="M24 3l4.5 9L24 21l-4.5-9L24 3Z"
+                          stroke="var(--gold-dark)"
+                          stroke-width="1.1"
+                          fill="var(--gold-light)"
+                          fill-opacity="0.35"
+                        />
+                      </svg>
+                      <p class="reesha-hero__card-title">أهلاً بكم في عالم ريشة</p>
+                      <p class="reesha-hero__card-desc">نصمّم دعوات إلكترونية تفاعلية تجمع بين فخامة التصميم وسحر الحركة، لنصنع لضيوفكم ذكرى استثنائية من اللحظة الأولى.</p>
+                      <span class="reesha-hero__card-meta">REESHA • LUXURY DIGITAL INVITATIONS</span>
+                    </div>
+                  </div>
+
+                  <svg
+                    class="reesha-hero__envelope-front"
+                    viewBox="0 0 420 280"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="reeshaPocketGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="var(--bg-surface)" />
+                        <stop offset="100%" stop-color="var(--bg-primary)" />
+                      </linearGradient>
+                      <linearGradient id="reeshaGoldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="var(--gold-dark)" />
+                        <stop offset="50%" stop-color="var(--gold-light)" />
+                        <stop offset="100%" stop-color="var(--gold-dark)" />
+                      </linearGradient>
+                    </defs>
+                    <polygon points="0,0 210,152 0,280" fill="url(#reeshaPocketGrad)" opacity="0.96" />
+                    <polygon points="420,0 210,152 420,280" fill="url(#reeshaPocketGrad)" opacity="0.92" />
+                    <polygon points="0,280 210,136 420,280" fill="var(--bg-surface)" />
+                    <polyline
+                      points="0,280 210,136 420,280"
+                      fill="none"
+                      stroke="url(#reeshaGoldTrim)"
+                      stroke-width="1.5"
+                      opacity="0.65"
+                    />
+                    <line x1="0" y1="0" x2="165" y2="120" stroke="url(#reeshaGoldTrim)" stroke-width="0.9" opacity="0.4" />
+                    <line x1="420" y1="0" x2="255" y2="120" stroke="url(#reeshaGoldTrim)" stroke-width="0.9" opacity="0.4" />
+                  </svg>
+
+                  <div class="reesha-hero__flap" aria-hidden="true">
+                    <svg class="reesha-hero__flap-svg" viewBox="0 0 420 175" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="reeshaFlapGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                          <stop offset="0%" stop-color="var(--bg-surface)" />
+                          <stop offset="100%" stop-color="var(--bg-primary)" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M0,0 L420,0 L226,158 Q210,171 194,158 Z"
+                        fill="url(#reeshaFlapGrad)"
+                        stroke="url(#reeshaGoldTrim)"
+                        stroke-width="1.5"
+                      />
+                    </svg>
+                  </div>
+
+                  <button
+                    type="button"
+                    id="hero-wax-seal"
+                    class="reesha-hero__seal"
+                    aria-label="اضغط على الختم الشمعي لفتح أو إغلاق الدعوة"
+                  >
+                    <svg class="reesha-hero__seal-svg" viewBox="0 0 120 120" aria-hidden="true">
+                      <defs>
+                        <radialGradient id="reeshaWaxOuter" cx="35%" cy="30%" r="70%">
+                          <stop offset="0%" stop-color="var(--gold-light)" />
+                          <stop offset="48%" stop-color="var(--gold-primary)" />
+                          <stop offset="88%" stop-color="var(--gold-dark)" />
+                          <stop offset="100%" stop-color="var(--gold-dark)" />
+                        </radialGradient>
+                        <radialGradient id="reeshaWaxInner" cx="65%" cy="70%" r="70%">
+                          <stop offset="0%" stop-color="var(--gold-light)" />
+                          <stop offset="55%" stop-color="var(--gold-primary)" />
+                          <stop offset="100%" stop-color="var(--gold-dark)" />
+                        </radialGradient>
+                        <linearGradient id="reeshaWaxRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="var(--gold-light)" />
+                          <stop offset="50%" stop-color="var(--gold-dark)" />
+                          <stop offset="100%" stop-color="var(--gold-light)" />
+                        </linearGradient>
+                      </defs>
+
+                      <path
+                        d="M60,6 C71,6 79,11 88,15 C97,19 107,26 111,36 C115,46 114,57 113,67 C112,78 108,90 99,98 C90,106 78,112 66,113 C54,114 42,113 31,107 C20,101 12,90 9,78 C6,66 7,53 10,41 C13,29 21,18 32,12 C42,7 51,6 60,6 Z"
+                        fill="url(#reeshaWaxOuter)"
+                        stroke="url(#reeshaWaxRim)"
+                        stroke-width="1.4"
+                      />
+
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="39"
+                        fill="url(#reeshaWaxInner)"
+                        stroke="var(--gold-dark)"
+                        stroke-width="1.6"
+                        opacity="0.92"
+                      />
+                      <circle
+                        cx="60"
+                        cy="60"
+                        r="34"
+                        fill="none"
+                        stroke="var(--gold-light)"
+                        stroke-width="0.9"
+                        opacity="0.7"
+                      />
+
+                      <path
+                        d="M28,45 A36,36 0 0,1 74,26"
+                        fill="none"
+                        stroke="var(--gold-light)"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        opacity="0.55"
+                      />
+                    </svg>
+                    <span class="reesha-hero__seal-monogram" aria-hidden="true">
+                      <span class="reesha-hero__seal-s">S</span><span class="reesha-hero__seal-r">R</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <p id="hero-envelope-hint" class="reesha-hero__hint">
+                <span class="reesha-hero__hint-dot" aria-hidden="true"></span>
+                <span class="reesha-hero__hint-text">اضغط على الختم الشمعي لمعاينة الدعوة</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- [END SECTION 2: HERO] -->
+
+    <!-- [START SECTION 3: GALLERY] -->
+    <section id="gallery" class="reesha-gallery" aria-labelledby="reesha-gallery-heading">
+      <div class="reesha-gallery__decor-top" aria-hidden="true"></div>
+
+      <div class="reesha-gallery__container">
+        <header class="reesha-gallery__header">
+          <span class="reesha-gallery__eyebrow">
+            <span class="reesha-gallery__eyebrow-line" aria-hidden="true"></span>
+            <span>تصاميمنا الحصرية</span>
+            <span class="reesha-gallery__eyebrow-line" aria-hidden="true"></span>
+          </span>
+
+          <h2 id="reesha-gallery-heading" class="reesha-gallery__title">
+            معرض القوالب التفاعلية
+          </h2>
+
+          <p class="reesha-gallery__subtitle">
+            مجموعة مختارة من الدعوات الرقمية الفاخرة المصممة بدقة عالية لتعكس رقي مناسباتكم من اللحظة الأولى.
+          </p>
+        </header>
+
+        <nav class="reesha-gallery__filters" aria-label="تصفية القوالب حسب المناسبة">
+          <button type="button" class="reesha-gallery__filter-btn is-active" data-filter="all" aria-pressed="true">
+            الكل
+          </button>
+          <button type="button" class="reesha-gallery__filter-btn" data-filter="wedding" aria-pressed="false">
+            زفاف
+          </button>
+          <button type="button" class="reesha-gallery__filter-btn" data-filter="engagement" aria-pressed="false">
+            خطوبة
+          </button>
+          <button type="button" class="reesha-gallery__filter-btn" data-filter="graduation" aria-pressed="false">
+            تخرج
+          </button>
+          <button type="button" class="reesha-gallery__filter-btn" data-filter="birthday" aria-pressed="false">
+            عيد ميلاد
+          </button>
+          <button type="button" class="reesha-gallery__filter-btn" data-filter="newborn" aria-pressed="false">
+            استقبال مولود
+          </button>
+          <button type="button" class="reesha-gallery__filter-btn" data-filter="greeting" aria-pressed="false">
+            تهنئة
+          </button>
+        </nav>
+
+        <div id="reesha-gallery-grid" class="reesha-gallery__grid" aria-live="polite"></div>
+
+        <div id="reesha-gallery-empty" class="reesha-gallery__empty" hidden>
+          <p>لا توجد قوالب متاحة في هذا التصنيف حالياً.</p>
+        </div>
+      </div>
+    </section>
+
+    <div
+      id="reesha-preview-modal"
+      class="reesha-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reesha-modal-title"
+      aria-hidden="true"
+    >
+      <div class="reesha-modal__backdrop" data-modal-close></div>
+
+      <div class="reesha-modal__dialog">
+        <header class="reesha-modal__toolbar">
+          <div class="reesha-modal__title-wrap">
+            <span class="reesha-modal__badge" aria-hidden="true">معاينة حية</span>
+            <h3 id="reesha-modal-title" class="reesha-modal__title">معاينة القالب</h3>
+          </div>
+
+          <div class="reesha-modal__controls">
+            <div class="reesha-modal__switcher" role="group" aria-label="تبديل حجم شاشة المعاينة">
+              <button
+                type="button"
+                class="reesha-modal__view-btn is-active"
+                data-viewport="mobile"
+                aria-pressed="true"
+                title="عرض الجوال (360 بكسل)"
+              >
+                <svg class="reesha-modal__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.7" />
+                  <line x1="10.5" y1="18" x2="13.5" y2="18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+                <span class="reesha-modal__btn-label">جوال</span>
+              </button>
+
+              <button
+                type="button"
+                class="reesha-modal__view-btn"
+                data-viewport="desktop"
+                aria-pressed="false"
+                title="عرض سطح المكتب (كامل العرض)"
+              >
+                <svg class="reesha-modal__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="4" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M8.5 20H15.5M12 17V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                </svg>
+                <span class="reesha-modal__btn-label">كمبيوتر</span>
+              </button>
+            </div>
+
+            <a
+              id="reesha-modal-external"
+              class="reesha-modal__external"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>فتح في تبويب مستقل</span>
+              <svg class="reesha-modal__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14 4H20V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M10 14L20 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M19 14V18.5C19 19.3284 18.3284 20 17.5 20H5.5C4.67157 20 4 19.3284 4 18.5V6.5C4 5.67157 4.67157 5 5.5 5H10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              id="reesha-modal-close"
+              class="reesha-modal__close"
+              aria-label="إغلاق نافذة المعاينة"
+              data-modal-close
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="reesha-modal__stage">
+          <div id="reesha-modal-frame-shell" class="reesha-modal__frame-shell is-mobile">
+            <div class="reesha-modal__bezel-top" aria-hidden="true">
+              <span class="reesha-modal__bezel-speaker"></span>
+              <span class="reesha-modal__bezel-cam"></span>
+            </div>
+
+            <div class="reesha-modal__iframe-wrap">
+              <div id="reesha-modal-loader" class="reesha-modal__loader" aria-hidden="true">
+                <span class="reesha-modal__spinner"></span>
+                <span>جارٍ تحميل المعاينة الحية...</span>
+              </div>
+              <iframe
+                id="reesha-preview-iframe"
+                class="reesha-modal__iframe"
+                src="about:blank"
+                title="معاينة حية للقالب التفاعلي"
+                loading="lazy"
+              ></iframe>
+            </div>
+
+            <div class="reesha-modal__bezel-bottom" aria-hidden="true">
+              <span class="reesha-modal__bezel-bar"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- [END SECTION 3: GALLERY] -->
+
+    <!-- [START SECTION 4: FEATURES & STEPS] -->
+    <section id="features" class="reesha-features" aria-labelledby="features-heading">
+      <div class="reesha-features__divider reesha-features__divider--top" aria-hidden="true">
+        <span class="reesha-features__divider-line"></span>
+        <svg class="reesha-features__divider-ornament" viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 2L29 12L24 22L19 12L24 2Z" stroke="currentColor" stroke-width="1.2" />
+          <path d="M2 12H15M33 12H46" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+          <circle cx="24" cy="12" r="2.2" fill="currentColor" />
+        </svg>
+        <span class="reesha-features__divider-line"></span>
+      </div>
+
+      <div class="reesha-features__container">
+        <header class="reesha-features__header">
+          <span class="reesha-features__eyebrow">تفاصيل تصنع الفرق</span>
+          <h2 id="features-heading" class="reesha-features__title">لماذا دعوات ريشة؟</h2>
+          <p class="reesha-features__subtitle">
+            نجمع بين فخامة التصميم الكلاسيكي وتقنيات الويب الحديثة لنقدّم لضيوفكم تجربة دعوة لا تُنسى منذ اللحظة الأولى.
+          </p>
+        </header>
+
+        <div class="reesha-features__grid">
+          <article class="reesha-features__card">
+            <div class="reesha-features__medallion" aria-hidden="true">
+              <svg class="reesha-features__icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28.5 7.5L32.5 11.5L14.5 29.5L8.5 31.5L10.5 25.5L28.5 7.5Z" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M24.5 11.5L28.5 15.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                <path d="M9 14C9 11.2386 11.2386 9 14 9H19" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                <path d="M21 31H27C29.7614 31 32 28.7614 32 26V21" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="reesha-features__card-title">تصميم مخصص بالكامل</h3>
+            <p class="reesha-features__card-desc">
+              تعديل الألوان، الخطوط، الموسيقى، والنصوص لتعكس طابع مناسبتكم الفريد.
+            </p>
+            <span class="reesha-features__card-accent" aria-hidden="true"></span>
+          </article>
+
+          <article class="reesha-features__card">
+            <div class="reesha-features__medallion" aria-hidden="true">
+              <svg class="reesha-features__icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="10" width="28" height="20" rx="2.5" stroke="currentColor" stroke-width="1.35" />
+                <path d="M7 11.5L20 21.5L33 11.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="20" cy="21.5" r="4.2" fill="var(--bg-surface)" stroke="currentColor" stroke-width="1.35" />
+                <circle cx="20" cy="21.5" r="1.5" stroke="currentColor" stroke-width="1.1" />
+              </svg>
+            </div>
+            <h3 class="reesha-features__card-title">مؤثرات تفاعلية وختم شمعي</h3>
+            <p class="reesha-features__card-desc">
+              تجربة فتح ظرف ساحرة مع أختام شمعية ثلاثية الأبعاد وحركات ناعمة.
+            </p>
+            <span class="reesha-features__card-accent" aria-hidden="true"></span>
+          </article>
+
+          <article class="reesha-features__card">
+            <div class="reesha-features__medallion" aria-hidden="true">
+              <svg class="reesha-features__icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="9" y="8" width="22" height="25" rx="2.5" stroke="currentColor" stroke-width="1.35" />
+                <path d="M15 8V6.5C15 5.67157 15.6716 5 16.5 5H23.5C24.3284 5 25 5.67157 25 6.5V8" stroke="currentColor" stroke-width="1.35" />
+                <path d="M14.5 18L18 21.5L25.5 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14 26.5H26" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3 class="reesha-features__card-title">تأكيد حضور ذكي (RSVP)</h3>
+            <p class="reesha-features__card-desc">
+              استقبال ردود الضيوف وعدد المرافقين وملاحظاتهم بكل تنظيم وسهولة.
+            </p>
+            <span class="reesha-features__card-accent" aria-hidden="true"></span>
+          </article>
+
+          <article class="reesha-features__card">
+            <div class="reesha-features__medallion" aria-hidden="true">
+              <svg class="reesha-features__icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.5 22.5L22.5 17.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                <path d="M15 17L11.5 20.5C9.567 22.433 9.567 25.567 11.5 27.5C13.433 29.433 16.567 29.433 18.5 27.5L21 25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                <path d="M25 23L28.5 19.5C30.433 17.567 30.433 14.433 28.5 12.5C26.567 10.567 23.433 10.567 21.5 12.5L19 15" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+                <circle cx="31" cy="9" r="1.5" fill="currentColor" />
+                <circle cx="9" cy="31" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="reesha-features__card-title">مشاركة فورية عبر رابط خاص</h3>
+            <p class="reesha-features__card-desc">
+              رابط واحد أنيق جاهز للإرسال عبر واتساب ويعمل بسلاسة على جميع الهواتف.
+            </p>
+            <span class="reesha-features__card-accent" aria-hidden="true"></span>
+          </article>
+        </div>
+      </div>
+
+      <div class="reesha-features__divider reesha-features__divider--bottom" aria-hidden="true">
+        <span class="reesha-features__divider-line"></span>
+        <svg class="reesha-features__divider-ornament" viewBox="0 0 48 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 2L29 12L24 22L19 12L24 2Z" stroke="currentColor" stroke-width="1.2" />
+          <path d="M2 12H15M33 12H46" stroke="currentColor" stroke-width="1" stroke-linecap="round" />
+          <circle cx="24" cy="12" r="2.2" fill="currentColor" />
+        </svg>
+        <span class="reesha-features__divider-line"></span>
+      </div>
+    </section>
+
+    <section id="steps" class="reesha-steps" aria-labelledby="steps-heading">
+      <div class="reesha-steps__ambient" aria-hidden="true"></div>
+
+      <div class="reesha-steps__container">
+        <header class="reesha-steps__header">
+          <span class="reesha-steps__eyebrow">ببساطة واحترافية</span>
+          <h2 id="steps-heading" class="reesha-steps__title">كيف تطلب دعوتك؟</h2>
+          <p class="reesha-steps__subtitle">
+            ثلاث خطوات واضحة وسريعة تمنحك دعوة رقمية متكاملة، جاهزة للمشاركة الفورية مع ضيوفك في أي مكان في العالم.
+          </p>
+        </header>
+
+        <div class="reesha-steps__timeline">
+          <div class="reesha-steps__connector" aria-hidden="true">
+            <span class="reesha-steps__connector-line"></span>
+          </div>
+
+          <ol class="reesha-steps__list">
+            <li class="reesha-steps__item">
+              <div class="reesha-steps__card">
+                <div class="reesha-steps__badge-wrap">
+                  <span class="reesha-steps__badge" lang="en" dir="ltr">01</span>
+                </div>
+                <div class="reesha-steps__content">
+                  <h3 class="reesha-steps__card-title">اختر القالب المناسب</h3>
+                  <p class="reesha-steps__card-desc">
+                    تصفّح معرض القوالب وجرّب المعاينة الحية لاختيار التصميم الأقرب لذوقك.
+                  </p>
+                </div>
+                <span class="reesha-steps__corner-tl" aria-hidden="true"></span>
+                <span class="reesha-steps__corner-br" aria-hidden="true"></span>
+              </div>
+            </li>
+
+            <li class="reesha-steps__item">
+              <div class="reesha-steps__card">
+                <div class="reesha-steps__badge-wrap">
+                  <span class="reesha-steps__badge" lang="en" dir="ltr">02</span>
+                </div>
+                <div class="reesha-steps__content">
+                  <h3 class="reesha-steps__card-title">أرسل تفاصيل مناسبتك</h3>
+                  <p class="reesha-steps__card-desc">
+                    شاركنا الأسماء، التاريخ، الموقع، وأي لمسات خاصة ترغب بإضافتها.
+                  </p>
+                </div>
+                <span class="reesha-steps__corner-tl" aria-hidden="true"></span>
+                <span class="reesha-steps__corner-br" aria-hidden="true"></span>
+              </div>
+            </li>
+
+            <li class="reesha-steps__item">
+              <div class="reesha-steps__card">
+                <div class="reesha-steps__badge-wrap">
+                  <span class="reesha-steps__badge" lang="en" dir="ltr">03</span>
+                </div>
+                <div class="reesha-steps__content">
+                  <h3 class="reesha-steps__card-title">استلم رابط دعوتك الجاهز</h3>
+                  <p class="reesha-steps__card-desc">
+                    نجهّز دعوتك التفاعلية بدقة عالية ونسلّمك الرابط لمشاركته فوراً مع ضيوفك.
+                  </p>
+                </div>
+                <span class="reesha-steps__corner-tl" aria-hidden="true"></span>
+                <span class="reesha-steps__corner-br" aria-hidden="true"></span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <!-- [END SECTION 4: FEATURES & STEPS] -->
+
+    <!-- [START SECTION 5: ORDER, FOOTER & OFFICIAL SIGNATURE] -->
+    <section id="order" class="reesha-order" aria-labelledby="reesha-order-heading">
+      <div class="reesha-order__container">
+        <div class="reesha-order__card">
+          <div class="reesha-order__inner-frame">
+            <header class="reesha-order__header">
+              <span class="reesha-order__eyebrow">خطوتك الأولى نحو دعوة لا تُنسى</span>
+              <h2 id="reesha-order-heading" class="reesha-order__title">اطلب دعوتك الآن</h2>
+              <p class="reesha-order__subtitle">
+                املأ تفاصيل مناسبتك أدناه وسيتم تجهيز رسالة طلبك مباشرة لإرسالها عبر واتساب بكل يسر وأناقة.
+              </p>
+            </header>
+
+            <form id="reesha-order-form" class="reesha-order__form" novalidate>
+              <div class="reesha-order__grid">
+                <div class="reesha-order__field reesha-order__field--full">
+                  <label for="order-fullname" class="reesha-order__label">
+                    اسم صاحب الدعوة <span class="reesha-order__required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="order-fullname"
+                    name="fullName"
+                    class="reesha-order__input"
+                    placeholder="مثال: سارة الأحمد"
+                    autocomplete="name"
+                    required
+                    aria-required="true"
+                    aria-describedby="error-fullname"
+                  />
+                  <span id="error-fullname" class="reesha-order__error" role="alert" hidden></span>
+                </div>
+
+                <div class="reesha-order__field">
+                  <label for="order-occasion" class="reesha-order__label">
+                    نوع المناسبة <span class="reesha-order__required" aria-hidden="true">*</span>
+                  </label>
+                  <div class="reesha-order__select-wrap">
+                    <select
+                      id="order-occasion"
+                      name="occasion"
+                      class="reesha-order__select"
+                      required
+                      aria-required="true"
+                      aria-describedby="error-occasion"
+                    >
+                      <option value="" disabled selected>اختر نوع المناسبة</option>
+                      <option value="زفاف">زفاف</option>
+                      <option value="خطوبة">خطوبة</option>
+                      <option value="تخرج">تخرج</option>
+                      <option value="عيد ميلاد">عيد ميلاد</option>
+                      <option value="استقبال مولود">استقبال مولود</option>
+                      <option value="تهنئة / مناسبة خاصة">تهنئة / مناسبة خاصة</option>
+                    </select>
+                    <span class="reesha-order__select-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                      </svg>
+                    </span>
+                  </div>
+                  <span id="error-occasion" class="reesha-order__error" role="alert" hidden></span>
+                </div>
+
+                <div class="reesha-order__field">
+                  <label for="order-date" class="reesha-order__label">
+                    تاريخ المناسبة <span class="reesha-order__required" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    id="order-date"
+                    name="eventDate"
+                    class="reesha-order__input reesha-order__input--date"
+                    required
+                    aria-required="true"
+                    aria-describedby="error-date"
+                  />
+                  <span id="error-date" class="reesha-order__error" role="alert" hidden></span>
+                </div>
+
+                <div class="reesha-order__field reesha-order__field--full">
+                  <label for="order-notes" class="reesha-order__label">
+                    تفاصيل الدعوة أو اسم القالب المفضل <span class="reesha-order__required" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="order-notes"
+                    name="notes"
+                    rows="3"
+                    class="reesha-order__textarea"
+                    placeholder="اكتب اسم القالب (مثل d1) أو الألوان والتفاصيل التي ترغب بها..."
+                    required
+                    aria-required="true"
+                    aria-describedby="error-notes"
+                  ></textarea>
+                  <span id="error-notes" class="reesha-order__error" role="alert" hidden></span>
+                </div>
+              </div>
+
+              <div class="reesha-order__actions">
+                <button type="submit" id="reesha-order-submit" class="reesha-order__submit">
+                  <span class="reesha-order__submit-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                      <path d="M12.031 2C6.506 2 2 6.506 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.093-1.334a9.985 9.985 0 0 0 4.938 1.298h.004c5.524 0 10.03-4.506 10.03-10.031C22.065 6.506 17.556 2 12.031 2zm5.838 14.253c-.246.692-1.434 1.325-1.994 1.404-.512.072-1.158.103-1.872-.123-.433-.138-.988-.321-1.703-.629-2.997-1.294-4.953-4.324-5.103-4.524-.15-.2-1.219-1.622-1.219-3.095 0-1.473.77-2.196 1.044-2.495.274-.299.598-.374.797-.374.199 0 .399.002.573.01.184.009.43-.07.673.514.249.598.847 2.069.921 2.219.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.175-.314.391-.449.524-.15.149-.306.311-.131.611.175.299.776 1.281 1.666 2.074 1.145 1.021 2.11 1.337 2.41 1.487.299.15.474.125.649-.075.175-.2.748-.873.947-1.172.2-.299.399-.25.673-.15.274.1 1.744.823 2.043.972.299.15.499.225.573.349.075.125.075.723-.171 1.415z"/>
+                    </svg>
+                  </span>
+                  <span>إرسال الطلب عبر واتساب</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="reesha-order-confirmation" class="reesha-order__confirmation" hidden aria-live="polite">
+              <div class="reesha-order__confirmation-head">
+                <span class="reesha-order__confirmation-badge" aria-hidden="true">✓</span>
+                <div>
+                  <h3 class="reesha-order__confirmation-title">تم تجهيز نص طلبك بنجاح</h3>
+                  <p class="reesha-order__confirmation-desc">
+                    يمكنك نسخ رسالة الطلب أدناه وإرسالها مباشرة إلينا عبر قنوات التواصل المعتمدة.
+                  </p>
+                </div>
+              </div>
+
+              <pre id="reesha-order-summary" class="reesha-order__summary"></pre>
+
+              <div class="reesha-order__confirmation-actions">
+                <button type="button" id="reesha-copy-order-btn" class="reesha-order__copy-btn">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>نسخ نص الطلب</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="main-footer" class="reesha-main-footer">
+      <div class="reesha-main-footer__container">
+        <div class="reesha-main-footer__top">
+          <nav class="reesha-main-footer__nav" aria-label="روابط التذييل السريعة">
+            <a href="#hero" class="reesha-main-footer__nav-link" data-scroll-target="#hero">الرئيسية</a>
+            <a href="#gallery" class="reesha-main-footer__nav-link" data-scroll-target="#gallery">معرض القوالب</a>
+            <a href="#features" class="reesha-main-footer__nav-link" data-scroll-target="#features">المميزات</a>
+            <a href="#steps" class="reesha-main-footer__nav-link" data-scroll-target="#steps">خطوات الطلب</a>
+            <a href="#order" class="reesha-main-footer__nav-link" data-scroll-target="#order">اطلب دعوتك</a>
+          </nav>
+
+          <div class="reesha-main-footer__cta-group">
+            <a href="#order" data-social="whatsapp" class="reesha-main-footer__whatsapp-pill">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2C6.506 2 2 6.506 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.093-1.334a9.985 9.985 0 0 0 4.938 1.298h.004c5.524 0 10.03-4.506 10.03-10.031C22.065 6.506 17.556 2 12.031 2zm5.838 14.253c-.246.692-1.434 1.325-1.994 1.404-.512.072-1.158.103-1.872-.123-.433-.138-.988-.321-1.703-.629-2.997-1.294-4.953-4.324-5.103-4.524-.15-.2-1.219-1.622-1.219-3.095 0-1.473.77-2.196 1.044-2.495.274-.299.598-.374.797-.374.199 0 .399.002.573.01.184.009.43-.07.673.514.249.598.847 2.069.921 2.219.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.175-.314.391-.449.524-.15.149-.306.311-.131.611.175.299.776 1.281 1.666 2.074 1.145 1.021 2.11 1.337 2.41 1.487.299.15.474.125.649-.075.175-.2.748-.873.947-1.172.2-.299.399-.25.673-.15.274.1 1.744.823 2.043.972.299.15.499.225.573.349.075.125.075.723-.171 1.415z"/>
+              </svg>
+              <span>تواصل معنا عبر واتساب</span>
+            </a>
+
+            <div class="reesha-main-footer__socials" aria-label="حسابات التواصل الاجتماعي">
+              <a href="#order" data-social="instagram" class="reesha-main-footer__social-btn" aria-label="إنستغرام" title="إنستغرام">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+
+              <a href="#order" data-social="facebook" class="reesha-main-footer__social-btn" aria-label="فيسبوك" title="فيسبوك">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+              </a>
+
+              <a href="#order" data-social="whatsapp" class="reesha-main-footer__social-btn" aria-label="واتساب" title="واتساب">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+                  <path d="M12.031 2C6.506 2 2 6.506 2 12.031c0 1.766.462 3.49 1.339 5.01L2 22l5.093-1.334a9.985 9.985 0 0 0 4.938 1.298h.004c5.524 0 10.03-4.506 10.03-10.031C22.065 6.506 17.556 2 12.031 2zm5.838 14.253c-.246.692-1.434 1.325-1.994 1.404-.512.072-1.158.103-1.872-.123-.433-.138-.988-.321-1.703-.629-2.997-1.294-4.953-4.324-5.103-4.524-.15-.2-1.219-1.622-1.219-3.095 0-1.473.77-2.196 1.044-2.495.274-.299.598-.374.797-.374.199 0 .399.002.573.01.184.009.43-.07.673.514.249.598.847 2.069.921 2.219.075.15.125.324.025.524-.1.2-.15.324-.299.499-.15.175-.314.391-.449.524-.15.149-.306.311-.131.611.175.299.776 1.281 1.666 2.074 1.145 1.021 2.11 1.337 2.41 1.487.299.15.474.125.649-.075.175-.2.748-.873.947-1.172.2-.299.399-.25.673-.15.274.1 1.744.823 2.043.972.299.15.499.225.573.349.075.125.075.723-.171 1.415z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <footer class="reesha-footer" id="reesha-signature">
+          <a href="https://instagram.com/" target="_blank" rel="noopener" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+            <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C59B48" />
+                  <stop offset="35%" stop-color="#E6C994" />
+                  <stop offset="65%" stop-color="#F5E2B8" />
+                  <stop offset="100%" stop-color="#C9A25D" />
+                </linearGradient>
+              </defs>
+
+              <g fill="none" stroke="url(#reeshaMetallic)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="74" y="48" width="92" height="58" rx="3" />
+                <polyline points="74,48 120,20 166,48" />
+                <line x1="74" y1="48" x2="103" y2="75" />
+                <line x1="166" y1="48" x2="137" y2="75" />
+                <line x1="74" y1="106" x2="102" y2="81" />
+                <line x1="166" y1="106" x2="138" y2="81" />
+              </g>
+
+              <g direction="ltr">
+                <text x="115" y="92" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold">S</text>
+                <text x="127" y="96" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" opacity="0.92">R</text>
+              </g>
+
+              <g fill="none" stroke="url(#reeshaMetallic)" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 138 56 C 147 34, 166 18, 187 11 C 183 27, 173 42, 158 51 C 150 56, 143 57, 138 56 Z" stroke-width="2" fill="rgba(201, 162, 93, 0.12)" />
+                <path d="M 131 66 Q 158 38 187 11" stroke-width="1.8" />
+                <line x1="154" y1="36" x2="163" y2="38" stroke-width="1.3" />
+                <line x1="163" y1="27" x2="173" y2="29" stroke-width="1.3" />
+                <line x1="147" y1="45" x2="155" y2="47" stroke-width="1.3" />
+              </g>
+
+              <text x="120" y="150" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Amiri', serif" font-size="36" font-weight="700">ريشة</text>
+
+              <text x="120" y="176" direction="ltr" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="600" letter-spacing="5">REESHA</text>
+
+              <text x="120" y="196" direction="ltr" text-anchor="middle" fill="#E8CFA0" font-family="'Tajawal', sans-serif" font-size="9.5" letter-spacing="1">DIGITAL INVITATIONS • للدعوات الرقمية</text>
+            </svg>
+
+            <span class="reesha-credit-note">صُمّم بكل حب وإتقان • By Salam</span>
+          </a>
+        </footer>
+      </div>
+    </div>
+    <!-- [END SECTION 5: ORDER, FOOTER & OFFICIAL SIGNATURE] -->
+  </main>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== -->
+  <div id="reesha-toast" class="reesha-toast" role="status" aria-live="polite" aria-atomic="true">
+    <svg class="reesha-toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M12 8v4.5M12 16h.01" />
+    </svg>
+    <span id="reesha-toast-text" class="reesha-toast-text">سيتم تفعيل رابط التواصل قريباً.</span>
+  </div>
+
+  <script>
+    // === ضع روابط حساباتك ورقم الواتساب هنا بين علامتي التنصيص ===
+    const REESHA_CONFIG = {
+      instagramUrl: "", // رابط حساب الإنستغرام
+      facebookUrl: "",  // رابط صفحة فيسبوك
+      whatsappNumber: "" // رقم الواتساب بصيغة دولية بدون + (مثال: 971500000000)
+    };
+    window.REESHA_CONFIG = REESHA_CONFIG;
+
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. PRELOADER INITIALIZATION & IMAGE FALLBACK
+         ---------------------------------------------------------------------- */
+      const preloader = document.getElementById("reesha-preloader");
+      const preloaderContent = document.getElementById("preloader-content");
+      const preloaderImg = document.getElementById("preloader-logo-img");
+      const preloaderFallback = document.getElementById("preloader-svg-fallback");
+
+      function activateSvgFallback() {
+        if (preloaderImg) preloaderImg.style.display = "none";
+        if (preloaderFallback) {
+          preloaderFallback.classList.add("is-visible");
+          preloaderFallback.removeAttribute("aria-hidden");
+        }
+      }
+
+      if (preloaderImg) {
+        preloaderImg.addEventListener("error", activateSvgFallback);
+        if (preloaderImg.complete && preloaderImg.naturalWidth === 0) {
+          activateSvgFallback();
+        }
+      }
+
+      function unlockScrollAndHidePreloader() {
+        document.body.classList.remove("preloader-active");
+        if (preloader) {
+          preloader.classList.add("is-hidden");
+          preloader.setAttribute("aria-hidden", "true");
+        }
+      }
+
+      function runPreloaderAnimation() {
+        if (typeof window.gsap !== "undefined" && preloader && preloaderContent) {
+          if (typeof window.ScrollTrigger !== "undefined") {
+            window.gsap.registerPlugin(window.ScrollTrigger);
+          }
+
+          const tl = window.gsap.timeline({
+            onComplete: unlockScrollAndHidePreloader
+          });
+
+          tl.fromTo(
+            preloaderContent,
+            { opacity: 0, scale: 0.95 },
+            { opacity: 1, scale: 1, duration: 1.2, ease: "power3.out" }
+          ).to(preloader, {
+            yPercent: -100,
+            opacity: 0,
+            duration: 0.7,
+            delay: 0.25,
+            ease: "power3.inOut"
+          });
+        } else {
+          if (preloaderContent) {
+            preloaderContent.style.opacity = "1";
+            preloaderContent.style.transform = "scale(1)";
+          }
+          setTimeout(unlockScrollAndHidePreloader, 1200);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         2. DUAL THEME SYSTEM (LIGHT & DARK WITH LOCALSTORAGE)
+         ---------------------------------------------------------------------- */
+      const rootEl = document.documentElement;
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+
+      function applyTheme(theme) {
+        const nextTheme = theme === "dark" ? "dark" : "light";
+        rootEl.setAttribute("data-theme", nextTheme);
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute("aria-pressed", nextTheme === "dark" ? "true" : "false");
+          themeToggleBtn.setAttribute(
+            "aria-label",
+            nextTheme === "dark" ? "التبديل إلى المظهر الفاتح" : "التبديل إلى المظهر الداكن"
+          );
+        }
+        try {
+          localStorage.setItem("reesha_theme", nextTheme);
+        } catch (err) {
+          // Ignore storage restrictions gracefully
+        }
+      }
+
+      applyTheme(rootEl.getAttribute("data-theme") || "light");
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener("click", function () {
+          const current = rootEl.getAttribute("data-theme");
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         3. RESPONSIVE MOBILE / TABLET DRAWER
+         ---------------------------------------------------------------------- */
+      const hamburgerBtn = document.getElementById("hamburger-btn");
+      const drawerCloseBtn = document.getElementById("drawer-close-btn");
+      const mobileDrawer = document.getElementById("mobile-drawer");
+      const drawerBackdrop = document.getElementById("drawer-backdrop");
+
+      function openDrawer() {
+        if (!mobileDrawer || !drawerBackdrop || !hamburgerBtn) return;
+        mobileDrawer.classList.add("is-open");
+        drawerBackdrop.classList.add("is-open");
+        mobileDrawer.setAttribute("aria-hidden", "false");
+        drawerBackdrop.setAttribute("aria-hidden", "false");
+        hamburgerBtn.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrawer() {
+        if (!mobileDrawer || !drawerBackdrop || !hamburgerBtn) return;
+        mobileDrawer.classList.remove("is-open");
+        drawerBackdrop.classList.remove("is-open");
+        mobileDrawer.setAttribute("aria-hidden", "true");
+        drawerBackdrop.setAttribute("aria-hidden", "true");
+        hamburgerBtn.setAttribute("aria-expanded", "false");
+        if (!document.body.classList.contains("preloader-active")) {
+          document.body.style.overflow = "";
+        }
+      }
+
+      if (hamburgerBtn) {
+        hamburgerBtn.addEventListener("click", function () {
+          if (mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+            closeDrawer();
+          } else {
+            openDrawer();
+          }
+        });
+      }
+
+      if (drawerCloseBtn) drawerCloseBtn.addEventListener("click", closeDrawer);
+      if (drawerBackdrop) drawerBackdrop.addEventListener("click", closeDrawer);
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && mobileDrawer && mobileDrawer.classList.contains("is-open")) {
+          closeDrawer();
+          if (hamburgerBtn) hamburgerBtn.focus();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         4. UNIFIED SMOOTH ANCHOR SCROLLING & ACTIVE LINK STATE
+         ---------------------------------------------------------------------- */
+      const siteHeader = document.getElementById("site-header");
+      const SECTION_SELECTORS = new Set(["#hero", "#gallery", "#features", "#steps", "#order"]);
+
+      function smoothScrollToTarget(selector) {
+        const targetEl = document.querySelector(selector);
+        if (!targetEl) return;
+
+        const headerHeight = siteHeader ? siteHeader.offsetHeight : 0;
+        const targetTop = targetEl.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+
+        window.scrollTo({
+          top: Math.max(0, targetTop),
+          behavior: "smooth"
+        });
+      }
+
+      function setActiveNavLink(selector) {
+        document.querySelectorAll(".nav-link, .drawer-nav-link").forEach(function (link) {
+          link.classList.toggle("is-active", link.getAttribute("data-scroll-target") === selector);
+        });
+      }
+
+      document.addEventListener("click", function (event) {
+        const trigger = event.target.closest("[data-scroll-target], a[href^='#']");
+        if (!trigger || trigger.hasAttribute("data-social")) return;
+
+        const selector = trigger.getAttribute("data-scroll-target") || trigger.getAttribute("href");
+        if (!selector || !SECTION_SELECTORS.has(selector)) return;
+
+        event.preventDefault();
+        closeDrawer();
+        setActiveNavLink(selector);
+        smoothScrollToTarget(selector);
+      });
+
+      /* ----------------------------------------------------------------------
+         5. TOAST NOTIFICATION & DYNAMIC REESHA_CONFIG SOCIAL BINDING
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById("reesha-toast");
+      const toastTextEl = document.getElementById("reesha-toast-text");
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl || !toastTextEl) return;
+        toastTextEl.textContent = message;
+        toastEl.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("is-visible");
+        }, 3400);
+      }
+
+      function resolveSocialUrl(platform) {
+        if (platform === "instagram") return REESHA_CONFIG.instagramUrl.trim();
+        if (platform === "facebook") return REESHA_CONFIG.facebookUrl.trim();
+        if (platform === "whatsapp") {
+          const cleanNumber = REESHA_CONFIG.whatsappNumber.replace(/[^\d]/g, "");
+          return cleanNumber ? "https://wa.me/" + cleanNumber : "";
+        }
+        return "";
+      }
+
+      const socialLabels = {
+        instagram: "حساب الإنستغرام",
+        facebook: "صفحة الفيسبوك",
+        whatsapp: "رقم الواتساب"
+      };
+
+      function bindSocialLinks() {
+        document.querySelectorAll("[data-social]").forEach(function (btn) {
+          if (btn.dataset.socialBound === "true") return;
+          btn.dataset.socialBound = "true";
+
+          const platform = btn.getAttribute("data-social");
+          const resolvedUrl = resolveSocialUrl(platform);
+
+          if (resolvedUrl) {
+            btn.setAttribute("href", resolvedUrl);
+            btn.setAttribute("target", "_blank");
+            btn.setAttribute("rel", "noopener noreferrer");
+          } else {
+            btn.setAttribute("href", "#order");
+            btn.addEventListener("click", function (event) {
+              event.preventDefault();
+              closeDrawer();
+              const label = socialLabels[platform] || "رابط التواصل";
+              showToast("سيتم ربط " + label + " قريباً عبر إعدادات ريشة.");
+              smoothScrollToTarget("#order");
+            });
+          }
+        });
+      }
+
+      bindSocialLinks();
+      window.reeshaBindSocialLinks = bindSocialLinks;
+      window.reeshaShowToast = showToast;
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", runPreloaderAnimation);
+      } else {
+        runPreloaderAnimation();
+      }
+    })();
+
+    /* ========================================================================
+       PHASE 2: INTERACTIVE HERO SECTION (#hero)
+       ======================================================================== */
+    (function () {
+      "use strict";
+
+      const heroSection = document.getElementById("hero");
+      if (!heroSection) return;
+
+      const envelopeEl = document.getElementById("hero-envelope");
+      const waxSealBtn = document.getElementById("hero-wax-seal");
+      const hintTextEl = heroSection.querySelector(".reesha-hero__hint-text");
+      const animatedItems = heroSection.querySelectorAll("[data-hero-anim]");
+
+      const HINT_CLOSED = "اضغط على الختم الشمعي لمعاينة الدعوة";
+      const HINT_OPEN = "اضغط مجدداً لإغلاق المظروف";
+
+      function toggleEnvelope(forceState) {
+        if (!envelopeEl) return;
+
+        const isCurrentlyOpen = envelopeEl.classList.contains("is-open");
+        const nextState = typeof forceState === "boolean" ? forceState : !isCurrentlyOpen;
+
+        envelopeEl.classList.toggle("is-open", nextState);
+        envelopeEl.setAttribute("aria-expanded", String(nextState));
+
+        if (hintTextEl) {
+          hintTextEl.textContent = nextState ? HINT_OPEN : HINT_CLOSED;
+        }
+
+        if (typeof window.gsap !== "undefined" && waxSealBtn) {
+          window.gsap.fromTo(
+            waxSealBtn,
+            { rotate: nextState ? -6 : 6 },
+            { rotate: 0, duration: 0.45, ease: "power2.out", overwrite: "auto" }
+          );
+        }
+      }
+
+      if (waxSealBtn) {
+        waxSealBtn.addEventListener("click", function (event) {
+          event.stopPropagation();
+          toggleEnvelope();
+        });
+      }
+
+      if (envelopeEl) {
+        envelopeEl.addEventListener("click", function () {
+          toggleEnvelope();
+        });
+
+        envelopeEl.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleEnvelope();
+          }
+        });
+      }
+
+      let hasAnimated = false;
+
+      function runHeroEntrance() {
+        if (hasAnimated || typeof window.gsap === "undefined") return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          hasAnimated = true;
+          return;
+        }
+
+        hasAnimated = true;
+        const contentItems = heroSection.querySelectorAll(".reesha-hero__content [data-hero-anim]");
+        const showcaseItem = heroSection.querySelector(".reesha-hero__showcase[data-hero-anim]");
+
+        const tl = window.gsap.timeline({
+          defaults: { ease: "power3.out", duration: 0.85 }
+        });
+
+        if (contentItems.length) {
+          tl.fromTo(
+            contentItems,
+            { opacity: 0, y: 26 },
+            { opacity: 1, y: 0, stagger: 0.12, clearProps: "transform,opacity" }
+          );
+        }
+
+        if (showcaseItem) {
+          tl.fromTo(
+            showcaseItem,
+            { opacity: 0, y: 32, scale: 0.96 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.95, clearProps: "transform,opacity" },
+            "-=0.55"
+          );
+        }
+      }
+
+      if (typeof window.gsap !== "undefined") {
+        runHeroEntrance();
+      } else if (animatedItems.length) {
+        window.addEventListener("load", runHeroEntrance, { once: true });
+      }
+    })();
+
+    /* ==========================================================================
+       PHASE 3: REESHA INTERACTIVE GALLERY & LIVE PREVIEW MODAL LOGIC
+       ========================================================================== */
+    const REESHA_TEMPLATES = [
+      {
+        id: 'd1',
+        title: 'قالب d1: زفاف ملكي',
+        description: 'دعوة زفاف فاخرة بختم شمعي مذهب وتفاصيل كلاسيكية راقية.',
+        category: 'wedding',
+        categoryLabel: 'زفاف',
+        path: 'd1/index.html',
+        monogram: 'SR',
+        accent: 'gold',
+        motif: 'royal-seal'
+      },
+      {
+        id: 'd2',
+        title: 'قالب d2: زفاف مخملي',
+        description: 'تدرجات عميقة وإطارات مزدوجة تنسج حكاية ليلة العمر بأناقة.',
+        category: 'wedding',
+        categoryLabel: 'زفاف',
+        path: 'd2/index.html',
+        monogram: 'SR',
+        accent: 'burgundy',
+        motif: 'arch-frame'
+      },
+      {
+    id: 'd3',
+    title: 'قالب d3: زفاف راقٍ',
+    description: 'تصميم زفاف عصري بتفاصيل ذهبية ناعمة وحركة تفاعلية مميزة.',
+    category: 'wedding',
+    categoryLabel: 'زفاف',
+    path: 'd3/index.html',
+    monogram: 'SR',
+    accent: 'gold',
+    motif: 'royal-seal'
+  },
+      {
+        id: 'e1',
+        title: 'قالب e1: خطوبة فاخرة',
+        description: 'تصميم أنيق يجمع بين البساطة والزخارف الذهبية لإعلان الخطوبة.',
+        category: 'engagement',
+        categoryLabel: 'خطوبة',
+        path: 'e1/index.html',
+        monogram: 'SR',
+        accent: 'burgundy',
+        motif: 'twin-rings'
+      },
+      {
+        id: 'e2',
+        title: 'قالب e2: عقد قران أنيق',
+        description: 'تفاصيل شرقية معاصرة تبرز قدسية المناسبة وبهجة اللقاء.',
+        category: 'engagement',
+        categoryLabel: 'خطوبة',
+        path: 'e2/index.html',
+        monogram: 'SR',
+        accent: 'gold',
+        motif: 'twin-rings'
+      },
+      {
+        id: 'g1',
+        title: 'قالب g1: تخرج مميز',
+        description: 'إطلالة احتفالية مشرقة لتخليد لحظة التخرج والنجاح الأكاديمي.',
+        category: 'graduation',
+        categoryLabel: 'تخرج',
+        path: 'g1/index.html',
+        monogram: 'SR',
+        accent: 'gold',
+        motif: 'laurel-crest'
+      },
+      {
+        id: 'g2',
+        title: 'قالب g2: حفل تخرج ذهبي',
+        description: 'تنسيق متقن لعرض تفاصيل حفل التخرج وتأكيد حضور الضيوف.',
+        category: 'graduation',
+        categoryLabel: 'تخرج',
+        path: 'g2/index.html',
+        monogram: 'SR',
+        accent: 'burgundy',
+        motif: 'laurel-crest'
+      },
+      {
+    id: 'g3',
+    title: 'قالب g3: تخرج مميز',
+    description: 'دعوة تخرج أنيقة بتفاصيل احتفالية وتصميم عصري.',
+    category: 'graduation',
+    categoryLabel: 'تخرج',
+    path: 'g3/index.html',
+    monogram: 'SR',
+    accent: 'gold',
+    motif: 'star-frame'
+  },
+      {
+        id: 'b1',
+        title: 'قالب b1: عيد ميلاد احتفالي',
+        description: 'دعوة مبهجة بلمسات ذهبية متألقة للاحتفال بأجمل أعياد الميلاد.',
+        category: 'birthday',
+        categoryLabel: 'عيد ميلاد',
+        path: 'b1/index.html',
+        monogram: 'SR',
+        accent: 'gold',
+        motif: 'birthday-sparkle'
+      },
+      {
+        id: 'n1',
+        title: 'قالب n1: استقبال مولود',
+        description: 'دعوة ناعمة بلمسة ذهبية دافئة للترحيب بقدوم المولود الجديد.',
+        category: 'newborn',
+        categoryLabel: 'استقبال مولود',
+        path: 'n1/index.html',
+        monogram: 'SR',
+        accent: 'gold',
+        motif: 'crescent-star'
+      },
+      {
+        id: 'c1',
+        title: 'قالب c1: تهنئة ومناسبات',
+        description: 'بطاقة تهنئة تفاعلية مصممة للأعياد والمناسبات السعيدة.',
+        category: 'greeting',
+        categoryLabel: 'تهنئة',
+        path: 'c1/index.html',
+        monogram: 'SR',
+        accent: 'burgundy',
+        motif: 'lantern-glow'
+      }
+    ];
+    // تنظيم وترتيب القوالب تلقائياً حسب الحرف والرقم (يدعم أي عدد من القوالب مستقبلاً)
+(function normalizeAndSortTemplates() {
+  const CATEGORY_RULES = {
+    
+    d: { category: 'wedding',    categoryLabel: 'زفاف' },
+    e: { category: 'engagement', categoryLabel: 'خطوبة' },
+    g: { category: 'graduation', categoryLabel: 'تخرج' },
+    b: { category: 'birthday',   categoryLabel: 'عيد ميلاد' }
+  };
+
+  REESHA_TEMPLATES.forEach(item => { 
+    // يحذف "قالب d1:" أو "قالب c1:" من العنوان الظاهر للمستخدم ويبقي اسم التصميم فقط
+item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
+    const match = item.id.trim().toLowerCase().match(/^([a-z]+)(\d+)$/);
+    const letter = match ? match[1] : '';
+    const rule = CATEGORY_RULES[letter];
+
+    if (rule) {
+      item.category = item.category || rule.category;
+      item.categoryLabel = item.categoryLabel || rule.categoryLabel;
+    }
+    item.path = item.path || `${item.id}/index.html`;
+    item.monogram = item.monogram || 'SR';
+    item.accent = item.accent || 'gold';
+    item.motif = item.motif || 'royal-seal';
+  });
+
+  REESHA_TEMPLATES.sort((a, b) => {
+    const matchA = a.id.trim().toLowerCase().match(/^([a-z]+)(\d+)$/);
+    const matchB = b.id.trim().toLowerCase().match(/^([a-z]+)(\d+)$/);
+    if (!matchA || !matchB) return 0;
+    if (matchA[1] !== matchB[1]) return matchA[1].localeCompare(matchB[1]);
+    return parseInt(matchA[2], 10) - parseInt(matchB[2], 10);
+  });
+})();
+
+    (function () {
+      "use strict";
+
+      const gallerySection = document.getElementById('gallery');
+      const gridEl = document.getElementById('reesha-gallery-grid');
+      const emptyEl = document.getElementById('reesha-gallery-empty');
+      const filterBtns = Array.from(document.querySelectorAll('.reesha-gallery__filter-btn'));
+
+      const modalEl = document.getElementById('reesha-preview-modal');
+      const modalTitleEl = document.getElementById('reesha-modal-title');
+      const modalExternalEl = document.getElementById('reesha-modal-external');
+      const modalIframeEl = document.getElementById('reesha-preview-iframe');
+      const modalLoaderEl = document.getElementById('reesha-modal-loader');
+      const modalFrameShellEl = document.getElementById('reesha-modal-frame-shell');
+      const viewportBtns = Array.from(document.querySelectorAll('.reesha-modal__view-btn'));
+      const modalCloseTriggers = Array.from(document.querySelectorAll('[data-modal-close]'));
+
+      if (!gallerySection || !gridEl || !modalEl || !modalIframeEl) return;
+
+      let activeCategory = 'all';
+      let lastFocusedTrigger = null;
+      let previousBodyOverflow = '';
+
+      function buildMiniatureSvg(template) {
+        const isBurgundy = template.accent === 'burgundy';
+        const cardRightClass = isBurgundy ? 'reesha-svg-card-dark' : 'reesha-svg-card';
+        const textRightClass = isBurgundy ? 'reesha-svg-text-light' : 'reesha-svg-text-primary';
+
+        let motifGraphic = '';
+        switch (template.motif) {
+          case 'twin-rings':
+            motifGraphic = `
+              <circle cx="84" cy="96" r="14" fill="none" class="reesha-svg-gold-stroke" stroke-width="1.8" />
+              <circle cx="100" cy="96" r="14" fill="none" class="reesha-svg-gold-dark-stroke" stroke-width="1.8" />
+            `;
+            break;
+          case 'laurel-crest':
+            motifGraphic = `
+              <path d="M92 78 L112 87 L92 96 L72 87 Z" fill="none" class="reesha-svg-gold-stroke" stroke-width="1.6" />
+              <path d="M80 91 V102 C80 105 104 105 104 102 V91" fill="none" class="reesha-svg-gold-dark-stroke" stroke-width="1.5" />
+              <circle cx="92" cy="111" r="3" class="reesha-svg-gold-fill" />
+            `;
+            break;
+          case 'birthday-sparkle':
+            motifGraphic = `
+              <rect x="76" y="96" width="32" height="14" rx="3" fill="none" class="reesha-svg-gold-stroke" stroke-width="1.6" />
+              <line x1="92" y1="84" x2="92" y2="96" class="reesha-svg-gold-dark-stroke" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M92 74 C95 79, 95 83, 92 84 C89 83, 89 79, 92 74 Z" class="reesha-svg-gold-fill" />
+              <circle cx="78" cy="82" r="2" class="reesha-svg-gold-light" />
+              <circle cx="106" cy="82" r="2" class="reesha-svg-gold-light" />
+            `;
+            break;
+          case 'crescent-star':
+            motifGraphic = `
+              <path d="M97 82 A14 14 0 1 0 97 108 A11 11 0 1 1 97 82 Z" class="reesha-svg-gold-fill" />
+              <circle cx="102" cy="95" r="2.5" class="reesha-svg-gold-light" />
+            `;
+            break;
+          case 'lantern-glow':
+            motifGraphic = `
+              <line x1="92" y1="74" x2="92" y2="82" class="reesha-svg-gold-stroke" stroke-width="1.5" />
+              <polygon points="84,84 100,84 104,100 92,110 80,100" fill="none" class="reesha-svg-gold-stroke" stroke-width="1.6" />
+              <circle cx="92" cy="95" r="3.5" class="reesha-svg-gold-fill" />
+            `;
+            break;
+          case 'arch-frame':
+            motifGraphic = `
+              <path d="M77 112 V92 A15 15 0 0 1 107 92 V112 Z" fill="none" class="reesha-svg-gold-stroke" stroke-width="1.6" />
+              <circle cx="92" cy="94" r="5" class="reesha-svg-gold-fill" />
+            `;
+            break;
+          default:
+            motifGraphic = `
+              <circle cx="92" cy="95" r="15" class="reesha-svg-gold-fill" opacity="0.22" />
+              <circle cx="92" cy="95" r="11" fill="none" class="reesha-svg-gold-stroke" stroke-width="1.7" />
+              <circle cx="92" cy="95" r="4" class="reesha-svg-gold-fill" />
+            `;
+            break;
+        }
+
+        return `
+          <svg class="reesha-gallery__cover-svg" viewBox="0 0 280 190" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="0" y="0" width="280" height="190" class="reesha-svg-bg" />
+            <g>
+              <rect x="38" y="34" width="108" height="136" rx="8" class="reesha-svg-card" stroke-width="1.3" />
+              <rect x="44" y="40" width="96" height="124" rx="5" fill="none" class="reesha-svg-gold-stroke" stroke-width="0.7" opacity="0.65" />
+              ${motifGraphic}
+              <line x1="62" y1="126" x2="122" y2="126" class="reesha-svg-muted-line" stroke-width="1.4" stroke-linecap="round" />
+              <line x1="72" y1="136" x2="112" y2="136" class="reesha-svg-muted-line" stroke-width="1.1" stroke-linecap="round" />
+              <text x="92" y="152" text-anchor="middle" font-size="8" class="reesha-svg-text-cinzel">${template.id} • REESHA</text>
+            </g>
+            <g>
+              <rect x="150" y="24" width="92" height="148" rx="12" class="${cardRightClass}" stroke-width="1.5" />
+              <rect x="156" y="32" width="80" height="132" rx="8" fill="none" class="reesha-svg-gold-stroke" stroke-width="0.75" opacity="0.7" />
+              <line x1="184" y1="28" x2="208" y2="28" class="reesha-svg-gold-stroke" stroke-width="1.6" stroke-linecap="round" />
+              <text x="196" y="68" text-anchor="middle" font-size="13" font-weight="700" class="${textRightClass}">ريشة</text>
+              <line x1="172" y1="80" x2="220" y2="80" class="reesha-svg-gold-stroke" stroke-width="1" />
+              <line x1="168" y1="95" x2="224" y2="95" class="reesha-svg-muted-line" stroke-width="1.3" stroke-linecap="round" />
+              <line x1="175" y1="106" x2="217" y2="106" class="reesha-svg-muted-line" stroke-width="1.3" stroke-linecap="round" />
+              <rect x="171" y="124" width="50" height="16" rx="8" class="reesha-svg-gold-fill" opacity="0.9" />
+              <circle cx="196" cy="154" r="2.5" class="reesha-svg-gold-light" />
+            </g>
+          </svg>
+        `;
+      }
+
+      function renderGalleryCards(category) {
+        const filtered =
+          category === 'all'
+            ? REESHA_TEMPLATES
+            : REESHA_TEMPLATES.filter((item) => item.category === category);
+
+        gridEl.innerHTML = '';
+
+        if (filtered.length === 0) {
+          emptyEl.hidden = false;
+          return;
+        }
+
+        emptyEl.hidden = true;
+        const fragment = document.createDocumentFragment();
+
+        filtered.forEach((template) => {
+          const card = document.createElement('article');
+          card.className = 'reesha-gallery__card';
+          card.setAttribute('data-template-id', template.id);
+
+          card.innerHTML = `
+            <div class="reesha-gallery__card-inner">
+              <div class="reesha-gallery__card-body">
+                <h3 class="reesha-gallery__card-title">${template.title}</h3>
+                <p class="reesha-gallery__card-desc">${template.description}</p>
+                <button
+                  type="button"
+                  class="reesha-gallery__cta"
+                  data-open-preview="${template.id}"
+                  aria-label="معاينة حية لـ ${template.title}"
+                >
+                  <span>معاينة حية</span>
+                  <svg class="reesha-gallery__cta-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M2 12C4.6 7.4 8.1 5 12 5C15.9 5 19.4 7.4 22 12C19.4 16.6 15.9 19 12 19C8.1 19 4.6 16.6 2 12Z" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                </button>
+              </div>
+
+              <div
+                class="reesha-gallery__cover"
+                data-accent="${template.accent}"
+                data-open-preview="${template.id}"
+                role="button"
+                tabindex="0"
+                aria-label="فتح معاينة ${template.title}"
+              >
+                <span class="reesha-gallery__cover-strip" aria-hidden="true"></span>
+                <span class="reesha-gallery__cover-tag">${template.categoryLabel}</span>
+                <span class="reesha-gallery__cover-monogram" aria-hidden="true">${template.monogram}</span>
+                ${buildMiniatureSvg(template)}
+              </div>
+            </div>
+          `;
+
+          fragment.appendChild(card);
+        });
+
+        gridEl.appendChild(fragment);
+        animateFilteredCards();
+      }
+
+      function animateFilteredCards() {
+        const cards = gridEl.querySelectorAll('.reesha-gallery__card');
+        if (!cards.length || typeof window.gsap === 'undefined') return;
+
+        window.gsap.fromTo(
+          cards,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            stagger: 0.07,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity'
+          }
+        );
+      }
+
+      function setModalViewport(mode) {
+        const isMobile = mode !== 'desktop';
+
+        if (modalFrameShellEl) {
+          modalFrameShellEl.classList.toggle('is-mobile', isMobile);
+          modalFrameShellEl.classList.toggle('is-desktop', !isMobile);
+        }
+
+        viewportBtns.forEach((btn) => {
+          const active = btn.dataset.viewport === (isMobile ? 'mobile' : 'desktop');
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function openPreviewModal(templateId, triggerElement) {
+        const template = REESHA_TEMPLATES.find((item) => item.id === templateId);
+        if (!template) return;
+
+        lastFocusedTrigger = triggerElement || document.activeElement;
+
+        if (modalTitleEl) modalTitleEl.textContent = template.title;
+        if (modalExternalEl) modalExternalEl.href = template.path;
+        if (modalLoaderEl) modalLoaderEl.classList.remove('is-hidden');
+
+        setModalViewport('mobile');
+
+        previousBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        modalEl.classList.add('is-open');
+        modalEl.setAttribute('aria-hidden', 'false');
+
+        modalIframeEl.src = template.path;
+
+        const closeBtn = document.getElementById('reesha-modal-close');
+        if (closeBtn) {
+          window.setTimeout(() => closeBtn.focus(), 60);
+        }
+      }
+
+      function closePreviewModal() {
+        if (!modalEl.classList.contains('is-open')) return;
+
+        modalEl.classList.remove('is-open');
+        modalEl.setAttribute('aria-hidden', 'true');
+        modalIframeEl.src = 'about:blank';
+
+        if (modalLoaderEl) modalLoaderEl.classList.remove('is-hidden');
+        document.body.style.overflow = previousBodyOverflow;
+
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+          lastFocusedTrigger.focus();
+          lastFocusedTrigger = null;
+        }
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selected = btn.dataset.filter || 'all';
+          if (selected === activeCategory) return;
+
+          activeCategory = selected;
+          filterBtns.forEach((pill) => {
+            const isCurrent = pill === btn;
+            pill.classList.toggle('is-active', isCurrent);
+            pill.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+          });
+
+          renderGalleryCards(activeCategory);
+        });
+      });
+
+      gridEl.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-open-preview]');
+        if (!trigger) return;
+        openPreviewModal(trigger.dataset.openPreview, trigger);
+      });
+
+      gridEl.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        const coverTrigger = event.target.closest('.reesha-gallery__cover[data-open-preview]');
+        if (!coverTrigger) return;
+        event.preventDefault();
+        openPreviewModal(coverTrigger.dataset.openPreview, coverTrigger);
+      });
+
+      viewportBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setModalViewport(btn.dataset.viewport);
+        });
+      });
+
+      modalIframeEl.addEventListener('load', () => {
+        if (modalEl.classList.contains('is-open') && modalLoaderEl) {
+          modalLoaderEl.classList.add('is-hidden');
+        }
+      });
+
+      modalCloseTriggers.forEach((el) => {
+        el.addEventListener('click', closePreviewModal);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && modalEl.classList.contains('is-open')) {
+          closePreviewModal();
+        }
+      });
+
+      renderGalleryCards(activeCategory);
+    })();
+
+    /* ==========================================================================
+       PHASE 4: WHY REESHA (#features) & 3-STEP ORDERING PROCESS (#steps)
+       ========================================================================== */
+    (() => {
+      "use strict";
+
+      const initReeshaPhase4Animations = () => {
+        const gallerySection = document.getElementById("gallery");
+        const featuresSection = document.getElementById("features");
+        const stepsSection = document.getElementById("steps");
+        const signatureFooter = document.getElementById("reesha-signature");
+
+        if (!gallerySection && !featuresSection && !stepsSection) {
+          return;
+        }
+
+        const prefersReducedMotion =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (prefersReducedMotion) {
+          return;
+        }
+
+        const hasGSAP = typeof window.gsap !== "undefined";
+        const hasScrollTrigger = typeof window.ScrollTrigger !== "undefined";
+
+        if (!hasGSAP || !hasScrollTrigger) {
+          return;
+        }
+
+        try {
+          const { gsap, ScrollTrigger } = window;
+          gsap.registerPlugin(ScrollTrigger);
+
+          if (gallerySection) {
+            gsap.from(".reesha-gallery__header, .reesha-gallery__filters", {
+              y: 24,
+              opacity: 0,
+              duration: 0.7,
+              stagger: 0.1,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: gallerySection,
+                start: "top 82%",
+                once: true
+              }
+            });
+          }
+
+          if (featuresSection) {
+            const featuresHeaderEls = featuresSection.querySelectorAll(
+              ".reesha-features__eyebrow, .reesha-features__title, .reesha-features__subtitle"
+            );
+            const featureCards = featuresSection.querySelectorAll(".reesha-features__card");
+
+            if (featuresHeaderEls.length) {
+              gsap.from(featuresHeaderEls, {
+                y: 24,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.12,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+                scrollTrigger: {
+                  trigger: featuresSection,
+                  start: "top 82%",
+                  once: true
+                }
+              });
+            }
+
+            if (featureCards.length) {
+              gsap.from(featureCards, {
+                y: 34,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.14,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+                scrollTrigger: {
+                  trigger: ".reesha-features__grid",
+                  start: "top 84%",
+                  once: true
+                }
+              });
+            }
+          }
+
+          if (stepsSection) {
+            const stepsHeaderEls = stepsSection.querySelectorAll(
+              ".reesha-steps__eyebrow, .reesha-steps__title, .reesha-steps__subtitle"
+            );
+            const connectorLine = stepsSection.querySelector(".reesha-steps__connector-line");
+            const stepCards = stepsSection.querySelectorAll(".reesha-steps__item");
+
+            if (stepsHeaderEls.length) {
+              gsap.from(stepsHeaderEls, {
+                y: 24,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.12,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+                scrollTrigger: {
+                  trigger: stepsSection,
+                  start: "top 82%",
+                  once: true
+                }
+              });
+            }
+
+            if (connectorLine) {
+              const isDesktop = window.innerWidth >= 900;
+              gsap.from(connectorLine, {
+                scaleX: isDesktop ? 0 : 1,
+                scaleY: isDesktop ? 1 : 0,
+                transformOrigin: isDesktop ? "right center" : "top center",
+                opacity: 0,
+                duration: 0.9,
+                ease: "power2.out",
+                clearProps: "transform,opacity",
+                scrollTrigger: {
+                  trigger: ".reesha-steps__timeline",
+                  start: "top 82%",
+                  once: true
+                }
+              });
+            }
+
+            if (stepCards.length) {
+              gsap.from(stepCards, {
+                y: 32,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.18,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+                scrollTrigger: {
+                  trigger: ".reesha-steps__list",
+                  start: "top 84%",
+                  once: true
+                }
+              });
+            }
+          }
+
+          if (signatureFooter) {
+            gsap.from(signatureFooter, {
+              y: 18,
+              opacity: 0,
+              duration: 0.95,
+              ease: "power2.out",
+              clearProps: "transform,opacity",
+              scrollTrigger: {
+                trigger: signatureFooter,
+                start: "top 95%",
+                once: true
+              }
+            });
+          }
+        } catch (err) {
+          const guardedNodes = document.querySelectorAll(
+            ".reesha-gallery__header, .reesha-gallery__filters, .reesha-features__eyebrow, .reesha-features__title, .reesha-features__subtitle, .reesha-features__card, .reesha-steps__eyebrow, .reesha-steps__title, .reesha-steps__subtitle, .reesha-steps__connector-line, .reesha-steps__item, #reesha-signature"
+          );
+          guardedNodes.forEach((node) => {
+            node.style.opacity = "";
+            node.style.transform = "";
+          });
+        }
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initReeshaPhase4Animations);
+      } else {
+        initReeshaPhase4Animations();
+      }
+    })();
+
+    /* ==========================================================================
+       PHASE 5: ORDER FORM, WHATSAPP BUILDER, CONFETTI & FOOTER SOCIALS
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      var CONFETTI_CDN = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js';
+      var confettiLoadPromise = null;
+
+      function loadConfettiScript() {
+        if (typeof window.confetti === 'function') {
+          return Promise.resolve(window.confetti);
+        }
+        if (confettiLoadPromise) {
+          return confettiLoadPromise;
+        }
+
+        confettiLoadPromise = new Promise(function (resolve) {
+          var existing = document.querySelector('script[src="' + CONFETTI_CDN + '"]');
+          if (existing) {
+            existing.addEventListener('load', function () {
+              resolve(window.confetti || null);
+            });
+            existing.addEventListener('error', function () {
+              resolve(null);
+            });
+            return;
+          }
+
+          var script = document.createElement('script');
+          script.src = CONFETTI_CDN;
+          script.async = true;
+          script.onload = function () {
+            resolve(window.confetti || null);
+          };
+          script.onerror = function () {
+            resolve(null);
+          };
+          document.head.appendChild(script);
+        });
+
+        return confettiLoadPromise;
+      }
+
+      function fireLuxuryConfetti() {
+        loadConfettiScript().then(function (confettiFn) {
+          if (typeof confettiFn !== 'function') return;
+          try {
+            confettiFn({
+              particleCount: 85,
+              spread: 70,
+              origin: { y: 0.65 },
+              colors: ['#C9A25D', '#E8CFA0', '#8E6533', '#FAF6F0'],
+              disableForReducedMotion: true
+            });
+          } catch (e) {
+            /* Fail silently if canvas is unavailable */
+          }
+        });
+      }
+
+      function getConfig() {
+        if (typeof REESHA_CONFIG !== 'undefined' && REESHA_CONFIG) {
+          return REESHA_CONFIG;
+        }
+        if (window.REESHA_CONFIG) {
+          return window.REESHA_CONFIG;
+        }
+        return {};
+      }
+
+      function showToast(message) {
+        if (typeof window.reeshaShowToast === 'function') {
+          window.reeshaShowToast(message);
+        }
+      }
+
+      function buildArabicOrderMessage(data) {
+        var lines = [
+          'السلام عليكم ورحمة الله، أرغب بطلب دعوة رقمية من *ريشة (REESHA)* ✨',
+          '',
+          '• *اسم صاحب الدعوة:* ' + data.fullName,
+          '• *نوع المناسبة:* ' + data.occasion,
+          '• *تاريخ المناسبة:* ' + data.eventDate,
+          '• *تفاصيل الدعوة / القالب المفضل:* ' + data.notes,
+          '',
+          'بانتظار تواصلكم الكريم، شكرًا لكم.'
+        ];
+
+        return lines.join('\n');
+      }
+
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(text);
+        }
+
+        return new Promise(function (resolve, reject) {
+          try {
+            var tempTextarea = document.createElement('textarea');
+            tempTextarea.value = text;
+            tempTextarea.setAttribute('readonly', '');
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            var copied = document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+            if (copied) {
+              resolve();
+            } else {
+              reject(new Error('Copy command failed'));
+            }
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function initOrderSection() {
+        var form = document.getElementById('reesha-order-form');
+        if (!form) return;
+
+        var fullNameInput = document.getElementById('order-fullname');
+        var occasionSelect = document.getElementById('order-occasion');
+        var dateInput = document.getElementById('order-date');
+        var notesInput = document.getElementById('order-notes');
+
+        var errorFullName = document.getElementById('error-fullname');
+        var errorOccasion = document.getElementById('error-occasion');
+        var errorDate = document.getElementById('error-date');
+        var errorNotes = document.getElementById('error-notes');
+
+        var confirmationBox = document.getElementById('reesha-order-confirmation');
+        var summaryPre = document.getElementById('reesha-order-summary');
+        var copyBtn = document.getElementById('reesha-copy-order-btn');
+
+        var latestPreparedMessage = '';
+
+        function setFieldError(fieldEl, errorEl, message) {
+          if (!fieldEl || !errorEl) return;
+          if (message) {
+            fieldEl.setAttribute('aria-invalid', 'true');
+            errorEl.textContent = message;
+            errorEl.hidden = false;
+          } else {
+            fieldEl.removeAttribute('aria-invalid');
+            errorEl.textContent = '';
+            errorEl.hidden = true;
+          }
+        }
+
+        function validateField(fieldEl, errorEl, message) {
+          var val = fieldEl ? String(fieldEl.value || '').trim() : '';
+          if (!val) {
+            setFieldError(fieldEl, errorEl, message);
+            return false;
+          }
+          setFieldError(fieldEl, errorEl, '');
+          return true;
+        }
+
+        if (fullNameInput) {
+          fullNameInput.addEventListener('input', function () {
+            if (fullNameInput.getAttribute('aria-invalid') === 'true') {
+              validateField(fullNameInput, errorFullName, 'يرجى إدخال اسم صاحب الدعوة.');
+            }
+          });
+        }
+
+        if (occasionSelect) {
+          occasionSelect.addEventListener('change', function () {
+            validateField(occasionSelect, errorOccasion, 'يرجى اختيار نوع المناسبة.');
+          });
+        }
+
+        if (dateInput) {
+          dateInput.addEventListener('change', function () {
+            validateField(dateInput, errorDate, 'يرجى تحديد تاريخ المناسبة.');
+          });
+          dateInput.addEventListener('input', function () {
+            if (dateInput.getAttribute('aria-invalid') === 'true') {
+              validateField(dateInput, errorDate, 'يرجى تحديد تاريخ المناسبة.');
+            }
+          });
+        }
+
+        if (notesInput) {
+          notesInput.addEventListener('input', function () {
+            if (notesInput.getAttribute('aria-invalid') === 'true') {
+              validateField(notesInput, errorNotes, 'يرجى كتابة تفاصيل الدعوة أو اسم القالب المفضل.');
+            }
+          });
+        }
+
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function () {
+            if (!latestPreparedMessage) return;
+            copyTextToClipboard(latestPreparedMessage)
+              .then(function () {
+                showToast('تم نسخ نص الطلب بنجاح.');
+                var labelSpan = copyBtn.querySelector('span');
+                if (labelSpan) {
+                  var originalText = labelSpan.textContent;
+                  labelSpan.textContent = 'تم النسخ ✓';
+                  setTimeout(function () {
+                    labelSpan.textContent = originalText;
+                  }, 2200);
+                }
+              })
+              .catch(function () {
+                showToast('تعذر النسخ التلقائي، يرجى تحديد النص ونسخه يدويًا.');
+              });
+          });
+        }
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          var isNameValid = validateField(fullNameInput, errorFullName, 'يرجى إدخال اسم صاحب الدعوة.');
+          var isOccasionValid = validateField(occasionSelect, errorOccasion, 'يرجى اختيار نوع المناسبة.');
+          var isDateValid = validateField(dateInput, errorDate, 'يرجى تحديد تاريخ المناسبة.');
+          var isNotesValid = validateField(notesInput, errorNotes, 'يرجى كتابة تفاصيل الدعوة أو اسم القالب المفضل.');
+
+          if (!isNameValid || !isOccasionValid || !isDateValid || !isNotesValid) {
+            var firstInvalid = !isNameValid
+              ? fullNameInput
+              : !isOccasionValid
+              ? occasionSelect
+              : !isDateValid
+              ? dateInput
+              : notesInput;
+            if (firstInvalid && typeof firstInvalid.focus === 'function') {
+              firstInvalid.focus();
+            }
+            return;
+          }
+
+          var orderData = {
+            fullName: String(fullNameInput.value || '').trim(),
+            occasion: String(occasionSelect.value || '').trim(),
+            eventDate: String(dateInput.value || '').trim(),
+            notes: String(notesInput.value || '').trim()
+          };
+
+          latestPreparedMessage = buildArabicOrderMessage(orderData);
+          fireLuxuryConfetti();
+
+          var config = getConfig();
+          var rawNumber = config && config.whatsappNumber ? String(config.whatsappNumber) : '';
+          var cleanNumber = rawNumber.replace(/\D/g, '');
+
+          if (cleanNumber) {
+            if (confirmationBox) {
+              confirmationBox.hidden = true;
+            }
+            var waUrl = 'https://wa.me/' + cleanNumber + '?text=' + encodeURIComponent(latestPreparedMessage);
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+            showToast('جارٍ فتح واتساب لإرسال طلبك...');
+          } else {
+            if (summaryPre && confirmationBox) {
+              summaryPre.textContent = latestPreparedMessage;
+              confirmationBox.hidden = false;
+              confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+            showToast('تم تجهيز نص طلبك؛ يمكنك نسخه الآن.');
+          }
+        });
+      }
+
+      function initFooterSocials() {
+        if (typeof window.reeshaBindSocialLinks === 'function') {
+          window.reeshaBindSocialLinks();
+        }
+      }
+
+      function bootstrapPhase5() {
+        initOrderSection();
+        initFooterSocials();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrapPhase5);
+      } else {
+        bootstrapPhase5();
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>جريدة الصيدلة الأكاديمية — دعوة مناقشة مشروع تخرج سهى البطل</title>
+
+  <!-- Google Fonts: Cairo (700, 900), Amiri (700), IBM Plex Sans Arabic (300, 400, 500, 700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Verified CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS, AGED NEWSPRINT PALETTE & CHARCOAL-BROWN LETTERPRESS INK
+       ========================================================================== */
+    :root {
+      --paper-base: #E2DBD0;
+      --paper-speck-a: #C4B7A1;
+      --paper-speck-b: #B5A68E;
+      --ink-news: #1E1610;       /* Deep Charcoal-Brown letterpress ink */
+      --ink-details: #2B1D14;    /* Deep Charcoal-Brown event details ink */
+      --ink-frame: #241B14;      /* Sharp newspaper map & border ink */
+      --gold-antique: #B89652;
+      --gold-highlight: #DEC489;
+
+      --font-masthead: 'Amiri', serif;
+      --font-banner: 'Cairo', sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', sans-serif;
+
+      /* Inline SVG pattern for scattered organic cellulose fibers & recycled paper flecks */
+      --paper-fiber-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-linecap='square'%3E%3Cpath d='M18,28 Q26,25 31,30' stroke='%23B5A68E' stroke-width='0.9' opacity='0.55'/%3E%3Cpath d='M132,44 Q138,51 143,47' stroke='%23C4B7A1' stroke-width='1.1' opacity='0.65'/%3E%3Cpath d='M76,112 Q84,109 88,116' stroke='%23B5A68E' stroke-width='0.8' opacity='0.5'/%3E%3Cpath d='M186,138 Q192,131 199,137' stroke='%23B5A68E' stroke-width='0.9' opacity='0.6'/%3E%3Cpath d='M42,184 Q49,179 56,186' stroke='%23C4B7A1' stroke-width='1.0' opacity='0.65'/%3E%3Cpath d='M152,196 Q156,190 163,193' stroke='%23B5A68E' stroke-width='0.8' opacity='0.52'/%3E%3Cpath d='M98,22 Q101,29 107,26' stroke='%23C4B7A1' stroke-width='0.9' opacity='0.58'/%3E%3C/g%3E%3Cg%3E%3Crect x='58' y='62' width='2' height='1.4' fill='%23B5A68E' opacity='0.6'/%3E%3Crect x='174' y='78' width='1.8' height='2.2' fill='%23C4B7A1' opacity='0.75'/%3E%3Crect x='24' y='142' width='2.4' height='1.5' fill='%23B5A68E' opacity='0.55'/%3E%3Crect x='116' y='158' width='1.6' height='1.6' fill='%23B5A68E' opacity='0.65'/%3E%3Crect x='202' y='26' width='2.1' height='1.4' fill='%23C4B7A1' opacity='0.7'/%3E%3Crect x='144' y='108' width='1.5' height='2' fill='%23B5A68E' opacity='0.58'/%3E%3Crect x='84' y='204' width='2.2' height='1.3' fill='%23C4B7A1' opacity='0.68'/%3E%3C/g%3E%3C/svg%3E");
+
+      --paper-layers-bg:
+        var(--paper-fiber-svg),
+        radial-gradient(ellipse at 14% 21%, var(--paper-speck-a) 0.9px, transparent 1.6px),
+        radial-gradient(circle at 73% 12%, var(--paper-speck-b) 1.0px, transparent 1.8px),
+        radial-gradient(ellipse at 41% 67%, var(--paper-speck-a) 0.8px, transparent 1.4px),
+        radial-gradient(circle at 88% 83%, var(--paper-speck-b) 0.9px, transparent 1.7px),
+        radial-gradient(circle at 26% 89%, var(--paper-speck-b) 0.7px, transparent 1.3px),
+        radial-gradient(ellipse at 61% 42%, var(--paper-speck-a) 1.1px, transparent 1.9px),
+        linear-gradient(180deg, rgba(196, 183, 161, 0.22) 0%, transparent 14%, transparent 86%, rgba(181, 166, 142, 0.24) 100%);
+
+      --paper-layers-size:
+        220px 220px,
+        175px 175px,
+        235px 235px,
+        150px 150px,
+        265px 265px,
+        135px 135px,
+        205px 205px,
+        100% 100%;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET, ZERO BORDER-RADIUS & HIDDEN SCROLLBARS
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0px !important; /* Strict 90-degree architectural corners everywhere */
+    }
+
+    html {
+      background-color: var(--paper-base);
+      color: var(--ink-news);
+      font-family: var(--font-body);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      overflow-x: hidden;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper-base);
+      background-image: var(--paper-layers-bg);
+      background-size: var(--paper-layers-size);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.cover-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Prominent Fixed Non-blocking SVG feTurbulence Fibrous Grain (opacity: 0.11) */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.11;
+      mix-blend-mode: multiply;
+    }
+
+    /* ==========================================================================
+       3. SCULPTED LETTERPRESS PAPER BUTTONS
+       ========================================================================== */
+    .paper-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background-color: var(--paper-base);
+      background-image: var(--paper-fiber-svg);
+      background-size: 220px 220px;
+      color: var(--ink-news);
+      border: 1.5px solid var(--ink-news);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      position: relative;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 2px 0 var(--ink-news);
+      transition: transform 0.14s ease-out, box-shadow 0.14s ease-out, background-color 0.2s ease;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .paper-btn:hover:not(:disabled) {
+      background-color: #D8CFC2;
+    }
+
+    .paper-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow:
+        inset 0 1px 2px rgba(30, 22, 16, 0.35),
+        0 0 0 var(--ink-news);
+    }
+
+    .paper-btn:disabled {
+      opacity: 0.68;
+      cursor: wait;
+    }
+
+    .audio-toggle-btn {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 800;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.14s ease-out, box-shadow 0.14s ease-out;
+    }
+
+    .audio-toggle-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ==========================================================================
+       4. PHASE A: ASYMMETRIC FOLDED NEWSPAPER COVER & FULL-WIDTH JUTE TWINE
+       ========================================================================== */
+    .folded-cover-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 5000;
+      perspective: 2200px;
+      overflow: hidden;
+      background-color: #BEB3A1;
+      display: block;
+    }
+
+    .folded-cover-stage.is-hidden {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .paper-flap {
+      position: absolute;
+      background-color: var(--paper-base);
+      background-image: var(--paper-layers-bg);
+      background-size: var(--paper-layers-size);
+      overflow: hidden;
+      backface-visibility: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* Underlying Left Flap: Shorter & Offset */
+    .flap-left-under {
+      left: 0;
+      top: 4.5vh;
+      width: 58vw;
+      height: 91vh;
+      z-index: 2;
+      transform-origin: left center;
+      border-right: 1.5px solid var(--ink-news);
+      border-top: 1.5px solid var(--ink-news);
+      border-bottom: 1.5px solid var(--ink-news);
+      box-shadow:
+        12px 16px 32px rgba(30, 22, 16, 0.34),
+        inset -18px 0 30px rgba(181, 166, 142, 0.55);
+    }
+
+    /* Overlapping Top/Right Flap: Longer/Taller, resting atop the left flap */
+    .flap-right-over {
+      right: 0;
+      top: 0;
+      width: 63vw;
+      height: 100vh;
+      z-index: 3;
+      transform-origin: right center;
+      border-left: 1.5px solid var(--ink-news);
+      box-shadow:
+        -20px 0 40px rgba(30, 22, 16, 0.42),
+        -4px 0 10px rgba(30, 22, 16, 0.22),
+        inset 18px 0 32px rgba(255, 255, 255, 0.16);
+    }
+
+    /* Exterior Cover Printed Content (Completely different articles from interior) */
+    .cover-print {
+      padding: 26px 32px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--ink-news);
+    }
+
+    .cover-masthead-bar {
+      border-top: 3px double var(--ink-news);
+      border-bottom: 1.5px solid var(--ink-news);
+      padding: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .cover-title-big {
+      font-family: var(--font-masthead);
+      font-size: clamp(1.5rem, 3.4vw, 2.7rem);
+      line-height: 1.22;
+      color: var(--ink-news);
+      margin: 14px 0 12px;
+      border-bottom: 1.5px solid var(--ink-news);
+      padding-bottom: 10px;
+    }
+
+    .cover-columns {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .cover-col {
+      font-size: 0.85rem;
+      line-height: 1.78;
+      text-align: justify;
+      color: var(--ink-news);
+    }
+
+    .cover-col + .cover-col {
+      border-right: 1.5px solid var(--ink-news);
+      padding-right: 18px;
+    }
+
+    .cover-col h4 {
+      font-family: var(--font-masthead);
+      font-size: 1.12rem;
+      margin: 0 0 6px;
+      color: var(--ink-news);
+    }
+
+    .cover-col p {
+      margin: 0 0 12px;
+    }
+
+    .cover-seal-note {
+      border-top: 1.5px solid var(--ink-news);
+      padding-top: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-details);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Full-Width Edge-to-Edge Jute Twine Band & Draggable Bow Assembly */
+    .twine-assembly {
+      position: fixed;
+      top: 50%;
+      left: 0;
+      right: 0;
+      width: 100vw;
+      height: 150px;
+      transform: translateY(-50%);
+      z-index: 30;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .twine-horizontal-cord {
+      position: absolute;
+      left: 0;
+      right: 0;
+      width: 100vw;
+      height: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      display: block;
+      filter: drop-shadow(0 8px 6px rgba(30, 22, 16, 0.42));
+    }
+
+    .twine-knot-handle {
+      position: relative;
+      z-index: 35;
+      width: 196px;
+      height: 146px;
+      cursor: grab;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 10px 10px rgba(30, 22, 16, 0.44));
+      touch-action: none;
+      user-select: none;
+    }
+
+    .twine-knot-handle:active {
+      cursor: grabbing;
+    }
+
+    .twine-prompt-banner {
+      position: fixed;
+      bottom: 7vh;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      background-color: var(--paper-base);
+      background-image: var(--paper-fiber-svg);
+      background-size: 220px 220px;
+      border: 1.5px solid var(--ink-news);
+      padding: 11px 22px;
+      color: var(--ink-news);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 6px 18px rgba(30, 22, 16, 0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       5. INTERIOR BROADSHEET MASTHEAD & 8 HANGING GRADUATION CAPS
+       ========================================================================== */
+    .broadsheet-wrapper {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      position: relative;
+      padding: 0 24px 64px;
+    }
+
+    .masthead-header {
+      position: relative;
+      padding-top: 6px;
+      border-bottom: 3px double var(--ink-news);
+      margin-bottom: 20px;
+    }
+
+    /* 8 Hanging Newsprint Graduation Caps with Staggered Thread Lengths */
+    .hanging-caps-bar {
+      position: relative;
+      width: 100%;
+      height: 186px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .cap-pendulum {
+      position: absolute;
+      top: -8px;
+      transform-origin: top center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-left: -26px; /* Center the 52px SVG directly on the left% coordinate */
+      will-change: transform;
+    }
+
+    /* Distributed from 4% to 96% across the header */
+    .cap-pendulum--1 { left: 4%; }
+    .cap-pendulum--2 { left: 17%; }
+    .cap-pendulum--3 { left: 30%; }
+    .cap-pendulum--4 { left: 43%; }
+    .cap-pendulum--5 { left: 57%; }
+    .cap-pendulum--6 { left: 70%; }
+    .cap-pendulum--7 { left: 83%; }
+    .cap-pendulum--8 { left: 96%; }
+
+    .cap-thread {
+      width: 1px;
+      background: linear-gradient(180deg, var(--gold-antique) 0%, var(--gold-highlight) 52%, var(--gold-antique) 100%);
+    }
+
+    /* Exact Staggered Thread Lengths: 30px, 95px, 55px, 135px, 45px, 115px, 70px, 125px */
+    .cap-pendulum--1 .cap-thread { height: 30px; }
+    .cap-pendulum--2 .cap-thread { height: 95px; }
+    .cap-pendulum--3 .cap-thread { height: 55px; }
+    .cap-pendulum--4 .cap-thread { height: 135px; }
+    .cap-pendulum--5 .cap-thread { height: 45px; }
+    .cap-pendulum--6 .cap-thread { height: 115px; }
+    .cap-pendulum--7 .cap-thread { height: 70px; }
+    .cap-pendulum--8 .cap-thread { height: 125px; }
+
+    .cap-svg {
+      width: 52px;
+      height: 40px;
+      margin-top: -2px;
+      filter: drop-shadow(0 4px 5px rgba(30, 22, 16, 0.18));
+    }
+
+    .masthead-title-block {
+      text-align: center;
+      padding: 4px 0 14px;
+      position: relative;
+    }
+
+    .masthead-kicker {
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-details);
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    .masthead-name {
+      font-family: var(--font-masthead);
+      font-size: clamp(2.2rem, 5.2vw, 4.2rem);
+      line-height: 1.15;
+      color: var(--ink-news);
+      margin: 0;
+    }
+
+    .masthead-meta-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1.5px solid var(--ink-news);
+      padding: 8px 4px 0;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-news);
+    }
+
+    /* Dynamic Guest Dedication Strip */
+    .guest-dedication-strip {
+      background-color: rgba(196, 183, 161, 0.34);
+      border-top: 1.5px solid var(--ink-news);
+      border-bottom: 1.5px solid var(--ink-news);
+      padding: 10px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink-details);
+      text-align: center;
+    }
+
+    .guest-dedication-strip strong {
+      font-family: var(--font-masthead);
+      font-size: 1.32rem;
+      color: var(--ink-news);
+    }
+
+    /* ==========================================================================
+       6. BROADSHEET GRID WITH FULL-WIDTH CAIRO 900 BREAKING BANNER ABOVE COLUMNS
+       ========================================================================== */
+    .broadsheet-grid {
+      display: grid;
+      grid-template-columns: 1fr 2.25fr 1fr;
+      gap: 0;
+      align-items: stretch;
+      border-bottom: 3px double var(--ink-news);
+      padding-bottom: 42px;
+    }
+
+    /* Full-Width Breaking News Banner spanning 100% width (grid-column: 1 / -1) */
+    .breaking-banner-fullwidth {
+      grid-column: 1 / -1;
+      width: 100%;
+      position: relative;
+      padding: 24px 28px;
+      border: 2.5px solid var(--gold-antique);
+      background-color: rgba(226, 219, 208, 0.72);
+      background-image: var(--paper-fiber-svg);
+      background-size: 220px 220px;
+      box-shadow: inset 0 0 0 1px rgba(184, 150, 82, 0.45);
+      overflow: hidden;
+      margin-bottom: 28px;
+      text-align: center;
+    }
+
+    /* Shimmering Antique Gold Glint Sweep */
+    .breaking-banner-fullwidth::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(222, 196, 137, 0.12) 35%,
+        rgba(222, 196, 137, 0.48) 50%,
+        rgba(222, 196, 137, 0.12) 65%,
+        transparent 100%
+      );
+      pointer-events: none;
+      animation: goldGlintSweep 5.5s ease-in-out infinite;
+    }
+
+    @keyframes goldGlintSweep {
+      0%, 62% { transform: translateX(0); left: -90%; }
+      100% { left: 170%; }
+    }
+
+    .breaking-label {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--ink-details);
+      border-bottom: 1.5px solid var(--gold-antique);
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+    }
+
+    .breaking-headline {
+      font-family: var(--font-banner);
+      font-weight: 900;
+      font-size: clamp(1.5rem, 3.8vw, 3.25rem);
+      line-height: 1.38;
+      letter-spacing: -0.01em;
+      color: var(--ink-news);
+      margin: 0;
+      text-decoration: underline;
+      text-decoration-color: var(--ink-news);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 11px;
+    }
+
+    /* Side News Columns: RAW printed columns, ZERO boxes/cards/borders */
+    .side-column {
+      padding: 0 20px;
+      color: var(--ink-news);
+    }
+
+    .side-column--right {
+      border-left: 1.5px solid var(--ink-news);
+    }
+
+    .side-column--left {
+      border-right: 1.5px solid var(--ink-news);
+    }
+
+    .side-column-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .news-snippet {
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid var(--ink-news);
+    }
+
+    .news-snippet:last-child {
+      border-bottom: none;
+    }
+
+    .news-snippet-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-details);
+      margin-bottom: 4px;
+    }
+
+    .news-snippet h3 {
+      font-family: var(--font-masthead);
+      font-size: 1.2rem;
+      line-height: 1.38;
+      margin: 0 0 8px;
+      color: var(--ink-news);
+    }
+
+    .news-snippet p {
+      font-size: 0.88rem;
+      line-height: 1.82;
+      margin: 0 0 10px;
+      text-align: justify;
+      color: var(--ink-news);
+    }
+
+    .news-snippet p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Center Main Editorial Column */
+    .center-column {
+      padding: 0 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Graduate Portrait */
+    .portrait-figure {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto 32px;
+      border: 1.5px solid var(--ink-news);
+      padding: 10px;
+      background-color: var(--paper-base);
+      background-image: var(--paper-fiber-svg);
+      background-size: 220px 220px;
+    }
+
+    .portrait-img-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: var(--paper-speck-a);
+      border: 1.5px solid var(--ink-news);
+    }
+
+    .portrait-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      filter: sepia(26%) contrast(1.08) brightness(0.96);
+    }
+
+    .portrait-caption {
+      padding: 10px 4px 2px;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: var(--ink-details);
+      text-align: center;
+      border-top: 1.5px solid var(--ink-news);
+      margin-top: 10px;
+    }
+
+    /* Scroll-Revealed Core Event Details (#2B1D14) */
+    .event-details-section {
+      width: 100%;
+      padding-top: 6px;
+      color: var(--ink-details);
+    }
+
+    .editorial-lead-note {
+      font-family: var(--font-masthead);
+      font-size: 1.32rem;
+      line-height: 1.7;
+      text-align: center;
+      color: var(--ink-details);
+      margin: 0 0 26px;
+      padding-bottom: 20px;
+      border-bottom: 3px double var(--ink-news);
+    }
+
+    .detail-block {
+      padding: 20px 0;
+      border-bottom: 1.5px solid var(--ink-news);
+      text-align: center;
+    }
+
+    .detail-block-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--ink-news);
+      margin-bottom: 8px;
+    }
+
+    .detail-block-value {
+      font-family: var(--font-masthead);
+      font-size: clamp(1.26rem, 2.2vw, 1.74rem);
+      line-height: 1.55;
+      color: var(--ink-details);
+      margin: 0;
+    }
+
+    .detail-grid-duo {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-bottom: 3px double var(--ink-news);
+    }
+
+    .detail-grid-duo .detail-block {
+      border-bottom: none;
+      padding: 22px 14px;
+    }
+
+    .detail-grid-duo .detail-block:first-child {
+      border-left: 1.5px solid var(--ink-news);
+    }
+
+    /* ==========================================================================
+       7. EMBEDDED SYRIAN PRIVATE UNIVERSITY (SPU) NEWSPAPER MAP MODULE
+       ========================================================================== */
+    .spu-map-module {
+      width: 100%;
+      margin: 26px 0 8px;
+      padding-bottom: 26px;
+      border-bottom: 3px double var(--ink-news);
+      text-align: center;
+    }
+
+    .spu-map-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1.5px solid var(--ink-frame);
+      border-left: 1.5px solid var(--ink-frame);
+      border-right: 1.5px solid var(--ink-frame);
+      padding: 9px 14px;
+      background-color: rgba(196, 183, 161, 0.3);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-news);
+    }
+
+    .spu-map-frame {
+      width: 100%;
+      height: 290px;
+      border: 1.5px solid var(--ink-frame);
+      overflow: hidden;
+      background-color: var(--paper-speck-a);
+      margin-bottom: 16px;
+    }
+
+    .spu-map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      filter: sepia(0.35) contrast(1.08) brightness(0.96);
+    }
+
+    /* ==========================================================================
+       8. PHASE E: DYNAMIC RSVP & SAVEABLE VIP PASS SECTION
+       ========================================================================== */
+    .vip-pass-section {
+      width: 100%;
+      margin-top: 32px;
+      padding-top: 12px;
+      text-align: center;
+    }
+
+    .vip-section-title {
+      font-family: var(--font-masthead);
+      font-size: 1.65rem;
+      color: var(--ink-news);
+      margin: 0 0 8px;
+    }
+
+    .vip-section-sub {
+      font-size: 0.88rem;
+      color: var(--ink-details);
+      margin: 0 0 20px;
+    }
+
+    .vip-input-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto 24px;
+      flex-wrap: wrap;
+    }
+
+    .vip-name-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 14px;
+      background-color: var(--paper-base);
+      border: 1.5px solid var(--ink-news);
+      color: var(--ink-details);
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .vip-name-input:focus {
+      background-color: #EAE4DA;
+      border-color: var(--ink-details);
+    }
+
+    /* Render Target for html2canvas */
+    .vip-card-canvas-wrap {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto 22px;
+      background-color: var(--paper-base);
+      border: 2px solid var(--ink-news);
+      padding: 8px;
+      box-shadow: 0 8px 22px rgba(30, 22, 16, 0.16);
+    }
+
+    .vip-card-inner {
+      border: 1.5px solid var(--gold-antique);
+      padding: 22px 22px 18px;
+      background-color: var(--paper-base);
+      background-image: var(--paper-layers-bg);
+      background-size: var(--paper-layers-size);
+      text-align: center;
+      color: var(--ink-details);
+    }
+
+    .vip-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--ink-news);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      font-size: 0.76rem;
+      color: var(--ink-news);
+      font-weight: 700;
+    }
+
+    .vip-card-guest-label {
+      font-size: 0.82rem;
+      color: var(--ink-details);
+      margin-bottom: 4px;
+    }
+
+    .vip-card-guest-name {
+      font-family: var(--font-masthead);
+      font-size: 1.72rem;
+      color: var(--ink-news);
+      margin: 0 0 14px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px dashed var(--ink-news);
+    }
+
+    .vip-card-event {
+      font-family: var(--font-masthead);
+      font-size: 1.15rem;
+      line-height: 1.55;
+      margin: 0 0 14px;
+      color: var(--ink-details);
+    }
+
+    .vip-card-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1.5px solid var(--ink-news);
+      border-bottom: 1.5px solid var(--ink-news);
+      padding: 10px 0;
+      margin-bottom: 14px;
+      font-size: 0.78rem;
+      gap: 6px;
+    }
+
+    .vip-card-meta-grid strong {
+      display: block;
+      color: var(--ink-news);
+      margin-bottom: 3px;
+    }
+
+    .vip-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    /* ==========================================================================
+       9. PHASE F: END-OF-EDITION ACTIONS & COLOPHON
+       ========================================================================== */
+    .edition-footer {
+      padding: 36px 16px 24px;
+      text-align: center;
+    }
+
+    .edition-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .colophon-signature {
+      border-top: 1.5px solid var(--ink-news);
+      padding-top: 16px;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--ink-details);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       10. MOBILE & TABLET RESPONSIVE LAYOUT (SHARP 8vw EDGE-CROPPED COLUMNS)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .broadsheet-wrapper {
+        padding: 0 0 56px;
+      }
+
+      .masthead-header {
+        padding: 6px 14px 0;
+      }
+
+      .hanging-caps-bar {
+        height: 172px;
+      }
+
+      .cap-pendulum {
+        margin-left: -17px;
+      }
+
+      .cap-svg {
+        width: 34px;
+        height: 27px;
+      }
+
+      /* Full-width grid + 8vw Right | 84vw Center | 8vw Left */
+      .broadsheet-grid {
+        grid-template-columns: 8vw 84vw 8vw;
+        width: 100vw;
+        overflow-x: hidden;
+      }
+
+      .breaking-banner-fullwidth {
+        width: calc(100% - 20px);
+        margin: 0 auto 22px;
+        padding: 16px 14px;
+      }
+
+      /* Sharply crop side columns at viewport edges revealing 1-2 words per line */
+      .side-column {
+        padding: 0;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .side-column--right {
+        border-left: 1.5px solid var(--ink-news);
+      }
+
+      .side-column--left {
+        border-right: 1.5px solid var(--ink-news);
+      }
+
+      .side-column--right .side-column-inner {
+        width: 240px;
+        padding-left: 8px;
+        float: left;
+        text-align: left;
+      }
+
+      .side-column--left .side-column-inner {
+        width: 240px;
+        padding-right: 8px;
+        float: right;
+        text-align: right;
+      }
+
+      .news-snippet h3 {
+        font-size: 0.95rem;
+      }
+
+      .news-snippet p {
+        font-size: 0.78rem;
+        line-height: 1.72;
+        text-align: inherit;
+      }
+
+      .center-column {
+        padding: 0 12px;
+      }
+
+      .detail-grid-duo {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-grid-duo .detail-block:first-child {
+        border-left: none;
+        border-bottom: 1.5px solid var(--ink-news);
+      }
+
+      .spu-map-frame {
+        height: 230px;
+      }
+
+      .vip-card-meta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      /* Folded Cover Mobile Adjustments */
+      .flap-left-under {
+        width: 62vw;
+      }
+
+      .flap-right-over {
+        width: 68vw;
+      }
+
+      .cover-print {
+        padding: 18px 14px;
+      }
+
+      .cover-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .twine-prompt-banner {
+        font-size: 0.82rem;
+        padding: 9px 14px;
+        width: max-content;
+        max-width: 90vw;
+      }
+    }
+  </style>
+</head>
+<body class="cover-locked">
+
+  <!-- Prominent Fixed Non-blocking SVG Paper Grain Texture Overlay (opacity: 0.11, multiply) -->
+  <svg class="paper-grain-overlay" aria-hidden="true">
+    <filter id="newsprint-fiber-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="4" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#newsprint-fiber-grain)" />
+  </svg>
+
+  <!-- ========================================================================
+       PHASE B: HIDDEN VIDEO-AS-AUDIO ENGINE
+       Paste your local .mp4 path into the src="" attribute below so ONLY its
+       audio track plays silently in the background with zero visible frames.
+       ======================================================================== -->
+  <video
+    id="custom-audio-source"
+    src="March_to_the_Stage.mp4"
+    playsinline
+    loop
+    preload="auto"
+    style="display:none;"
+  ></video>
+
+  <!-- Minimal Sculpted Mute / Unmute Button -->
+  <button id="audioToggleBtn" class="paper-btn audio-toggle-btn" type="button" aria-label="تبديل الصوت">
+    <i data-lucide="volume-2" stroke-width="1.2" width="16" height="16"></i>
+    <span id="audioToggleText">كتم الصوت</span>
+  </button>
+
+  <!-- ========================================================================
+       PHASE A: ASYMMETRIC FOLDED NEWSPAPER COVER & FULL-WIDTH JUTE TWINE
+       ======================================================================== -->
+  <section id="foldedCoverStage" class="folded-cover-stage" aria-label="غلاف الجريدة المطوية">
+
+    <!-- Underlying Left Folded Flap (Shorter & Offset) with General Cover Articles -->
+    <div id="flapLeft" class="paper-flap flap-left-under">
+      <div class="cover-print">
+        <div>
+          <div class="cover-masthead-bar">
+            <span>الطبعة الصباحية — القسم الثقافي والاقتصادي</span>
+            <span>السنة الحادية عشرة</span>
+          </div>
+          <h2 class="cover-title-big">أسواق الحبوب والزراعة المتوسطية تشهد انتعاشاً ملحوظاً في الربع الأخير</h2>
+          <div class="cover-columns">
+            <div class="cover-col">
+              <h4>معارض الكتب التاريخية والمخطوطات</h4>
+              <p>افتُتِح في قاعات المكتبة الوطنية أمس معرضٌ يضمّ مئات المخطوطات الطبية والنباتية النادرة التي توثّق تاريخ الصيدلة الكلاسيكية وتحضيرات الأعشاب الطبيعية في بلاد الشام والأندلس.</p>
+              <p>وأشار القيّمون على المعرض إلى إقبال لافت من الباحثين وطلبة الدراسات العليا للاطلاع على تقنيات التقطير القديمة ومقارنتها بالمناهج المخبرية الحديثة.</p>
+            </div>
+            <div class="cover-col">
+              <h4>تطورات النقل البحري والتجارة</h4>
+              <p>سجّلت الموانئ الإقليمية حركة شحن مستقرة خلال الأسابيع الماضية مع اعتماد أنظمة جدولة رقمية قلّصت زمن تفريغ البضائع بنسبة تفوق الربع مقارنة بالعام الفائت.</p>
+              <p>كما ناقشت غرف التجارة توسيع خطوط التبادل اللوجستي للسلع الغذائية والدوائية الأساسية.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cover-seal-note">
+          <span>ملحق خارجي مغلق — عدد خاص</span>
+          <span>تُفتح الجريدة من الربطة الوسطى</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlapping Top/Right Folded Flap (Longer/Taller & Overlaps Left Flap) -->
+    <div id="flapRight" class="paper-flap flap-right-over">
+      <div class="cover-print">
+        <div>
+          <div class="cover-masthead-bar">
+            <span>صحيفة الرأي الأكاديمي اليومية</span>
+            <span>الثلاثاء ١٥ كانون الأول ٢٠٢٦</span>
+          </div>
+          <h2 class="cover-title-big">قمّة المناخ والابتكار المستدام تختتم أعمالها بإقرار مبادرات الطاقة النظيفة</h2>
+          <div class="cover-columns">
+            <div class="cover-col">
+              <h4>تحوّلات العمارة الطينية والورقية</h4>
+              <p>استعرض مهندسون معماريون في ندوة دولية نماذج مستلهمة من العمارة التقليدية تعتمد التهوية الطبيعية والمواد المعاد تدويرها لتخفيف البصمة الحرارية داخل المدن الجامعية الحديثة.</p>
+              <p>وأكد المشاركون أن المزج بين الحرفية الكلاسيكية والتخطيط الدقيق يمنح المباني عمراً أطول وتكلفة تشغيلية أدنى.</p>
+            </div>
+            <div class="cover-col">
+              <h4>رصيد الفنون الطباعية الكلاسيكية</h4>
+              <p>تشهد المطابع التراثية عودةً متنامية لاستخدام الورق غير المبيّض ذي الألياف الظاهرة في الإصدارات التذكارية، لما يضفيه من قيمة ملموسة ودفء بصري يبتعد عن اللمعان الرقمي المألوف.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cover-seal-note">
+          <span>الثمن: دعوة حضور محبّبة</span>
+          <span>إصدار مطبوع محدود</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 100% Edge-to-Edge Unbroken Multi-Strand Braided Brown Jute Twine -->
+    <div id="twineAssembly" class="twine-assembly">
+      <svg class="twine-horizontal-cord" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="juteBaseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#B5966E" />
+            <stop offset="48%" stop-color="#7F603D" />
+            <stop offset="100%" stop-color="#4A341E" />
+          </linearGradient>
+          <pattern id="braidStrandPattern" width="36" height="28" patternUnits="userSpaceOnUse">
+            <!-- Core twisted strand -->
+            <rect x="0" y="9" width="36" height="10" fill="url(#juteBaseGrad)" />
+            <!-- Diagonal braided fiber twists -->
+            <path d="M-4,19 L10,9 M8,19 L22,9 M20,19 L34,9 M32,19 L46,9" stroke="#C7AA82" stroke-width="2.4" fill="none" />
+            <path d="M2,19 L16,9 M14,19 L28,9 M26,19 L40,9" stroke="#422D18" stroke-width="2.2" fill="none" opacity="0.85" />
+            <!-- Loose fine jute whiskers -->
+            <path d="M5,9 L9,5 M19,19 L24,23 M30,9 L33,6" stroke="#9A7A54" stroke-width="0.9" opacity="0.7" />
+          </pattern>
+        </defs>
+        <rect x="0" y="0" width="1440" height="28" fill="url(#braidStrandPattern)" />
+      </svg>
+
+      <!-- Draggable / Tappable Multi-Layered Jute Bow Knot -->
+      <div id="twineKnotHandle" class="twine-knot-handle" role="button" tabindex="0" aria-label="فك ربطة خيط الخيش">
+        <svg viewBox="0 0 220 160" width="196" height="146" aria-hidden="true">
+          <defs>
+            <linearGradient id="bowLoopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#B89870" />
+              <stop offset="50%" stop-color="#7F603D" />
+              <stop offset="100%" stop-color="#4A341E" />
+            </linearGradient>
+          </defs>
+          <!-- Hanging Twine Tails -->
+          <g id="knotTailRight">
+            <path d="M114,82 C132,102 146,124 156,148" stroke="#684D30" stroke-width="8.5" stroke-linecap="butt" fill="none" />
+            <path d="M114,82 C132,102 146,124 156,148" stroke="#B89870" stroke-width="2" stroke-dasharray="5 4" fill="none" />
+          </g>
+          <g id="knotTailLeft">
+            <path d="M106,82 C88,104 72,126 64,146" stroke="#573E24" stroke-width="8.5" stroke-linecap="butt" fill="none" />
+            <path d="M106,82 C88,104 72,126 64,146" stroke="#C4A67E" stroke-width="1.8" stroke-dasharray="6 5" fill="none" />
+          </g>
+          <!-- Right Bow Loop -->
+          <g id="knotLoopRight">
+            <path d="M112,76 C144,32 192,42 184,74 C178,96 138,90 112,80 Z" fill="none" stroke="url(#bowLoopGrad)" stroke-width="9" />
+            <path d="M115,74 C144,38 186,46 180,72" fill="none" stroke="#C9AD86" stroke-width="1.6" stroke-dasharray="6 5" />
+          </g>
+          <!-- Left Bow Loop -->
+          <g id="knotLoopLeft">
+            <path d="M108,76 C76,32 28,42 36,74 C42,96 82,90 108,80 Z" fill="none" stroke="url(#bowLoopGrad)" stroke-width="9" />
+            <path d="M105,74 C76,38 34,46 40,72" fill="none" stroke="#C9AD86" stroke-width="1.6" stroke-dasharray="6 5" />
+          </g>
+          <!-- Central Tightened Knot -->
+          <g id="knotCenter">
+            <rect x="96" y="65" width="28" height="26" fill="#684D30" stroke="#3F2B17" stroke-width="1.6" />
+            <path d="M97,71 L123,76 M97,80 L123,85" stroke="#B89870" stroke-width="1.8" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- User Prompt in Arabic -->
+    <button id="twinePromptBtn" class="twine-prompt-banner" type="button">
+      <i data-lucide="hand" stroke-width="1.2" width="17" height="17"></i>
+      <span>اسحب عقدة خيط الخيش لفكّ الربطة وفتح الجريدة</span>
+    </button>
+  </section>
+
+  <!-- ========================================================================
+       INTERIOR BROADSHEET EDITION
+       ======================================================================== -->
+  <main id="broadsheetWrapper" class="broadsheet-wrapper">
+
+    <!-- Masthead & 8 Hanging Graduation Caps -->
+    <header class="masthead-header">
+      <!-- 8 Hanging Newsprint Graduation Caps with Staggered Thread Lengths -->
+      <div class="hanging-caps-bar" aria-hidden="true">
+        <div class="cap-pendulum cap-pendulum--1" data-len="30">
+          <div class="cap-thread"></div>
+          <svg class="cap-svg" viewBox="0 0 80 56">
+            <polygon points="40,6 76,20 40,34 4,20" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.6" />
+            <path d="M18,26 L18,40 C18,46 62,46 62,40 L62,26" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.5" />
+            <line x1="65" y1="24" x2="65" y2="44" stroke="#B89652" stroke-width="1.5" />
+            <polygon points="62,44 68,44 67,52 63,52" fill="#B89652" stroke="#1E1610" stroke-width="0.9" />
+          </svg>
+        </div>
+
+        <div class="cap-pendulum cap-pendulum--2" data-len="95">
+          <div class="cap-thread"></div>
+          <svg class="cap-svg" viewBox="0 0 80 56">
+            <polygon points="40,6 76,20 40,34 4,20" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.6" />
+            <path d="M18,26 L18,40 C18,46 62,46 62,40 L62,26" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.5" />
+            <line x1="65" y1="24" x2="65" y2="44" stroke="#B89652" stroke-width="1.5" />
+            <polygon points="62,44 68,44 67,52 63,52" fill="#B89652" stroke="#1E1610" stroke-width="0.9" />
+          </svg>
+        </div>
+
+        <div class="cap-pendulum cap-pendulum--3" data-len="55">
+          <div class="cap-thread"></div>
+          <svg class="cap-svg" viewBox="0 0 80 56">
+            <polygon points="40,6 76,20 40,34 4,20" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.6" />
+            <path d="M18,26 L18,40 C18,46 62,46 62,40 L62,26" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.5" />
+            <line x1="65" y1="24" x2="65" y2="44" stroke="#B89652" stroke-width="1.5" />
+            <polygon points="62,44 68,44 67,52 63,52" fill="#B89652" stroke="#1E1610" stroke-width="0.9" />
+          </svg>
+        </div>
+
+        <div class="cap-pendulum cap-pendulum--4" data-len="135">
+          <div class="cap-thread"></div>
+          <svg class="cap-svg" viewBox="0 0 80 56">
+            <polygon points="40,6 76,20 40,34 4,20" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.6" />
+            <path d="M18,26 L18,40 C18,46 62,46 62,40 L62,26" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.5" />
+            <line x1="65" y1="24" x2="65" y2="44" stroke="#B89652" stroke-width="1.5" />
+            <polygon points="62,44 68,44 67,52 63,52" fill="#B89652" stroke="#1E1610" stroke-width="0.9" />
+          </svg>
+        </div>
+
+        <div class="cap-pendulum cap-pendulum--5" data-len="45">
+          <div class="cap-thread"></div>
+          <svg class="cap-svg" viewBox="0 0 80 56">
+            <polygon points="40,6 76,20 40,34 4,20" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.6" />
+            <path d="M18,26 L18,40 C18,46 62,46 62,40 L62,26" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.5" />
+            <line x1="15" y1="24" x2="15" y2="44" stroke="#B89652" stroke-width="1.5" />
+            <polygon points="12,44 18,44 17,52 13,52" fill="#B89652" stroke="#1E1610" stroke-width="0.9" />
+          </svg>
+        </div>
+
+        <div class="cap-pendulum cap-pendulum--6" data-len="115">
+          <div class="cap-thread"></div>
+          <svg class="cap-svg" viewBox="0 0 80 56">
+            <polygon points="40,6 76,20 40,34 4,20" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.6" />
+            <path d="M18,26 L18,40 C18,46 62,46 62,40 L62,26" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.5" />
+            <line x1="15" y1="24" x2="15" y2="44" stroke="#B89652" stroke-width="1.5" />
+            <polygon points="12,44 18,44 17,52 13,52" fill="#B89652" stroke="#1E1610" stroke-width="0.9" />
+          </svg>
+        </div>
+
+        <div class="cap-pendulum cap-pendulum--7" data-len="70">
+          <div class="cap-thread"></div>
+          <svg class="cap-svg" viewBox="0 0 80 56">
+            <polygon points="40,6 76,20 40,34 4,20" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.6" />
+            <path d="M18,26 L18,40 C18,46 62,46 62,40 L62,26" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.5" />
+            <line x1="15" y1="24" x2="15" y2="44" stroke="#B89652" stroke-width="1.5" />
+            <polygon points="12,44 18,44 17,52 13,52" fill="#B89652" stroke="#1E1610" stroke-width="0.9" />
+          </svg>
+        </div>
+
+        <div class="cap-pendulum cap-pendulum--8" data-len="125">
+          <div class="cap-thread"></div>
+          <svg class="cap-svg" viewBox="0 0 80 56">
+            <polygon points="40,6 76,20 40,34 4,20" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.6" />
+            <path d="M18,26 L18,40 C18,46 62,46 62,40 L62,26" fill="#E2DBD0" stroke="#1E1610" stroke-width="1.5" />
+            <line x1="15" y1="24" x2="15" y2="44" stroke="#B89652" stroke-width="1.5" />
+            <polygon points="12,44 18,44 17,52 13,52" fill="#B89652" stroke="#1E1610" stroke-width="0.9" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="masthead-title-block">
+        <div class="masthead-kicker">ملحق علمي وأكاديمي خاص — كلية الصيدلة</div>
+        <h1 class="masthead-name">الوقائع الصيدلانية</h1>
+        <div class="masthead-meta-strip">
+          <span>العدد التذكاري: ٢٠٢٦/١٢</span>
+          <span>دمشق — الجامعة السورية الخاصة</span>
+          <span>نسخة دعوة رسمية معتمدة</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Guest Personalization Strip -->
+    <div class="guest-dedication-strip">
+      <i data-lucide="bookmark" stroke-width="1.2" width="16" height="16"></i>
+      <span>نسخة خاصة مُهداة إلى: <strong id="dynamicGuestName">ضيفنا الكريم</strong></span>
+    </div>
+
+    <!-- ======================================================================
+         3-COLUMN BROADSHEET GRID WITH FULL-WIDTH BANNER ABOVE COLUMNS
+         ====================================================================== -->
+    <div class="broadsheet-grid">
+
+      <!-- FULL-WIDTH BOLD MODERN BREAKING-NEWS BANNER (CAIRO 900 BLACK) -->
+      <section class="breaking-banner-fullwidth" aria-label="الخبر الرئيسي">
+        <div class="breaking-label">خبر عاجل — إعلان أكاديمي</div>
+        <h2 class="breaking-headline">
+          خبر عاجل: قامت سهى البطل هذا الأسبوع بمناقشة مشروع تخرجها
+        </h2>
+      </section>
+
+      <!-- RIGHT COLUMN: General Science / Pharmacy / World News (Zero boxes/borders) -->
+      <aside class="side-column side-column--right" aria-label="أخبار علمية وثقافية">
+        <div class="side-column-inner">
+          <article class="news-snippet">
+            <div class="news-snippet-cat">علوم صيدلانية</div>
+            <h3>النانوتكنولوجيا تعيد رسم خريطة إيصال الدواء بدقة خلوية</h3>
+            <p>تشهد المختبرات الأكاديمية العالمية تحولاً متسارعاً نحو تطوير الحوامل النانوية الذكية القادرة على نقل المركّبات الفعّالة إلى الأنسجة المستهدفة دون إجهاد الأعضاء السليمة، مما يرفع التوافر الحيوي للدواء ويقلّص الجرعات التقليدية.</p>
+            <p>ويؤكد باحثو الصيدلانيات أن ضبط حجم الجسيمات وشحنتها السطحية يمثّل حجر الزاوية في الجيل القادم من العلاجات السريرية الدقيقة.</p>
+          </article>
+
+          <article class="news-snippet">
+            <div class="news-snippet-cat">شؤون عالمية</div>
+            <h3>ندوة دولية في جنيف تبحث توحيد معايير التصنيع الدوائي</h3>
+            <p>اختتم خبراء الجودة الدوائية اجتماعاتهم الفصلية بوضع أطر إرشادية محدثة لاختبارات الثباتية الدوائية في البيئات ذات الرطوبة المتغيرة، بهدف ضمان كفاءة المستحضرات الطبية طوال سلسلة التوريد.</p>
+            <p>وشدّد البيان الختامي على دور الجامعات البحثية في رفد قطاع الصناعة بالكوادر القادرة على توثيق البيانات المخبرية وفق أعلى المعايير المعيارية.</p>
+          </article>
+
+          <article class="news-snippet">
+            <div class="news-snippet-cat">ثقافة وطباعة</div>
+            <h3>عودة الصحافة الورقية المقتناة في المناسبات الأكاديمية الكبرى</h3>
+            <p>باتت الإصدارات الصحفية التذكارية تشهد طلباً متزايداً بوصفها وثائق احتفالية تجمع بين الرصانة اللغوية والتصميم الكلاسيكي ذي الأعمدة المتوازية والخطوط العربية الأصيلة.</p>
+          </article>
+
+          <article class="news-snippet">
+            <div class="news-snippet-cat">أبحاث حيوية</div>
+            <h3>دراسة حديثة تقارن فعالية البوليميرات الطبيعية في الأغشية الدوائية</h3>
+            <p>أظهرت تجارب مخبرية نُشرت هذا الشهر نجاح البوليميرات الحيوية القابلة للتحلل في إطالة أمد تحرر الجزيئات الدوائية داخل الوسط الفيزيولوجي، مع الحفاظ على درجة نقاء فائقة وسلامة خلوية مؤكدة.</p>
+          </article>
+
+          <article class="news-snippet">
+            <div class="news-snippet-cat">آفاق أكاديمية</div>
+            <h3>مناقشات مشاريع التخرج تبرز جيل الباحثين الشباب</h3>
+            <p>تتأهب القاعات الجامعية لاستقبال لجان التحكيم العلمية في موسم المناقشات الفصلية، حيث يقدّم الطلبة خلاصة أشهر من العمل الدؤوب في المختبرات والعيادات.</p>
+          </article>
+        </div>
+      </aside>
+
+      <!-- CENTER MAIN COLUMN: Graduate Portrait, Core Event Details, SPU Map & VIP Pass -->
+      <section class="center-column">
+
+        <!-- Graduate Portrait -->
+        <figure class="portrait-figure">
+          <div class="portrait-img-box">
+            <img
+              id="graduatePortraitImg"
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
+              alt="الصيدلانية الخريجة سهى البطل"
+              crossorigin="anonymous"
+            />
+          </div>
+          <figcaption class="portrait-caption">
+            الخريجة <strong>سهى البطل</strong> قبيل تقديم عرضها البحثي الختامي لنيل درجة الإجازة في علوم الصيدلة — عدسة الملحق الجامعي.
+          </figcaption>
+        </figure>
+
+        <!-- Scroll-Revealed Core Event Details (#2B1D14) -->
+        <div class="event-details-section">
+          <p class="editorial-lead-note reveal-item">
+            بقلوب يغمرها الفخر والامتنان، يسعدنا تشريفكم وحضوركم لمشاركة ابنتنا فرحة حصاد سنوات الاجتهاد خلال جلسة المناقشة العلنية لمشروع تخرجها.
+          </p>
+
+          <div class="detail-block reveal-item">
+            <div class="detail-block-label">
+              <i data-lucide="flask-conical" stroke-width="1.2" width="16" height="16"></i>
+              <span>عنوان المناقشة (اختصاص الصيدلة)</span>
+            </div>
+            <p class="detail-block-value">
+              تقييم الفعالية الدوائية والتوافر الحيوي لأنظمة توصيل الدواء النانوية الموجهة
+            </p>
+          </div>
+
+          <div class="detail-grid-duo">
+            <div class="detail-block reveal-item">
+              <div class="detail-block-label">
+                <i data-lucide="clock" stroke-width="1.2" width="16" height="16"></i>
+                <span>الزمان</span>
+              </div>
+              <p class="detail-block-value">الساعة ١٢:٠٠ ظهراً</p>
+            </div>
+
+            <div class="detail-block reveal-item">
+              <div class="detail-block-label">
+                <i data-lucide="calendar" stroke-width="1.2" width="16" height="16"></i>
+                <span>التاريخ</span>
+              </div>
+              <p class="detail-block-value">١٥ ديسمبر (كانون الأول) ٢٠٢٦</p>
+            </div>
+          </div>
+
+          <div class="detail-block reveal-item">
+            <div class="detail-block-label">
+              <i data-lucide="landmark" stroke-width="1.2" width="16" height="16"></i>
+              <span>المكان</span>
+            </div>
+            <p class="detail-block-value">الجامعة السورية الخاصة</p>
+          </div>
+        </div>
+
+        <!-- Embedded Syrian Private University (SPU) Newspaper Location Map -->
+        <section class="spu-map-module reveal-item" aria-label="خريطة موقع الجامعة السورية الخاصة">
+          <div class="spu-map-header">
+            <span>خريطة الموقع الميدانية</span>
+            <span>طريق دمشق — درعا الدولي</span>
+          </div>
+          <div class="spu-map-frame">
+            <iframe
+              title="موقع الجامعة السورية الخاصة على الخريطة"
+              src="https://maps.google.com/maps?q=Syrian%20Private%20University%20Damascus&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <a
+            class="paper-btn"
+            href="https://www.google.com/maps/search/?api=1&query=Syrian+Private+University+Damascus"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i data-lucide="map-pin" stroke-width="1.2" width="16" height="16"></i>
+            <span>فتح الموقع في خرائط جوجل</span>
+          </a>
+        </section>
+
+        <!-- Saveable VIP Attendance Pass (html2canvas) -->
+        <section class="vip-pass-section reveal-item" aria-label="بطاقة الحضور الخاصة">
+          <h3 class="vip-section-title">تأكيد الحضور وإصدار بطاقة الدعوة</h3>
+          <p class="vip-section-sub">أكّدوا اسمكم الكريم لطباعة بطاقة الضيافة الصحفية الخاصة وحفظها في جهازكم.</p>
+
+          <div class="vip-input-row">
+            <input
+              id="vipGuestInput"
+              class="vip-name-input"
+              type="text"
+              placeholder="اكتب اسم الضيف الكريم..."
+              aria-label="اسم الضيف على بطاقة الدعوة"
+            />
+            <button id="confirmRsvpBtn" class="paper-btn" type="button">
+              <i data-lucide="check" stroke-width="1.2" width="16" height="16"></i>
+              <span>تأكيد الحضور</span>
+            </button>
+          </div>
+
+          <!-- Printable / Saveable Card Frame -->
+          <div id="vipCardCapture" class="vip-card-canvas-wrap">
+            <div class="vip-card-inner">
+              <div class="vip-card-top">
+                <span>بطاقة ضيافة خاصة — VIP PASS</span>
+                <span>الوقائع الصيدلانية ٢٠٢٦</span>
+              </div>
+
+              <div class="vip-card-guest-label">تُمنح هذه البطاقة الشرفية لحضرة:</div>
+              <h4 id="vipCardGuestName" class="vip-card-guest-name">ضيفنا الكريم</h4>
+
+              <p class="vip-card-event">
+                دعوة حضور مناقشة مشروع تخرج الصيدلانية<br />
+                <strong>سهى البطل</strong><br />
+                «تقييم الفعالية الدوائية والتوافر الحيوي لأنظمة توصيل الدواء النانوية الموجهة»
+              </p>
+
+              <div class="vip-card-meta-grid">
+                <div>
+                  <strong>المكان</strong>
+                  <span>الجامعة السورية الخاصة</span>
+                </div>
+                <div>
+                  <strong>التاريخ</strong>
+                  <span>١٥ ديسمبر ٢٠٢٦</span>
+                </div>
+                <div>
+                  <strong>الزمان</strong>
+                  <span>الساعة ١٢:٠٠ ظهراً</span>
+                </div>
+              </div>
+
+              <div class="vip-card-footer">
+                <!-- Inline SVG Editorial Seal -->
+                <svg width="58" height="58" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="#B89652" stroke-width="1.8" />
+                  <circle cx="32" cy="32" r="23" fill="none" stroke="#1E1610" stroke-width="1.2" stroke-dasharray="3 2" />
+                  <text x="32" y="29" text-anchor="middle" font-family="Amiri, serif" font-size="10" fill="#1E1610">صيدلة</text>
+                  <text x="32" y="42" text-anchor="middle" font-family="IBM Plex Sans Arabic, sans-serif" font-size="8.5" fill="#B89652">٢٠٢٦</text>
+                </svg>
+
+                <!-- Inline SVG Vintage Barcode -->
+                <svg width="160" height="36" viewBox="0 0 180 36" aria-hidden="true">
+                  <g fill="#1E1610">
+                    <rect x="4" y="2" width="3" height="24" />
+                    <rect x="10" y="2" width="1.5" height="24" />
+                    <rect x="14" y="2" width="4" height="24" />
+                    <rect x="21" y="2" width="2" height="24" />
+                    <rect x="26" y="2" width="1.5" height="24" />
+                    <rect x="31" y="2" width="5" height="24" />
+                    <rect x="39" y="2" width="2" height="24" />
+                    <rect x="44" y="2" width="3.5" height="24" />
+                    <rect x="51" y="2" width="1.5" height="24" />
+                    <rect x="56" y="2" width="2.5" height="24" />
+                    <rect x="62" y="2" width="4" height="24" />
+                    <rect x="69" y="2" width="1.5" height="24" />
+                    <rect x="74" y="2" width="3" height="24" />
+                    <rect x="81" y="2" width="2" height="24" />
+                    <rect x="87" y="2" width="4.5" height="24" />
+                    <rect x="95" y="2" width="1.5" height="24" />
+                    <rect x="100" y="2" width="3" height="24" />
+                    <rect x="106" y="2" width="2" height="24" />
+                    <rect x="112" y="2" width="5" height="24" />
+                    <rect x="120" y="2" width="1.5" height="24" />
+                    <rect x="125" y="2" width="3.5" height="24" />
+                    <rect x="132" y="2" width="2" height="24" />
+                    <rect x="137" y="2" width="4" height="24" />
+                    <rect x="144" y="2" width="1.5" height="24" />
+                    <rect x="149" y="2" width="3" height="24" />
+                    <rect x="155" y="2" width="2" height="24" />
+                    <rect x="160" y="2" width="4" height="24" />
+                    <rect x="167" y="2" width="2" height="24" />
+                    <rect x="172" y="2" width="3" height="24" />
+                  </g>
+                  <text x="90" y="34" text-anchor="middle" font-family="monospace" font-size="8" fill="#2B1D14">SPU-PHARM-2026-1215</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <button id="savePassImageBtn" class="paper-btn" type="button">
+            <i data-lucide="image-down" stroke-width="1.2" width="17" height="17"></i>
+            <span>حفظ بطاقة الدعوة كصورة</span>
+          </button>
+        </section>
+
+      </section>
+
+      <!-- LEFT COLUMN: General Culture / Health / Science News (Zero boxes/borders) -->
+      <aside class="side-column side-column--left" aria-label="متابعات صحفية وعالمية">
+        <div class="side-column-inner">
+          <article class="news-snippet">
+            <div class="news-snippet-cat">صحة ومجتمع</div>
+            <h3>التثقيف الدوائي الرشيد ركيزة أساسية في الصيدليات المجتمعية</h3>
+            <p>دعت نقابات الصيادلة إلى تعزيز الدور الاستشاري للصيدلاني في شرح التداخلات الدوائية المحتملة وتوقيت الجرعات الفعّال، معتبرة أن التواصل المباشر مع المرضى يرفع نسبة الالتزام العلاجي بصورة ملموسة.</p>
+          </article>
+
+          <article class="news-snippet">
+            <div class="news-snippet-cat">بيئة ومختبرات</div>
+            <h3>الكيمياء الخضراء تفرض حضورها في استخلاص المواد الفعالة</h3>
+            <p>اعتمدت فرق بحثية أوروبية وآسيوية مذيبات طبيعية غير سامة لاستخلاص المركبات النباتية الطبية، مما خفض استهلاك الطاقة بنسبة ثلاثين بالمئة وحافظ على البنية الجزيئية الدقيقة للمستخلصات.</p>
+          </article>
+
+          <article class="news-snippet">
+            <div class="news-snippet-cat">تاريخ العلوم</div>
+            <h3>الأقراباذين العربي وأثره في تصنيف الدساتير الدوائية الحديثة</h3>
+            <p>لا تزال كتب الأقراباذين التاريخية مرجعاً غنياً يدرس فيه المؤرخون دقة الأوزان والمكاييل التي استخدمها الصيادلة الأوائل في تحضير المراهم والشراب الطبي والمستحلبات المتجانسة.</p>
+          </article>
+
+          <article class="news-snippet">
+            <div class="news-snippet-cat">اقتصاد معرفي</div>
+            <h3>المسرّعات البحثية تدعم براءات الاختراع الجامعية</h3>
+            <p>أطلقت هيئات علمية صناديق تمويل متخصصة لاحتضان مشاريع التخرج المتميزة وتحويل نتائجها المخبرية إلى نماذج أولية قابلة للتطبيق الصناعي والتطوير الدوائي المستدام.</p>
+          </article>
+
+          <article class="news-snippet">
+            <div class="news-snippet-cat">مرصد الفضاء</div>
+            <h3>تجارب التبلور البروتيني في المدار الأرضي المنخفض</h3>
+            <p>كشفت تقارير علمية أن انعدام الجاذبية يسمح بنمو بلورات بروتينية أكثر نقاءً وانتظاماً، مما يساعد علماء الكيمياء الصيدلانية على فهم بنية المستقبلات الخلوية بدقة عالية.</p>
+          </article>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- ======================================================================
+         PHASE F: END-OF-EDITION ACTIONS & EDITORIAL COLOPHON
+         ====================================================================== -->
+    <footer class="edition-footer">
+      <div class="edition-actions">
+        <button id="closeInvitationBtn" class="paper-btn" type="button">
+          <i data-lucide="fold-horizontal" stroke-width="1.2" width="17" height="17"></i>
+          <span>إغلاق الدعوة</span>
+        </button>
+
+        <button id="downloadVideoBtn" class="paper-btn" type="button">
+          <i data-lucide="film" stroke-width="1.2" width="17" height="17"></i>
+          <span id="downloadVideoLabel">تنزيل الدعوة كفيديو</span>
+        </button>
+      </div>
+
+      <div class="colophon-signature">
+        Designed by Salam
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         0. INITIALIZE LUCIDE THIN ICONS
+         ---------------------------------------------------------------------- */
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      gsap.registerPlugin(ScrollTrigger, Draggable);
+
+      /* ----------------------------------------------------------------------
+         1. URL GUEST PERSONALIZATION (?to=...)
+         ---------------------------------------------------------------------- */
+      function resolveGuestName() {
+        const params = new URLSearchParams(window.location.search);
+        const rawTo = params.get("to");
+        if (!rawTo || !rawTo.trim()) return "ضيفنا الكريم";
+        try {
+          const decoded = decodeURIComponent(rawTo).replace(/[-_]+/g, " ").trim();
+          return decoded || "ضيفنا الكريم";
+        } catch (err) {
+          return rawTo.replace(/[-_]+/g, " ").trim() || "ضيفنا الكريم";
+        }
+      }
+
+      const initialGuestName = resolveGuestName();
+      const dynamicGuestEl = document.getElementById("dynamicGuestName");
+      const vipCardGuestNameEl = document.getElementById("vipCardGuestName");
+      const vipGuestInput = document.getElementById("vipGuestInput");
+
+      dynamicGuestEl.textContent = initialGuestName;
+      vipCardGuestNameEl.textContent = initialGuestName;
+      if (initialGuestName !== "ضيفنا الكريم") {
+        vipGuestInput.value = initialGuestName;
+      }
+
+      /* ----------------------------------------------------------------------
+         2. LENIS SMOOTH SCROLL + SCROLLTRIGGER SYNC
+         ---------------------------------------------------------------------- */
+      const lenis = new Lenis({
+        duration: 1.25,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.5
+      });
+
+      lenis.stop();
+
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+
+      /* ----------------------------------------------------------------------
+         3. AUDIO ENGINE: HIDDEN VIDEO-AS-AUDIO + WEB AUDIO FALLBACK + RUSTLE
+         ---------------------------------------------------------------------- */
+      const customVideoEl = document.getElementById("custom-audio-source");
+      const audioToggleBtn = document.getElementById("audioToggleBtn");
+      const audioToggleText = document.getElementById("audioToggleText");
+
+      let audioCtx = null;
+      let ambientMasterGain = null;
+      let ambientOscillators = [];
+      let ambientLoopTimer = null;
+      let isAudioPlaying = false;
+      let isMuted = false;
+
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playPaperRustle() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const duration = 0.65;
+        const bufferSize = Math.floor(ctx.sampleRate * duration);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+
+        for (let i = 0; i < bufferSize; i++) {
+          const env = Math.sin((i / bufferSize) * Math.PI);
+          data[i] = (Math.random() * 2 - 1) * env * 0.45;
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const bandpass = ctx.createBiquadFilter();
+        bandpass.type = "bandpass";
+        bandpass.frequency.setValueAtTime(1450, ctx.currentTime);
+        bandpass.frequency.exponentialRampToValueAtTime(820, ctx.currentTime + duration);
+        bandpass.Q.value = 1.1;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.01, ctx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.24, ctx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+
+        noise.connect(bandpass);
+        bandpass.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start();
+      }
+
+      function startWebAudioFallback() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        stopWebAudioFallback();
+
+        ambientMasterGain = ctx.createGain();
+        ambientMasterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        ambientMasterGain.gain.linearRampToValueAtTime(isMuted ? 0.0001 : 0.09, ctx.currentTime + 1.8);
+        ambientMasterGain.connect(ctx.destination);
+
+        const chords = [
+          [146.83, 220.00, 261.63, 329.63],
+          [116.54, 174.61, 220.00, 293.66],
+          [174.61, 220.00, 261.63, 329.63],
+          [110.00, 164.81, 220.00, 293.66]
+        ];
+        let step = 0;
+
+        const triggerChord = () => {
+          if (!ctx || !ambientMasterGain || !isAudioPlaying) return;
+          const now = ctx.currentTime;
+          const notes = chords[step % chords.length];
+          step++;
+
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const filter = ctx.createBiquadFilter();
+            const noteGain = ctx.createGain();
+
+            osc.type = idx % 2 === 0 ? "sine" : "triangle";
+            osc.frequency.setValueAtTime(freq, now);
+
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(750, now);
+
+            noteGain.gain.setValueAtTime(0.0001, now);
+            noteGain.gain.linearRampToValueAtTime(0.22 / notes.length, now + 0.9);
+            noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
+
+            osc.connect(filter);
+            filter.connect(noteGain);
+            noteGain.connect(ambientMasterGain);
+
+            osc.start(now + idx * 0.06);
+            osc.stop(now + 4.6);
+            ambientOscillators.push(osc);
+          });
+        };
+
+        triggerChord();
+        ambientLoopTimer = setInterval(triggerChord, 4200);
+      }
+
+      function stopWebAudioFallback() {
+        if (ambientLoopTimer) {
+          clearInterval(ambientLoopTimer);
+          ambientLoopTimer = null;
+        }
+        if (ambientMasterGain && audioCtx) {
+          try {
+            ambientMasterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            ambientMasterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+          } catch (_) {}
+        }
+        setTimeout(() => {
+          ambientOscillators.forEach((o) => {
+            try { o.stop(); } catch (_) {}
+          });
+          ambientOscillators = [];
+        }, 650);
+      }
+
+      function startBackgroundAudio() {
+        isAudioPlaying = true;
+        isMuted = false;
+        updateAudioButtonUI();
+        audioToggleBtn.classList.add("visible");
+
+        const hasCustomSrc = customVideoEl && customVideoEl.getAttribute("src") && customVideoEl.getAttribute("src").trim() !== "";
+        if (hasCustomSrc) {
+          customVideoEl.muted = false;
+          customVideoEl.volume = 0;
+          const playPromise = customVideoEl.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise.then(() => {
+              gsap.to(customVideoEl, { volume: 0.75, duration: 1.5, ease: "power2.out" });
+            }).catch(() => {
+              startWebAudioFallback();
+            });
+          }
+        } else {
+          startWebAudioFallback();
+        }
+      }
+
+      function fadeOutAndStopAudio() {
+        isAudioPlaying = false;
+        audioToggleBtn.classList.remove("visible");
+
+        if (customVideoEl && !customVideoEl.paused) {
+          gsap.to(customVideoEl, {
+            volume: 0,
+            duration: 0.8,
+            ease: "power2.out",
+            onComplete: () => {
+              customVideoEl.pause();
+              customVideoEl.currentTime = 0;
+            }
+          });
+        }
+        stopWebAudioFallback();
+      }
+
+      function updateAudioButtonUI() {
+        audioToggleText.textContent = isMuted ? "تشغيل الصوت" : "كتم الصوت";
+        const icon = audioToggleBtn.querySelector("svg, i");
+        if (icon) {
+          icon.setAttribute("data-lucide", isMuted ? "volume-x" : "volume-2");
+          if (window.lucide) window.lucide.createIcons();
+        }
+      }
+
+      audioToggleBtn.addEventListener("click", () => {
+        if (!isAudioPlaying) return;
+        isMuted = !isMuted;
+        updateAudioButtonUI();
+
+        const hasCustomSrc = customVideoEl && customVideoEl.getAttribute("src") && customVideoEl.getAttribute("src").trim() !== "";
+        if (hasCustomSrc && !customVideoEl.paused) {
+          customVideoEl.muted = isMuted;
+        }
+        if (ambientMasterGain && audioCtx) {
+          ambientMasterGain.gain.linearRampToValueAtTime(isMuted ? 0.0001 : 0.09, audioCtx.currentTime + 0.25);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         4. UPGRADE #4: 8 HANGING CAPS WITH HARMONIC PENDULUM PHYSICS (T ∝ √L)
+            - Adjacent caps have opposite initial phases (0 vs PI)
+            - Shorter threads oscillate faster with smaller angles
+            - Longer threads swing slower with wider arcs
+            - Continuous GSAP-driven idle sway + amplified pointer & gyro response
+         ---------------------------------------------------------------------- */
+      const pendulums = Array.from(document.querySelectorAll(".cap-pendulum")).map((el, idx) => {
+        const lengthPx = parseFloat(el.dataset.len || "70");
+        // Angular frequency omega ∝ 1 / sqrt(L)  --> T ∝ sqrt(L)
+        const omega = 17.5 / Math.sqrt(lengthPx);
+        // Idle arc amplitude proportional to sqrt(L): shorter threads smaller angles, longer wider arcs
+        const baseAmp = 1.6 + (Math.sqrt(lengthPx) * 0.34);
+        // Opposite phase on every adjacent cap so neighbors swing in opposite directions
+        const initialPhase = idx % 2 === 0 ? 0 : Math.PI;
+        const setRotation = gsap.quickSetter(el, "rotation", "deg");
+
+        return {
+          el,
+          lengthPx,
+          omega,
+          baseAmp,
+          initialPhase,
+          extraAmp: 0,
+          tiltOffset: 0,
+          setRotation
+        };
+      });
+
+      let lastMouseX = null;
+      let targetDeviceTilt = 0;
+      let gyroListenerAttached = false;
+
+      // Continuous GSAP physics loop driving all 8 pendulums independently
+      gsap.ticker.add((time) => {
+        pendulums.forEach((p, idx) => {
+          // Exponentially damp extra velocity/tilt energy smoothly
+          p.extraAmp *= 0.965;
+          p.tiltOffset += (targetDeviceTilt - p.tiltOffset) * 0.06;
+
+          const activeAmp = Math.min(18, p.baseAmp + p.extraAmp);
+          const harmonicAngle = activeAmp * Math.sin(p.omega * time + p.initialPhase);
+          const lengthFactor = Math.sqrt(p.lengthPx) / 9.5;
+          const totalDeg = Math.max(-22, Math.min(22, harmonicAngle + p.tiltOffset * lengthFactor * (idx % 2 === 0 ? 1 : 0.85)));
+
+          p.setRotation(totalDeg);
+        });
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (lastMouseX === null) {
+          lastMouseX = e.clientX;
+          return;
+        }
+        const vx = e.clientX - lastMouseX;
+        lastMouseX = e.clientX;
+
+        const normalizedX = ((e.clientX / window.innerWidth) - 0.5) * 9;
+        targetDeviceTilt = normalizedX;
+
+        const speedEnergy = Math.min(8.5, Math.abs(vx) * 0.14);
+        pendulums.forEach((p) => {
+          // Longer pendulums capture broader swing amplification
+          p.extraAmp = Math.min(11, p.extraAmp + speedEnergy * (Math.sqrt(p.lengthPx) / 10));
+        });
+      }, { passive: true });
+
+      function attachGyroscopeListener() {
+        if (gyroListenerAttached) return;
+        gyroListenerAttached = true;
+        let lastGamma = 0;
+
+        window.addEventListener("deviceorientation", (event) => {
+          if (event.gamma === null && event.beta === null) return;
+          const gamma = event.gamma || 0;
+          const deltaGamma = Math.abs(gamma - lastGamma);
+          lastGamma = gamma;
+
+          targetDeviceTilt = Math.max(-12, Math.min(12, -gamma * 0.36));
+          if (deltaGamma > 0.6) {
+            pendulums.forEach((p) => {
+              p.extraAmp = Math.min(12, p.extraAmp + deltaGamma * 0.45);
+            });
+          }
+        }, { passive: true });
+      }
+
+      function requestGyroPermissionOnGesture() {
+        if (
+          typeof DeviceOrientationEvent !== "undefined" &&
+          typeof DeviceOrientationEvent.requestPermission === "function"
+        ) {
+          DeviceOrientationEvent.requestPermission()
+            .then((response) => {
+              if (response === "granted") {
+                attachGyroscopeListener();
+              }
+            })
+            .catch(() => {});
+        } else if ("DeviceOrientationEvent" in window) {
+          attachGyroscopeListener();
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         5. PHASE A: FOLDED COVER & JUTE TWINE UNTIE + 3D FLAP OPENING
+         ---------------------------------------------------------------------- */
+      const foldedCoverStage = document.getElementById("foldedCoverStage");
+      const flapLeft = document.getElementById("flapLeft");
+      const flapRight = document.getElementById("flapRight");
+      const twineAssembly = document.getElementById("twineAssembly");
+      const twineKnotHandle = document.getElementById("twineKnotHandle");
+      const twinePromptBtn = document.getElementById("twinePromptBtn");
+
+      const knotLoopLeft = document.getElementById("knotLoopLeft");
+      const knotLoopRight = document.getElementById("knotLoopRight");
+      const knotTailLeft = document.getElementById("knotTailLeft");
+      const knotTailRight = document.getElementById("knotTailRight");
+      const knotCenter = document.getElementById("knotCenter");
+
+      let isNewspaperOpen = false;
+      let isAnimatingTransition = false;
+
+      function openNewspaperSequence() {
+        if (isNewspaperOpen || isAnimatingTransition) return;
+        isAnimatingTransition = true;
+
+        requestGyroPermissionOnGesture();
+        playPaperRustle();
+        startBackgroundAudio();
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            isNewspaperOpen = true;
+            isAnimatingTransition = false;
+            foldedCoverStage.classList.add("is-hidden");
+            document.body.classList.remove("cover-locked");
+            lenis.start();
+            ScrollTrigger.refresh();
+          }
+        });
+
+        tl.to(twinePromptBtn, { opacity: 0, y: 12, duration: 0.28, ease: "power2.out" }, 0)
+          .to(knotLoopLeft, { x: -26, y: -10, rotation: -22, transformOrigin: "center center", duration: 0.45, ease: "power2.out" }, 0)
+          .to(knotLoopRight, { x: 26, y: -10, rotation: 22, transformOrigin: "center center", duration: 0.45, ease: "power2.out" }, 0)
+          .to(knotTailLeft, { x: -16, y: 18, rotation: 14, duration: 0.45, ease: "power2.out" }, 0)
+          .to(knotTailRight, { x: 16, y: 18, rotation: -14, duration: 0.45, ease: "power2.out" }, 0)
+          .to(knotCenter, { scaleY: 0.55, opacity: 0.4, transformOrigin: "center center", duration: 0.38, ease: "power2.out" }, 0.08)
+          .to(twineAssembly, { y: window.innerHeight * 0.55, opacity: 0, duration: 0.65, ease: "power3.inOut" }, 0.32)
+          .to(flapRight, {
+            rotateY: 112,
+            rotateX: 4,
+            xPercent: 18,
+            opacity: 0,
+            duration: 1.05,
+            ease: "power3.inOut"
+          }, 0.48)
+          .to(flapLeft, {
+            rotateY: -108,
+            rotateX: -3,
+            xPercent: -18,
+            opacity: 0,
+            duration: 1.05,
+            ease: "power3.inOut"
+          }, 0.64)
+          .to(foldedCoverStage, {
+            backgroundColor: "rgba(190, 179, 161, 0)",
+            duration: 0.6,
+            ease: "power2.out"
+          }, 1.0);
+      }
+
+      let draggedDistance = 0;
+      Draggable.create(twineKnotHandle, {
+        type: "x,y",
+        inertia: false,
+        onDragStart: function () {
+          draggedDistance = 0;
+          ensureAudioContext();
+        },
+        onDrag: function () {
+          draggedDistance = Math.hypot(this.x, this.y);
+          const progress = Math.min(1, draggedDistance / 70);
+          gsap.set(knotLoopLeft, { x: -progress * 18, rotation: -progress * 14 });
+          gsap.set(knotLoopRight, { x: progress * 18, rotation: progress * 14 });
+          if (draggedDistance > 46) {
+            this.endDrag();
+            openNewspaperSequence();
+          }
+        },
+        onDragEnd: function () {
+          if (!isNewspaperOpen && !isAnimatingTransition) {
+            if (draggedDistance > 22) {
+              openNewspaperSequence();
+            } else {
+              gsap.to(twineKnotHandle, { x: 0, y: 0, duration: 0.35, ease: "power2.out" });
+              gsap.to([knotLoopLeft, knotLoopRight], { x: 0, rotation: 0, duration: 0.35, ease: "power2.out" });
+            }
+          }
+        },
+        onClick: function () {
+          openNewspaperSequence();
+        }
+      });
+
+      twinePromptBtn.addEventListener("click", openNewspaperSequence);
+      twineKnotHandle.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openNewspaperSequence();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         6. SCROLL-REVEALED EVENT DETAILS & SPU MAP (GSAP ScrollTrigger)
+         ---------------------------------------------------------------------- */
+      gsap.utils.toArray(".reveal-item").forEach((item) => {
+        gsap.from(item, {
+          y: 24,
+          opacity: 0,
+          duration: 0.85,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: item,
+            start: "top 86%",
+            once: true
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         7. PHASE E: DYNAMIC RSVP & SAVEABLE VIP PASS (html2canvas)
+         ---------------------------------------------------------------------- */
+      const confirmRsvpBtn = document.getElementById("confirmRsvpBtn");
+      const savePassImageBtn = document.getElementById("savePassImageBtn");
+      const vipCardCapture = document.getElementById("vipCardCapture");
+
+      function syncGuestNameToPass() {
+        const typed = vipGuestInput.value.trim();
+        const finalName = typed || initialGuestName;
+        vipCardGuestNameEl.textContent = finalName;
+        dynamicGuestEl.textContent = finalName;
+      }
+
+      vipGuestInput.addEventListener("input", syncGuestNameToPass);
+      confirmRsvpBtn.addEventListener("click", () => {
+        syncGuestNameToPass();
+        const span = confirmRsvpBtn.querySelector("span");
+        if (span) span.textContent = "تم تأكيد التشريف";
+        setTimeout(() => {
+          if (span) span.textContent = "تأكيد الحضور";
+        }, 2500);
+      });
+
+      savePassImageBtn.addEventListener("click", async () => {
+        syncGuestNameToPass();
+        const label = savePassImageBtn.querySelector("span");
+        const originalText = label.textContent;
+        savePassImageBtn.disabled = true;
+        label.textContent = "جاري تجهيز البطاقة...";
+
+        try {
+          const canvas = await window.html2canvas(vipCardCapture, {
+            scale: 2.5,
+            backgroundColor: "#E2DBD0",
+            useCORS: true,
+            logging: false
+          });
+          const dataUrl = canvas.toDataURL("image/png");
+          const link = document.createElement("a");
+          link.download = `VIP-Pass-Suha-AlBatal-${Date.now()}.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        } catch (err) {
+          alert("تعذر حفظ الصورة تلقائياً في هذا المتصفح، يرجى المحاولة مرة أخرى.");
+        } finally {
+          savePassImageBtn.disabled = false;
+          label.textContent = originalText;
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         8. PHASE F: CLOSE INVITATION (RE-FOLD & RE-TIE JUTE TWINE)
+         ---------------------------------------------------------------------- */
+      const closeInvitationBtn = document.getElementById("closeInvitationBtn");
+
+      closeInvitationBtn.addEventListener("click", () => {
+        if (!isNewspaperOpen || isAnimatingTransition) return;
+        isAnimatingTransition = true;
+
+        fadeOutAndStopAudio();
+
+        const performRefold = () => {
+          playPaperRustle();
+          document.body.classList.add("cover-locked");
+          lenis.stop();
+          foldedCoverStage.classList.remove("is-hidden");
+
+          gsap.set(twineKnotHandle, { x: 0, y: 0 });
+
+          const closeTl = gsap.timeline({
+            onComplete: () => {
+              isNewspaperOpen = false;
+              isAnimatingTransition = false;
+            }
+          });
+
+          closeTl
+            .to(foldedCoverStage, { backgroundColor: "#BEB3A1", duration: 0.4, ease: "power2.out" }, 0)
+            .to(flapLeft, { rotateY: 0, rotateX: 0, xPercent: 0, opacity: 1, duration: 0.95, ease: "power3.inOut" }, 0.05)
+            .to(flapRight, { rotateY: 0, rotateX: 0, xPercent: 0, opacity: 1, duration: 0.95, ease: "power3.inOut" }, 0.22)
+            .to(twineAssembly, { y: 0, opacity: 1, duration: 0.65, ease: "power3.inOut" }, 0.72)
+            .to([knotLoopLeft, knotLoopRight, knotTailLeft, knotTailRight], { x: 0, y: 0, rotation: 0, duration: 0.45, ease: "power2.out" }, 1.05)
+            .to(knotCenter, { scaleY: 1, opacity: 1, duration: 0.4, ease: "power2.out" }, 1.05)
+            .to(twinePromptBtn, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 1.2);
+        };
+
+        if (window.scrollY > 12) {
+          lenis.scrollTo(0, {
+            duration: 1.05,
+            easing: (t) => 1 - Math.pow(1 - t, 3),
+            onComplete: performRefold
+          });
+        } else {
+          performRefold();
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         9. PHASE F: DOWNLOAD INVITATION AS CINEMATIC VIDEO (.webm)
+         ---------------------------------------------------------------------- */
+      const downloadVideoBtn = document.getElementById("downloadVideoBtn");
+      const downloadVideoLabel = document.getElementById("downloadVideoLabel");
+
+      function wrapArabicText(ctx, text, maxWidth) {
+        const words = text.split(" ");
+        const lines = [];
+        let current = "";
+        for (let i = 0; i < words.length; i++) {
+          const test = current ? current + " " + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && current) {
+            lines.push(current);
+            current = words[i];
+          } else {
+            current = test;
+          }
+        }
+        if (current) lines.push(current);
+        return lines;
+      }
+
+      downloadVideoBtn.addEventListener("click", async () => {
+        if (typeof MediaRecorder === "undefined") {
+          alert("متصفحك الحالي لا يدعم تسجيل الفيديو عبر MediaRecorder.");
+          return;
+        }
+
+        const originalLabel = downloadVideoLabel.textContent;
+        downloadVideoBtn.disabled = true;
+        downloadVideoLabel.textContent = "جاري إعداد الفيديو... ٠٪";
+
+        const width = 900;
+        const height = 1600;
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+
+        const portraitSource = document.getElementById("graduatePortraitImg");
+        let safePortrait = null;
+        try {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.src = portraitSource.src;
+          await new Promise((res) => {
+            img.onload = () => { safePortrait = img; res(); };
+            img.onerror = () => res();
+            setTimeout(res, 2200);
+          });
+        } catch (_) {}
+
+        const mimeCandidates = [
+          "video/webm;codecs=vp9",
+          "video/webm;codecs=vp8",
+          "video/webm"
+        ];
+        const chosenMime = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+
+        const stream = canvas.captureStream(30);
+        const recorder = chosenMime
+          ? new MediaRecorder(stream, { mimeType: chosenMime, videoBitsPerSecond: 3200000 })
+          : new MediaRecorder(stream);
+
+        const chunks = [];
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        const guestTitle = dynamicGuestEl.textContent || "ضيفنا الكريم";
+        const totalDurationMs = 9000;
+        const fps = 30;
+        const totalFrames = Math.floor((totalDurationMs / 1000) * fps);
+        let frame = 0;
+
+        // Pre-generate fibrous flecks for realistic recycled newsprint video frames
+        const flecks = [];
+        for (let i = 0; i < 650; i++) {
+          flecks.push({
+            x: Math.random() * width,
+            y: Math.random() * 2500,
+            r: 0.7 + Math.random() * 1.4,
+            c: i % 2 === 0 ? "#C4B7A1" : "#B5A68E"
+          });
+        }
+
+        const videoCapLengths = [30, 95, 55, 135, 45, 115, 70, 125];
+        const videoCapXs = [70, 178, 286, 394, 506, 614, 722, 830];
+
+        function drawEditorialFrame(p) {
+          ctx.direction = "rtl";
+          ctx.fillStyle = "#E2DBD0";
+          ctx.fillRect(0, 0, width, height);
+
+          const scrollProgress = Math.max(0, Math.min(1, (p - 0.24) / 0.72));
+          const easedScroll = 1 - Math.pow(1 - scrollProgress, 2.2);
+          const scrollY = easedScroll * 780;
+
+          ctx.save();
+          ctx.translate(0, -scrollY);
+
+          // Fibrous specks
+          for (let s = 0; s < flecks.length; s++) {
+            ctx.fillStyle = flecks[s].c;
+            ctx.beginPath();
+            ctx.arc(flecks[s].x, flecks[s].y, flecks[s].r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 8 Hanging graduation caps with harmonic T ∝ √L sway & opposite phases
+          videoCapXs.forEach((cx, idx) => {
+            const L = videoCapLengths[idx];
+            const omega = (Math.PI * 10) / Math.sqrt(L / 20);
+            const phase = idx % 2 === 0 ? 0 : Math.PI;
+            const amp = 0.04 + Math.sqrt(L) * 0.008;
+            const sway = amp * Math.sin(omega * p + phase);
+
+            ctx.save();
+            ctx.translate(cx, 0);
+            ctx.rotate(sway);
+            ctx.strokeStyle = "#B89652";
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, L);
+            ctx.stroke();
+
+            ctx.translate(0, L);
+            ctx.fillStyle = "#E2DBD0";
+            ctx.strokeStyle = "#1E1610";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(0, -8);
+            ctx.lineTo(20, 3);
+            ctx.lineTo(0, 13);
+            ctx.lineTo(-20, 3);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+          });
+
+          // Masthead
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#1E1610";
+          ctx.font = "700 66px 'Amiri', serif";
+          ctx.fillText("الوقائع الصيدلانية", width / 2, 220);
+
+          ctx.strokeStyle = "#1E1610";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(40, 252);
+          ctx.lineTo(width - 40, 252);
+          ctx.stroke();
+
+          ctx.fillStyle = "#2B1D14";
+          ctx.font = "700 22px 'IBM Plex Sans Arabic', sans-serif";
+          ctx.fillText(`نسخة خاصة مُهداة إلى: ${guestTitle}`, width / 2, 294);
+
+          // Full-Width Breaking News Banner above columns (Cairo 900 Black)
+          const frameX = 40;
+          const frameY = 326;
+          const frameW = width - 80;
+          const frameH = 200;
+          ctx.strokeStyle = "#B89652";
+          ctx.lineWidth = 3;
+          ctx.strokeRect(frameX, frameY, frameW, frameH);
+
+          ctx.fillStyle = "#1E1610";
+          ctx.font = "900 38px 'Cairo', sans-serif";
+          const headlineLines = wrapArabicText(ctx, "خبر عاجل: قامت سهى البطل هذا الأسبوع بمناقشة مشروع تخرجها", frameW - 50);
+          headlineLines.forEach((line, idx) => {
+            const ly = frameY + 82 + idx * 58;
+            ctx.fillText(line, width / 2, ly);
+          });
+
+          // Vertical Charcoal-Brown Column Dividers below banner
+          ctx.strokeStyle = "#1E1610";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(85, 550);
+          ctx.lineTo(85, 2260);
+          ctx.moveTo(width - 85, 550);
+          ctx.lineTo(width - 85, 2260);
+          ctx.stroke();
+
+          ctx.fillStyle = "#1E1610";
+          ctx.font = "400 18px 'IBM Plex Sans Arabic', sans-serif";
+          const sideSnippet = "النانوتكنولوجيا الصيدلانية • معايير الجودة • الأبحاث السريرية • ";
+          for (let row = 0; row < 24; row++) {
+            const ry = 585 + row * 68;
+            ctx.textAlign = "left";
+            ctx.fillText(sideSnippet.slice(0, 14), 12, ry);
+            ctx.textAlign = "right";
+            ctx.fillText(sideSnippet.slice(14, 28), width - 12, ry);
+          }
+
+          // Portrait Frame
+          const portW = 390;
+          const portH = 480;
+          const portX = (width - portW) / 2;
+          const portY = 580;
+          ctx.strokeStyle = "#1E1610";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(portX - 10, portY - 10, portW + 20, portH + 20);
+
+          if (safePortrait) {
+            ctx.save();
+            ctx.filter = "sepia(26%) contrast(1.08)";
+            ctx.drawImage(safePortrait, portX, portY, portW, portH);
+            ctx.restore();
+          } else {
+            ctx.fillStyle = "#C4B7A1";
+            ctx.fillRect(portX, portY, portW, portH);
+            ctx.fillStyle = "#1E1610";
+            ctx.font = "700 32px 'Amiri', serif";
+            ctx.fillText("الخريجة سهى البطل", width / 2, portY + portH / 2);
+          }
+
+          // Core Event Details (#2B1D14)
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#1E1610";
+          ctx.font = "700 22px 'IBM Plex Sans Arabic', sans-serif";
+          ctx.fillText("عنوان المناقشة (اختصاص الصيدلة)", width / 2, 1145);
+
+          ctx.fillStyle = "#2B1D14";
+          ctx.font = "700 32px 'Amiri', serif";
+          const thesisLines = wrapArabicText(
+            ctx,
+            "تقييم الفعالية الدوائية والتوافر الحيوي لأنظمة توصيل الدواء النانوية الموجهة",
+            width - 240
+          );
+          thesisLines.forEach((line, idx) => {
+            ctx.fillText(line, width / 2, 1200 + idx * 48);
+          });
+
+          ctx.strokeStyle = "#1E1610";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(140, 1320);
+          ctx.lineTo(width - 140, 1320);
+          ctx.stroke();
+
+          ctx.fillStyle = "#1E1610";
+          ctx.font = "700 22px 'IBM Plex Sans Arabic', sans-serif";
+          ctx.fillText("التاريخ والزمان", width / 2, 1372);
+          ctx.fillStyle = "#2B1D14";
+          ctx.font = "700 32px 'Amiri', serif";
+          ctx.fillText("١٥ ديسمبر (كانون الأول) ٢٠٢٦ — الساعة ١٢:٠٠ ظهراً", width / 2, 1424);
+
+          ctx.fillStyle = "#1E1610";
+          ctx.font = "700 22px 'IBM Plex Sans Arabic', sans-serif";
+          ctx.fillText("المكان", width / 2, 1502);
+          ctx.fillStyle = "#2B1D14";
+          ctx.font = "700 34px 'Amiri', serif";
+          ctx.fillText("الجامعة السورية الخاصة — طريق دمشق درعا", width / 2, 1554);
+
+          // Editorial Seal & Colophon
+          ctx.strokeStyle = "#B89652";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(width / 2, 1690, 44, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = "#1E1610";
+          ctx.font = "700 22px 'Amiri', serif";
+          ctx.fillText("صيدلة ٢٠٢٦", width / 2, 1698);
+
+          ctx.fillStyle = "#2B1D14";
+          ctx.font = "700 18px 'IBM Plex Sans Arabic', sans-serif";
+          ctx.fillText("Designed by Salam", width / 2, 1810);
+
+          ctx.restore();
+
+          // Opening Folded Flaps & Unbroken Full-Width Jute Twine Animation
+          if (p < 0.24) {
+            const openRatio = Math.min(1, p / 0.24);
+            const easedOpen = openRatio * openRatio * (3 - 2 * openRatio);
+
+            ctx.save();
+            ctx.translate(-easedOpen * width * 0.65, 0);
+            ctx.fillStyle = "#E2DBD0";
+            ctx.fillRect(0, 50, width * 0.56, height - 100);
+            ctx.strokeStyle = "#1E1610";
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(0, 50, width * 0.56, height - 100);
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(easedOpen * width * 0.72, 0);
+            ctx.fillStyle = "#E2DBD0";
+            ctx.fillRect(width * 0.36, 0, width * 0.64, height);
+            ctx.strokeStyle = "#1E1610";
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(width * 0.36, 0, width * 0.64, height);
+            ctx.restore();
+
+            if (openRatio < 0.55) {
+              const twineSlide = (openRatio / 0.55) * height * 0.58;
+              ctx.save();
+              ctx.globalAlpha = 1 - (openRatio / 0.55);
+              ctx.translate(0, twineSlide);
+              ctx.strokeStyle = "#684D30";
+              ctx.lineWidth = 12;
+              ctx.beginPath();
+              ctx.moveTo(0, height / 2);
+              ctx.lineTo(width, height / 2);
+              ctx.stroke();
+
+              ctx.fillStyle = "#4A341E";
+              ctx.fillRect(width / 2 - 20, height / 2 - 18, 40, 36);
+              ctx.restore();
+            }
+          }
+        }
+
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: chosenMime || "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `Suha-AlBatal-Pharmacy-Invitation-${Date.now()}.webm`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+          downloadVideoBtn.disabled = false;
+          downloadVideoLabel.textContent = originalLabel;
+        };
+
+        recorder.start(100);
+
+        const renderTimer = setInterval(() => {
+          const progress = frame / totalFrames;
+          drawEditorialFrame(progress);
+          const pct = Math.min(99, Math.round(progress * 100));
+          downloadVideoLabel.textContent = `جاري إعداد الفيديو... ${pct}٪`;
+
+          frame++;
+          if (frame > totalFrames) {
+            clearInterval(renderTimer);
+            downloadVideoLabel.textContent = "جاري حفظ الملف...";
+            recorder.stop();
+          }
+        }, 1000 / fps);
+      });
+    })();
+  </script>
+</body>
+</html>

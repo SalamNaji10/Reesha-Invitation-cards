@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة تخرج فاخرة | Luxury Graduation Invitation</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. STYLING & RESET (إعدادات التصميم والألوان)
+           ========================================================================== */
+        :root {
+            --bg-dark: #0f0f14;
+            --bg-navy: #0a1128;
+            --bg-card: rgba(22, 22, 30, 0.85);
+            --gold-primary: #fbbf24;
+            --gold-light: #fef08a;
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --silver-light: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border-gold: rgba(251, 191, 36, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--silver-light);
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           2. INTRO CURTAIN & DANCING CAPS (ستارة الانترو وقبعات التخرج الراقصة)
+           ========================================================================== */
+        #intro-curtain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #101f42 0%, #050b18 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease;
+            overflow: hidden;
+        }
+
+        #intro-curtain.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Floating Dancing Caps Container */
+        .dancing-caps-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .dancing-cap {
+            position: absolute;
+            color: var(--gold-primary);
+            filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.5));
+            animation: dance 4s ease-in-out infinite alternate;
+            opacity: 0.6;
+        }
+
+        @keyframes dance {
+            0% {
+                transform: translateY(0) rotate(-15deg) scale(0.9);
+            }
+            50% {
+                transform: translateY(-25px) rotate(15deg) scale(1.1);
+            }
+            100% {
+                transform: translateY(10px) rotate(-10deg) scale(0.95);
+            }
+        }
+
+        /* Intro Content Box */
+        .intro-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .intro-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .open-btn {
+            margin-top: 25px;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #000;
+            background: var(--gold-gradient);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(251, 191, 36, 0.6);
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 35px rgba(251, 191, 36, 0.9);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* ==========================================================================
+           3. MAIN INVITATION CARD & CANVAS (محتوى الدعوة)
+           ========================================================================== */
+        #interactive-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .invitation-card {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 480px;
+            margin: 20px auto;
+            padding: 35px 25px;
+            background: var(--bg-card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-gold);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(251, 191, 36, 0.1);
+            text-align: center;
+        }
+
+        .audio-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(15, 15, 20, 0.8);
+            border: 1px solid var(--gold-primary);
+            color: var(--gold-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+        .audio-btn.playing {
+            animation: spin 4s linear infinite;
+            box-shadow: 0 0 15px var(--gold-primary);
+        }
+
+        .hat-icon {
+            font-size: 2.8rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .graduate-name {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0;
+        }
+
+        .degree {
+            font-size: 1.1rem;
+            color: var(--silver-light);
+            margin-bottom: 25px;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+            margin: 20px auto;
+            width: 80%;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .time-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 12px;
+            padding: 10px 5px;
+            flex: 1;
+        }
+
+        .time-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--gold-primary);
+            display: block;
+        }
+
+        .time-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .details-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 15px;
+            border-radius: 10px;
+            border-right: 3px solid var(--gold-primary);
+        }
+
+        .detail-item i {
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+        }
+
+        .detail-text strong { display: block; font-size: 0.9rem; }
+        .detail-text span { font-size: 0.8rem; color: var(--text-muted); }
+
+        .actions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: #000;
+            border: none;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--silver-light);
+            border: 1px solid var(--border-gold);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: #16161e;
+            border: 1px solid var(--gold-primary);
+            padding: 25px;
+            border-radius: 20px;
+            width: 85%;
+            max-width: 380px;
+            text-align: center;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px; left: 15px;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+       INTRO CURTAIN SCREEN (ستارة الانترو)
+       ========================================================================== -->
+    <div id="intro-curtain">
+        <div class="dancing-caps-container" id="capsContainer"></div>
+        <div class="intro-content">
+            <div class="hat-icon" style="font-size: 4rem;">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <h1 class="intro-title">دعوة تخرج خاصة</h1>
+            <p style="color: var(--silver-light); font-size: 1rem;">أهلاً بكم في ليلة الفرح والإنجاز</p>
+            <button class="open-btn" id="openInvitationBtn">
+                <i class="fa-solid fa-envelope-open"></i> افتح الدعوة
+            </button>
+        </div>
+    </div>
+
+    <!-- Background Canvas Engine -->
+    <canvas id="interactive-canvas"></canvas>
+
+    <!-- Audio Control Button -->
+    <button class="audio-btn" id="audioToggle" title="تشغيل / إيقاف الموسيقى">
+        <i class="fa-solid fa-music"></i>
+    </button>
+    <audio id="bgAudio" loop src="https://assets.mixkit.co/music/preview/mixkit-award-victory-melody-119.mp3"></audio>
+
+    <!-- Main Invitation Card -->
+    <div class="invitation-card">
+        <div class="hat-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <p class="subtitle">يتشرف بدعوتكم لحضور حفل تخرج</p>
+        
+        <h1 class="graduate-name">المهندس أحمد الخالد</h1>
+        <p class="degree">بكالوريوس هندسة الحاسوب والذكاء الاصطناعي</p>
+
+        <div class="divider"></div>
+
+        <!-- Countdown Timer -->
+        <p style="font-size: 0.85rem; color: var(--gold-light); margin-bottom: 12px;"><i class="fa-regular fa-clock"></i> المتبقي على بدء الحفل</p>
+        <div class="countdown-container">
+            <div class="time-box"><span class="time-number" id="days">00</span><span class="time-label">يوم</span></div>
+            <div class="time-box"><span class="time-number" id="hours">00</span><span class="time-label">ساعة</span></div>
+            <div class="time-box"><span class="time-number" id="minutes">00</span><span class="time-label">دقيقة</span></div>
+            <div class="time-box"><span class="time-number" id="seconds">00</span><span class="time-label">ثانية</span></div>
+        </div>
+
+        <!-- Details -->
+        <div class="details-grid">
+            <div class="detail-item">
+                <i class="fa-solid fa-calendar-days"></i>
+                <div class="detail-text">
+                    <strong>التاريخ</strong>
+                    <span>الخميس، 25 يونيو 2026</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fa-solid fa-clock"></i>
+                <div class="detail-text">
+                    <strong>الوقت</strong>
+                    <span>الساعة 7:00 مساءً</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fa-solid fa-building-columns"></i>
+                <div class="detail-text">
+                    <strong>المكان</strong>
+                    <span>قاعة الاحتفالات الكبرى - جامعة دبي</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions-container">
+            <button class="btn btn-primary" id="rsvpBtn">
+                <i class="fa-solid fa-envelope-open-text"></i> تأكيد الحضور (RSVP)
+            </button>
+            <a href="https://maps.google.com" target="_blank" class="btn btn-secondary">
+                <i class="fa-solid fa-location-dot"></i> موقع الحفل (Google Maps)
+            </a>
+        </div>
+    </div>
+
+    <!-- RSVP Modal -->
+    <div class="modal" id="rsvpModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h3 style="color: var(--gold-primary); margin-bottom: 10px;">تأكيد الحضور</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">يسعدنا حضوركم ومشاركتنا فرحة التخرج:</p>
+            <a href="https://wa.me/971500000000?text=أؤكد%20حضوري%20لحفل%20التخرج" target="_blank" class="btn btn-primary" style="width: 100%;">
+                <i class="fa-brands fa-whatsapp"></i> إرسال تأكيد عبر الواتساب
+            </a>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       4. JAVASCRIPT & INTRO LOGIC
+       ========================================================================== -->
+    <script>
+        // 1. Generate Dancing Gold Graduation Caps for Intro Background
+        const capsContainer = document.getElementById('capsContainer');
+        const totalCaps = 18;
+
+        for (let i = 0; i < totalCaps; i++) {
+            const cap = document.createElement('i');
+            cap.className = 'fa-solid fa-graduation-cap dancing-cap';
+            
+            // Random Positions & Sizes
+            const topPos = Math.random() * 90;
+            const leftPos = Math.random() * 90;
+            const size = Math.random() * 2.5 + 1.2; // Size between 1.2rem and 3.7rem
+            const duration = Math.random() * 3 + 2.5; // Animation duration 2.5s - 5.5s
+            const delay = Math.random() * 2;
+
+            cap.style.top = `${topPos}%`;
+            cap.style.left = `${leftPos}%`;
+            cap.style.fontSize = `${size}rem`;
+            cap.style.animationDuration = `${duration}s`;
+            cap.style.animationDelay = `${delay}s`;
+
+            capsContainer.appendChild(cap);
+        }
+
+        // 2. Open Curtain Action & Auto-Play Audio
+        const introCurtain = document.getElementById('intro-curtain');
+        const openBtn = document.getElementById('openInvitationBtn');
+        const audio = document.getElementById('bgAudio');
+        const audioBtn = document.getElementById('audioToggle');
+
+        openBtn.addEventListener('click', () => {
+            introCurtain.classList.add('opened');
+            
+            // Auto Play Audio when user clicks open
+            audio.play().then(() => {
+                audioBtn.classList.add('playing');
+            }).catch(() => {
+                console.log("Audio autoplay prevented");
+            });
+        });
+
+        // 3. Canvas Confetti Particles Logic
+        const canvas = document.getElementById('interactive-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const particles = [];
+        const confettiColors = ['#fbbf24', '#fef08a', '#e2e8f0', '#bf953f', '#ffffff'];
+
+        class Particle {
+            constructor(x, y, isTouch = false) {
+                this.x = x || Math.random() * width;
+                this.y = y || (isTouch ? y : -10);
+                this.size = Math.random() * 7 + 3;
+                this.color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                this.speedX = (Math.random() - 0.5) * (isTouch ? 6 : 2);
+                this.speedY = isTouch ? (Math.random() - 0.5) * 6 : Math.random() * 2 + 1;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = (Math.random() - 0.5) * 5;
+                this.opacity = 1;
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+                if (this.speedX !== 0) this.opacity -= 0.008;
+                if (this.y > height) {
+                    this.y = -10;
+                    this.x = Math.random() * width;
+                    this.opacity = 1;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 1.5);
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+        function createBurst(e) {
+            const x = e.clientX || (e.touches && e.touches[0].clientX);
+            const y = e.clientY || (e.touches && e.touches[0].clientY);
+            if (x && y) {
+                for (let i = 0; i < 12; i++) particles.push(new Particle(x, y, true));
+            }
+        }
+        window.addEventListener('click', createBurst);
+        window.addEventListener('touchstart', createBurst);
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].opacity <= 0) particles.splice(i, 1);
+            }
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // 4. Countdown Timer
+        const eventDate = new Date('June 25, 2026 19:00:00').getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = eventDate - now;
+
+            if (difference > 0) {
+                document.getElementById('days').innerText = Math.floor(difference / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('minutes').innerText = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('seconds').innerText = Math.floor((difference % (1000 * 60)) / 1000);
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 5. Music & Modal Control
+        audioBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (audio.paused) {
+                audio.play();
+                audioBtn.classList.add('playing');
+            } else {
+                audio.pause();
+                audioBtn.classList.remove('playing');
+            }
+        });
+
+        const rsvpBtn = document.getElementById('rsvpBtn');
+        const rsvpModal = document.getElementById('rsvpModal');
+        const closeModal = document.getElementById('closeModal');
+
+        rsvpBtn.addEventListener('click', (e) => { e.stopPropagation(); rsvpModal.style.display = 'flex'; });
+        closeModal.addEventListener('click', () => { rsvpModal.style.display = 'none'; });
+        window.addEventListener('click', (e) => { if (e.target === rsvpModal) rsvpModal.style.display = 'none'; });
+    </script>
+</body>
+</html>

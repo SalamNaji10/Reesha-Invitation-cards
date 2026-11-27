@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>دعوة خطوبة — السيد خالد والآنسة مريم</title>
+
+    <!-- Typography: Classical Arabic Calligraphy & Editorial Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Luxury Motion & Utility Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.454.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --paper-ivory: #F6EFE4;
+            --paper-cream: #FBF7F0;
+            --paper-warm-edge: #E8DBC6;
+            --emerald-deep: #0B463C;
+            --emerald-rich: #11594D;
+            --gold-burnished: #A67C37;
+            --gold-filigree: #C8A252;
+            --gold-soft: #DFC384;
+            --ink-espresso: #1F1914;
+            --ink-sepia: #473A2E;
+            --wax-bright: #9E1B24;
+            --wax-mid: #6B0F16;
+            --wax-deep: #3D070B;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--paper-ivory);
+            color: var(--ink-espresso);
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.envelope-locked {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* --- HIDDEN AUDIO HOOKS --- */
+        #bg-music,
+        #custom-audio-source {
+            display: none;
+        }
+
+        /* --- FIXED NON-BLOCKING COTTON PAPER TEXTURE & LINEN THREADS --- */
+        .cotton-fiber-overlay {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 60;
+            opacity: 0.10;
+            mix-blend-mode: multiply;
+        }
+
+        .linen-threads-bg {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            background-color: var(--paper-ivory);
+            background-image:
+                radial-gradient(ellipse at 50% 35%, rgba(255, 252, 246, 0.75) 0%, rgba(232, 219, 198, 0.45) 70%, rgba(214, 196, 168, 0.55) 100%),
+                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239C8464' stroke-width='0.6' stroke-opacity='0.14'%3E%3Cpath d='M12 24c18 4 36-3 54 1M95 52c22-5 44 4 68-2M20 112c25 3 48-6 74 2M108 148c19-4 39 5 60 0'/%3E%3Cpath d='M38 8c-3 22 4 44-1 66M136 18c4 26-5 50 2 76M72 96c-4 24 5 46-2 72' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: cover, 180px 180px;
+        }
+
+        /* --- INTERACTIVE PETALS & SHIMMER CANVAS --- */
+        #interactive-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 55;
+        }
+
+        /* --- FLOATING AUDIO CONTROL --- */
+        .audio-toggle-btn {
+            position: fixed;
+            top: 22px;
+            left: 22px;
+            z-index: 95;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(251, 247, 240, 0.92);
+            border: 1.5px solid var(--emerald-deep);
+            color: var(--emerald-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(31, 25, 20, 0.12);
+            transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .audio-toggle-btn:hover {
+            transform: translateY(-2px);
+            background: var(--emerald-deep);
+            color: var(--paper-cream);
+        }
+
+        /* --- ENVELOPE STAGE --- */
+        #envelope-stage {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 70;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(255, 252, 246, 0.88) 0%, rgba(246, 239, 228, 0.96) 55%, rgba(226, 211, 188, 0.98) 100%);
+            perspective: 1600px;
+        }
+
+        .envelope-scene {
+            position: relative;
+            width: min(90vw, 540px);
+            height: min(58vw, 355px);
+            transform-style: preserve-3d;
+        }
+
+        /* Fibrous Cotton-Papyrus Texture Shared by Envelope Parts */
+        .envelope-paper-surface {
+            background-color: #EFE4D1;
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='eGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23eGrain)' opacity='0.14'/%3E%3C/svg%3E"),
+                url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 20c20 2 35-3 55 1M25 85c18-3 42 4 68-1M80 15c-2 22 3 44-1 65' stroke='%238A7254' stroke-width='0.5' stroke-opacity='0.16' fill='none'/%3E%3C/svg%3E"),
+                linear-gradient(145deg, #F6EDE0 0%, #EAE0CE 55%, #DFD1BA 100%);
+        }
+
+        /* Envelope Outer Shadow */
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+            box-shadow:
+                0 28px 65px rgba(31, 25, 20, 0.24),
+                0 10px 22px rgba(31, 25, 20, 0.14),
+                inset 0 0 0 1px rgba(166, 124, 55, 0.35);
+            transform-style: preserve-3d;
+        }
+
+        /* Emerald Gold-Filigree Inner Envelope Liner (Visible When Flap Opens) */
+        .envelope-inner-liner {
+            position: absolute;
+            inset: 3px;
+            z-index: 1;
+            border-radius: 3px;
+            background-color: var(--emerald-deep);
+            background-image:
+                url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C8A252' stroke-width='0.75' stroke-opacity='0.38'%3E%3Cpath d='M36 4 L68 36 L36 68 L4 36 Z'/%3E%3Ccircle cx='36' cy='36' r='14'/%3E%3Cpath d='M36 16 C40 26 46 32 56 36 C46 40 40 46 36 56 C32 46 26 40 16 36 C26 32 32 26 36 16 Z'/%3E%3Ccircle cx='36' cy='36' r='3' fill='%23C8A252' fill-opacity='0.32'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 50% 35%, #125E51 0%, #0B463C 65%, #07332B 100%);
+            background-size: 56px 56px, cover;
+            box-shadow: inset 0 10px 26px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Card Nested Inside Pocket (Slides Up on Open) */
+        .envelope-card-extract {
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            top: 8%;
+            bottom: 8%;
+            z-index: 2;
+            background-color: var(--paper-cream);
+            background-image:
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='cGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cGrain)' opacity='0.09'/%3E%3C/svg%3E");
+            border-radius: 3px;
+            border: 1px solid rgba(166, 124, 55, 0.45);
+            box-shadow: 0 -4px 18px rgba(31, 25, 20, 0.18), 0 8px 20px rgba(31, 25, 20, 0.14);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .extract-inner-frame {
+            width: 100%;
+            height: 100%;
+            border: 1.5px solid rgba(166, 124, 55, 0.5);
+            outline: 1px solid rgba(11, 70, 60, 0.18);
+            outline-offset: -6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px;
+        }
+
+        .extract-ayah {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: clamp(1.1rem, 2.8vw, 1.55rem);
+            color: var(--emerald-deep);
+            font-weight: 700;
+        }
+
+        .extract-title {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.3rem, 3.3vw, 1.85rem);
+            color: var(--gold-burnished);
+            font-weight: 700;
+        }
+
+        .extract-names {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            color: var(--ink-espresso);
+            font-weight: 700;
+        }
+
+        /* Side & Bottom Envelope Pocket Flaps */
+        .envelope-pocket-wrap {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .envelope-flap-left {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(0 0, 52% 53%, 0 100%);
+            filter: drop-shadow(3px 0 6px rgba(31, 25, 20, 0.15));
+        }
+
+        .envelope-flap-right {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(100% 0, 48% 53%, 100% 100%);
+            filter: drop-shadow(-3px 0 6px rgba(31, 25, 20, 0.15));
+        }
+
+        .envelope-flap-bottom {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(0 100%, 44% 48%, 50% 45%, 56% 48%, 100% 100%);
+            box-shadow: inset 0 12px 24px rgba(166, 124, 55, 0.12);
+            filter: drop-shadow(0 -6px 12px rgba(31, 25, 20, 0.18));
+        }
+
+        .envelope-flap-bottom::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(0 100%, 44% 48%, 50% 45%, 56% 48%, 100% 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.45);
+            pointer-events: none;
+        }
+
+        /* 3D Top Flap with Outer Cotton Surface & Inner Emerald Gold-Lined Surface */
+        .envelope-top-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            z-index: 5;
+            transform-origin: top center;
+            transform-style: preserve-3d;
+            filter: drop-shadow(0 10px 14px rgba(31, 25, 20, 0.22));
+        }
+
+        .flap-face {
+            position: absolute;
+            inset: 0;
+            clip-path: polygon(0 0, 100% 0, 52% 96%, 50% 99%, 48% 96%);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flap-face-front {
+            box-shadow: inset 0 -2px 0 rgba(166, 124, 55, 0.35);
+        }
+
+        .flap-face-front::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            clip-path: polygon(1% 0, 99% 0, 50% 96%);
+            border: 1px solid rgba(166, 124, 55, 0.22);
+            pointer-events: none;
+        }
+
+        .flap-face-back {
+            transform: rotateX(180deg);
+            background-color: var(--emerald-deep);
+            background-image:
+                url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C8A252' stroke-width='0.75' stroke-opacity='0.42'%3E%3Cpath d='M36 4 L68 36 L36 68 L4 36 Z'/%3E%3Ccircle cx='36' cy='36' r='14'/%3E%3Cpath d='M36 16 C40 26 46 32 56 36 C46 40 40 46 36 56 C32 46 26 40 16 36 C26 32 32 26 36 16 Z'/%3E%3C/g%3E%3C/svg%3E"),
+                linear-gradient(to bottom, #0B463C, #07332B);
+            background-size: 56px 56px, cover;
+        }
+
+        /* --- 3D SVG WAX SEAL BUTTON --- */
+        .wax-seal-btn {
+            position: absolute;
+            top: 56%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 8;
+            width: 112px;
+            height: 112px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            outline: none;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .wax-seal-btn:hover {
+            transform: translate(-50%, -50%) scale(1.06);
+        }
+
+        .wax-seal-btn:active {
+            transform: translate(-50%, -50%) scale(0.96);
+        }
+
+        .wax-seal-svg {
+            width: 112px;
+            height: 112px;
+            display: block;
+            overflow: visible;
+        }
+
+        .seal-callout {
+            margin-top: 34px;
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+            font-weight: 700;
+            color: var(--emerald-deep);
+            letter-spacing: 0.01em;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            border-radius: 999px;
+            background: rgba(251, 247, 240, 0.72);
+            border: 1px solid rgba(166, 124, 55, 0.4);
+            box-shadow: 0 4px 14px rgba(31, 25, 20, 0.06);
+        }
+
+        .seal-callout-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--wax-bright);
+            animation: pulseSealDot 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseSealDot {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.45); opacity: 0.45; }
+        }
+
+        #seal-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 85;
+        }
+
+        /* --- MAIN READING STAGE --- */
+        #main-content {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100vh;
+            padding: clamp(28px, 5vw, 64px) clamp(14px, 3vw, 28px) 72px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .sheet-shadow-wrap {
+            width: 100%;
+            max-width: 790px;
+            filter: drop-shadow(0 26px 48px rgba(31, 25, 20, 0.14)) drop-shadow(0 6px 14px rgba(31, 25, 20, 0.08));
+        }
+
+        .invitation-sheet {
+            position: relative;
+            width: 100%;
+            background-color: var(--paper-cream);
+            background-image:
+                radial-gradient(ellipse at 50% 18%, rgba(255, 254, 251, 0.95) 0%, rgba(246, 239, 228, 0.85) 68%, rgba(235, 222, 202, 0.8) 100%),
+                url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%239A805E' stroke-width='0.55' stroke-opacity='0.14'%3E%3Cpath d='M10 30c22 3 44-4 66 2M88 70c18-4 40 3 62-1M18 128c26 4 50-5 76 1'/%3E%3Cpath d='M44 12c-3 24 4 46-2 70M124 22c3 28-4 54 1 82' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: cover, 160px 160px;
+            padding: clamp(46px, 7vw, 84px) clamp(24px, 6vw, 68px) clamp(42px, 6vw, 68px);
+            text-align: center;
+            clip-path: url(#deckled-paper-clip);
+        }
+
+        /* Double Letterpress Gold & Emerald Frame Inside Sheet */
+        .sheet-ornate-border {
+            position: absolute;
+            inset: clamp(14px, 2.5vw, 24px);
+            border: 1.5px solid rgba(166, 124, 55, 0.55);
+            pointer-events: none;
+        }
+
+        .sheet-ornate-border::before {
+            content: '';
+            position: absolute;
+            inset: 6px;
+            border: 1px solid rgba(11, 70, 60, 0.25);
+        }
+
+        .corner-filigree {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            pointer-events: none;
+            color: var(--gold-burnished);
+        }
+        .corner-tl { top: 10px; left: 10px; }
+        .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+        .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+        .corner-br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+        .content-stack {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 26px;
+        }
+
+        /* --- GUEST PERSONALIZATION BADGE --- */
+        .guest-greeting-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(166, 124, 55, 0.55);
+            background: rgba(246, 239, 228, 0.9);
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--emerald-deep);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        .guest-greeting-pill span.guest-name-highlight {
+            color: var(--gold-burnished);
+        }
+
+        /* --- TYPOGRAPHY HIERARCHY --- */
+        .ayah-block {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: clamp(1.85rem, 4.6vw, 2.75rem);
+            font-weight: 700;
+            line-height: 1.65;
+            color: var(--emerald-deep);
+            margin: 6px 0 4px;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+        }
+
+        .ayah-brackets {
+            color: var(--gold-burnished);
+            margin: 0 6px;
+        }
+
+        .poetic-sentence {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+            font-weight: 700;
+            font-style: italic;
+            color: var(--gold-burnished);
+            letter-spacing: 0.01em;
+        }
+
+        .families-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.35rem, 3vw, 1.7rem);
+            font-weight: 700;
+            color: var(--ink-espresso);
+            margin: 6px 0;
+        }
+
+        .botanical-divider {
+            width: 130px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .formal-statement {
+            font-family: 'Cairo', sans-serif;
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-weight: 700;
+            color: var(--ink-sepia);
+        }
+
+        .engagement-highlight {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: clamp(3.1rem, 8.5vw, 4.8rem);
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--emerald-deep);
+            position: relative;
+            padding: 8px 28px;
+            text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9), 0 10px 24px rgba(166, 124, 55, 0.16);
+        }
+
+        .engagement-highlight::after {
+            content: '';
+            display: block;
+            width: 72%;
+            height: 2px;
+            margin: 10px auto 0;
+            background: linear-gradient(90deg, transparent, var(--gold-burnished), transparent);
+        }
+
+        .couple-names-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin: 8px 0;
+        }
+
+        .couple-name {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2.1rem, 5.5vw, 3.15rem);
+            font-weight: 700;
+            color: var(--emerald-deep);
+            line-height: 1.35;
+        }
+
+        .couple-name.bride {
+            color: var(--gold-burnished);
+        }
+
+        .couple-amp {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            color: var(--gold-burnished);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .couple-amp::before,
+        .couple-amp::after {
+            content: '';
+            width: 36px;
+            height: 1px;
+            background: rgba(166, 124, 55, 0.55);
+        }
+
+        /* --- EVENT DETAILS LETTERPRESS BOX --- */
+        .event-details-card {
+            width: 100%;
+            max-width: 520px;
+            padding: 26px 22px;
+            margin: 10px 0;
+            border-top: 1.5px solid rgba(166, 124, 55, 0.5);
+            border-bottom: 1.5px solid rgba(166, 124, 55, 0.5);
+            background: linear-gradient(180deg, rgba(246, 239, 228, 0.45) 0%, rgba(251, 247, 240, 0.85) 50%, rgba(246, 239, 228, 0.45) 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-family: 'Cairo', sans-serif;
+            color: var(--ink-espresso);
+        }
+
+        .detail-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: clamp(1.08rem, 2.4vw, 1.26rem);
+            font-weight: 600;
+            color: var(--ink-espresso);
+        }
+
+        .detail-line.venue {
+            font-family: 'Amiri', serif;
+            font-size: clamp(1.4rem, 3vw, 1.7rem);
+            font-weight: 700;
+            color: var(--emerald-deep);
+        }
+
+        .detail-icon {
+            width: 18px;
+            height: 18px;
+            color: var(--gold-burnished);
+            flex-shrink: 0;
+        }
+
+        /* --- TACTILE LETTERPRESS ACTION BUTTONS --- */
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin: 16px 0 8px;
+            width: 100%;
+        }
+
+        .letterpress-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 26px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--emerald-deep);
+            background: linear-gradient(180deg, #FDF9F2 0%, #F2E7D5 100%);
+            border: 1.5px solid var(--emerald-deep);
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.9),
+                0 3px 0 rgba(11, 70, 60, 0.2),
+                0 6px 14px rgba(31, 25, 20, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.25s ease, color 0.25s ease;
+        }
+
+        .letterpress-btn:hover {
+            background: var(--emerald-deep);
+            color: var(--paper-cream);
+            transform: translateY(-2px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.18),
+                0 4px 0 rgba(7, 45, 38, 0.35),
+                0 10px 20px rgba(11, 70, 60, 0.18);
+        }
+
+        .letterpress-btn:active {
+            transform: translateY(1px);
+            box-shadow:
+                inset 0 2px 4px rgba(0, 0, 0, 0.16),
+                0 1px 0 rgba(11, 70, 60, 0.2);
+        }
+
+        .letterpress-btn.secondary-gold {
+            border-color: var(--gold-burnished);
+            color: var(--ink-espresso);
+        }
+
+        .letterpress-btn.secondary-gold:hover {
+            background: var(--gold-burnished);
+            color: #FFFDF8;
+        }
+
+        /* --- INLINE EXPANDABLE PANELS (MAP & RSVP VIP PASS) --- */
+        .inline-drawer {
+            width: 100%;
+            max-width: 600px;
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, margin 0.45s ease;
+            margin: 0;
+        }
+
+        .inline-drawer.open {
+            max-height: 1200px;
+            opacity: 1;
+            margin: 10px 0 16px;
+        }
+
+        .drawer-card {
+            background: #FBF7F0;
+            border: 1.5px solid rgba(166, 124, 55, 0.55);
+            border-radius: 6px;
+            padding: 22px;
+            box-shadow: inset 0 0 0 4px rgba(11, 70, 60, 0.06), 0 12px 26px rgba(31, 25, 20, 0.08);
+            text-align: center;
+        }
+
+        .drawer-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--emerald-deep);
+            margin: 0 0 14px;
+        }
+
+        .vintage-map-frame {
+            width: 100%;
+            height: 290px;
+            border: 1.5px solid var(--gold-burnished);
+            border-radius: 4px;
+            overflow: hidden;
+            background: #EAE0CE;
+            margin-bottom: 16px;
+        }
+
+        .vintage-map-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: sepia(34%) contrast(96%) brightness(98%) saturate(85%);
+        }
+
+        /* RSVP Form & VIP Pass Generator */
+        .rsvp-form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .paper-input {
+            flex: 1 1 220px;
+            padding: 12px 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink-espresso);
+            background: #FFFDF9;
+            border: 1.5px solid rgba(11, 70, 60, 0.45);
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .paper-input:focus {
+            border-color: var(--emerald-deep);
+            box-shadow: 0 0 0 3px rgba(11, 70, 60, 0.1);
+        }
+
+        /* VIP Pass Preview (Optimized for crisp html2canvas export) */
+        .vip-pass-preview-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        #vip-pass-card {
+            width: 100%;
+            max-width: 440px;
+            background-color: #FAF4E8;
+            border: 3px solid #A67C37;
+            padding: 10px;
+            box-shadow: 0 10px 25px rgba(31, 25, 20, 0.12);
+            text-align: center;
+            position: relative;
+        }
+
+        .vip-pass-inner {
+            border: 1.5px solid #0B463C;
+            padding: 24px 20px 20px;
+            background-color: #FDF9F1;
+            position: relative;
+        }
+
+        .vip-pass-header {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            color: #A67C37;
+            margin-bottom: 6px;
+        }
+
+        .vip-pass-title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #0B463C;
+            margin: 4px 0 10px;
+        }
+
+        .vip-pass-guest-label {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #473A2E;
+        }
+
+        .vip-pass-guest-name {
+            font-family: 'Amiri', serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #1F1914;
+            margin: 4px 0 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(166, 124, 55, 0.45);
+        }
+
+        .vip-pass-details {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1F1914;
+            line-height: 1.8;
+            margin-bottom: 14px;
+        }
+
+        .vip-pass-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(11, 70, 60, 0.25);
+        }
+
+        .vip-pass-couple {
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0B463C;
+            text-align: right;
+        }
+
+        .rsvp-status-msg {
+            margin-top: 10px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--emerald-deep);
+            min-height: 1.4em;
+        }
+
+        /* --- FOOTER & SIGNATURE --- */
+        .sheet-footer {
+            margin-top: 22px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(166, 124, 55, 0.3);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .close-invitation-btn {
+            font-size: 1rem;
+            padding: 10px 24px;
+            border-color: rgba(71, 58, 46, 0.65);
+            color: var(--ink-sepia);
+        }
+
+        .close-invitation-btn:hover {
+            background: var(--ink-sepia);
+            color: var(--paper-cream);
+            border-color: var(--ink-sepia);
+        }
+
+        .signature-mark {
+            font-family: 'Alex Brush', cursive;
+            font-size: 2.75rem;
+            color: var(--gold-burnished);
+            line-height: 1;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+            user-select: none;
+        }
+
+        @media (max-width: 540px) {
+            .wax-seal-btn, .wax-seal-svg {
+                width: 96px;
+                height: 96px;
+            }
+            .seal-callout {
+                margin-top: 28px;
+                font-size: 1.05rem;
+                padding: 7px 16px;
+            }
+            .actions-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .letterpress-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="envelope-locked">
+
+    <!-- SVG Definitions: Deckled Paper Clip & Fractal Paper Texture -->
+    <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+        <defs>
+            <clipPath id="deckled-paper-clip" clipPathUnits="objectBoundingBox">
+                <path d="M0.004,0.006 Q0.12,0.002 0.25,0.005 T0.5,0.003 T0.75,0.006 T0.996,0.004
+                         Q0.999,0.14 0.996,0.28 T0.998,0.52 T0.995,0.78 T0.997,0.995
+                         Q0.84,0.998 0.68,0.995 T0.42,0.997 T0.18,0.994 T0.003,0.996
+                         Q0.001,0.82 0.004,0.64 T0.002,0.38 T0.005,0.16 Z"/>
+            </clipPath>
+        </defs>
+    </svg>
+
+    <!-- Global Fixed Non-Blocking Cotton Paper Texture -->
+    <svg class="cotton-fiber-overlay" aria-hidden="true">
+        <filter id="cotton-paper-noise">
+            <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#cotton-paper-noise)"/>
+    </svg>
+
+    <div class="linen-threads-bg" aria-hidden="true"></div>
+    <canvas id="interactive-canvas" aria-hidden="true"></canvas>
+
+    <!-- Hidden Audio Hooks -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="" type="audio/mpeg">
+    </audio>
+    <video id="custom-audio-source" src="" loop playsinline style="display:none;"></video>
+
+    <!-- Floating Mute / Unmute Button -->
+    <button type="button" id="audio-toggle-btn" class="audio-toggle-btn" aria-label="كتم أو تشغيل الصوت" title="الصوت">
+        <i data-lucide="volume-2" id="audio-icon-on" style="width:20px;height:20px;"></i>
+        <i data-lucide="volume-x" id="audio-icon-off" style="width:20px;height:20px;display:none;"></i>
+    </button>
+
+    <!-- INITIAL STAGE: TACTILE FIBROUS ENVELOPE & 3D SVG WAX SEAL -->
+    <div id="envelope-stage">
+        <div class="envelope-scene" id="envelope-scene">
+            <div class="envelope-body envelope-paper-surface" id="envelope-body">
+                <!-- Emerald Gold-Lined Interior -->
+                <div class="envelope-inner-liner"></div>
+
+                <!-- Ivory Cotton Invitation Card Nested Inside -->
+                <div class="envelope-card-extract" id="envelope-card-extract">
+                    <div class="extract-inner-frame">
+                        <div class="extract-ayah">﴿وجعلنا بينكم مودة ورحمة﴾</div>
+                        <div class="extract-title">دعوة حفل خطوبة</div>
+                        <div class="extract-names">السيد خالد والآنسة مريم</div>
+                    </div>
+                </div>
+
+                <!-- Side & Bottom Pocket Flaps -->
+                <div class="envelope-pocket-wrap">
+                    <div class="envelope-flap-left envelope-paper-surface"></div>
+                    <div class="envelope-flap-right envelope-paper-surface"></div>
+                    <div class="envelope-flap-bottom envelope-paper-surface"></div>
+                </div>
+
+                <!-- 3D Hinged Top Flap -->
+                <div class="envelope-top-flap" id="envelope-top-flap">
+                    <div class="flap-face flap-face-front envelope-paper-surface"></div>
+                    <div class="flap-face flap-face-back"></div>
+                </div>
+
+                <!-- Multi-Layered Organic 3D Burgundy Wax Seal (112px x 112px) -->
+                <button type="button" class="wax-seal-btn" id="wax-seal-btn" aria-label="اضغط لكسر الختم الشمعي وفتح الدعوة">
+                    <svg class="wax-seal-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <filter id="wax-drop-shadow" x="-25%" y="-25%" width="150%" height="150%">
+                                <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#260507" flood-opacity="0.58"/>
+                                <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.35"/>
+                            </filter>
+
+                            <filter id="wax-specular" x="-10%" y="-10%" width="120%" height="120%">
+                                <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur"/>
+                                <feSpecularLighting in="blur" surfaceScale="5" specularConstant="0.65" specularExponent="18" lighting-color="#FFD4D6" result="specOut">
+                                    <fePointLight x="42" y="34" z="95"/>
+                                </feSpecularLighting>
+                                <feComposite in="specOut" in2="SourceAlpha" operator="in" result="specClip"/>
+                                <feComposite in="SourceGraphic" in2="specClip" operator="arithmetic" k1="0" k2="1" k3="0.6" k4="0"/>
+                            </filter>
+
+                            <radialGradient id="wax-outer-grad" cx="38%" cy="32%" r="65%">
+                                <stop offset="0%" stop-color="#B0232C"/>
+                                <stop offset="45%" stop-color="#9E1B24"/>
+                                <stop offset="78%" stop-color="#6B0F16"/>
+                                <stop offset="100%" stop-color="#3D070B"/>
+                            </radialGradient>
+
+                            <radialGradient id="wax-recess-grad" cx="55%" cy="58%" r="60%">
+                                <stop offset="0%" stop-color="#7B131B"/>
+                                <stop offset="70%" stop-color="#580B11"/>
+                                <stop offset="100%" stop-color="#350408"/>
+                            </radialGradient>
+
+                            <linearGradient id="gold-dust-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F2D78B"/>
+                                <stop offset="48%" stop-color="#C8A252"/>
+                                <stop offset="100%" stop-color="#8C6623"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Organic Irregular Melted Wax Blob -->
+                        <g filter="url(#wax-drop-shadow)">
+                            <path filter="url(#wax-specular)" fill="url(#wax-outer-grad)"
+                                  d="M70,9 C79,8 87,13 95,14 C104,15 113,20 119,28 C125,35 125,45 129,54 C133,62 132,72 128,81 C124,89 126,99 119,107 C112,115 103,117 95,123 C87,129 77,127 68,129 C59,131 50,126 42,123 C33,120 23,116 18,107 C13,99 14,89 11,80 C7,71 10,61 12,52 C14,43 15,33 22,26 C29,19 39,18 47,13 C55,9 62,10 70,9 Z"/>
+                        </g>
+
+                        <!-- Outer Pooled Wax Rim Specular Catchlight -->
+                        <path fill="none" stroke="rgba(255, 205, 205, 0.24)" stroke-width="1.6" stroke-linecap="round"
+                              d="M25,48 C27,31 41,20 59,18 C73,16 86,19 96,25"/>
+                        <path fill="none" stroke="rgba(35, 3, 6, 0.55)" stroke-width="2" stroke-linecap="round"
+                              d="M115,86 C110,104 95,117 75,121 C59,124 44,120 34,112"/>
+
+                        <!-- Raised Circular Stamp Ridge -->
+                        <circle cx="70" cy="70" r="41" fill="none" stroke="#45080D" stroke-width="3.5"/>
+                        <circle cx="70" cy="70" r="40" fill="none" stroke="rgba(255,190,190,0.22)" stroke-width="1"/>
+
+                        <!-- Recessed Stamped Wax Center -->
+                        <circle cx="70" cy="70" r="38" fill="url(#wax-recess-grad)"/>
+                        <circle cx="70" cy="70" r="35" fill="none" stroke="url(#gold-dust-grad)" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.75"/>
+
+                        <!-- Delicate Engraved Olive/Floral Sprigs -->
+                        <g fill="none" stroke="url(#gold-dust-grad)" stroke-width="1.2" stroke-linecap="round" opacity="0.9">
+                            <!-- Left Sprig -->
+                            <path d="M44,88 C38,76 38,60 46,48"/>
+                            <path d="M40,76 C35,73 34,68 38,65 C41,68 42,72 40,76 Z" fill="url(#gold-dust-grad)" stroke="none" opacity="0.8"/>
+                            <path d="M41,62 C36,58 37,53 41,51 C44,54 44,58 41,62 Z" fill="url(#gold-dust-grad)" stroke="none" opacity="0.8"/>
+                            <!-- Right Sprig -->
+                            <path d="M96,88 C102,76 102,60 94,48"/>
+                            <path d="M100,76 C105,73 106,68 102,65 C99,68 98,72 100,76 Z" fill="url(#gold-dust-grad)" stroke="none" opacity="0.8"/>
+                            <path d="M99,62 C104,58 103,53 99,51 C96,54 96,58 99,62 Z" fill="url(#gold-dust-grad)" stroke="none" opacity="0.8"/>
+                            <!-- Bottom Tie Knot -->
+                            <path d="M56,93 Q70,99 84,93"/>
+                        </g>
+
+                        <!-- Gold-Dusted Embossed Monogram: خ & م -->
+                        <text x="70" y="76" text-anchor="middle" dominant-baseline="middle"
+                              font-family="'Amiri', serif" font-weight="700" font-size="25"
+                              fill="#2A0306" opacity="0.7" transform="translate(0, 1.5)">خ &amp; م</text>
+                        <text x="70" y="76" text-anchor="middle" dominant-baseline="middle"
+                              font-family="'Amiri', serif" font-weight="700" font-size="25"
+                              fill="url(#gold-dust-grad)">خ &amp; م</text>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="seal-callout" id="seal-callout">
+            <span class="seal-callout-dot"></span>
+            <span>اضغط لكسر الختم الشمعي وفتح الدعوة</span>
+        </div>
+    </div>
+
+    <canvas id="seal-canvas" aria-hidden="true"></canvas>
+
+    <!-- MAIN READING STAGE: COTTON STATIONERY INVITATION SHEET -->
+    <main id="main-content">
+        <div class="sheet-shadow-wrap" id="sheet-shadow-wrap">
+            <article class="invitation-sheet" id="invitation-sheet">
+                <!-- Ornate Inner Double Border & Corner Filigrees -->
+                <div class="sheet-ornate-border" aria-hidden="true">
+                    <svg class="corner-filigree corner-tl" viewBox="0 0 48 48" fill="none">
+                        <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="15" cy="15" r="2.2" fill="currentColor"/>
+                    </svg>
+                    <svg class="corner-filigree corner-tr" viewBox="0 0 48 48" fill="none">
+                        <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="15" cy="15" r="2.2" fill="currentColor"/>
+                    </svg>
+                    <svg class="corner-filigree corner-bl" viewBox="0 0 48 48" fill="none">
+                        <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="15" cy="15" r="2.2" fill="currentColor"/>
+                    </svg>
+                    <svg class="corner-filigree corner-br" viewBox="0 0 48 48" fill="none">
+                        <path d="M4 44 V14 C4 8 8 4 14 4 H44" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M10 34 V16 C10 12 12 10 16 10 H34" stroke="currentColor" stroke-width="1"/>
+                        <circle cx="15" cy="15" r="2.2" fill="currentColor"/>
+                    </svg>
+                </div>
+
+                <div class="content-stack">
+                    <!-- Dynamic URL Personalization (?to=...) -->
+                    <div class="gs-reveal guest-greeting-pill" id="guest-greeting-pill">
+                        <span>دعوة خاصة إلى:</span>
+                        <span class="guest-name-highlight" id="dynamic-guest-name">ضيفنا الكريم</span>
+                    </div>
+
+                    <!-- Quranic Verse -->
+                    <h1 class="gs-reveal ayah-block">
+                        <span class="ayah-brackets">﴿</span>وجعلنا بينكم مودة ورحمة<span class="ayah-brackets">﴾</span>
+                    </h1>
+
+                    <!-- Poetic Subtitle -->
+                    <div class="gs-reveal poetic-sentence">
+                        عقد القلب بالقلب
+                    </div>
+
+                    <!-- Families Block -->
+                    <div class="gs-reveal families-row">
+                        <span>من عائلتكم</span>
+                        <div class="botanical-divider" aria-hidden="true">
+                            <svg width="120" height="22" viewBox="0 0 120 22" fill="none">
+                                <path d="M6 11 H42 M78 11 H114" stroke="#A67C37" stroke-width="1.2"/>
+                                <path d="M60 3 C64 7 68 9 72 11 C68 13 64 15 60 19 C56 15 52 13 48 11 C52 9 56 7 60 3 Z" fill="#0B463C" fill-opacity="0.14" stroke="#A67C37" stroke-width="1.2"/>
+                                <circle cx="60" cy="11" r="2.3" fill="#0B463C"/>
+                            </svg>
+                        </div>
+                        <span>إلى أحبّتكم</span>
+                    </div>
+
+                    <!-- Formal Invitation Statement -->
+                    <div class="gs-reveal formal-statement">
+                        يتشرفان بدعوتكم لحضور
+                    </div>
+
+                    <!-- Highlighted Occasion -->
+                    <div class="gs-reveal engagement-highlight">
+                        حفل خطوبة
+                    </div>
+
+                    <!-- Couple Names -->
+                    <div class="gs-reveal couple-names-block">
+                        <div class="couple-name" id="groom-name-el">السيد خالد</div>
+                        <div class="couple-amp">و</div>
+                        <div class="couple-name bride" id="bride-name-el">والآنسة مريم</div>
+                    </div>
+
+                    <!-- Event Details -->
+                    <section class="gs-reveal event-details-card" aria-label="تفاصيل الحفل">
+                        <div class="detail-line venue">
+                            <i data-lucide="sparkles" class="detail-icon"></i>
+                            <span>في قاعة الزهراء</span>
+                        </div>
+                        <div class="detail-line">
+                            <i data-lucide="calendar" class="detail-icon"></i>
+                            <span>يوم السبت — ١٤ ديسمبر</span>
+                        </div>
+                        <div class="detail-line">
+                            <i data-lucide="clock" class="detail-icon"></i>
+                            <span>الساعة السابعة مساءً</span>
+                        </div>
+                    </section>
+
+                    <!-- Interactive Letterpress Buttons -->
+                    <div class="gs-reveal actions-bar">
+                        <button type="button" class="letterpress-btn" id="toggle-map-btn" aria-expanded="false">
+                            <i data-lucide="map-pin" style="width:18px;height:18px;"></i>
+                            <span>عرض الموقع على الخريطة</span>
+                        </button>
+                        <button type="button" class="letterpress-btn secondary-gold" id="toggle-rsvp-btn" aria-expanded="false">
+                            <i data-lucide="ticket" style="width:18px;height:18px;"></i>
+                            <span>تأكيد الحضور وبطاقة الضيافة</span>
+                        </button>
+                    </div>
+
+                    <!-- Inline Drawer 1: Vintage-Sepia Google Map -->
+                    <div class="inline-drawer" id="map-drawer">
+                        <div class="drawer-card">
+                            <h2 class="drawer-title">موقع الحفل — قاعة الزهراء</h2>
+                            <div class="vintage-map-frame">
+                                <iframe
+                                    title="خريطة موقع قاعة الزهراء"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    src="https://maps.google.com/maps?q=%D9%82%D8%A7%D8%B9%D8%A9%20%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1&t=&z=14&ie=UTF8&iwloc=&output=embed">
+                                </iframe>
+                            </div>
+                            <a href="https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A7%D8%A1"
+                               target="_blank" rel="noopener noreferrer" class="letterpress-btn">
+                                <i data-lucide="external-link" style="width:17px;height:17px;"></i>
+                                <span>فتح في خرائط جوجل</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Inline Drawer 2: RSVP & VIP Pass PNG Generator -->
+                    <div class="inline-drawer" id="rsvp-drawer">
+                        <div class="drawer-card">
+                            <h2 class="drawer-title">تأكيد الحضور وإصدار بطاقة الضيافة</h2>
+                            <div class="rsvp-form-row">
+                                <input type="text" id="rsvp-guest-input" class="paper-input" placeholder="أدخل اسمك الكريم هنا..." aria-label="اسم الضيف">
+                                <select id="rsvp-guests-select" class="paper-input" style="flex:0 1 170px;" aria-label="عدد الضيوف">
+                                    <option value="شخص واحد">شخص واحد</option>
+                                    <option value="شخصان">شخصان</option>
+                                    <option value="عائلة">عائلة</option>
+                                </select>
+                            </div>
+
+                            <!-- Live VIP Pass Preview -->
+                            <div class="vip-pass-preview-wrap">
+                                <div id="vip-pass-card">
+                                    <div class="vip-pass-inner">
+                                        <div class="vip-pass-header">بطاقة ضيافة خاصة</div>
+                                        <div class="vip-pass-title">حفل خطوبة</div>
+                                        <div class="vip-pass-guest-label">يتشرف بدعوة</div>
+                                        <div class="vip-pass-guest-name" id="vip-pass-guest-display">ضيفنا الكريم</div>
+                                        <div class="vip-pass-details">
+                                            <div>في قاعة الزهراء</div>
+                                            <div>يوم السبت — ١٤ ديسمبر — الساعة السابعة مساءً</div>
+                                            <div id="vip-pass-count-display" style="color:#0B463C;">الحضور: شخص واحد</div>
+                                        </div>
+                                        <div class="vip-pass-footer">
+                                            <div class="vip-pass-couple">
+                                                <div>السيد خالد والآنسة مريم</div>
+                                                <div style="font-size:0.85rem;color:#A67C37;">عقد القلب بالقلب</div>
+                                            </div>
+                                            <!-- Crisp Inline SVG Wax Seal Emblem for PNG Export -->
+                                            <svg width="56" height="56" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                                                <path fill="#7E1119" stroke="#3D070B" stroke-width="3"
+                                                      d="M70,10 C80,9 88,14 96,15 C105,16 114,22 120,30 C125,37 125,46 129,55 C132,63 131,73 127,82 C123,90 124,100 117,108 C110,115 102,117 94,123 C86,128 77,127 68,129 C59,131 50,126 42,122 C33,119 23,115 18,106 C13,98 15,88 11,79 C8,70 10,60 12,51 C14,42 16,32 23,25 C30,19 39,18 47,14 C55,10 62,11 70,10 Z"/>
+                                                <circle cx="70" cy="70" r="38" fill="#580B11" stroke="#C8A252" stroke-width="1.5"/>
+                                                <text x="70" y="75" text-anchor="middle" dominant-baseline="middle"
+                                                      font-family="'Amiri', serif" font-weight="700" font-size="25" fill="#E8C97A">خ &amp; م</text>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="letterpress-btn" id="download-vip-btn">
+                                <i data-lucide="download" style="width:18px;height:18px;"></i>
+                                <span>تأكيد الحضور وتحميل البطاقة (PNG)</span>
+                            </button>
+                            <div class="rsvp-status-msg" id="rsvp-status-msg"></div>
+                        </div>
+                    </div>
+
+                    <!-- Footer: Re-seal Envelope & Signature -->
+                    <footer class="gs-reveal sheet-footer">
+                        <button type="button" class="letterpress-btn close-invitation-btn" id="close-invitation-btn">
+                            <i data-lucide="mail" style="width:17px;height:17px;"></i>
+                            <span>إغلاق الدعوة</span>
+                        </button>
+                        <div class="signature-mark">Salam</div>
+                    </footer>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // Initialize Lucide icons
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Register GSAP ScrollTrigger
+            gsap.registerPlugin(ScrollTrigger);
+
+            // --- 1. URL GUEST PERSONALIZATION (?to=...) ---
+            const urlParams = new URLSearchParams(window.location.search);
+            const rawGuest = urlParams.get('to');
+            const initialGuestName = (rawGuest && rawGuest.trim().length > 0)
+                ? rawGuest.trim().slice(0, 60)
+                : 'ضيفنا الكريم';
+
+            const dynamicGuestEl = document.getElementById('dynamic-guest-name');
+            const rsvpGuestInput = document.getElementById('rsvp-guest-input');
+            const vipPassGuestDisplay = document.getElementById('vip-pass-guest-display');
+            const vipPassCountDisplay = document.getElementById('vip-pass-count-display');
+            const rsvpGuestsSelect = document.getElementById('rsvp-guests-select');
+
+            dynamicGuestEl.textContent = initialGuestName;
+            if (rawGuest && rawGuest.trim().length > 0) {
+                rsvpGuestInput.value = initialGuestName;
+                vipPassGuestDisplay.textContent = initialGuestName;
+            }
+
+            rsvpGuestInput.addEventListener('input', () => {
+                const val = rsvpGuestInput.value.trim();
+                vipPassGuestDisplay.textContent = val.length > 0 ? val : initialGuestName;
+            });
+
+            rsvpGuestsSelect.addEventListener('change', () => {
+                vipPassCountDisplay.textContent = 'الحضور: ' + rsvpGuestsSelect.value;
+            });
+
+            // --- 2. LENIS SMOOTH SCROLL ---
+            let lenis = null;
+            if (window.Lenis) {
+                lenis = new Lenis({
+                    duration: 1.25,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    smoothWheel: true
+                });
+                lenis.stop();
+                lenis.on('scroll', ScrollTrigger.update);
+                gsap.ticker.add((time) => {
+                    lenis.raf(time * 1000);
+                });
+                gsap.ticker.lagSmoothing(0);
+            }
+
+            // --- 3. WEB AUDIO SYNTHESIS (WAX CRACK & PAPER RUSTLE) + AUDIO HOOKS ---
+            let audioCtx = null;
+            let isMuted = false;
+
+            const bgMusic = document.getElementById('bg-music');
+            const customVideoAudio = document.getElementById('custom-audio-source');
+            const audioToggleBtn = document.getElementById('audio-toggle-btn');
+            const iconOn = document.getElementById('audio-icon-on');
+            const iconOff = document.getElementById('audio-icon-off');
+
+            function ensureAudioContext() {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        audioCtx = new AudioContextClass();
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+            }
+
+            function playWaxCrackAndPaperRustle() {
+                if (isMuted) return;
+                ensureAudioContext();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+
+                // Part A: Crisp Wax Snap / Crack
+                const crackBufferSize = Math.floor(audioCtx.sampleRate * 0.14);
+                const crackBuffer = audioCtx.createBuffer(1, crackBufferSize, audioCtx.sampleRate);
+                const crackData = crackBuffer.getChannelData(0);
+                for (let i = 0; i < crackBufferSize; i++) {
+                    const env = Math.exp(-i / (audioCtx.sampleRate * 0.018));
+                    crackData[i] = (Math.random() * 2 - 1) * env;
+                }
+
+                const crackSource = audioCtx.createBufferSource();
+                crackSource.buffer = crackBuffer;
+
+                const crackFilter = audioCtx.createBiquadFilter();
+                crackFilter.type = 'bandpass';
+                crackFilter.frequency.setValueAtTime(1650, now);
+                crackFilter.Q.setValueAtTime(1.8, now);
+
+                const crackGain = audioCtx.createGain();
+                crackGain.gain.setValueAtTime(0.65, now);
+                crackGain.gain.exponentialRampToValueAtTime(0.01, now + 0.13);
+
+                crackSource.connect(crackFilter);
+                crackFilter.connect(crackGain);
+                crackGain.connect(audioCtx.destination);
+                crackSource.start(now);
+
+                // Low brittle thump on snap
+                const osc = audioCtx.createOscillator();
+                const oscGain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(190, now);
+                osc.frequency.exponentialRampToValueAtTime(55, now + 0.09);
+                oscGain.gain.setValueAtTime(0.32, now);
+                oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                osc.connect(oscGain);
+                oscGain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.1);
+
+                // Part B: Soft Cotton Paper Rustle (Delayed slightly as flap lifts & card slides)
+                const rustleDuration = 0.72;
+                const rustleSize = Math.floor(audioCtx.sampleRate * rustleDuration);
+                const rustleBuffer = audioCtx.createBuffer(1, rustleSize, audioCtx.sampleRate);
+                const rustleData = rustleBuffer.getChannelData(0);
+                let lastOut = 0;
+                for (let i = 0; i < rustleSize; i++) {
+                    const white = Math.random() * 2 - 1;
+                    lastOut = (lastOut + 0.08 * white) / 1.08;
+                    const t = i / rustleSize;
+                    const arch = Math.sin(Math.PI * t);
+                    rustleData[i] = (white * 0.45 + lastOut * 0.55) * arch;
+                }
+
+                const rustleSource = audioCtx.createBufferSource();
+                rustleSource.buffer = rustleBuffer;
+
+                const rustleFilter = audioCtx.createBiquadFilter();
+                rustleFilter.type = 'bandpass';
+                rustleFilter.frequency.setValueAtTime(2400, now + 0.18);
+                rustleFilter.frequency.linearRampToValueAtTime(1350, now + 0.85);
+                rustleFilter.Q.setValueAtTime(1.1, now + 0.18);
+
+                const rustleGain = audioCtx.createGain();
+                rustleGain.gain.setValueAtTime(0.001, now + 0.16);
+                rustleGain.gain.linearRampToValueAtTime(0.24, now + 0.34);
+                rustleGain.gain.exponentialRampToValueAtTime(0.005, now + 0.9);
+
+                rustleSource.connect(rustleFilter);
+                rustleFilter.connect(rustleGain);
+                rustleGain.connect(audioCtx.destination);
+                rustleSource.start(now + 0.16);
+            }
+
+            function triggerBackgroundTracks() {
+                if (isMuted) return;
+                const audioSrc = bgMusic.querySelector('source')?.getAttribute('src') || bgMusic.getAttribute('src');
+                if (audioSrc && audioSrc.trim() !== '') {
+                    bgMusic.muted = false;
+                    bgMusic.play().catch(() => {});
+                }
+                const videoSrc = customVideoAudio.getAttribute('src');
+                if (videoSrc && videoSrc.trim() !== '') {
+                    customVideoAudio.muted = false;
+                    customVideoAudio.play().catch(() => {});
+                }
+            }
+
+            audioToggleBtn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                iconOn.style.display = isMuted ? 'none' : 'block';
+                iconOff.style.display = isMuted ? 'block' : 'none';
+                bgMusic.muted = isMuted;
+                customVideoAudio.muted = isMuted;
+                if (!isMuted) {
+                    triggerBackgroundTracks();
+                }
+            });
+
+            // --- 4. SHATTERING 3D BURGUNDY WAX FRAGMENTS CANVAS ---
+            const sealCanvas = document.getElementById('seal-canvas');
+            const sealCtx = sealCanvas.getContext('2d');
+            let waxShards = [];
+            let shardAnimActive = false;
+
+            function resizeSealCanvas() {
+                sealCanvas.width = window.innerWidth;
+                sealCanvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeSealCanvas);
+            resizeSealCanvas();
+
+            class WaxShard {
+                constructor(cx, cy) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const dist = Math.random() * 28;
+                    this.x = cx + Math.cos(angle) * dist;
+                    this.y = cy + Math.sin(angle) * dist;
+                    const speed = Math.random() * 9 + 3.5;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed - (Math.random() * 4 + 2);
+                    this.size = Math.random() * 9 + 4;
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotSpeed = (Math.random() - 0.5) * 0.28;
+                    this.life = 1;
+                    this.decay = Math.random() * 0.015 + 0.012;
+                    // Irregular polygon vertices for realistic jagged wax shards
+                    const sides = Math.floor(Math.random() * 3) + 4;
+                    this.points = [];
+                    for (let i = 0; i < sides; i++) {
+                        const a = (i / sides) * Math.PI * 2;
+                        const r = this.size * (0.65 + Math.random() * 0.55);
+                        this.points.push({ x: Math.cos(a) * r, y: Math.sin(a) * r });
+                    }
+                    const palette = ['#9E1B24', '#6B0F16', '#3D070B', '#B0232C', '#C8A252'];
+                    this.color = Math.random() > 0.88 ? palette[4] : palette[Math.floor(Math.random() * 4)];
+                }
+
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.vy += 0.36; // Gravity
+                    this.vx *= 0.99;
+                    this.rotation += this.rotSpeed;
+                    this.life -= this.decay;
+                }
+
+                draw() {
+                    if (this.life <= 0) return;
+                    sealCtx.save();
+                    sealCtx.globalAlpha = Math.max(0, this.life);
+                    sealCtx.translate(this.x, this.y);
+                    sealCtx.rotate(this.rotation);
+                    sealCtx.fillStyle = this.color;
+                    sealCtx.shadowColor = 'rgba(30, 3, 5, 0.45)';
+                    sealCtx.shadowBlur = 4;
+                    sealCtx.shadowOffsetY = 2;
+                    sealCtx.beginPath();
+                    this.points.forEach((pt, idx) => {
+                        if (idx === 0) sealCtx.moveTo(pt.x, pt.y);
+                        else sealCtx.lineTo(pt.x, pt.y);
+                    });
+                    sealCtx.closePath();
+                    sealCtx.fill();
+                    // Subtle specular edge on shard
+                    sealCtx.strokeStyle = 'rgba(255, 200, 200, 0.22)';
+                    sealCtx.lineWidth = 0.8;
+                    sealCtx.stroke();
+                    sealCtx.restore();
+                }
+            }
+
+            function spawnWaxExplosion(cx, cy) {
+                waxShards = [];
+                for (let i = 0; i < 64; i++) {
+                    waxShards.push(new WaxShard(cx, cy));
+                }
+                if (!shardAnimActive) {
+                    shardAnimActive = true;
+                    requestAnimationFrame(renderWaxShards);
+                }
+            }
+
+            function renderWaxShards() {
+                sealCtx.clearRect(0, 0, sealCanvas.width, sealCanvas.height);
+                let alive = false;
+                for (let i = 0; i < waxShards.length; i++) {
+                    waxShards[i].update();
+                    waxShards[i].draw();
+                    if (waxShards[i].life > 0) alive = true;
+                }
+                if (alive) {
+                    requestAnimationFrame(renderWaxShards);
+                } else {
+                    shardAnimActive = false;
+                    sealCtx.clearRect(0, 0, sealCanvas.width, sealCanvas.height);
+                }
+            }
+
+            // --- 5. ENVELOPE OPENING & RE-SEALING CHOREOGRAPHY ---
+            const envelopeStage = document.getElementById('envelope-stage');
+            const envelopeScene = document.getElementById('envelope-scene');
+            const envelopeTopFlap = document.getElementById('envelope-top-flap');
+            const envelopeCardExtract = document.getElementById('envelope-card-extract');
+            const waxSealBtn = document.getElementById('wax-seal-btn');
+            const sealCallout = document.getElementById('seal-callout');
+            const mainContent = document.getElementById('main-content');
+            const sheetShadowWrap = document.getElementById('sheet-shadow-wrap');
+
+            let isOpened = false;
+            let isAnimating = false;
+            let scrollTriggersInitialized = false;
+
+            function initReadingScrollReveals() {
+                const revealEls = gsap.utils.toArray('.gs-reveal');
+                if (!scrollTriggersInitialized) {
+                    scrollTriggersInitialized = true;
+                    revealEls.forEach((el) => {
+                        gsap.fromTo(el,
+                            { opacity: 0, y: 26 },
+                            {
+                                opacity: 1,
+                                y: 0,
+                                duration: 0.85,
+                                ease: 'power3.out',
+                                scrollTrigger: {
+                                    trigger: el,
+                                    start: 'top 90%',
+                                    once: false,
+                                    toggleActions: 'play none none none'
+                                }
+                            }
+                        );
+                    });
+                } else {
+                    ScrollTrigger.refresh();
+                    revealEls.forEach((el, idx) => {
+                        gsap.fromTo(el,
+                            { opacity: 0, y: 22 },
+                            { opacity: 1, y: 0, duration: 0.7, delay: idx * 0.06, ease: 'power3.out' }
+                        );
+                    });
+                }
+            }
+
+            function openEnvelopeExperience() {
+                if (isOpened || isAnimating) return;
+                isAnimating = true;
+
+                // Audio & Wax Shatter
+                playWaxCrackAndPaperRustle();
+                triggerBackgroundTracks();
+
+                const rect = waxSealBtn.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                spawnWaxExplosion(cx, cy);
+
+                const tl = gsap.timeline({
+                    onComplete: () => {
+                        isOpened = true;
+                        isAnimating = false;
+                        envelopeStage.style.pointerEvents = 'none';
+                        envelopeStage.style.visibility = 'hidden';
+                        document.body.classList.remove('envelope-locked');
+                        if (lenis) lenis.start();
+                        initReadingScrollReveals();
+                    }
+                });
+
+                // 1. Hide seal & callout immediately as fragments fly
+                tl.to(waxSealBtn, { scale: 1.15, opacity: 0, duration: 0.14, ease: 'power2.out' }, 0)
+                  .to(sealCallout, { opacity: 0, y: 12, duration: 0.3, ease: 'power2.out' }, 0)
+                  // 2. Open top flap in 3D, revealing the emerald gold-patterned liner
+                  .to(envelopeTopFlap, {
+                      rotateX: 178,
+                      duration: 0.95,
+                      ease: 'power3.inOut',
+                      onStart: () => {
+                          envelopeTopFlap.style.zIndex = '1';
+                      }
+                  }, 0.12)
+                  // 3. Slide Ivory Cotton Invitation Card up out of the emerald pocket
+                  .to(envelopeCardExtract, {
+                      y: '-58%',
+                      scale: 1.03,
+                      duration: 0.9,
+                      ease: 'power3.out'
+                  }, 0.65)
+                  // 4. Lower envelope downward while expanding main full-scale invitation sheet
+                  .to(envelopeScene, {
+                      y: 120,
+                      opacity: 0,
+                      scale: 0.95,
+                      duration: 0.75,
+                      ease: 'power2.inOut'
+                  }, 1.25)
+                  .to(envelopeStage, {
+                      opacity: 0,
+                      duration: 0.55,
+                      ease: 'power1.out'
+                  }, 1.45)
+                  .set(mainContent, { visibility: 'visible' }, 1.25)
+                  .to(mainContent, {
+                      opacity: 1,
+                      duration: 0.65,
+                      ease: 'power2.out'
+                  }, 1.35)
+                  .fromTo(sheetShadowWrap,
+                      { y: 70, scale: 0.92, opacity: 0.4 },
+                      { y: 0, scale: 1, opacity: 1, duration: 0.9, ease: 'power3.out' },
+                      1.35
+                  );
+            }
+
+            waxSealBtn.addEventListener('click', openEnvelopeExperience);
+
+            // --- 6. CLOSE & PHYSICALLY RE-FOLD / RE-SEAL ENVELOPE ---
+            const closeInvitationBtn = document.getElementById('close-invitation-btn');
+
+            function closeAndResealEnvelope() {
+                if (!isOpened || isAnimating) return;
+                isAnimating = true;
+
+                // Close any open drawers first
+                closeAllDrawers();
+
+                const startReseal = () => {
+                    document.body.classList.add('envelope-locked');
+                    if (lenis) lenis.stop();
+                    window.scrollTo(0, 0);
+
+                    playWaxCrackAndPaperRustle();
+
+                    envelopeStage.style.visibility = 'visible';
+                    envelopeStage.style.pointerEvents = 'auto';
+
+                    const tl = gsap.timeline({
+                        onComplete: () => {
+                            isOpened = false;
+                            isAnimating = false;
+                        }
+                    });
+
+                    // Fade out main card & restore envelope stage
+                    tl.to(sheetShadowWrap, { y: 60, scale: 0.92, opacity: 0, duration: 0.55, ease: 'power2.in' }, 0)
+                      .to(mainContent, { opacity: 0, duration: 0.45, ease: 'power2.in' }, 0.1)
+                      .set(mainContent, { visibility: 'hidden' }, 0.55)
+                      .to(envelopeStage, { opacity: 1, duration: 0.4, ease: 'power1.out' }, 0.25)
+                      .to(envelopeScene, { y: 0, opacity: 1, scale: 1, duration: 0.65, ease: 'power3.out' }, 0.3)
+                      // Slide card back down inside emerald pocket
+                      .to(envelopeCardExtract, { y: '0%', scale: 1, duration: 0.65, ease: 'power2.inOut' }, 0.65)
+                      // Fold top flap shut
+                      .to(envelopeTopFlap, {
+                          rotateX: 0,
+                          duration: 0.75,
+                          ease: 'power3.inOut',
+                          onComplete: () => {
+                              envelopeTopFlap.style.zIndex = '5';
+                          }
+                      }, 1.05)
+                      // Re-stamp the 3D SVG wax seal cleanly onto the closed flap
+                      .fromTo(waxSealBtn,
+                          { scale: 1.35, opacity: 0 },
+                          { scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.7)' },
+                          1.6
+                      )
+                      .to(sealCallout, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1.75);
+                };
+
+                if (window.scrollY > 15) {
+                    if (lenis) {
+                        lenis.scrollTo(0, {
+                            duration: 0.75,
+                            onComplete: startReseal
+                        });
+                    } else {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        setTimeout(startReseal, 550);
+                    }
+                } else {
+                    startReseal();
+                }
+            }
+
+            closeInvitationBtn.addEventListener('click', closeAndResealEnvelope);
+
+            // --- 7. INLINE INTERACTIVE MODULES (MAP & VIP PASS GENERATOR) ---
+            const toggleMapBtn = document.getElementById('toggle-map-btn');
+            const toggleRsvpBtn = document.getElementById('toggle-rsvp-btn');
+            const mapDrawer = document.getElementById('map-drawer');
+            const rsvpDrawer = document.getElementById('rsvp-drawer');
+
+            function closeAllDrawers() {
+                mapDrawer.classList.remove('open');
+                rsvpDrawer.classList.remove('open');
+                toggleMapBtn.setAttribute('aria-expanded', 'false');
+                toggleRsvpBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            toggleMapBtn.addEventListener('click', () => {
+                const willOpen = !mapDrawer.classList.contains('open');
+                closeAllDrawers();
+                if (willOpen) {
+                    mapDrawer.classList.add('open');
+                    toggleMapBtn.setAttribute('aria-expanded', 'true');
+                    setTimeout(() => {
+                        ScrollTrigger.refresh();
+                        mapDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 350);
+                }
+            });
+
+            toggleRsvpBtn.addEventListener('click', () => {
+                const willOpen = !rsvpDrawer.classList.contains('open');
+                closeAllDrawers();
+                if (willOpen) {
+                    rsvpDrawer.classList.add('open');
+                    toggleRsvpBtn.setAttribute('aria-expanded', 'true');
+                    setTimeout(() => {
+                        ScrollTrigger.refresh();
+                        rsvpDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 350);
+                }
+            });
+
+            // PNG VIP Pass Download via html2canvas
+            const downloadVipBtn = document.getElementById('download-vip-btn');
+            const vipPassCard = document.getElementById('vip-pass-card');
+            const rsvpStatusMsg = document.getElementById('rsvp-status-msg');
+
+            downloadVipBtn.addEventListener('click', async () => {
+                const guestDisplay = (rsvpGuestInput.value.trim() || initialGuestName);
+                vipPassGuestDisplay.textContent = guestDisplay;
+
+                rsvpStatusMsg.textContent = 'جاري تجهيز بطاقة الضيافة...';
+                downloadVipBtn.disabled = true;
+
+                try {
+                    await document.fonts.ready;
+                    const canvasResult = await html2canvas(vipPassCard, {
+                        scale: 2.5,
+                        backgroundColor: '#FAF4E8',
+                        useCORS: true,
+                        logging: false
+                    });
+                    const dataUrl = canvasResult.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.download = `بطاقة-ضيافة-${guestDisplay.replace(/\s+/g, '-')}.png`;
+                    link.href = dataUrl;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    rsvpStatusMsg.textContent = `تم تأكيد حضور "${guestDisplay}" وتحميل بطاقة الضيافة بنجاح.`;
+                } catch (err) {
+                    rsvpStatusMsg.textContent = `تم تأكيد حضور "${guestDisplay}" بنجاح.`;
+                } finally {
+                    downloadVipBtn.disabled = false;
+                }
+            });
+
+            // --- 8. FALLING ROSE PETALS & GOLDEN SHIMMER TOUCH TRAIL ---
+            const interactiveCanvas = document.getElementById('interactive-canvas');
+            const ctx = interactiveCanvas.getContext('2d');
+
+            function resizeInteractiveCanvas() {
+                interactiveCanvas.width = window.innerWidth;
+                interactiveCanvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resizeInteractiveCanvas);
+            resizeInteractiveCanvas();
+
+            class RosePetal {
+                constructor(startRandomY) {
+                    this.reset(startRandomY);
+                }
+                reset(randomY) {
+                    this.x = Math.random() * interactiveCanvas.width;
+                    this.y = randomY ? Math.random() * interactiveCanvas.height : -24;
+                    this.size = Math.random() * 7 + 4.5;
+                    this.speedY = Math.random() * 1.15 + 0.45;
+                    this.speedX = (Math.random() - 0.5) * 0.8;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.spin = (Math.random() - 0.5) * 0.035;
+                    this.swayOffset = Math.random() * Math.PI * 2;
+                    const shades = [
+                        'rgba(186, 86, 112, 0.34)',
+                        'rgba(210, 118, 140, 0.32)',
+                        'rgba(158, 56, 80, 0.24)'
+                    ];
+                    this.color = shades[Math.floor(Math.random() * shades.length)];
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(this.angle + this.swayOffset) * 0.45;
+                    this.angle += this.spin;
+                    if (this.y > interactiveCanvas.height + 24) {
+                        this.reset(false);
+                    }
+                }
+                draw() {
+                    ctx.save();
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.angle);
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -this.size * 0.6);
+                    ctx.bezierCurveTo(this.size, -this.size * 0.5, this.size * 0.8, this.size * 0.8, 0, this.size);
+                    ctx.bezierCurveTo(-this.size * 0.8, this.size * 0.8, -this.size, -this.size * 0.5, 0, -this.size * 0.6);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            const petals = [];
+            const petalCount = window.innerWidth < 600 ? 22 : 36;
+            for (let i = 0; i < petalCount; i++) {
+                petals.push(new RosePetal(true));
+            }
+
+            const shimmerParticles = [];
+            class GoldenShimmer {
+                constructor(x, y) {
+                    this.x = x + (Math.random() - 0.5) * 6;
+                    this.y = y + (Math.random() - 0.5) * 6;
+                    this.size = Math.random() * 3.5 + 1.5;
+                    this.life = 1.0;
+                    this.vx = (Math.random() - 0.5) * 1.6;
+                    this.vy = (Math.random() - 0.5) * 1.6 - 0.75;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.life -= 0.028;
+                    this.size *= 0.96;
+                }
+                draw() {
+                    if (this.life <= 0) return;
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, this.life);
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = '#C8A252';
+                    ctx.fillStyle = '#F3D88B';
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            function spawnShimmer(e) {
+                let x, y;
+                if (e.touches && e.touches.length > 0) {
+                    x = e.touches[0].clientX;
+                    y = e.touches[0].clientY;
+                } else {
+                    x = e.clientX;
+                    y = e.clientY;
+                }
+                if (typeof x !== 'number' || typeof y !== 'number') return;
+                for (let i = 0; i < 2; i++) {
+                    shimmerParticles.push(new GoldenShimmer(x, y));
+                }
+            }
+
+            window.addEventListener('mousemove', spawnShimmer, { passive: true });
+            window.addEventListener('touchmove', spawnShimmer, { passive: true });
+
+            function animateInteractiveLayer() {
+                ctx.clearRect(0, 0, interactiveCanvas.width, interactiveCanvas.height);
+
+                for (let i = 0; i < petals.length; i++) {
+                    petals[i].update();
+                    petals[i].draw();
+                }
+
+                for (let i = shimmerParticles.length - 1; i >= 0; i--) {
+                    shimmerParticles[i].update();
+                    shimmerParticles[i].draw();
+                    if (shimmerParticles[i].life <= 0) {
+                        shimmerParticles.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(animateInteractiveLayer);
+            }
+            animateInteractiveLayer();
+        })();
+    </script>
+</body>
+</html>

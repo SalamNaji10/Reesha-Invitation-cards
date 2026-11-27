@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة زفاف - آدم وسارة 💍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdf6f0;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --primary-color: #d4a373;
+            --accent-color: #e76f51;
+            --text-color: #4a3e3d;
+            --font-title: 'Amiri', serif;
+            --font-body: 'Cairo', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #1a1615; /* خلفية داكنة تناسب مشاهدة الفيديو */
+            color: var(--text-color);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===================================================
+           1. شاشة البداية للتفاعل لتفعيل الصوت (Welcome Screen)
+           =================================================== */
+        #startOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fdf6f0 0%, #f4e3d7 100%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .start-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(231, 111, 81, 0.4);
+            margin-top: 20px;
+            transition: transform 0.3s ease;
+            font-family: inherit;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===================================================
+           2. شاشة عرض الفيديو مع الحفاظ على التناسق (Video Overlay)
+           =================================================== */
+        #videoOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 999;
+            display: none; /* يظهر بعد ضغط زر البداية */
+            align-items: center;
+            justify-content: center;
+            opacity: 1;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        /* إطار تشغيل الفيديو للحفاظ على تناسق الأبعاد الطولية */
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 420px; /* مقاس أبعاد شاشة الموبايل للابتوب */
+            height: 100vh;
+            max-height: 850px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        #introVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* يضمن عدم اقتطاع أي جزء من الفيديو */
+            background-color: #000;
+        }
+
+        
+        /* ===================================================
+           3. خلفية الصفحة وبطاقة الدعوة
+           =================================================== */
+        #mainContent {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        #petalCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .invitation-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 480px;
+            background: var(--card-bg);
+            border-radius: 25px;
+            border: 2px solid rgba(212, 163, 115, 0.3);
+            box-shadow: 0 15px 35px rgba(231, 111, 81, 0.1);
+            padding: 40px 25px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .flower-icon { font-size: 2.2rem; margin-bottom: 10px; color: var(--accent-color); }
+        .sub-header { font-size: 0.9rem; letter-spacing: 2px; color: var(--primary-color); margin-bottom: 10px; font-weight: 600; }
+        .names { font-family: var(--font-title); font-size: 2.6rem; color: var(--text-color); margin-bottom: 15px; line-height: 1.2; }
+        .names span { color: var(--accent-color); font-style: italic; }
+        .wedding-text { font-size: 1rem; line-height: 1.8; margin-bottom: 25px; color: #6d5957; }
+
+        .timer-title { font-size: 0.85rem; color: var(--primary-color); margin-bottom: 10px; }
+        .countdown { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; direction: ltr; }
+        .time-box { background: #ffffff; border: 1px solid rgba(212, 163, 115, 0.4); border-radius: 12px; padding: 8px; min-width: 60px; box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .time-box .num { font-size: 1.3rem; font-weight: 700; color: var(--accent-color); display: block; }
+        .time-box .label { font-size: 0.7rem; color: #8d7b78; }
+
+        .btn-group { display: flex; flex-direction: column; gap: 12px; }
+        .btn { background-color: var(--primary-color); color: white; border: none; padding: 14px 20px; border-radius: 50px; font-size: 0.95rem; font-weight: 600; cursor: pointer; font-family: inherit; box-shadow: 0 5px 15px rgba(212, 163, 115, 0.3); text-decoration: none; }
+        .btn:hover { background-color: var(--accent-color); }
+        .btn-secondary { background-color: transparent; color: var(--text-color); border: 1px solid var(--primary-color); box-shadow: none; }
+
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-body { background: var(--bg-color); padding: 30px 20px; border-radius: 20px; width: 100%; max-width: 380px; text-align: center; position: relative; }
+        .close-btn { position: absolute; top: 15px; left: 15px; background: none; border: none; font-size: 1.4rem; cursor: pointer; }
+        .form-input { width: 100%; padding: 10px 15px; margin: 10px 0 15px 0; border: 1px solid #ccc; border-radius: 10px; font-family: inherit; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. واجهة التفاعل المبدئية لتمكين تشغيل الصوت -->
+    <div id="startOverlay">
+        <div style="font-size: 3rem; margin-bottom: 10px;">💌</div>
+        <h2 style="font-family: var(--font-title); font-size: 2rem; color: var(--text-color);">دعوة زفاف آل آدم وسارة</h2>
+        <p style="margin-top: 10px; color: #777;">اضغط أسفله لفتح الدعوة</p>
+        <button class="start-btn" onclick="startExperience()">فتح الدعوة 🎵</button>
+    </div>
+
+    <!-- 2. شاشة الفيديو المتناسقة -->
+    <div id="videoOverlay">
+        <div class="video-container">
+            <!-- ضع اسم الفيديو هنا بالسطر أسفله -->
+            <video id="introVideo" playsinline>
+                <source src="WhatsApp Video 2026-09-19 at 12.20.47 AM.mp4" type="video/mp4">
+                متصفحك لا يدعم تشغيل الفيديو.
+            </video>
+            
+        </div>
+    </div>
+
+    <!-- 3. المحتوى الرئيسي لبطاقة الدعوة -->
+    <div id="mainContent">
+        <canvas id="petalCanvas"></canvas>
+
+        <div class="invitation-card">
+            <div class="flower-icon">🌸</div>
+            <div class="sub-header">دعوة زفاف إلكترونية</div>
+            <h1 class="names">آدم <span>&</span> سارة</h1>
+            
+            <p class="wedding-text">
+                "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا"
+                <br><br>
+                يسرّنا دعوتكم لمشاركتنا ليلة العمر واكتمل فرحتنا بحضوركم العاطر.
+            </p>
+
+            <div class="timer-title">العد التنازلي لموعد الزفاف</div>
+            <div class="countdown">
+                <div class="time-box"><span class="num" id="days">00</span><span class="label">يوم</span></div>
+                <div class="time-box"><span class="num" id="hours">00</span><span class="label">ساعة</span></div>
+                <div class="time-box"><span class="num" id="mins">00</span><span class="label">دقيقة</span></div>
+                <div class="time-box"><span class="num" id="secs">00</span><span class="label">ثانية</span></div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn" onclick="openRSVP()">💌 تأكيد الحضور (RSVP)</button>
+                <a href="https://maps.google.com" target="_blank" class="btn btn-secondary">📍 موقع القاعة على الخريطة</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. نافذة تأكيد الحضور -->
+    <div class="modal" id="rsvpModal">
+        <div class="modal-body">
+            <button class="close-btn" onclick="closeRSVP()">&times;</button>
+            <h3 style="color: var(--accent-color); margin-bottom: 15px;">يسعدنا حضوركم! ✨</h3>
+            <form onsubmit="submitRSVP(event)">
+                <input type="text" class="form-input" placeholder="الاسم الكريم" required>
+                <select class="form-input">
+                    <option value="1">شخص واحد</option>
+                    <option value="2">شخصين</option>
+                    <option value="3">عائلة</option>
+                </select>
+                <button type="submit" class="btn" style="width: 100%;">إرسال التأكيد</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const startOverlay = document.getElementById('startOverlay');
+        const videoOverlay = document.getElementById('videoOverlay');
+        const video = document.getElementById('introVideo');
+
+        // بدء تجربة التشغيل بالصوت
+        function startExperience() {
+            startOverlay.style.display = 'none';
+            videoOverlay.style.display = 'flex';
+            
+            // تشغيل الفيديو بالصوت
+            video.muted = false;
+            video.play().catch(error => {
+                console.log("إعادة المحاولة بدون صوت في حال التقييد:", error);
+                video.muted = true;
+                video.play();
+            });
+        }
+
+        // اختفاء الفيديو بالتلاشي
+        function fadeVideoOut() {
+            videoOverlay.style.opacity = '0';
+            setTimeout(() => {
+                videoOverlay.style.display = 'none';
+                video.pause();
+            }, 1200);
+        }
+
+        video.addEventListener('ended', fadeVideoOut);
+
+        // العداد التنازلي
+        const weddingDate = new Date(2026, 10, 20, 19, 0, 0).getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = weddingDate - now;
+            if (diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById('mins').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById('secs').innerText = Math.floor((diff % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+
+        function openRSVP() { document.getElementById('rsvpModal').style.display = 'flex'; }
+        function closeRSVP() { document.getElementById('rsvpModal').style.display = 'none'; }
+        function submitRSVP(e) {
+            e.preventDefault();
+            alert('تم تأكيد الحضور بنجاح!');
+            closeRSVP();
+        }
+
+        // تأثير بتلات الورد المتساقطة
+        const canvas = document.getElementById('petalCanvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Petal {
+            constructor() { this.reset(); }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height;
+                this.size = Math.random() * 8 + 6;
+                this.speedY = Math.random() * 1 + 0.5;
+                this.speedX = Math.random() * 0.8 - 0.4;
+                this.opacity = Math.random() * 0.6 + 0.4;
+                this.rotation = Math.random() * 360;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += 1;
+                if (this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = `rgba(231, 111, 81, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size / 2, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 30; i++) petals.push(new Petal());
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animatePetals);
+        }
+        animatePetals();
+    </script>
+</body>
+</html>
