@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light only">
   <meta name="theme-color" content="#120c24">
   <meta name="description" content="دعوة لحضور مناقشة مشروع التخرج في كلية الهندسة المعلوماتية.">
   <title>دعوة مناقشة مشروع التخرج | كود النجاح</title>
@@ -33,7 +34,7 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
     :root {
-      color-scheme: dark;
+      color-scheme: only light;
       --ink: #120c24;
       --blue: #0d1b2a;
       --cyan: #00f0ff;
@@ -44,6 +45,10 @@
     }
 
     * { box-sizing: border-box; }
+    :root, html, body {
+        color-scheme: only light;
+    }
+
     html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
     body {
       margin: 0;
