@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
   <meta name="description" content="ريشة (REESHA) - تصميم دعوات رقمية فاخرة وتفاعلية لحفلات الزفاف والخطوبة والتخرج والمناسبات الخاصة." />
   <title>ريشة | REESHA — للدعوات الرقمية الفاخرة</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232A0E17'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23C9A25D' stroke-width='2.5'/%3E%3Ctext x='26' y='43' text-anchor='middle' fill='%23E6C994' font-family='Georgia,serif' font-size='30' font-weight='bold'%3ES%3C/text%3E%3Ctext x='39' y='47' text-anchor='middle' fill='%23C9A25D' font-family='Georgia,serif' font-size='27' font-weight='bold'%3ER%3C/text%3E%3Cpath d='M42 21 C46 12,53 8,59 6 C57 13,53 18,47 21 Z' fill='%23E6C994'/%3E%3C/svg%3E">
@@ -35,6 +36,8 @@
     :root,
     [data-theme="light"] {
       color-scheme: light;
+      forced-color-adjust: none;
+      -webkit-forced-color-adjust: none;
       --bg-primary: #FAF7F2;
       --bg-secondary: #D2B996;
       --bg-surface: rgba(255, 255, 255, 0.88);
@@ -63,6 +66,8 @@
 
     [data-theme="dark"] {
       color-scheme: dark;
+      forced-color-adjust: none;
+      -webkit-forced-color-adjust: none;
       --bg-primary: #141010;
       --bg-secondary: #1F1716;
       --bg-surface: rgba(28, 22, 22, 0.90);
@@ -109,6 +114,7 @@
     body {
       font-family: 'Tajawal', sans-serif;
       background-color: var(--bg-primary);
+      background-image: linear-gradient(180deg, #FAF7F2 0%, #F5EFE6 100%) !important;
       color: var(--text-primary);
       line-height: 1.7;
       overflow-x: hidden;
@@ -434,6 +440,29 @@
       color: var(--gold-light);
     }
 
+    [data-theme="light"] .theme-toggle-btn {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background-color: var(--bg-surface-strong);
+      color: #2C1810;
+    }
+    [data-theme="light"] .theme-toggle-btn svg,
+    [data-theme="light"] .theme-toggle-btn .theme-icon {
+      stroke: #2C1810 !important;
+      color: #2C1810 !important;
+      fill: #2C1810 !important;
+    }
+    [data-theme="dark"] .theme-toggle-btn {
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface-strong);
+      color: #F5EDE2;
+    }
+    [data-theme="dark"] .theme-toggle-btn svg,
+    [data-theme="dark"] .theme-toggle-btn .theme-icon {
+      stroke: #F5EDE2 !important;
+      color: #F5EDE2 !important;
+      fill: #F5EDE2 !important;
+    }
+
     .theme-toggle-btn:hover {
       border-color: var(--gold-primary);
       box-shadow: var(--glow-gold);
@@ -483,6 +512,23 @@
     .hamburger-btn:hover {
       border-color: var(--gold-primary);
       background-color: var(--hover-surface);
+    }
+
+    [data-theme="light"] .hamburger-btn {
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background-color: var(--bg-surface-strong);
+      color: #2C1810;
+    }
+    [data-theme="light"] .hamburger-line {
+      background-color: #2C1810 !important;
+    }
+    [data-theme="dark"] .hamburger-btn {
+      border: 1px solid var(--border-gold);
+      background-color: var(--bg-surface-strong);
+      color: #F5EDE2;
+    }
+    [data-theme="dark"] .hamburger-line {
+      background-color: #F5EDE2 !important;
     }
 
     .hamburger-lines {
@@ -1917,7 +1963,10 @@
       width: 100%;
       height: 100%;
       border: 0;
-      background-color: var(--bg-primary);
+      background-color: #FAF7F2;
+      color-scheme: light;
+      forced-color-adjust: none;
+      -webkit-forced-color-adjust: none;
     }
 
     .reesha-modal__loader {
