@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light only">
+    <meta name="supported-color-schemes" content="light only">
     <title>دعوة زفاف - آدم وسارة 💍</title>
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -17,18 +18,16 @@
             --font-body: 'Cairo', sans-serif;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
+        *,
         :root, html, body {
-            color-scheme: only light;
+            color-scheme: only light !important;
+            forced-color-adjust: none !important;
+            -webkit-forced-color-adjust: none !important;
         }
 
         body {
             background-color: #1a1615; /* خلفية داكنة تناسب مشاهدة الفيديو */
+            background-image: linear-gradient(180deg, #1a1615 0%, #1a1615 100%) !important;
             color: var(--text-color);
             font-family: var(--font-body);
             min-height: 100vh;
@@ -148,6 +147,7 @@
             width: 100%;
             max-width: 480px;
             background: var(--card-bg);
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.92) 100%) !important;
             border-radius: 25px;
             border: 2px solid rgba(212, 163, 115, 0.3);
             box-shadow: 0 15px 35px rgba(231, 111, 81, 0.1);

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light only">
   <title>دعوة زفاف | المهندس مهند و الصيدلانية آلاء</title>
   <meta name="description" content="دعوة زفاف ملكية — آل فرحان وآل السعيد — الجمعة ٢٣ تشرين الأول ٢٠٢٦ — قاعة الجلاء الملكية، دمشق" />
 
@@ -98,20 +99,27 @@
       --font-signature: 'Great Vibes', 'Cormorant Garamond', cursive;
     }
 
-    *, *::before, *::after {
+    *, *::before, *::after,
+    :root, html, body {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      color-scheme: only light !important;
+      forced-color-adjust: none !important;
+      -webkit-forced-color-adjust: none !important;
     }
 
     :root, html, body {
-        color-scheme: only light;
+      color-scheme: only light !important;
+      forced-color-adjust: none !important;
+      -webkit-forced-color-adjust: none !important;
     }
 
     html {
       scrollbar-width: none; /* Firefox */
       -ms-overflow-style: none; /* IE/Edge */
       background-color: var(--burgundy-velvet);
+      background-image: linear-gradient(180deg, var(--burgundy-velvet) 0%, var(--burgundy-velvet) 100%) !important;
       color: var(--ink-burgundy);
       font-family: var(--font-details);
       -webkit-font-smoothing: antialiased;
@@ -129,6 +137,7 @@
       min-height: 100dvh;
       overflow-x: hidden;
       background-color: var(--burgundy-velvet);
+      background-image: linear-gradient(180deg, var(--burgundy-velvet) 0%, var(--burgundy-velvet) 100%) !important;
       position: relative;
     }
 
@@ -698,7 +707,7 @@
       width: 100%;
       max-width: 680px;
       background-color: var(--ivory-cotton);
-      background-image:
+      background-image: linear-gradient(180deg, var(--ivory-cotton) 0%, var(--ivory-cotton) 100%) !important,
         radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.72) 0%, transparent 65%),
         radial-gradient(ellipse at 50% 100%, rgba(212, 175, 55, 0.08) 0%, transparent 60%);
       border-radius: 4px;
