@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="supported-color-schemes" content="light only">
   <meta name="color-scheme" content="light only">
   <title>جريدة الصيدلة الأكاديمية — دعوة مناقشة مشروع تخرج سهى البطل</title>
 
@@ -69,8 +70,8 @@
       border-radius: 0px !important; /* Strict 90-degree architectural corners everywhere */
     }
 
-    :root, html, body {
-        color-scheme: only light;
+    :root, html, body, * {
+        color-scheme: only light !important; forced-color-adjust: none !important; -webkit-forced-color-adjust: none !important;
     }
 
     html {
@@ -93,6 +94,7 @@
       margin: 0;
       padding: 0;
       background-color: var(--paper-base);
+      background-image: linear-gradient(180deg, var(--paper-base) 0%, var(--paper-base) 100%) !important;
       background-image: var(--paper-layers-bg);
       background-size: var(--paper-layers-size);
       min-height: 100vh;
@@ -128,6 +130,7 @@
       gap: 10px;
       padding: 13px 26px;
       background-color: var(--paper-base);
+      background-image: linear-gradient(180deg, var(--paper-base) 0%, var(--paper-base) 100%) !important;
       background-image: var(--paper-fiber-svg);
       background-size: 220px 220px;
       color: var(--ink-news);
