@@ -348,5 +348,138 @@
         }
         animatePetals();
     </script>
+<script id="reesha-dark-guard">
+  (function () {
+    "use strict";
+
+    // 1. Skip if Samsung Internet already forced dark mode via data-theme
+    if (document.documentElement.getAttribute("data-theme") === "dark") {
+      return;
+    }
+
+    // 2. Cached 1x1 canvas PNG generator keyed by "r,g,b,a"
+    var pixelCache = {};
+    function getPixel(r, g, b, a) {
+      var key = r + "," + g + "," + b + "," + a;
+      if (pixelCache[key]) {
+        return pixelCache[key];
+      }
+      var canvas = document.createElement("canvas");
+      canvas.width = 1;
+      canvas.height = 1;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = "rgba(" + r + "," + g + "," + b + "," + a + ")";
+      ctx.fillRect(0, 0, 1, 1);
+      var dataUrl = canvas.toDataURL("image/png");
+      pixelCache[key] = dataUrl;
+      return dataUrl;
+    }
+
+    // Parse rgb/rgba string -> {r,g,b,a} or null
+    function parseRgb(cssColor) {
+      var m = String(cssColor).match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*(?:,\s*([0-9]*\.?[0-9]+)\s*)?\)$/);
+      if (!m) {
+        return null;
+      }
+      return {
+        r: parseInt(m[1], 10),
+        g: parseInt(m[2], 10),
+        b: parseInt(m[3], 10),
+        a: m[4] !== undefined ? parseFloat(m[4]) : 1
+      };
+    }
+
+    function perceivedBrightness(r, g, b) {
+      return 0.299 * r + 0.587 * g + 0.114 * b;
+    }
+
+    function isNeutralGray(tr, tg, tb) {
+      var max = Math.max(tr, tg, tb);
+      var min = Math.min(tr, tg, tb);
+      return (max - min) < 35;
+    }
+
+    function protect() {
+      try {
+        if (document.documentElement.getAttribute("data-theme") === "dark") {
+          return;
+        }
+
+        var walker = document.createTreeWalker(
+          document.documentElement,
+          NodeFilter.SHOW_ELEMENT,
+          null,
+          false
+        );
+
+        var el;
+        while ((el = walker.nextNode())) {
+          var style = getComputedStyle(el);
+
+          // Preserve existing images/gradients
+          if (style.backgroundImage && style.backgroundImage !== "none") {
+            continue;
+          }
+
+          var bg = parseRgb(style.backgroundColor);
+          if (!bg) {
+            continue;
+          }
+
+          var br = perceivedBrightness(bg.r, bg.g, bg.b);
+
+          // Only explicit light solid surfaces
+          if (bg.a > 0.15 && br > 175) {
+            el.style.setProperty("background-image", "url(" + getPixel(bg.r, bg.g, bg.b, bg.a) + ")", "important");
+            el.style.setProperty("background-repeat", "repeat", "important");
+          }
+
+          // Text color fix inside light surfaces
+          if (br > 175) {
+            var tc = parseRgb(style.color);
+            if (tc) {
+              var tbri = perceivedBrightness(tc.r, tc.g, tc.b);
+              if (isNeutralGray(tc.r, tc.g, tc.b) && tbri < 165) {
+                el.style.setProperty("color", "#4a2511", "important");
+              }
+            }
+          }
+        }
+      } catch (e) {
+        // Fail silently — never break the page
+      }
+    }
+
+    function run() {
+      protect();
+    }
+
+    // Run on DOMContentLoaded
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", run);
+    } else {
+      run();
+    }
+
+    // Run on window load
+    window.addEventListener("load", run);
+
+    // Debounced MutationObserver (150ms) watching childList and attributes (data-theme, class)
+    var observerTimer = null;
+    var observer = new MutationObserver(function (mutations) {
+      clearTimeout(observerTimer);
+      observerTimer = setTimeout(run, 150);
+    });
+
+    if (document.documentElement) {
+      observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["data-theme", "class"]
+      });
+    }
+  })();
+</script>
 </body>
 </html>
