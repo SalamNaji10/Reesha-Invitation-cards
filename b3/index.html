@@ -533,6 +533,22 @@
   <!-- =========================================================
        FIXED NIGHT-SKY FIREWORKS CANVAS BACKDROP
        ========================================================= -->
+  <!-- Fixed online fireworks video background (Mixkit CDN, direct .mp4) -->
+  <video
+    id="fireworks-video"
+    aria-hidden="true"
+    autoplay
+    loop
+    muted
+    playsinline
+    preload="auto"
+    disablePictureInPicture
+    style="position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; z-index: -2;"
+  >
+    <source src="https://assets.mixkit.co/videos/4064/4064-720.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Canvas safety net (z-index: -3) — visible while video buffers or if mobile LP M pauses video -->
   <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
   <div class="atmosphere-vignette" aria-hidden="true"></div>
 
@@ -660,64 +676,49 @@
      */
     const GALLERY_MEMORIES = [
       {
-        imageUrl: "1.jpg",
-        caption: "لحظة ضحك ما بتنتسى",
+        imageUrl: "https://images.unsplash.com/photo-jHaK7tyIyT8?auto=format&fit=crop&w=650&q=80",
+        caption: "أجمل الذكريات",
         tilt: -4.2
       },
       {
-        imageUrl: "2.jpg",
-        caption: "أجمل جمعة وأدفى صحبة",
+        imageUrl: "https://images.unsplash.com/photo-Ju5HF4q6RrI?auto=format&fit=crop&w=650&q=80",
+        caption: "لحظة لا تُنسى",
         tilt: 3.6
       },
       {
-        imageUrl: "3.jpg",
-        caption: "سهرة مليانة فرح وأمل",
+        imageUrl: "https://images.unsplash.com/photo-1Wfe-zmHtGc?auto=format&fit=crop&w=650&q=80",
+        caption: "ضحكة من القلب",
         tilt: -2.8
       },
       {
-        imageUrl: "4.jpg",
-        caption: "مشوار على طول البال",
+        imageUrl: "https://images.unsplash.com/photo-j7vmDRqYAwQ?auto=format&fit=crop&w=650&q=80",
+        caption: "سنة جديدة سعيدة",
         tilt: 4.5
       },
       {
-        imageUrl: "5.jpg",
-        caption: "أيامنا الحلوة سوا",
+        imageUrl: "https://images.unsplash.com/photo-4S27nhMYMao?auto=format&fit=crop&w=650&q=80",
+        caption: "أحلى الأيام سوا",
         tilt: -3.5
       },
       {
-        imageUrl: "6.jpg",
-        caption: "غروب شمس وذكريات دافية",
+        imageUrl: "https://images.unsplash.com/photo-VP7OWxFSMK8?auto=format&fit=crop&w=650&q=80",
+        caption: "لمسة من البهجة",
         tilt: 2.9
       },
       {
-        imageUrl: "7.jpg",
-        caption: "تفاصيل صغيرة بتسعد القلب",
+        imageUrl: "https://images.unsplash.com/photo-uAzsnHdhpGE?auto=format&fit=crop&w=650&q=80",
+        caption: "أضواء الليل",
         tilt: -4.6
       },
       {
-        imageUrl: "8.jpg",
-        caption: "احتفال بيشبه طيبة قلبك",
+        imageUrl: "https://images.unsplash.com/photo-XcAueO0B0xI?auto=format&fit=crop&w=650&q=80",
+        caption: "احتفال مبهر",
         tilt: 3.4
       },
       {
-        imageUrl: "9.jpg",
-        caption: "كأس فرح وبداية سنة جديدة",
+        imageUrl: "https://images.unsplash.com/photo-8v7EeWCxhVU?auto=format&fit=crop&w=650&q=80",
+        caption: "ذكريات تضيء السماء",
         tilt: -3.1
-      },
-      {
-        imageUrl: "10.jpg",
-        caption: "أضواء العيد والابتسامة الصادقة",
-        tilt: 4.1
-      },
-      {
-        imageUrl: "11.jpg",
-        caption: "رفقة العمر وأحلى الأوقات",
-        tilt: -2.9
-      },
-      {
-        imageUrl: "12.jpg",
-        caption: "كل سنة وإنتَ منوّر حياتنا",
-        tilt: 3.8
       }
     ];
 
@@ -1184,7 +1185,7 @@
               <div class="card-pendulum">
                 <figure class="polaroid-card" tabindex="0">
                   <div class="photo-frame-inner">
-                    <img src="${item.imageUrl}" alt="${item.caption}" loading="eager" decoding="async" />
+                    <img src="${item.imageUrl}" alt="${item.caption}" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-jHaK7tyIyT8?auto=format&fit=crop&w=650&q=80';" />
                   </div>
                   <figcaption class="photo-caption">${item.caption}</figcaption>
                 </figure>

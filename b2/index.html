@@ -1,1104 +1,1166 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light only">
-  <title>دعوة عيد ميلاد ريم</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>دعوة حضور حفل عيد ميلاد • ريشة</title>
+
+  <!-- Google Fonts: Amiri, Tajawal & Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3, ScrollTrigger & Canvas-Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
   <style>
-    :root, html, body {
-      color-scheme: only light;
+    :root {
+      --bg-deep: #070A14;
+      --bg-navy: #0E1326;
+      --bg-card: rgba(16, 21, 40, 0.78);
+      --bg-card-solid: #101528;
+      --gold-dark: #9B7232;
+      --gold-mid: #C9A25D;
+      --gold-light: #EAD19E;
+      --gold-pale: #F8E8C4;
+      --text-ivory: #F7F4EC;
+      --text-muted: #C7BFA9;
+      --border-gold: rgba(226, 192, 125, 0.28);
+      --shadow-luxury: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-deep);
+      color: var(--text-ivory);
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #141B36 0%, var(--bg-deep) 68%);
+      color: var(--text-ivory);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.75;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.envelope-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Ambient Starlight Canvas */
+    #starlight-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Ambient Golden Glow */
+    .ambient-halo {
+      position: fixed;
+      top: -18vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 130vw);
+      height: 55vh;
+      background: radial-gradient(ellipse at center, rgba(201, 162, 93, 0.14) 0%, rgba(201, 162, 93, 0) 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       INTERACTIVE 3D WAX SEAL ENVELOPE ENTRANCE
+    ========================================================= */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #060912;
+    }
+
+    .envelope-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: linear-gradient(160deg, #11172E 0%, #080B17 100%);
+      z-index: 1;
+    }
+
+    .envelope-panel.left {
+      left: 0;
+      border-right: 1px solid rgba(226, 192, 125, 0.25);
+      box-shadow: inset -20px 0 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .envelope-panel.right {
+      right: 0;
+      border-left: 1px solid rgba(226, 192, 125, 0.25);
+      box-shadow: inset 20px 0 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .envelope-frame {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(226, 192, 125, 0.22);
+      border-radius: 14px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .envelope-center-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      max-width: 420px;
+    }
+
+    .envelope-tag {
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--gold-light);
+      border: 1px solid rgba(226, 192, 125, 0.35);
+      background: rgba(201, 162, 93, 0.08);
+      padding: 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .envelope-heading {
+      font-family: 'Amiri', serif;
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 700;
+      color: var(--gold-pale);
+      margin-bottom: 8px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .envelope-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .wax-seal-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      width: 142px;
+      height: 142px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      transition: transform 0.35s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wax-seal-pulse {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(234, 209, 158, 0.45);
+      animation: sealPulse 2.4s infinite ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes sealPulse {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+
+    .wax-seal-svg {
+      width: 136px;
+      height: 136px;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.75));
+    }
+
+    .seal-prompt {
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    /* =========================================================
+       MAIN INVITATION LAYOUT
+    ========================================================= */
+    .invitation-wrapper {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 28px) 20px;
+    }
+
+    .luxury-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: clamp(26px, 5vw, 44px) clamp(20px, 4.5vw, 38px);
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-luxury);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .luxury-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(226, 192, 125, 0.12);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      text-align: center;
+      padding-top: clamp(34px, 6vw, 54px);
+      padding-bottom: clamp(34px, 6vw, 54px);
+    }
+
+    .crest-svg {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
+      display: block;
+    }
+
+    .invitation-pill {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold-light);
+      background: rgba(201, 162, 93, 0.12);
+      border: 1px solid rgba(226, 192, 125, 0.32);
+      padding: 6px 20px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .host-invitation-text {
+      font-size: clamp(16px, 2.8vw, 19px);
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 12px;
+    }
+
+    .celebrant-name {
+      font-family: 'Amiri', serif;
+      font-size: clamp(38px, 8.5vw, 62px);
+      font-weight: 700;
+      line-height: 1.25;
+      background: linear-gradient(135deg, #C59B48 0%, #F5E2B8 48%, #C9A25D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 8px 0 16px;
+    }
+
+    .hero-sub-message {
+      font-size: clamp(15px, 2.6vw, 17px);
+      color: var(--text-ivory);
+      opacity: 0.9;
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+
+    .divider-svg {
+      width: min(260px, 75%);
+      height: 24px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    /* Section Titles */
+    .section-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(24px, 4.8vw, 32px);
+      font-weight: 700;
+      color: var(--gold-pale);
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Countdown Timer */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(8px, 2.5vw, 16px);
+      max-width: 540px;
+      margin: 0 auto;
+      direction: ltr;
+    }
+
+    .time-box {
+      background: rgba(9, 13, 26, 0.72);
+      border: 1px solid rgba(226, 192, 125, 0.26);
+      border-radius: 16px;
+      padding: clamp(14px, 3vw, 20px) 8px;
+      text-align: center;
+      box-shadow: inset 0 0 20px rgba(201, 162, 93, 0.05);
+    }
+
+    .time-value {
+      display: block;
+      font-family: 'Cinzel', 'Amiri', serif;
+      font-size: clamp(24px, 5.5vw, 36px);
+      font-weight: 600;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .time-label {
+      display: block;
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(12px, 2.4vw, 14px);
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Event Details Grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .detail-item {
+      background: rgba(9, 13, 26, 0.62);
+      border: 1px solid rgba(226, 192, 125, 0.18);
+      border-radius: 16px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .detail-icon {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 12px;
+      background: rgba(201, 162, 93, 0.12);
+      border: 1px solid rgba(226, 192, 125, 0.3);
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+    }
+
+    .detail-text h3 {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+
+    .detail-text p {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-ivory);
+      line-height: 1.45;
+    }
+
+    .detail-text span {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Action Buttons */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn-gold, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      min-height: 48px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #B88B3E 0%, #E6C786 50%, #B88B3E 100%);
+      color: #0B0E1A;
+      border: none;
+      box-shadow: 0 10px 25px rgba(201, 162, 93, 0.28);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(201, 162, 93, 0.4);
+    }
+
+    .btn-outline {
+      background: rgba(201, 162, 93, 0.08);
+      color: var(--gold-pale);
+      border: 1px solid rgba(226, 192, 125, 0.42);
+    }
+
+    .btn-outline:hover {
+      background: rgba(201, 162, 93, 0.18);
+      transform: translateY(-2px);
+    }
+
+    /* RSVP Form */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gold-light);
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(8, 11, 22, 0.85);
+      border: 1px solid rgba(226, 192, 125, 0.28);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15px;
+      color: var(--text-ivory);
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-control::placeholder {
+      color: rgba(199, 191, 169, 0.55);
+    }
+
+    .form-control:focus {
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(201, 162, 93, 0.16);
+    }
+
+    .radio-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-pill input {
+      display: none;
+    }
+
+    .radio-pill span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: 12px;
+      background: rgba(8, 11, 22, 0.78);
+      border: 1px solid rgba(226, 192, 125, 0.24);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .radio-pill input:checked + span {
+      background: rgba(201, 162, 93, 0.2);
+      border-color: var(--gold-light);
+      color: var(--gold-pale);
+      box-shadow: 0 6px 18px rgba(201, 162, 93, 0.18);
+    }
+
+    .rsvp-success {
+      display: none;
+      text-align: center;
+      padding: 26px 18px;
+      background: rgba(201, 162, 93, 0.1);
+      border: 1px solid rgba(226, 192, 125, 0.35);
+      border-radius: 16px;
+    }
+
+    .rsvp-success h3 {
+      font-family: 'Amiri', serif;
+      font-size: 26px;
+      color: var(--gold-pale);
+      margin-bottom: 8px;
+    }
+
+    .rsvp-success p {
+      font-size: 15px;
+      color: var(--text-ivory);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 640px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions-row .btn-gold,
+      .actions-row .btn-outline {
+        width: 100%;
+      }
+
+      .radio-pills {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
-<body>
+<body class="envelope-locked">
 
-<!-- Fixed Non-Blocking SVG Fractal Paper Grain -->
-<svg class="paper-grain-overlay" width="100%" height="100%" aria-hidden="true">
-    <filter id="champagnePaperGrain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-    </filter>
-    <rect width="100%" height="100%" filter="url(#champagnePaperGrain)" />
-</svg>
+  <!-- Ambient Starlight Canvas -->
+  <canvas id="starlight-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-halo" aria-hidden="true"></div>
 
-<!-- Hidden Custom Audio/Video Hook -->
-<video id="custom-audio-source" src="" loop playsinline style="display:none;"></video>
+  <!-- =========================================================
+       INTERACTIVE 3D WAX SEAL ENVELOPE ENTRANCE
+  ========================================================= -->
+  <div class="envelope-overlay" id="envelope-overlay" role="dialog" aria-modal="true" aria-label="غلاف الدعوة">
+    <div class="envelope-panel left" id="env-left"></div>
+    <div class="envelope-panel right" id="env-right"></div>
+    <div class="envelope-frame" id="env-frame"></div>
 
-<!-- Floating Audio Toggle -->
-<button type="button" class="audio-toggle" id="audioToggleBtn" aria-label="كتم أو تشغيل الصوت">
-    <i data-lucide="volume-2" id="audioIconOn"></i>
-    <i data-lucide="volume-x" id="audioIconOff" style="display:none;"></i>
-</button>
+    <div class="envelope-center-content" id="env-center">
+      <span class="envelope-tag">دعوة خاصة لحضور حفل ميلاد</span>
+      <h1 class="envelope-heading">يسعدنا تشريفكم وحضوركم</h1>
+      <p class="envelope-sub">ليلة مميزة نحتفي فيها معاً بأجمل اللحظات</p>
 
-<!-- =====================================================================
-     PHASE 1: INTERACTIVE 3D GIFT BOX & SILK SATIN RIBBON UNWRAPPING
-     ===================================================================== -->
-<section class="gift-overlay" id="giftOverlay" aria-label="غلاف الهدية">
-    <div class="gift-lid" id="giftLid">
-        <div class="gift-lid-frame"></div>
+      <button type="button" class="wax-seal-btn" id="open-seal-btn" aria-label="اضغط على الختم لفتح الدعوة">
+        <span class="wax-seal-pulse"></span>
+        <!-- Multi-layered 3D Gold/Copper Wax Seal SVG -->
+        <svg class="wax-seal-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="waxBody" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#F6DFAD" />
+              <stop offset="35%" stop-color="#CFA456" />
+              <stop offset="75%" stop-color="#9A712C" />
+              <stop offset="100%" stop-color="#6B4B19" />
+            </radialGradient>
+            <radialGradient id="waxInner" cx="65%" cy="70%" r="65%">
+              <stop offset="0%" stop-color="#E7C888" />
+              <stop offset="60%" stop-color="#B08438" />
+              <stop offset="100%" stop-color="#78551E" />
+            </radialGradient>
+            <linearGradient id="sealStamp" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF2D2" />
+              <stop offset="100%" stop-color="#8C6323" />
+            </linearGradient>
+          </defs>
+          <!-- Organic Wax Rim -->
+          <path d="M80 8 C96 7, 113 13, 126 23 C140 34, 150 50, 152 68 C154 86, 149 105, 138 120 C126 135, 109 147, 90 150 C71 153, 51 148, 36 136 C21 124, 11 106, 9 87 C7 68, 12 48, 24 33 C36 18, 58 9, 80 8 Z" fill="url(#waxBody)" />
+          <!-- Outer Embossed Ring -->
+          <circle cx="80" cy="80" r="56" fill="url(#waxInner)" stroke="#F6DFAD" stroke-width="1.5" stroke-opacity="0.55" />
+          <circle cx="80" cy="80" r="49" fill="none" stroke="#6B4B19" stroke-width="2" stroke-opacity="0.6" />
+          <!-- Celebratory Crown & Star Emblem -->
+          <g fill="none" stroke="url(#sealStamp)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M54 94 L59 68 L71 80 L80 61 L89 80 L101 68 L106 94 Z" fill="rgba(255, 242, 210, 0.14)" />
+            <line x1="54" y1="101" x2="106" y2="101" />
+            <circle cx="80" cy="51" r="2.2" fill="#FFF2D2" />
+            <circle cx="57" cy="61" r="1.8" fill="#FFF2D2" />
+            <circle cx="103" cy="61" r="1.8" fill="#FFF2D2" />
+          </g>
+        </svg>
+      </button>
 
-        <div class="gift-lid-monogram">
-            <span class="latin-kicker">Haute Fête • Édition Spéciale</span>
-            <span class="arabic-crest">دعوة احتفالية لريم</span>
-        </div>
-
-        <div class="ribbon-horizontal" id="ribbonH"></div>
-        <div class="ribbon-vertical" id="ribbonV"></div>
-
-        <div class="bow-anchor" id="bowAnchor" role="button" tabindex="0" aria-label="اسحب شريط الهدية أو اضغط لفتح مفاجأة عيد الميلاد">
-            <svg class="bow-svg" id="bowSvg" width="180" height="140" viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="satinDeep" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#D9536F" />
-                        <stop offset="45%" stop-color="#8A1C3A" />
-                        <stop offset="100%" stop-color="#580E22" />
-                    </linearGradient>
-                    <linearGradient id="satinHighlight" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#6B132B" />
-                        <stop offset="50%" stop-color="#C94865" />
-                        <stop offset="85%" stop-color="#E78298" />
-                        <stop offset="100%" stop-color="#8A1C3A" />
-                    </linearGradient>
-                    <linearGradient id="goldPiping" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#F2D78C" />
-                        <stop offset="50%" stop-color="#C59B43" />
-                        <stop offset="100%" stop-color="#8F6A1D" />
-                    </linearGradient>
-                </defs>
-
-                <g id="bowTails">
-                    <path d="M114 102 C94 132, 70 160, 48 180 L74 172 L84 188 C98 158, 110 132, 120 106 Z" fill="url(#satinDeep)" stroke="url(#goldPiping)" stroke-width="1.6"/>
-                    <path d="M126 102 C146 132, 170 160, 192 180 L166 172 L156 188 C142 158, 130 132, 120 106 Z" fill="url(#satinDeep)" stroke="url(#goldPiping)" stroke-width="1.6"/>
-                </g>
-
-                <g id="bowLoopLeft">
-                    <path d="M112 88 C72 34, 16 44, 24 90 C32 132, 82 122, 114 96 Z" fill="url(#satinHighlight)" stroke="url(#goldPiping)" stroke-width="1.8"/>
-                    <path d="M104 90 C76 62, 42 68, 46 90 C50 110, 78 106, 104 94 Z" fill="#4C0A1C" opacity="0.55"/>
-                </g>
-
-                <g id="bowLoopRight">
-                    <path d="M128 88 C168 34, 224 44, 216 90 C208 132, 158 122, 126 96 Z" fill="url(#satinHighlight)" stroke="url(#goldPiping)" stroke-width="1.8"/>
-                    <path d="M136 90 C164 62, 198 68, 194 90 C190 110, 162 106, 136 94 Z" fill="#4C0A1C" opacity="0.55"/>
-                </g>
-
-                <path d="M115 82 C90 18, 44 22, 54 62 C62 90, 96 90, 116 88 Z" fill="url(#satinDeep)" stroke="url(#goldPiping)" stroke-width="1.4" opacity="0.95"/>
-                <path d="M125 82 C150 18, 196 22, 186 62 C178 90, 144 90, 124 88 Z" fill="url(#satinDeep)" stroke="url(#goldPiping)" stroke-width="1.4" opacity="0.95"/>
-
-                <g id="bowKnot">
-                    <rect x="102" y="72" width="36" height="36" rx="11" fill="url(#satinHighlight)" stroke="url(#goldPiping)" stroke-width="2.2"/>
-                    <circle cx="120" cy="90" r="8" fill="url(#goldPiping)" />
-                    <circle cx="120" cy="90" r="4" fill="#FFF7E2" opacity="0.85" />
-                </g>
-            </svg>
-        </div>
-
-        <div class="gift-prompt-box">
-            <i data-lucide="sparkles" class="gift-prompt-icon"></i>
-            <span class="gift-prompt-text">اسحب شريط الهدية أو اضغط لفتح مفاجأة عيد الميلاد</span>
-        </div>
+      <span class="seal-prompt">اضغط على الختم لفتح الدعوة</span>
     </div>
-</section>
+  </div>
 
-<!-- =====================================================================
-     PHASE 2 & 3: LUXURY INVITATION CARD
-     ===================================================================== -->
-<main class="page-stage">
-    <article class="invitation-card" id="invitationCard">
+  <!-- =========================================================
+       MAIN BIRTHDAY PARTY INVITATION CONTENT
+  ========================================================= -->
+  <main class="invitation-wrapper" id="main-content">
 
-        <!-- Ornamental Gold Corner Filigree -->
-        <svg class="corner-ornament corner-tl" width="32" height="32" viewBox="0 0 40 40" fill="none">
-            <path d="M2 36 V8 C2 4.7 4.7 2 8 2 H36" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M8 24 V10 C8 8.9 8.9 8 10 8 H24" stroke="currentColor" stroke-width="1"/>
-            <circle cx="8" cy="8" r="2" fill="currentColor"/>
-        </svg>
-        <svg class="corner-ornament corner-tr" width="32" height="32" viewBox="0 0 40 40" fill="none">
-            <path d="M2 36 V8 C2 4.7 4.7 2 8 2 H36" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M8 24 V10 C8 8.9 8.9 8 10 8 H24" stroke="currentColor" stroke-width="1"/>
-            <circle cx="8" cy="8" r="2" fill="currentColor"/>
-        </svg>
-        <svg class="corner-ornament corner-bl" width="32" height="32" viewBox="0 0 40 40" fill="none">
-            <path d="M2 36 V8 C2 4.7 4.7 2 8 2 H36" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M8 24 V10 C8 8.9 8.9 8 10 8 H24" stroke="currentColor" stroke-width="1"/>
-            <circle cx="8" cy="8" r="2" fill="currentColor"/>
-        </svg>
-        <svg class="corner-ornament corner-br" width="32" height="32" viewBox="0 0 40 40" fill="none">
-            <path d="M2 36 V8 C2 4.7 4.7 2 8 2 H36" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M8 24 V10 C8 8.9 8.9 8 10 8 H24" stroke="currentColor" stroke-width="1"/>
-            <circle cx="8" cy="8" r="2" fill="currentColor"/>
-        </svg>
+    <!-- 1. Hero Invitation Card -->
+    <section class="luxury-card hero-card gsap-reveal">
+      <!-- Ornamental Birthday Crest SVG -->
+      <svg class="crest-svg" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C59B48" />
+            <stop offset="50%" stop-color="#F5E2B8" />
+            <stop offset="100%" stop-color="#B08438" />
+          </linearGradient>
+        </defs>
+        <circle cx="45" cy="45" r="38" fill="none" stroke="url(#crestGold)" stroke-width="1.2" stroke-dasharray="3 3" />
+        <circle cx="45" cy="45" r="32" fill="rgba(201, 162, 93, 0.06)" stroke="url(#crestGold)" stroke-width="1.5" />
+        <!-- Minimalist Candle & Star Spark -->
+        <rect x="41" y="42" width="8" height="20" rx="2" fill="none" stroke="url(#crestGold)" stroke-width="1.8" />
+        <path d="M45 27 C48 31, 49 35, 45 38 C41 35, 42 31, 45 27 Z" fill="url(#crestGold)" />
+        <line x1="30" y1="62" x2="60" y2="62" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round" />
+      </svg>
 
-        <!-- Editorial Header & Dynamic ?to= Guest Personalization -->
-        <header class="header-kicker">
-            <span class="haute-label">Haute Fête • Soirée d'Anniversaire</span>
-            <div class="guest-pill">
-                <i data-lucide="award" style="color: var(--gold-deep);"></i>
-                <span>دعوة خاصة إلى: <strong id="guestNameDisplay">ضيفنا الكريم</strong></span>
-            </div>
-            <h1 class="hero-title">عيد ميلاد ريم</h1>
-            <p class="hero-subtitle">أمسية من الدفء والبهجة والذكريات الجميلة</p>
+      <span class="invitation-pill">دعوة حضور حفل عيد ميلاد</span>
+      <p class="host-invitation-text" id="ui-host-line">بكل الحب والسرور ندعوكم لمشاركتنا فرحة وحضور حفل عيد ميلاد</p>
+      <h2 class="celebrant-name" id="ui-celebrant-name">سلمى</h2>
+      <p class="hero-sub-message" id="ui-hero-note">
+        تكتمل بهجة هذه الليلة بوجودكم ومشاركتكم لنا أجمل الأوقات والذكريات السعيدة. حضوركم يسعدنا ويزيد الحفل تألقاً.
+      </p>
 
-            <div class="editorial-divider">
-                <span class="line"></span>
-                <span class="diamond"></span>
-                <span class="line"></span>
-            </div>
+      <!-- Ornamental Divider SVG -->
+      <svg class="divider-svg" viewBox="0 0 280 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="10" y1="12" x2="115" y2="12" stroke="#C9A25D" stroke-width="1" stroke-opacity="0.45" />
+        <polygon points="140,4 148,12 140,20 132,12" fill="none" stroke="#EAD19E" stroke-width="1.4" />
+        <circle cx="123" cy="12" r="2" fill="#C9A25D" />
+        <circle cx="157" cy="12" r="2" fill="#C9A25D" />
+        <line x1="165" y1="12" x2="270" y2="12" stroke="#C9A25D" stroke-width="1" stroke-opacity="0.45" />
+      </svg>
+    </section>
 
-            <p class="invitation-prose">
-                تطيب اللحظات بوجود الأحبّة؛ يسرّني أن تشاركوني أمسية خاصة نحتفي فيها بعام جديد من الفرح، على وقع الضحكات، وقطع الكيك، وأجمل الأمنيات.
-            </p>
-        </header>
+    <!-- 2. Live Countdown Section -->
+    <section class="luxury-card gsap-reveal">
+      <div class="section-header">
+        <h2 class="section-title">العدّ التنازلي للحفل</h2>
+        <p class="section-subtitle">نترقب لحظة لقائكم بكل شوق</p>
+      </div>
 
-        <!-- PHASE 2: Interactive SVG Birthday Cake & Flickering Candle -->
-        <section class="cake-section" aria-label="شمعة عيد الميلاد التفاعلية">
-            <div class="cake-stage" id="cakeStage" role="button" tabindex="0" aria-label="المس شعلة الشمعة وتمن أمنية لريم">
-                <svg class="cake-svg" id="cakeSvg" width="240" height="226" viewBox="0 0 260 245" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="goldStandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#9B7424"/>
-                            <stop offset="35%" stop-color="#E7C97B"/>
-                            <stop offset="65%" stop-color="#C59B43"/>
-                            <stop offset="100%" stop-color="#8C661A"/>
-                        </linearGradient>
-                        <linearGradient id="creamTier" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stop-color="#EFE1CC"/>
-                            <stop offset="30%" stop-color="#FFFDF8"/>
-                            <stop offset="75%" stop-color="#FAF0E0"/>
-                            <stop offset="100%" stop-color="#E5D2B5"/>
-                        </linearGradient>
-                        <linearGradient id="roseIcing" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#E57A90"/>
-                            <stop offset="100%" stop-color="#A82C4B"/>
-                        </linearGradient>
-                        <radialGradient id="flameGlow" cx="50%" cy="55%" r="50%">
-                            <stop offset="0%" stop-color="#FFF9D6" stop-opacity="0.95"/>
-                            <stop offset="45%" stop-color="#F6B93B" stop-opacity="0.4"/>
-                            <stop offset="100%" stop-color="#D9536F" stop-opacity="0"/>
-                        </radialGradient>
-                        <linearGradient id="outerFlameGrad" x1="50%" y1="100%" x2="50%" y2="0%">
-                            <stop offset="0%" stop-color="#D9536F"/>
-                            <stop offset="40%" stop-color="#E99A3B"/>
-                            <stop offset="100%" stop-color="#FFE680"/>
-                        </linearGradient>
-                    </defs>
+      <div class="countdown-grid" id="countdown-grid">
+        <div class="time-box">
+          <span class="time-value" id="cd-days">00</span>
+          <span class="time-label">يوم</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="cd-hours">00</span>
+          <span class="time-label">ساعة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="cd-minutes">00</span>
+          <span class="time-label">دقيقة</span>
+        </div>
+        <div class="time-box">
+          <span class="time-value" id="cd-seconds">00</span>
+          <span class="time-label">ثانية</span>
+        </div>
+      </div>
+    </section>
 
-                    <ellipse cx="130" cy="226" rx="88" ry="10" fill="rgba(56, 18, 28, 0.12)" />
+    <!-- 3. Event Details & Location Card -->
+    <section class="luxury-card gsap-reveal">
+      <div class="section-header">
+        <h2 class="section-title">تفاصيل الزمان والمكان</h2>
+        <p class="section-subtitle">يسعدنا استقبالكم في الموعد المحدد</p>
+      </div>
 
-                    <!-- Gold Pedestal Stand -->
-                    <path d="M104 222 C110 210, 122 204, 122 192 H138 C138 204, 150 210, 156 222 Z" fill="url(#goldStandGrad)" />
-                    <ellipse cx="130" cy="223" rx="44" ry="5" fill="url(#goldStandGrad)" />
-                    <ellipse cx="130" cy="190" rx="96" ry="11" fill="url(#goldStandGrad)" />
-                    <ellipse cx="130" cy="188" rx="92" ry="8" fill="#FFFDF8" />
-
-                    <!-- Bottom Tier -->
-                    <path d="M56 146 V184 C56 191, 204 191, 204 184 V146 Z" fill="url(#creamTier)" stroke="#C59B43" stroke-width="1"/>
-                    <ellipse cx="130" cy="146" rx="74" ry="10" fill="#FFFDF8" stroke="#C59B43" stroke-width="0.9"/>
-                    <path d="M56 146 C60 162, 72 162, 74 152 C77 166, 92 165, 95 153 C100 168, 114 166, 118 154 C124 166, 138 166, 142 153 C148 166, 162 166, 166 153 C171 163, 184 164, 188 152 C192 162, 202 158, 204 146 Z" fill="url(#roseIcing)" opacity="0.92"/>
-                    <g fill="url(#goldStandGrad)">
-                        <circle cx="68" cy="186" r="2.6"/><circle cx="84" cy="188" r="2.6"/><circle cx="100" cy="189" r="2.6"/>
-                        <circle cx="115" cy="190" r="2.6"/><circle cx="130" cy="190" r="2.6"/><circle cx="145" cy="190" r="2.6"/>
-                        <circle cx="160" cy="189" r="2.6"/><circle cx="176" cy="188" r="2.6"/><circle cx="192" cy="186" r="2.6"/>
-                    </g>
-
-                    <!-- Top Tier -->
-                    <path d="M80 102 V143 C80 149, 180 149, 180 143 V102 Z" fill="url(#creamTier)" stroke="#C59B43" stroke-width="1"/>
-                    <ellipse cx="130" cy="102" rx="50" ry="8" fill="#FFFDF8" stroke="#C59B43" stroke-width="0.9"/>
-                    <path d="M80 134 C80 140, 180 140, 180 134 V140 C180 146, 80 146, 80 140 Z" fill="url(#goldStandGrad)" />
-                    <circle cx="98" cy="101" r="5" fill="#D9536F" />
-                    <circle cx="162" cy="101" r="5" fill="#D9536F" />
-                    <circle cx="114" cy="104" r="3.5" fill="#C59B43" />
-                    <circle cx="146" cy="104" r="3.5" fill="#C59B43" />
-
-                    <!-- Fluted Birthday Candle -->
-                    <g id="candleBody">
-                        <rect x="124" y="54" width="12" height="46" rx="2" fill="#FFFDF8" stroke="#C59B43" stroke-width="1"/>
-                        <path d="M124 64 L136 59 M124 74 L136 69 M124 84 L136 79 M124 94 L136 89" stroke="#C59B43" stroke-width="2" opacity="0.8"/>
-                        <line x1="130" y1="54" x2="130" y2="46" stroke="#3B2328" stroke-width="1.8" stroke-linecap="round"/>
-                    </g>
-
-                    <!-- Rising Smoke Curl -->
-                    <g id="smokeGroup" opacity="0">
-                        <path id="smokePath1" d="M130 46 C124 36, 138 28, 128 18 C122 12, 134 5, 129 -4" fill="none" stroke="#8C7B7E" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
-                        <path id="smokePath2" d="M130 46 C137 37, 124 27, 134 16 C140 9, 128 2, 135 -6" fill="none" stroke="#B6A3A6" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
-                    </g>
-
-                    <!-- Physics-Reactive Golden Flame -->
-                    <g id="flameGroup" class="flame-hit-area" transform="translate(130, 46)">
-                        <circle id="flameHalo" cx="0" cy="-16" r="34" fill="url(#flameGlow)" />
-                        <path id="outerFlame" d="M0 0 C-10 -6, -9 -22, 0 -34 C9 -22, 10 -6, 0 0 Z" fill="url(#outerFlameGrad)" />
-                        <path id="innerFlame" d="M0 -3 C-4.5 -7, -4 -16, 0 -23 C4 -16, 4.5 -7, 0 -3 Z" fill="#FFFDF0" />
-                        <circle cx="0" cy="-16" r="32" fill="transparent" />
-                    </g>
-                </svg>
-            </div>
-
-            <div class="candle-prompt" id="candlePrompt">
-                <i data-lucide="flame" style="color: var(--coral-rose);"></i>
-                <span>المس شعلة الشمعة وتمنَّ أمنية لريم</span>
-            </div>
-
-            <div class="wish-revealed-note" id="wishRevealedNote">
-                <h4>تقبّل الله أمنيتك الصادقة</h4>
-                <p>شكراً لمشاركتك هذه اللحظة الدافئة؛ أمنياتكم الطيبة هي أجمل هدية تضيء عام ريم الجديد.</p>
-                <button type="button" class="relight-btn" id="relightCandleBtn">
-                    <i data-lucide="rotate-ccw"></i>
-                    <span>إعادة إشعال الشمعة</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- Event Details -->
-        <section class="event-meta-grid" aria-label="تفاصيل الموعد">
-            <div class="meta-item">
-                <div class="meta-icon-wrap">
-                    <i data-lucide="calendar-heart"></i>
-                </div>
-                <div class="meta-text">
-                    <span class="meta-label">الموعد</span>
-                    <span class="meta-value">الخميس، ١٥ أكتوبر</span>
-                </div>
-            </div>
-            <div class="meta-item">
-                <div class="meta-icon-wrap">
-                    <i data-lucide="clock"></i>
-                </div>
-                <div class="meta-text">
-                    <span class="meta-label">الساعة</span>
-                    <span class="meta-value">٧:٠٠ مساءً</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Live Countdown -->
-        <section aria-label="العد التنازلي للحفل">
-            <p class="countdown-heading">الوقت المتبقي على موعد الأمسية</p>
-            <div class="countdown-grid">
-                <div class="time-block">
-                    <span class="num" id="cdDays">00</span>
-                    <span class="unit">يوم</span>
-                </div>
-                <div class="time-block">
-                    <span class="num" id="cdHours">00</span>
-                    <span class="unit">ساعة</span>
-                </div>
-                <div class="time-block">
-                    <span class="num" id="cdMins">00</span>
-                    <span class="unit">دقيقة</span>
-                </div>
-                <div class="time-block">
-                    <span class="num" id="cdSecs">00</span>
-                    <span class="unit">ثانية</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- PHASE 3: Tactile Letterpress Buttons -->
-        <div class="actions-stack">
-            <button type="button" class="btn-letterpress btn-primary-velvet" id="toggleRsvpBtn">
-                <i data-lucide="ticket"></i>
-                <span>تأكيد الحضور وإصدار تذكرة الحفل</span>
-            </button>
-            <button type="button" class="btn-letterpress btn-secondary-cream" id="toggleMapBtn">
-                <i data-lucide="map-pin"></i>
-                <span>موقع الحفلة على الخريطة</span>
-            </button>
+      <div class="details-grid">
+        <!-- Date -->
+        <div class="detail-item">
+          <div class="detail-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+          </div>
+          <div class="detail-text">
+            <h3>التاريخ</h3>
+            <p id="ui-display-date">الجمعة، ٢٥ ديسمبر ٢٠٢٦</p>
+            <span>نتشرف بحضوركم</span>
+          </div>
         </div>
 
-        <!-- Inline Map Drawer (Hidden by default) -->
-        <section class="inline-drawer" id="mapDrawer" aria-label="خريطة موقع الحفل">
-            <div class="drawer-header">
-                <h3 class="drawer-title">
-                    <i data-lucide="compass"></i>
-                    <span>موقع الاحتفال</span>
-                </h3>
-                <button type="button" class="rewrap-btn" id="closeMapBtn" style="padding: 4px 12px;">
-                    <i data-lucide="x"></i>
-                    <span>إغلاق</span>
-                </button>
-            </div>
-            <div class="map-frame-wrap">
-                <iframe
-                    title="خريطة موقع حفل عيد ميلاد ريم"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade"
-                    src="https://www.google.com/maps?q=Riyadh+Boulevard+City&output=embed">
-                </iframe>
-            </div>
-            <div class="map-footer">
-                <span class="venue-address">قاعة لوريل الخاصة — حي السفارات، البوابة الشرقية</span>
-                <a href="https://maps.google.com/?q=24.7136,46.6753" target="_blank" rel="noopener noreferrer" class="btn-letterpress btn-secondary-cream" style="padding: 9px 16px; font-size: 0.86rem;">
-                    <i data-lucide="external-link"></i>
-                    <span>فتح في خرائط Google</span>
-                </a>
-            </div>
-        </section>
+        <!-- Time -->
+        <div class="detail-item">
+          <div class="detail-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+          </div>
+          <div class="detail-text">
+            <h3>الوقت</h3>
+            <p id="ui-display-time">الساعة ٨:٠٠ مساءً</p>
+            <span>يبدأ استقبال الضيوف</span>
+          </div>
+        </div>
 
-        <!-- Inline RSVP & VIP Ticket Drawer (Hidden by default) -->
-        <section class="inline-drawer" id="rsvpDrawer" aria-label="تأكيد الحضور وإصدار التذكرة">
-            <div class="drawer-header">
-                <h3 class="drawer-title">
-                    <i data-lucide="pen-line"></i>
-                    <span>بطاقة تأكيد الحضور</span>
-                </h3>
-                <button type="button" class="rewrap-btn" id="closeRsvpBtn" style="padding: 4px 12px;">
-                    <i data-lucide="x"></i>
-                    <span>إغلاق</span>
-                </button>
-            </div>
+        <!-- Venue -->
+        <div class="detail-item">
+          <div class="detail-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div class="detail-text">
+            <h3>المكان</h3>
+            <p id="ui-venue-name">قاعة ليلك للاحتفالات</p>
+            <span id="ui-venue-address">الشارقة - القصباء</span>
+          </div>
+        </div>
 
-            <form id="rsvpForm">
-                <div class="rsvp-form">
-                    <div class="field-group">
-                        <label for="rsvpGuestName">الاسم الكريم</label>
-                        <input type="text" id="rsvpGuestName" class="editorial-input" placeholder="اكتب اسمك هنا" required>
-                    </div>
-                    <div class="field-group">
-                        <label for="rsvpGuestsCount">عدد الحضور</label>
-                        <select id="rsvpGuestsCount" class="editorial-input">
-                            <option value="ضيفة / ضيف واحد (١)">أحضر بمفردي (١)</option>
-                            <option value="ضيفان (٢)">معي مرافق واحد (٢)</option>
-                            <option value="ثلاثة ضيوف (٣)">معي مرافقان (٣)</option>
-                            <option value="أربعة ضيوف (٤)">عائلة / ٤ أشخاص</option>
-                        </select>
-                    </div>
-                </div>
-                <button type="submit" class="btn-letterpress btn-gold-foil" style="width: 100%;">
-                    <i data-lucide="check-circle-2"></i>
-                    <span>تأكيد الحضور وإصدار تذكرة كبار الشخصيات</span>
-                </button>
-            </form>
+        <!-- Note / Dress Code -->
+        <div class="detail-item">
+          <div class="detail-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          </div>
+          <div class="detail-text">
+            <h3>ملاحظة الحفل</h3>
+            <p id="ui-party-note">أمسية احتفالية دافئة</p>
+            <span>نرجو تأكيد الحضور مسبقاً</span>
+          </div>
+        </div>
+      </div>
 
-            <!-- Gold-Foiled VIP Ticket Preview & PNG Download -->
-            <div class="ticket-preview-section" id="ticketPreviewSection">
-                <div class="vip-ticket-wrapper" id="vipTicketCaptureTarget">
-                    <div class="vip-ticket">
-                        <div class="vip-ticket-inner-border">
-                            <div class="ticket-top-row">
-                                <div>
-                                    <div class="ticket-brand-ar">تذكرة حضور خاصة — عيد ميلاد ريم</div>
-                                    <div class="ticket-brand-sub">بطاقة ضيافة ذهبية لكبار الشخصيات</div>
-                                </div>
-                                <svg class="ticket-seal-wrap" width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-                                    <defs>
-                                        <linearGradient id="sealGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stop-color="#F2D78C"/>
-                                            <stop offset="50%" stop-color="#C59B43"/>
-                                            <stop offset="100%" stop-color="#8C661A"/>
-                                        </linearGradient>
-                                    </defs>
-                                    <polygon points="32,3 38,10 47,7 49,16 58,18 55,27 61,32 55,37 58,46 49,48 47,57 38,54 32,61 26,54 17,57 15,48 6,46 9,37 3,32 9,27 6,18 15,16 17,7 26,10" fill="url(#sealGold)" />
-                                    <circle cx="32" cy="32" r="20" fill="#8A1C3A" stroke="#FEF6DF" stroke-width="1.2"/>
-                                    <text x="32" y="36" text-anchor="middle" fill="#F2D78C" font-family="Amiri, serif" font-weight="700" font-size="14">ريم</text>
-                                </svg>
-                            </div>
+      <div class="actions-row">
+        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-gold" id="ui-maps-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>موقع الحفل على الخريطة</span>
+        </a>
 
-                            <div class="ticket-details-grid">
-                                <div>
-                                    <span class="ticket-field-label">الضيف المُكرَّم</span>
-                                    <span class="ticket-field-value" id="ticketGuestName">—</span>
-                                </div>
-                                <div>
-                                    <span class="ticket-field-label">عدد المرافقين والحضور</span>
-                                    <span class="ticket-field-value" id="ticketGuestCount">—</span>
-                                </div>
-                                <div>
-                                    <span class="ticket-field-label">التاريخ</span>
-                                    <span class="ticket-field-value">الخميس، ١٥ أكتوبر</span>
-                                </div>
-                                <div>
-                                    <span class="ticket-field-label">الساعة</span>
-                                    <span class="ticket-field-value">٧:٠٠ مساءً</span>
-                                </div>
-                            </div>
+        <button type="button" class="btn-outline" id="download-ics-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>حفظ الموعد في التقويم</span>
+        </button>
+      </div>
+    </section>
 
-                            <div class="ticket-footer-strip">
-                                <span class="ticket-serial" id="ticketSerial">VIP-REEM-1015</span>
-                                <svg class="ticket-barcode" width="160" height="36" viewBox="0 0 160 36" xmlns="http://www.w3.org/2000/svg">
-                                    <g fill="#23191C">
-                                        <rect x="2" y="2" width="3" height="32"/>
-                                        <rect x="8" y="2" width="1.5" height="32"/>
-                                        <rect x="13" y="2" width="4" height="32"/>
-                                        <rect x="20" y="2" width="2" height="32"/>
-                                        <rect x="25" y="2" width="1.5" height="32"/>
-                                        <rect x="30" y="2" width="5" height="32"/>
-                                        <rect x="38" y="2" width="2" height="32"/>
-                                        <rect x="44" y="2" width="4" height="32"/>
-                                        <rect x="52" y="2" width="1.5" height="32"/>
-                                        <rect x="57" y="2" width="3.5" height="32"/>
-                                        <rect x="64" y="2" width="5" height="32"/>
-                                        <rect x="73" y="2" width="1.5" height="32"/>
-                                        <rect x="78" y="2" width="2.5" height="32"/>
-                                        <rect x="84" y="2" width="4.5" height="32"/>
-                                        <rect x="92" y="2" width="1.5" height="32"/>
-                                        <rect x="97" y="2" width="3.5" height="32"/>
-                                        <rect x="104" y="2" width="2" height="32"/>
-                                        <rect x="109" y="2" width="5.5" height="32"/>
-                                        <rect x="118" y="2" width="1.5" height="32"/>
-                                        <rect x="123" y="2" width="3.5" height="32"/>
-                                        <rect x="130" y="2" width="2" height="32"/>
-                                        <rect x="136" y="2" width="4.5" height="32"/>
-                                        <rect x="144" y="2" width="2" height="32"/>
-                                        <rect x="149" y="2" width="4" height="32"/>
-                                        <rect x="156" y="2" width="2" height="32"/>
-                                    </g>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+    <!-- 4. Guest Attendance Confirmation (RSVP) -->
+    <section class="luxury-card gsap-reveal">
+      <div class="section-header">
+        <h2 class="section-title">تأكيد الحضور</h2>
+        <p class="section-subtitle">يسعدنا معرفة تشريفكم لنا في هذه المناسبة</p>
+      </div>
 
-                <div class="ticket-actions">
-                    <button type="button" class="btn-letterpress btn-primary-velvet" id="downloadTicketBtn">
-                        <i data-lucide="download"></i>
-                        <span>حفظ التذكرة كصورة PNG</span>
-                    </button>
-                </div>
-            </div>
-        </section>
+      <form class="rsvp-form" id="rsvp-form">
+        <div class="form-group">
+          <label for="guest-name">الاسم الكريم *</label>
+          <input type="text" id="guest-name" class="form-control" placeholder="اكتب اسمك الكامل هنا" required />
+        </div>
 
-        <!-- Card Footer: Re-wrap & Signature -->
-        <footer class="card-footer">
-            <button type="button" class="rewrap-btn" id="rewrapGiftBtn">
-                <i data-lucide="gift"></i>
-                <span>إعادة تغليف الهدية</span>
-            </button>
-            <span class="signature">Designed by Salam</span>
-        </footer>
+        <div class="form-group">
+          <label>حالة الحضور *</label>
+          <div class="radio-pills">
+            <label class="radio-pill">
+              <input type="radio" name="attendance" value="attending" checked />
+              <span>سأحضر بكل سرور</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="attendance" value="declining" />
+              <span>أعتذر عن الحضور</span>
+            </label>
+          </div>
+        </div>
 
-    </article>
-</main>
+        <div class="form-group" id="guests-count-group">
+          <label for="guests-count">عدد الحضور</label>
+          <select id="guests-count" class="form-control">
+            <option value="1">شخص واحد (١)</option>
+            <option value="2">شخصان (٢)</option>
+            <option value="3">ثلاثة أشخاص (٣)</option>
+            <option value="4">أربعة أشخاص (٤)</option>
+          </select>
+        </div>
 
-<!-- External Libraries -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+        <div class="form-group">
+          <label for="guest-message">كلمة لطيفة لصاحب الحفل (اختياري)</label>
+          <textarea id="guest-message" class="form-control" rows="3" placeholder="اترك معايدة أو ملاحظة جميلة..."></textarea>
+        </div>
 
-<script>
-    /* =====================================================================
-       CONFIGURATION: TARGET EVENT DATE (Easily edit below)
-       Automatically resolves to the next upcoming October 15 at 19:00
-       so the countdown always targets a valid future date.
-       To force a fixed date/year, set TARGET_DATE_OVERRIDE, e.g.:
-       const TARGET_DATE_OVERRIDE = '2027-10-15T19:00:00';
-       ===================================================================== */
-    const TARGET_DATE_OVERRIDE = null;
-    const EVENT_MONTH = 10;
-    const EVENT_DAY = 15;
-    const EVENT_HOUR = 19;
-    const EVENT_MINUTE = 0;
+        <button type="submit" class="btn-gold" style="width: 100%;">
+          <span>إرسال تأكيد الحضور</span>
+        </button>
+      </form>
 
-    function resolveUpcomingEventTimestamp() {
-        if (TARGET_DATE_OVERRIDE) {
-            return new Date(TARGET_DATE_OVERRIDE).getTime();
-        }
-        const now = new Date();
-        let year = now.getFullYear();
-        let candidate = new Date(year, EVENT_MONTH - 1, EVENT_DAY, EVENT_HOUR, EVENT_MINUTE, 0);
-        if (candidate.getTime() <= now.getTime()) {
-            candidate = new Date(year + 1, EVENT_MONTH - 1, EVENT_DAY, EVENT_HOUR, EVENT_MINUTE, 0);
-        }
-        return candidate.getTime();
+      <div class="rsvp-success" id="rsvp-success">
+        <h3 id="rsvp-success-title">تم تسجيل ردك بكل سرور</h3>
+        <p id="rsvp-success-body">شكراً لتأكيد حضورك، بانتظار رؤيتك ومشاركتك لنا أجمل اللحظات في الحفل!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MANDATORY ELECTRONIC SIGNATURE ("REESHA - ريشة")
+  ========================================================= -->
+  <style>
+    .reesha-footer {
+      --sig-gold-dark: #8E6533;
+      --sig-gold-mid: #C9A25D;
+      --sig-gold-light: #E8CFA0;
+      --sig-text-muted: #D4B475;
+
+      width: 100%;
+      padding: 36px 16px 28px;
+      margin-top: 40px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-top: 1px solid rgba(201, 162, 93, 0.22);
     }
 
-    const EVENT_TARGET_MS = resolveUpcomingEventTimestamp();
-
-    /* =====================================================================
-       INITIALIZE LUCIDE ICONS & LENIS SMOOTH SCROLL
-       ===================================================================== */
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
+    .reesha-signature-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      opacity: 0.88;
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
-    let lenis = null;
-    if (typeof Lenis !== 'undefined') {
-        lenis = new Lenis({
-            duration: 1.25,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smoothWheel: true
-        });
-        lenis.stop();
-        function raf(time) {
-            lenis.raf(time);
-            requestAnimationFrame(raf);
+    .reesha-signature-link:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .reesha-svg-logo {
+      width: 145px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .reesha-credit-note {
+      margin-top: 6px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 11px;
+      color: var(--sig-text-muted);
+      letter-spacing: 0.5px;
+      opacity: 0.85;
+    }
+  </style>
+
+  <footer class="reesha-footer" id="reesha-signature">
+    <a href="https://instagram.com/" target="_blank" rel="noopener" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+      <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C59B48" />
+            <stop offset="35%" stop-color="#E2C07D" />
+            <stop offset="65%" stop-color="#F5E2B8" />
+            <stop offset="100%" stop-color="#B08438" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#reeshaMetallic)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="74" y="48" width="92" height="58" rx="3" />
+          <polyline points="74,48 120,20 166,48" />
+          <line x1="74" y1="48" x2="103" y2="75" />
+          <line x1="166" y1="48" x2="137" y2="75" />
+          <line x1="74" y1="106" x2="102" y2="81" />
+          <line x1="166" y1="106" x2="138" y2="81" />
+        </g>
+        <g direction="ltr">
+          <text x="115" y="92" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold">S</text>
+          <text x="127" y="96" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" opacity="0.92">R</text>
+        </g>
+        <g fill="none" stroke="url(#reeshaMetallic)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 138 56 C 147 34, 166 18, 187 11 C 183 27, 173 42, 158 51 C 150 56, 143 57, 138 56 Z" stroke-width="2" fill="rgba(201, 162, 93, 0.12)" />
+          <path d="M 131 66 Q 158 38 187 11" stroke-width="1.8" />
+          <line x1="154" y1="36" x2="163" y2="38" stroke-width="1.3" />
+          <line x1="163" y1="27" x2="173" y2="29" stroke-width="1.3" />
+          <line x1="147" y1="45" x2="155" y2="47" stroke-width="1.3" />
+        </g>
+        <text x="120" y="150" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Amiri', serif" font-size="36" font-weight="700">ريشة</text>
+        <text x="120" y="176" direction="ltr" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="600" letter-spacing="5">REESHA</text>
+        <text x="120" y="196" direction="ltr" text-anchor="middle" fill="#D4B475" font-family="'Tajawal', sans-serif" font-size="9.5" letter-spacing="1">DIGITAL INVITATIONS • للدعوات الرقمية</text>
+      </svg>
+      <span class="reesha-credit-note">صُمّم بكل حب وإتقان • By Salam</span>
+    </a>
+  </footer>
+
+  <!-- =========================================================
+       CONFIGURATION & INTERACTIVE LOGIC
+  ========================================================= -->
+  <script>
+    // 1. EASY PARTY CONFIGURATION (تعديل بيانات الحفل من هنا بسهولة)
+    const PARTY_CONFIG = {
+      celebrantName: "سلمى",
+      hostLine: "بكل الحب والسرور ندعوكم لمشاركتنا فرحة وحضور حفل عيد ميلاد",
+      heroNote: "تكتمل بهجة هذه الليلة بوجودكم ومشاركتكم لنا أجمل الأوقات والذكريات السعيدة. حضوركم يسعدنا ويزيد الحفل تألقاً.",
+      // اتركها "AUTO_DEMO" ليعمل العدّ التنازلي تلقائياً في المعاينة، أو ضع تاريخاً بصيغة "2026-12-25T20:00:00"
+      eventDateISO: "AUTO_DEMO",
+      displayDate: "الجمعة، ٢٥ ديسمبر ٢٠٢٦",
+      displayTime: "الساعة ٨:٠٠ مساءً",
+      venueName: "قاعة ليلك للاحتفالات",
+      venueAddress: "الشارقة - القصباء",
+      partyNote: "أمسية احتفالية دافئة",
+      mapsUrl: "https://maps.google.com"
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Populate UI from PARTY_CONFIG
+      document.getElementById("ui-celebrant-name").textContent = PARTY_CONFIG.celebrantName;
+      document.getElementById("ui-host-line").textContent = PARTY_CONFIG.hostLine;
+      document.getElementById("ui-hero-note").textContent = PARTY_CONFIG.heroNote;
+      document.getElementById("ui-display-date").textContent = PARTY_CONFIG.displayDate;
+      document.getElementById("ui-display-time").textContent = PARTY_CONFIG.displayTime;
+      document.getElementById("ui-venue-name").textContent = PARTY_CONFIG.venueName;
+      document.getElementById("ui-venue-address").textContent = PARTY_CONFIG.venueAddress;
+      document.getElementById("ui-party-note").textContent = PARTY_CONFIG.partyNote;
+      document.getElementById("ui-maps-btn").href = PARTY_CONFIG.mapsUrl;
+
+      // 2. AMBIENT STARLIGHT & GOLDEN DUST CANVAS
+      const canvas = document.getElementById("starlight-canvas");
+      const ctx = canvas.getContext("2d");
+      let stars = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(85, Math.floor((canvas.width * canvas.height) / 14000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.8 + 0.5,
+          alpha: Math.random() * 0.7 + 0.2,
+          delta: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1),
+          vy: -(Math.random() * 0.22 + 0.06)
+        }));
+      }
+
+      function animateStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const s of stars) {
+          s.alpha += s.delta;
+          if (s.alpha >= 0.92 || s.alpha <= 0.15) s.delta *= -1;
+          s.y += s.vy;
+          if (s.y < -5) {
+            s.y = canvas.height + 5;
+            s.x = Math.random() * canvas.width;
+          }
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(234, 209, 158, ${s.alpha.toFixed(2)})`;
+          ctx.fill();
         }
-        requestAnimationFrame(raf);
-    }
+        requestAnimationFrame(animateStars);
+      }
 
-    /* =====================================================================
-       URL PERSONALIZATION (?to=GuestName)
-       ===================================================================== */
-    const urlParams = new URLSearchParams(window.location.search);
-    const invitedGuest = (urlParams.get('to') || '').trim();
-    const displayGuest = invitedGuest || 'ضيفنا الكريم';
-    document.getElementById('guestNameDisplay').textContent = displayGuest;
-    if (invitedGuest) {
-        document.getElementById('rsvpGuestName').value = invitedGuest;
-    }
+      resizeCanvas();
+      animateStars();
+      window.addEventListener("resize", resizeCanvas);
 
-    /* =====================================================================
-       WEB AUDIO API SYNTHESIZER & CUSTOM VIDEO/AUDIO HOOK
-       ===================================================================== */
-    let audioCtx = null;
-    let masterGain = null;
-    let isMuted = false;
-    const customMediaEl = document.getElementById('custom-audio-source');
-    const audioToggleBtn = document.getElementById('audioToggleBtn');
-    const audioIconOn = document.getElementById('audioIconOn');
-    const audioIconOff = document.getElementById('audioIconOff');
+      // 3. INTERACTIVE WAX SEAL ENVELOPE OPENING
+      const openBtn = document.getElementById("open-seal-btn");
+      const overlay = document.getElementById("envelope-overlay");
+      const envLeft = document.getElementById("env-left");
+      const envRight = document.getElementById("env-right");
+      const envCenter = document.getElementById("env-center");
+      const envFrame = document.getElementById("env-frame");
 
-    function ensureAudioReady() {
-        if (!audioCtx) {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-            if (!AudioContextClass) return;
-            audioCtx = new AudioContextClass();
-            masterGain = audioCtx.createGain();
-            masterGain.gain.value = isMuted ? 0 : 0.7;
-            masterGain.connect(audioCtx.destination);
+      function triggerGoldConfetti() {
+        if (typeof confetti === "function") {
+          confetti({
+            particleCount: 65,
+            spread: 70,
+            origin: { y: 0.55 },
+            colors: ["#C59B48", "#F5E2B8", "#E2C07D", "#FFFFFF"]
+          });
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
-            audioCtx.resume();
-        }
-    }
+      }
 
-    audioToggleBtn.addEventListener('click', () => {
-        isMuted = !isMuted;
-        audioToggleBtn.classList.toggle('is-muted', isMuted);
-        audioIconOn.style.display = isMuted ? 'none' : 'inline-block';
-        audioIconOff.style.display = isMuted ? 'inline-block' : 'none';
+      openBtn.addEventListener("click", () => {
+        triggerGoldConfetti();
+        document.body.classList.remove("envelope-locked");
 
-        if (masterGain && audioCtx) {
-            masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.7, audioCtx.currentTime, 0.05);
-        }
-        if (customMediaEl) {
-            customMediaEl.muted = isMuted;
-        }
-    });
-
-    function playSatinWhoosh() {
-        if (isMuted) return;
-        ensureAudioReady();
-        if (!audioCtx) return;
-
-        const duration = 0.65;
-        const bufferSize = Math.floor(audioCtx.sampleRate * duration);
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.sin((i / bufferSize) * Math.PI);
-        }
-
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(600, audioCtx.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(2400, audioCtx.currentTime + 0.35);
-        filter.frequency.exponentialRampToValueAtTime(900, audioCtx.currentTime + duration);
-        filter.Q.value = 1.8;
-
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
-        gain.gain.linearRampToValueAtTime(0.28, audioCtx.currentTime + 0.18);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(masterGain);
-        noise.start();
-    }
-
-    function playMusicBoxNote(freq, startOffset, duration = 0.85, volume = 0.16) {
-        if (!audioCtx || isMuted) return;
-        const t = audioCtx.currentTime + startOffset;
-
-        const osc = audioCtx.createOscillator();
-        const overtone = audioCtx.createOscillator();
-        const noteGain = audioCtx.createGain();
-
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, t);
-
-        overtone.type = 'triangle';
-        overtone.frequency.setValueAtTime(freq * 2, t);
-
-        const overtoneGain = audioCtx.createGain();
-        overtoneGain.gain.setValueAtTime(0.2, t);
-
-        noteGain.gain.setValueAtTime(0.0001, t);
-        noteGain.gain.linearRampToValueAtTime(volume, t + 0.015);
-        noteGain.gain.exponentialRampToValueAtTime(0.0008, t + duration);
-
-        osc.connect(noteGain);
-        overtone.connect(overtoneGain);
-        overtoneGain.connect(noteGain);
-        noteGain.connect(masterGain);
-
-        osc.start(t);
-        overtone.start(t);
-        osc.stop(t + duration + 0.05);
-        overtone.stop(t + duration + 0.05);
-    }
-
-    function playBirthdayChime() {
-        ensureAudioReady();
-        if (customMediaEl && customMediaEl.getAttribute('src')) {
-            customMediaEl.muted = isMuted;
-            customMediaEl.play().catch(() => {});
-        }
-        if (isMuted || !audioCtx) return;
-
-        const melody = [
-            { f: 523.25, t: 0.12, d: 0.45 },
-            { f: 523.25, t: 0.42, d: 0.35 },
-            { f: 587.33, t: 0.72, d: 0.65 },
-            { f: 523.25, t: 1.25, d: 0.65 },
-            { f: 698.46, t: 1.78, d: 0.65 },
-            { f: 659.25, t: 2.32, d: 1.25 },
-            { f: 783.99, t: 2.95, d: 1.1, v: 0.09 },
-            { f: 1046.5, t: 3.10, d: 1.2, v: 0.08 }
-        ];
-        melody.forEach(n => playMusicBoxNote(n.f, n.t, n.d, n.v || 0.16));
-    }
-
-    function playWishSparkleChime() {
-        if (isMuted) return;
-        ensureAudioReady();
-        if (!audioCtx) return;
-        [659.25, 783.99, 987.77, 1318.51].forEach((f, idx) => {
-            playMusicBoxNote(f, idx * 0.09, 0.9, 0.12);
-        });
-    }
-
-    /* =====================================================================
-       CONFETTI BURST PALETTE (METALLIC GOLD & VELVET ROSE)
-       ===================================================================== */
-    function fireLuxuryConfetti(originY = 0.52, particleCount = 95) {
-        if (typeof confetti === 'undefined') return;
-        const colors = ['#C59B43', '#DFBE6F', '#8A1C3A', '#D9536F', '#FAF3E8'];
-        confetti({
-            particleCount,
-            spread: 85,
-            startVelocity: 42,
-            origin: { x: 0.5, y: originY },
-            colors,
-            ticks: 220,
-            scalar: 0.95
-        });
-        setTimeout(() => {
-            confetti({
-                particleCount: Math.floor(particleCount * 0.5),
-                angle: 60,
-                spread: 55,
-                origin: { x: 0.15, y: originY + 0.08 },
-                colors
-            });
-            confetti({
-                particleCount: Math.floor(particleCount * 0.5),
-                angle: 120,
-                spread: 55,
-                origin: { x: 0.85, y: originY + 0.08 },
-                colors
-            });
-        }, 180);
-    }
-
-    /* =====================================================================
-       PHASE 1: GIFT BOX UNWRAPPING & RE-WRAPPING
-       ===================================================================== */
-    const giftOverlay = document.getElementById('giftOverlay');
-    const giftLid = document.getElementById('giftLid');
-    const ribbonH = document.getElementById('ribbonH');
-    const ribbonV = document.getElementById('ribbonV');
-    const bowAnchor = document.getElementById('bowAnchor');
-    const bowLoopLeft = document.getElementById('bowLoopLeft');
-    const bowLoopRight = document.getElementById('bowLoopRight');
-    const bowTails = document.getElementById('bowTails');
-    const bowKnot = document.getElementById('bowKnot');
-    const invitationCard = document.getElementById('invitationCard');
-
-    let isUnwrapped = false;
-    let unwrapTimeline = null;
-
-    function unwrapGiftBox() {
-        if (isUnwrapped) return;
-        isUnwrapped = true;
-
-        playSatinWhoosh();
-        playBirthdayChime();
-
-        if (typeof gsap === 'undefined') {
-            giftOverlay.classList.add('is-hidden');
-            document.body.classList.remove('gift-locked');
-            invitationCard.style.opacity = '1';
-            invitationCard.style.transform = 'none';
-            fireLuxuryConfetti(0.55, 110);
-            return;
-        }
-
-        if (unwrapTimeline) unwrapTimeline.kill();
-        unwrapTimeline = gsap.timeline({
+        if (typeof gsap !== "undefined") {
+          const tl = gsap.timeline({
             onComplete: () => {
-                giftOverlay.classList.add('is-hidden');
-                document.body.classList.remove('gift-locked');
-                if (lenis) lenis.start();
+              overlay.style.display = "none";
             }
-        });
-
-        unwrapTimeline
-            .to(bowLoopLeft, { x: -34, y: -12, rotation: -22, opacity: 0, duration: 0.48, ease: 'power2.out' }, 0)
-            .to(bowLoopRight, { x: 34, y: -12, rotation: 22, opacity: 0, duration: 0.48, ease: 'power2.out' }, 0)
-            .to(bowTails, { y: 36, scaleY: 0.7, opacity: 0, duration: 0.42, ease: 'power2.in' }, 0.04)
-            .to(bowKnot, { scale: 0.5, opacity: 0, duration: 0.35, ease: 'back.in(1.5)' }, 0.08)
-            .to(ribbonH, { xPercent: 110, opacity: 0, duration: 0.65, ease: 'power3.inOut' }, 0.12)
-            .to(ribbonV, { yPercent: -110, opacity: 0, duration: 0.65, ease: 'power3.inOut' }, 0.14)
-            .to(giftLid, {
-                rotateX: 28,
-                y: -140,
-                scale: 1.08,
-                opacity: 0,
-                duration: 0.85,
-                ease: 'power3.inOut',
-                onStart: () => {
-                    fireLuxuryConfetti(0.55, 110);
-                }
-            }, 0.38)
-            .to(giftOverlay, { opacity: 0, duration: 0.45 }, 0.85)
-            .to(invitationCard, {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.95,
-                ease: 'power3.out'
-            }, 0.62);
-    }
-
-    function rewrapGiftBox() {
-        if (lenis) {
-            lenis.scrollTo(0, { immediate: true });
-            lenis.stop();
+          });
+          tl.to([envCenter, envFrame], { opacity: 0, scale: 0.94, duration: 0.45, ease: "power2.in" })
+            .to(envLeft, { xPercent: -102, duration: 0.9, ease: "power3.inOut" }, "-=0.15")
+            .to(envRight, { xPercent: 102, duration: 0.9, ease: "power3.inOut" }, "<")
+            .from(".gsap-reveal", {
+              opacity: 0,
+              y: 26,
+              duration: 0.75,
+              stagger: 0.14,
+              ease: "power2.out"
+            }, "-=0.45");
         } else {
-            window.scrollTo(0, 0);
+          overlay.style.display = "none";
         }
-        document.body.classList.add('gift-locked');
-        giftOverlay.classList.remove('is-hidden');
-        isUnwrapped = false;
+      });
 
-        if (typeof gsap !== 'undefined') {
-            gsap.set(bowAnchor, { x: 0, y: 0, scale: 1 });
-            gsap.set([bowLoopLeft, bowLoopRight, bowTails, bowKnot], { clearProps: 'all' });
-            gsap.set([ribbonH, ribbonV], { clearProps: 'all' });
-            gsap.set(giftLid, { rotateX: 0, y: 0, scale: 1, opacity: 1 });
-            gsap.set(giftOverlay, { opacity: 1 });
-            gsap.set(invitationCard, { opacity: 0, y: 40, scale: 0.96 });
-            gsap.fromTo(giftLid, { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: 'power2.out' });
-        } else {
-            invitationCard.style.opacity = '0';
-        }
-    }
-
-    if (typeof gsap !== 'undefined' && typeof Draggable !== 'undefined') {
-        gsap.registerPlugin(Draggable);
-        Draggable.create(bowAnchor, {
-            type: 'x,y',
-            bounds: { minX: -140, maxX: 140, minY: -140, maxY: 140 },
-            onDrag: function () {
-                const dist = Math.hypot(this.x, this.y);
-                const pullScale = 1 + Math.min(dist / 360, 0.14);
-                gsap.set(bowAnchor, { scale: pullScale });
-                if (dist > 48 && !isUnwrapped) {
-                    this.endDrag();
-                    unwrapGiftBox();
-                }
-            },
-            onDragEnd: function () {
-                if (!isUnwrapped) {
-                    gsap.to(bowAnchor, { x: 0, y: 0, scale: 1, duration: 0.55, ease: 'elastic.out(1, 0.5)' });
-                }
-            },
-            onClick: function () {
-                unwrapGiftBox();
-            }
+      // Signature Entrance Animation
+      if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.from("#reesha-signature", {
+          opacity: 0,
+          y: 20,
+          duration: 1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: "#reesha-signature",
+            start: "top 95%"
+          }
         });
-    } else {
-        bowAnchor.addEventListener('click', unwrapGiftBox);
-    }
+      }
 
-    bowAnchor.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            unwrapGiftBox();
-        }
-    });
+      // 4. LIVE COUNTDOWN TIMER
+      const targetTimestamp = PARTY_CONFIG.eventDateISO === "AUTO_DEMO"
+        ? Date.now() + 12 * 24 * 60 * 60 * 1000 + 5 * 60 * 60 * 1000
+        : new Date(PARTY_CONFIG.eventDateISO).getTime();
 
-    document.getElementById('rewrapGiftBtn').addEventListener('click', rewrapGiftBox);
+      const elDays = document.getElementById("cd-days");
+      const elHours = document.getElementById("cd-hours");
+      const elMinutes = document.getElementById("cd-minutes");
+      const elSeconds = document.getElementById("cd-seconds");
 
-    /* =====================================================================
-       PHASE 2: INTERACTIVE BIRTHDAY CAKE & CANDLE WISH
-       ===================================================================== */
-    const cakeStage = document.getElementById('cakeStage');
-    const flameGroup = document.getElementById('flameGroup');
-    const outerFlame = document.getElementById('outerFlame');
-    const innerFlame = document.getElementById('innerFlame');
-    const flameHalo = document.getElementById('flameHalo');
-    const smokeGroup = document.getElementById('smokeGroup');
-    const smokePath1 = document.getElementById('smokePath1');
-    const smokePath2 = document.getElementById('smokePath2');
-    const candlePrompt = document.getElementById('candlePrompt');
-    const wishRevealedNote = document.getElementById('wishRevealedNote');
-    const relightCandleBtn = document.getElementById('relightCandleBtn');
-
-    let isCandleLit = true;
-    let flickerTween = null;
-    let haloTween = null;
-
-    function startFlameFlicker() {
-        if (typeof gsap === 'undefined') return;
-        if (flickerTween) flickerTween.kill();
-        if (haloTween) haloTween.kill();
-
-        flickerTween = gsap.to([outerFlame, innerFlame], {
-            scaleY: 1.11,
-            scaleX: 0.92,
-            skewX: 4,
-            transformOrigin: '50% 100%',
-            duration: 0.22,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut'
-        });
-
-        haloTween = gsap.to(flameHalo, {
-            scale: 1.16,
-            opacity: 0.8,
-            transformOrigin: '50% 50%',
-            duration: 0.65,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut'
-        });
-    }
-    startFlameFlicker();
-
-    cakeStage.addEventListener('pointermove', (e) => {
-        if (!isCandleLit || typeof gsap === 'undefined') return;
-        const rect = cakeStage.getBoundingClientRect();
-        const relX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-        const tilt = Math.max(-18, Math.min(18, relX * 18));
-        gsap.to(flameGroup, {
-            rotation: tilt,
-            transformOrigin: '50% 100%',
-            duration: 0.25,
-            ease: 'power2.out'
-        });
-    });
-
-    cakeStage.addEventListener('pointerleave', () => {
-        if (!isCandleLit || typeof gsap === 'undefined') return;
-        gsap.to(flameGroup, { rotation: 0, duration: 0.45, ease: 'elastic.out(1, 0.5)' });
-    });
-
-    function extinguishCandle() {
-        if (!isCandleLit) return;
-        isCandleLit = false;
-
-        if (flickerTween) flickerTween.kill();
-        if (haloTween) haloTween.kill();
-
-        playWishSparkleChime();
-        fireLuxuryConfetti(0.45, 55);
-
-        if (typeof gsap !== 'undefined') {
-            gsap.to(flameGroup, {
-                scale: 0,
-                opacity: 0,
-                transformOrigin: '50% 100%',
-                duration: 0.28,
-                ease: 'power2.in'
-            });
-
-            gsap.set(smokeGroup, { opacity: 1, y: 0 });
-            gsap.fromTo([smokePath1, smokePath2],
-                { strokeDasharray: 70, strokeDashoffset: 70, opacity: 0.85 },
-                { strokeDashoffset: 0, y: -24, opacity: 0, duration: 1.8, stagger: 0.15, ease: 'power1.out' }
-            );
-        } else {
-            flameGroup.style.opacity = '0';
-        }
-
-        candlePrompt.style.display = 'none';
-        wishRevealedNote.style.display = 'block';
-        if (typeof gsap !== 'undefined') {
-            gsap.fromTo(wishRevealedNote,
-                { opacity: 0, y: 12 },
-                { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out' }
-            );
-        }
-    }
-
-    function relightCandle(e) {
-        e.stopPropagation();
-        isCandleLit = true;
-        if (typeof gsap !== 'undefined') {
-            gsap.set(flameGroup, { scale: 0, opacity: 1, rotation: 0 });
-            gsap.to(flameGroup, { scale: 1, duration: 0.45, ease: 'back.out(1.7)' });
-            startFlameFlicker();
-        } else {
-            flameGroup.style.opacity = '1';
-        }
-        wishRevealedNote.style.display = 'none';
-        candlePrompt.style.display = 'inline-flex';
-    }
-
-    cakeStage.addEventListener('click', extinguishCandle);
-    cakeStage.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            extinguishCandle();
-        }
-    });
-    relightCandleBtn.addEventListener('click', relightCandle);
-
-    /* =====================================================================
-       LIVE FUTURE COUNTDOWN TIMER
-       ===================================================================== */
-    const cdDays = document.getElementById('cdDays');
-    const cdHours = document.getElementById('cdHours');
-    const cdMins = document.getElementById('cdMins');
-    const cdSecs = document.getElementById('cdSecs');
-
-    function pad2(n) {
-        return String(n).padStart(2, '0');
-    }
-
-    function updateCountdown() {
-        const now = Date.now();
-        const diff = Math.max(0, EVENT_TARGET_MS - now);
-
+      function updateCountdown() {
+        const diff = Math.max(0, targetTimestamp - Date.now());
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
 
-        cdDays.textContent = pad2(days);
-        cdHours.textContent = pad2(hours);
-        cdMins.textContent = pad2(mins);
-        cdSecs.textContent = pad2(secs);
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+        elDays.textContent = String(days).padStart(2, "0");
+        elHours.textContent = String(hours).padStart(2, "0");
+        elMinutes.textContent = String(minutes).padStart(2, "0");
+        elSeconds.textContent = String(seconds).padStart(2, "0");
+      }
 
-    /* =====================================================================
-       PHASE 3: INLINE MAP & RSVP + VIP TICKET PNG EXPORT
-       ===================================================================== */
-    const mapDrawer = document.getElementById('mapDrawer');
-    const rsvpDrawer = document.getElementById('rsvpDrawer');
-    const toggleMapBtn = document.getElementById('toggleMapBtn');
-    const toggleRsvpBtn = document.getElementById('toggleRsvpBtn');
-    const closeMapBtn = document.getElementById('closeMapBtn');
-    const closeRsvpBtn = document.getElementById('closeRsvpBtn');
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
 
-    function openDrawer(drawerToOpen, drawerToClose) {
-        if (drawerToClose.classList.contains('is-open')) {
-            drawerToClose.classList.remove('is-open');
-        }
-        const willOpen = !drawerToOpen.classList.contains('is-open');
-        if (willOpen) {
-            drawerToOpen.classList.add('is-open');
-            if (typeof gsap !== 'undefined') {
-                gsap.fromTo(drawerToOpen,
-                    { opacity: 0, y: -12 },
-                    { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }
-                );
-            }
-            setTimeout(() => {
-                if (lenis) {
-                    lenis.scrollTo(drawerToOpen, { offset: -24, duration: 0.75 });
-                } else {
-                    drawerToOpen.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                }
-            }, 80);
-        } else {
-            drawerToOpen.classList.remove('is-open');
-        }
-    }
+      // 5. DOWNLOAD .ICS CALENDAR FILE
+      document.getElementById("download-ics-btn").addEventListener("click", () => {
+        const start = new Date(targetTimestamp);
+        const end = new Date(targetTimestamp + 3 * 60 * 60 * 1000);
+        const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
 
-    toggleMapBtn.addEventListener('click', () => openDrawer(mapDrawer, rsvpDrawer));
-    toggleRsvpBtn.addEventListener('click', () => openDrawer(rsvpDrawer, mapDrawer));
-    closeMapBtn.addEventListener('click', () => mapDrawer.classList.remove('is-open'));
-    closeRsvpBtn.addEventListener('click', () => rsvpDrawer.classList.remove('is-open'));
+        const icsContent = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//REESHA Digital Invitations//AR",
+          "BEGIN:VEVENT",
+          `DTSTART:${fmt(start)}`,
+          `DTEND:${fmt(end)}`,
+          `SUMMARY:حفل عيد ميلاد ${PARTY_CONFIG.celebrantName}`,
+          `LOCATION:${PARTY_CONFIG.venueName} - ${PARTY_CONFIG.venueAddress}`,
+          `DESCRIPTION:${PARTY_CONFIG.hostLine} ${PARTY_CONFIG.celebrantName}`,
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
 
-    const rsvpForm = document.getElementById('rsvpForm');
-    const ticketPreviewSection = document.getElementById('ticketPreviewSection');
-    const ticketGuestName = document.getElementById('ticketGuestName');
-    const ticketGuestCount = document.getElementById('ticketGuestCount');
-    const ticketSerial = document.getElementById('ticketSerial');
+        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "birthday-invitation.ics";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
 
-    rsvpForm.addEventListener('submit', (e) => {
+      // 6. INTERACTIVE RSVP FORM HANDLING
+      const rsvpForm = document.getElementById("rsvp-form");
+      const guestsGroup = document.getElementById("guests-count-group");
+      const attendanceInputs = document.querySelectorAll('input[name="attendance"]');
+
+      attendanceInputs.forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          guestsGroup.style.display = e.target.value === "attending" ? "flex" : "none";
+        });
+      });
+
+      rsvpForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const nameVal = document.getElementById('rsvpGuestName').value.trim() || displayGuest;
-        const countVal = document.getElementById('rsvpGuestsCount').value;
+        const guestName = document.getElementById("guest-name").value.trim();
+        const status = document.querySelector('input[name="attendance"]:checked').value;
+        const successBox = document.getElementById("rsvp-success");
+        const successTitle = document.getElementById("rsvp-success-title");
+        const successBody = document.getElementById("rsvp-success-body");
 
-        ticketGuestName.textContent = nameVal;
-        ticketGuestCount.textContent = countVal;
-        const randomCode = Math.floor(1000 + Math.random() * 9000);
-        ticketSerial.textContent = `VIP-REEM-${randomCode}`;
-
-        ticketPreviewSection.classList.add('is-visible');
-        if (typeof gsap !== 'undefined') {
-            gsap.fromTo(ticketPreviewSection,
-                { opacity: 0, y: 16 },
-                { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }
-            );
+        if (status === "attending") {
+          successTitle.textContent = `أهلاً بك يا ${guestName}، تم تأكيد حضورك!`;
+          successBody.textContent = "يسعدنا جداً تشريفك لنا، بانتظار رؤيتك ومشاركتك أجمل اللحظات في الحفل.";
+          triggerGoldConfetti();
+        } else {
+          successTitle.textContent = `شكراً لتواصلك يا ${guestName}`;
+          successBody.textContent = "تم تسجيل اعتذارك بكل ود، نرجو أن نراك في مناسبات سعيدة قادمة بإذن الله.";
         }
 
-        playWishSparkleChime();
-        fireLuxuryConfetti(0.65, 80);
-
-        setTimeout(() => {
-            if (lenis) {
-                lenis.scrollTo(ticketPreviewSection, { offset: -20, duration: 0.8 });
-            } else {
-                ticketPreviewSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
-        }, 100);
+        rsvpForm.style.display = "none";
+        successBox.style.display = "block";
+      });
     });
-
-    const downloadTicketBtn = document.getElementById('downloadTicketBtn');
-    downloadTicketBtn.addEventListener('click', async () => {
-        if (typeof html2canvas === 'undefined') return;
-        const target = document.getElementById('vipTicketCaptureTarget');
-        const originalHTML = downloadTicketBtn.innerHTML;
-        downloadTicketBtn.disabled = true;
-        downloadTicketBtn.innerHTML = '<span>جاري تجهيز التذكرة...</span>';
-
-        try {
-            if (document.fonts && document.fonts.ready) {
-                await document.fonts.ready;
-            }
-            const canvas = await html2canvas(target, {
-                scale: 3,
-                backgroundColor: '#EFE3D0',
-                useCORS: true,
-                logging: false
-            });
-
-            const link = document.createElement('a');
-            const safeGuest = (ticketGuestName.textContent || 'Guest').replace(/\s+/g, '-');
-            link.download = `Reem-Birthday-VIP-Pass-${safeGuest}.png`;
-            link.href = canvas.toDataURL('image/png');
-            link.click();
-        } finally {
-            downloadTicketBtn.disabled = false;
-            downloadTicketBtn.innerHTML = originalHTML;
-            if (typeof lucide !== 'undefined') {
-                lucide.createIcons();
-            }
-        }
-    });
-</script>
+  </script>
 </body>
 </html>
