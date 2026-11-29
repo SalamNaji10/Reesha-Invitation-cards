@@ -168,6 +168,7 @@
     }
 
     .reesha-preloader.is-hidden {
+      display: none;
       pointer-events: none;
       visibility: hidden;
     }
@@ -4039,7 +4040,7 @@
         </div>
 
         <footer class="reesha-footer" id="reesha-signature">
-          <a href="https://instagram.com/" target="_blank" rel="noopener" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+          <a href="https://www.instagram.com/reesha_invitations10/" target="_blank" rel="noopener" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
             <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -4169,6 +4170,18 @@
           }
           setTimeout(unlockScrollAndHidePreloader, 1200);
         }
+
+        // Zero-freeze failsafe: force-hide the splash overlay after 1800ms
+        // so the site can never remain stuck on the logo screen.
+        setTimeout(function () {
+          if (preloader) {
+            preloader.classList.add("is-hidden");
+            preloader.setAttribute("aria-hidden", "true");
+            preloader.style.display = "none";
+            preloader.style.pointerEvents = "none";
+          }
+          document.body.classList.remove("preloader-active");
+        }, 1800);
       }
 
       /* ----------------------------------------------------------------------
