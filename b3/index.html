@@ -18,7 +18,7 @@
 
   <style>
     :root {
-      --bg-deep: #060812;
+      --bg-deep: #05070f;
       --gold-primary: #d4af37;
       --gold-soft: #f0d78c;
       --gold-muted: #b89246;
@@ -49,7 +49,6 @@
       overflow-x: hidden;
       font-family: 'Tajawal', sans-serif;
       color: #f7f3ea;
-      background-color: var(--bg-deep);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       padding-top: env(safe-area-inset-top);
@@ -64,7 +63,7 @@
       inset: 0;
       width: 100vw;
       height: 100dvh;
-      z-index: -3;
+      z-index: 0;
       pointer-events: none;
       display: block;
     }
@@ -74,7 +73,7 @@
       inset: 0;
       width: 100vw;
       height: 100dvh;
-      z-index: -1;
+      z-index: 2;
       pointer-events: none;
       background:
         radial-gradient(circle at 50% 42%, rgba(10, 12, 24, 0.42) 0%, rgba(5, 7, 15, 0.78) 100%),
@@ -178,6 +177,12 @@
       /* Force LTR inside the coordinate stage so x=0 is always left edge and x=100% is always right edge */
       direction: ltr;
       padding: 10px 0 64px;
+    }
+
+    /* Main content wrapper: rope gallery + greeting card, stacked above all backdrop layers */
+    main {
+      position: relative;
+      z-index: 10;
     }
 
     .svg-shared-defs {
@@ -543,7 +548,7 @@
     playsinline
     preload="auto"
     disablePictureInPicture
-    style="position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; z-index: -2;"
+    style="position: fixed; inset: 0; width: 100vw; height: 100dvh; object-fit: cover; z-index: 1; background: transparent;"
   >
     <source src="https://assets.mixkit.co/videos/4064/4064-720.mp4" type="video/mp4" />
   </video>
@@ -676,47 +681,47 @@
      */
     const GALLERY_MEMORIES = [
       {
-        imageUrl: "https://images.unsplash.com/photo-jHaK7tyIyT8?auto=format&fit=crop&w=650&q=80",
+        imageUrl: "https://picsum.photos/seed/bday1/600/750",
         caption: "أجمل الذكريات",
         tilt: -4.2
       },
       {
-        imageUrl: "https://images.unsplash.com/photo-Ju5HF4q6RrI?auto=format&fit=crop&w=650&q=80",
+        imageUrl: "https://picsum.photos/seed/bday2/600/750",
         caption: "لحظة لا تُنسى",
         tilt: 3.6
       },
       {
-        imageUrl: "https://images.unsplash.com/photo-1Wfe-zmHtGc?auto=format&fit=crop&w=650&q=80",
+        imageUrl: "https://picsum.photos/seed/bday3/600/750",
         caption: "ضحكة من القلب",
         tilt: -2.8
       },
       {
-        imageUrl: "https://images.unsplash.com/photo-j7vmDRqYAwQ?auto=format&fit=crop&w=650&q=80",
+        imageUrl: "https://picsum.photos/seed/bday4/600/750",
         caption: "سنة جديدة سعيدة",
         tilt: 4.5
       },
       {
-        imageUrl: "https://images.unsplash.com/photo-4S27nhMYMao?auto=format&fit=crop&w=650&q=80",
+        imageUrl: "https://picsum.photos/seed/bday5/600/750",
         caption: "أحلى الأيام سوا",
         tilt: -3.5
       },
       {
-        imageUrl: "https://images.unsplash.com/photo-VP7OWxFSMK8?auto=format&fit=crop&w=650&q=80",
+        imageUrl: "https://picsum.photos/seed/bday6/600/750",
         caption: "لمسة من البهجة",
         tilt: 2.9
       },
       {
-        imageUrl: "https://images.unsplash.com/photo-uAzsnHdhpGE?auto=format&fit=crop&w=650&q=80",
+        imageUrl: "https://picsum.photos/seed/bday7/600/750",
         caption: "أضواء الليل",
         tilt: -4.6
       },
       {
-        imageUrl: "https://images.unsplash.com/photo-XcAueO0B0xI?auto=format&fit=crop&w=650&q=80",
+        imageUrl: "https://picsum.photos/seed/bday8/600/750",
         caption: "احتفال مبهر",
         tilt: 3.4
       },
       {
-        imageUrl: "https://images.unsplash.com/photo-8v7EeWCxhVU?auto=format&fit=crop&w=650&q=80",
+        imageUrl: "https://picsum.photos/seed/bday9/600/750",
         caption: "ذكريات تضيء السماء",
         tilt: -3.1
       }
@@ -1079,7 +1084,33 @@
     })();
 
     /* ===================================================================
-       3. CATENARY ROPE GEOMETRY, EXACT ANCHORING & GSAP SCROLL PHYSICS
+       4. FIREWORKS VISIBILITY GUARD — never let a missing/buffering video
+          hide the live canvas fireworks
+       =================================================================== */
+    (function guardFireworksVisibility() {
+      const video = document.getElementById("fireworks-video");
+      if (!video) return;
+      function hideIfFailing() {
+        if (video.error || video.readyState < 2) {
+          video.style.display = "none";
+        }
+      }
+      video.addEventListener("error", hideIfFailing);
+      video.addEventListener("emptied", hideIfFailing);
+      video.addEventListener("stalled", hideIfFailing);
+      video.addEventListener("canplay", function () {
+        if (video.readyState >= 2) video.style.display = "";
+      });
+      hideIfFailing();
+      let rechecks = 10;
+      const timer = setInterval(() => {
+        hideIfFailing();
+        if (--rechecks <= 0) clearInterval(timer);
+      }, 800);
+    })();
+
+    /* ===================================================================
+       5. CATENARY ROPE GEOMETRY, EXACT ANCHORING & GSAP SCROLL PHYSICS
        =================================================================== */
     document.addEventListener("DOMContentLoaded", () => {
       const tiers = Array.from(document.querySelectorAll(".rope-tier"));
@@ -1185,7 +1216,7 @@
               <div class="card-pendulum">
                 <figure class="polaroid-card" tabindex="0">
                   <div class="photo-frame-inner">
-                    <img src="${item.imageUrl}" alt="${item.caption}" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-jHaK7tyIyT8?auto=format&fit=crop&w=650&q=80';" />
+                    <img src="${item.imageUrl}" alt="${item.caption}" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bday-fallback/600/750';" />
                   </div>
                   <figcaption class="photo-caption">${item.caption}</figcaption>
                 </figure>
