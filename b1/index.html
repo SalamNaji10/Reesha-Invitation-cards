@@ -1,338 +1,707 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light only">
-    <meta name="supported-color-schemes" content="light only">
-    <title>معايدة خاصة 🎂</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-    <style>
-        *,
-        :root, html, body {
-            color-scheme: only light !important;
-            forced-color-adjust: none !important;
-            -webkit-forced-color-adjust: none !important;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <title>تهنئة عيد ميلاد • ريشة</title>
 
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #2c2c54; /* لون الخلفية اللطيف خلف الصور */
-            background-image: linear-gradient(180deg, #2c2c54 0%, #2c2c54 100%) !important;
-            color: #ffffff;
-            overflow-x: hidden;
-        }
+  <!-- Google Fonts: Amiri, Tajawal & Cinzel -->
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
+  <link href="[https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600&family=Tajawal:wght@400;500;700&display=swap](https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600&family=Tajawal:wght@400;500;700&display=swap)" rel="stylesheet" />
 
-        /* 1. خلفية الصور المتغيرة Slider with Opacity 70% */
-        .bg-slider {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-        }
+  <!-- GSAP 3, ScrollTrigger & Canvas-Confetti -->
+  <script src="[https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js](https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js)" defer></script>
+  <script src="[https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js](https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js)" defer></script>
+  <script src="[https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js](https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js)" defer></script>
 
-        .bg-slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-position: center;
-            opacity: 0;
-            transition: opacity 2s ease-in-out;
-        }
+  <style>
+    :root {
+      --sunset-deep: #140E24;
+      --sunset-plum: #3B1E3D;
+      --sunset-rose: #9E4B4B;
+      --sunset-amber: #D98A4E;
+      --gold-light: #F8E2A8;
+      --gold-mid: #D4AF6A;
+      --rose-gold: #F5B8A8;
+      --text-ivory: #FFF9F0;
+      --text-soft: #EADBC8;
+    }
 
-        .bg-slide.active {
-            opacity: 0.7; /* إظهار الصورة بنسبة 70% */
-        }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* 2. قماش المفرقعات Canvas */
-        #fireworksCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 10;
-        }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--sunset-deep);
+      color: var(--text-ivory);
+      overflow-x: hidden;
+    }
 
-        /* 3. حبل الصور القطري من أعلى اليسار إلى أسفل اليمين */
-        .rope-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 5;
-        }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: transparent;
+      color: var(--text-ivory);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.8;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
+    }
 
-        /* رسم خط الحبل SVG */
-        .rope-line {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-        }
+    /* =========================================================
+       1. FULL-VIEWPORT SUNSET FRIENDSHIP BACKGROUND
+    ========================================================= */
+    .sunset-bg-wrapper {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 0;
+      background: linear-gradient(180deg, #17112B 0%, #4A2346 34%, #A8504A 68%, #E09453 100%);
+      overflow: hidden;
+      pointer-events: none;
+    }
 
-        /* كروت الصور المعلقة */
-        .photo-clip {
-            position: absolute;
-            width: 110px;
-            height: 130px;
-            background: #fff;
-            padding: 8px 8px 25px 8px;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
-            transform-origin: top center;
-            animation: swing 3s ease-in-out infinite alternate;
-            pointer-events: auto;
-        }
+    .sunset-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+      filter: saturate(1.12) contrast(1.04);
+      transform: scale(1.03);
+    }
 
-        /* مشبك الخشب */
-        .photo-clip::before {
-            content: '';
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 10px;
-            height: 22px;
-            background: #d4a373;
-            border-radius: 2px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
-            z-index: 2;
-        }
+    .sunset-vignette {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(16, 11, 28, 0.44) 0%,
+        rgba(22, 14, 34, 0.28) 45%,
+        rgba(14, 10, 24, 0.72) 82%,
+        rgba(10, 7, 18, 0.88) 100%
+      );
+    }
 
-        .photo-clip img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+    /* =========================================================
+       2. FLOATING HOLLOW GLITTERING HEARTS & MULTILINGUAL LAYER
+    ========================================================= */
+    #sparkle-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
 
-        /* مواضع الصور على طول الحبل القطري */
-        .photo-1 { top: 15%; left: 18%; transform: rotate(-5deg); }
-        .photo-2 { top: 38%; left: 42%; transform: rotate(6deg); animation-delay: 0.5s; }
-        .photo-3 { top: 62%; left: 68%; transform: rotate(-4deg); animation-delay: 1s; }
+    .floating-heart {
+      position: absolute;
+      will-change: transform, opacity;
+      pointer-events: none;
+      animation: floatSparkleItem var(--dur, 5.5s) ease-in-out forwards;
+    }
 
-        @keyframes swing {
-            0% { transform: rotate(-6deg); }
-            100% { transform: rotate(6deg); }
-        }
+    .floating-heart svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 8px rgba(248, 226, 168, 0.85)) drop-shadow(0 0 16px rgba(245, 184, 168, 0.45));
+      animation: twinklePulse 1.6s ease-in-out infinite alternate;
+    }
 
-        /* 4. قسم الهيدر والترحيب */
-        .hero-section {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            align-items: center;
-            padding-bottom: 50px;
-            text-align: center;
-        }
+    .floating-wish {
+      position: absolute;
+      white-space: nowrap;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--wish-color, #FFF7E6);
+      text-shadow:
+        0 0 12px rgba(248, 226, 168, 0.85),
+        0 0 24px rgba(224, 148, 83, 0.55),
+        0 2px 6px rgba(0, 0, 0, 0.75);
+      will-change: transform, opacity;
+      pointer-events: none;
+      animation: floatWishText var(--dur, 5.8s) ease-in-out forwards;
+    }
 
-        .scroll-hint {
-            font-size: 1.1rem;
-            animation: bounce 2s infinite;
-            background: rgba(0,0,0,0.5);
-            padding: 10px 20px;
-            border-radius: 30px;
-            backdrop-filter: blur(5px);
-        }
+    @keyframes floatSparkleItem {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0) scale(0.3) rotate(var(--rot, 0deg));
+      }
+      18% {
+        opacity: 1;
+        transform: translate3d(calc(var(--drift, 12px) * 0.3), -6px, 0) scale(1.08) rotate(var(--rot, 0deg));
+      }
+      30% {
+        transform: translate3d(calc(var(--drift, 12px) * 0.5), -18px, 0) scale(1) rotate(var(--rot, 0deg));
+      }
+      80% {
+        opacity: 0.92;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift, 12px), -78px, 0) scale(0.92) rotate(calc(var(--rot, 0deg) + 8deg));
+      }
+    }
 
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
-        }
+    @keyframes floatWishText {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0) scale(0.55) rotate(var(--rot, 0deg));
+      }
+      20% {
+        opacity: 0.98;
+        transform: translate3d(0, -4px, 0) scale(1.04) rotate(var(--rot, 0deg));
+      }
+      32% {
+        transform: translate3d(0, -12px, 0) scale(1) rotate(var(--rot, 0deg));
+      }
+      80% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(0, -56px, 0) scale(0.95) rotate(var(--rot, 0deg));
+      }
+    }
 
-        /* 5. قسم المعايدة عند السكرول لأسفل */
-        .greeting-section {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 40px 20px;
-            background: linear-gradient(to top, rgba(20, 20, 40, 0.9), transparent);
-        }
+    @keyframes twinklePulse {
+      0% { opacity: 0.72; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1.05); }
+    }
 
-        .card-box {
-            max-width: 600px;
-            background: rgba(255, 255, 255, 0.15);
-            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.15) 100%) !important;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-        }
+    /* =========================================================
+       3. SCROLLABLE FOREGROUND CONTENT
+    ========================================================= */
+    .foreground-flow {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+    }
 
-        .card-box h2 {
-            font-family: 'Reem Kufi', sans-serif;
-            font-size: 2.5rem;
-            color: #ffeaa7;
-            margin-bottom: 20px;
-        }
+    /* Stage 1: Full-Viewport Sunset Hero */
+    .sunset-hero {
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: clamp(36px, 7vh, 72px) 20px clamp(28px, 5vh, 44px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
 
-        .card-box p {
-            font-size: 1.2rem;
-            line-height: 2;
-            color: #f1f2f6;
-        }
-    </style>
+    .hero-top-group {
+      margin-top: clamp(8px, 3vh, 28px);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold-light);
+      background: rgba(20, 14, 36, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(248, 226, 168, 0.38);
+      padding: 6px 20px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(32px, 7.2vw, 54px);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-ivory);
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #F8E2A8 0%, #FFD6BA 50%, #E8C078 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(15px, 2.8vw, 18px);
+      color: var(--text-soft);
+      max-width: 520px;
+      margin: 0 auto;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Scroll Down Cue */
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--gold-light);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(16, 11, 28, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(248, 226, 168, 0.28);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .scroll-cue:hover {
+      background: rgba(16, 11, 28, 0.68);
+      transform: translateY(-2px);
+    }
+
+    .scroll-chevron {
+      animation: bounceDown 1.8s infinite ease-in-out;
+    }
+
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* Stage 2: Heartfelt Greeting Card Section */
+    .greeting-section {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: clamp(32px, 6vh, 64px) clamp(16px, 4vw, 28px) 24px;
+    }
+
+    .greeting-card {
+      background: rgba(18, 13, 30, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 215, 155, 0.36);
+      border-radius: 26px;
+      padding: clamp(30px, 5.5vw, 52px) clamp(22px, 5vw, 44px);
+      text-align: center;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.62);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .greeting-card::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(248, 226, 168, 0.14);
+      border-radius: 19px;
+      pointer-events: none;
+    }
+
+    .card-ornament {
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 0 10px rgba(248, 226, 168, 0.45));
+    }
+
+    .greeting-label {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--rose-gold);
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .greeting-heading {
+      font-family: 'Amiri', serif;
+      font-size: clamp(28px, 6vw, 42px);
+      font-weight: 700;
+      background: linear-gradient(135deg, #F8E2A8 0%, #FFD6BA 55%, #D4AF6A 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .greeting-text {
+      font-size: clamp(16px, 2.9vw, 18.5px);
+      color: var(--text-ivory);
+      line-height: 1.95;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      font-weight: 400;
+    }
+
+    .greeting-divider {
+      width: min(220px, 65%);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(248, 226, 168, 0.45), transparent);
+      margin: 0 auto 22px;
+    }
+
+    .greeting-signoff {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .greeting-signoff span {
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    .greeting-signoff strong {
+      font-family: 'Amiri', serif;
+      font-size: clamp(22px, 4.5vw, 28px);
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+  </style>
 </head>
 <body>
 
-    <!-- السلايد شو للخلفية (ضع روابط صورك هنا) -->
-    <div class="bg-slider">
-        <div class="bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=1000');"></div>
-        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=1000');"></div>
-        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=1000');"></div>
-    </div>
+  <!-- 1. Sunset Friendship Background -->
+  <div class="sunset-bg-wrapper" aria-hidden="true">
+    <img
+      class="sunset-bg-img"
+      src="[https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80](https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80)"
+      alt="صديقتان تشاهدان غروب الشمس"
+      onerror="this.style.display='none'"
+    />
+  </div>
+  <div class="sunset-vignette" aria-hidden="true"></div>
 
-    <!-- Canvas للمفرقعات النارية -->
-    <canvas id="fireworksCanvas"></canvas>
+  <!-- 2. Randomly Popping Hollow Glittering Hearts & Multilingual Wishes -->
+  <div id="sparkle-stage" aria-hidden="true"></div>
 
-    <!-- حبل الصور المعلقة -->
-    <div class="rope-container">
-        <svg class="rope-line">
-            <!-- خط انحناء الحبل القطري -->
-            <path d="M 0,0 Q L 1000,1000" stroke="#d4a373" stroke-width="3" fill="none" id="ropePath"/>
+  <!-- 3. Scrollable Content -->
+  <main class="foreground-flow">
+
+    <!-- Stage 1: Sunset Opening -->
+    <section class="sunset-hero">
+      <div class="hero-top-group gsap-hero">
+        <span class="hero-badge">في يوم ميلادكِ</span>
+        <h1 class="hero-title">كل عام وأنتِ أجمل أقداري يا <span id="hero-recipient">سارة</span></h1>
+        <p class="hero-subtitle">
+          بين ألوان الغروب ولمعة القلوب، أرسل لكِ أمنيات تشبه نقاء روحكِ ودفء صداقتنا
+        </p>
+      </div>
+
+      <a href="#greeting-message" class="scroll-cue gsap-hero">
+        <span>مرّري للأسفل لقراءة رسالتكِ</span>
+        <svg class="scroll-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
         </svg>
-
-        <!-- الصور المعلقة (يمكنك تغيير مصدر الصور src) -->
-        <div class="photo-clip photo-1">
-            <img src="https://via.placeholder.com/150/ff7675/ffffff?text=صورة+1" alt="صورة">
-        </div>
-        <div class="photo-clip photo-2">
-            <img src="https://via.placeholder.com/150/74b9ff/ffffff?text=صورة+2" alt="صورة">
-        </div>
-        <div class="photo-clip photo-3">
-            <img src="https://via.placeholder.com/150/55efc4/ffffff?text=صورة+3" alt="صورة">
-        </div>
-    </div>
-
-    <!-- الجزء العلوي -->
-    <section class="hero-section">
-        <div class="scroll-hint">مرر لأسفل لرؤية المعايدة 👇</div>
+      </a>
     </section>
 
-    <!-- قسم الرسالة عند التمرير لأسفل -->
-    <section class="greeting-section">
-        <div class="card-box">
-            <h2>كل عام وأنت بخير! 🎉</h2>
-            <p>
-                في هذا اليوم المميز، أتمنى لك سنة جديدة مليئة بالنجاح، السعادة، وتحقيق كل الأحلام. 
-                شكراً لأنك جزء جميل في حياتنا! 🎂✨
-            </p>
+    <!-- Stage 2: Heartfelt Message from Rama to Sara -->
+    <section class="greeting-section" id="greeting-message">
+      <div class="greeting-card gsap-greeting-card" dir="rtl">
+        <div class="card-ornament" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 60 60" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+            <path d="M30 50 C30 50 8 36 8 20 C8 13 13.5 8 20 8 C24.2 8 27.9 10.2 30 13.5 C32.1 10.2 35.8 8 40 8 C46.5 8 52 13 52 20 C52 36 30 50 30 50 Z" stroke="#F8E2A8" stroke-width="1.8" fill="none"/>
+            <circle cx="30" cy="4" r="1.5" fill="#F8E2A8"/>
+            <circle cx="14" cy="5" r="1.2" fill="#F5B8A8"/>
+            <circle cx="46" cy="5" r="1.2" fill="#F5B8A8"/>
+          </svg>
         </div>
+
+        <span class="greeting-label">رسالة من القلب</span>
+        <h2 class="greeting-heading">كل عام وأنتِ بألف خير يا <span id="card-recipient">سارة</span></h2>
+
+        <p class="greeting-text">
+          في يوم ميلادكِ، حبيت أذكّركِ قدّيش وجودكِ بحياتي نعمة كبيرة وفرق حقيقي بكل تفاصيلي. أنتِ مو بس صديقة، أنتِ الأمان والضحكة الصادقة والرفيقة اللي بتهوّن كل شي.<br><br>
+          بتمنالكِ سنة جديدة تشبه روحكِ الحلوة، مليانة راحة بال، فرح يغمر قلبكِ، ونجاحات تليق بطموحكِ وتعبكِ. إن شاء الله تبقى أيامنا سوا مليانة ذكريات دافية متل لحظات الغروب اللي بنحبها، وتتحقق فيها كل أمانيكِ.<br><br>
+          دمتِ لي أختاً وصديقة ما بتتعوّض، وكل سنة وأنتِ بخير وسعادة ما بتنتهي.
+        </p>
+
+        <div class="greeting-divider"></div>
+
+        <div class="greeting-signoff">
+          <span>بكل الحب والامتنان،</span>
+          <strong id="card-sender">صديقتكِ راما</strong>
+        </div>
+      </div>
     </section>
 
-    <script>
-        /* 1. السلايد شو للخلفية متغيرة الصور */
-        const slides = document.querySelectorAll('.bg-slide');
-        let currentSlide = 0;
+  </main>
 
-        setInterval(() => {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide + 1) % slides.length;
-            slides[currentSlide].classList.add('active');
-        }, 4000); // تغيير الصورة كل 4 ثوانٍ
+  <!-- =========================================================
+       MANDATORY ELECTRONIC SIGNATURE ("REESHA - ريشة")
+  ========================================================= -->
+  <style>
+    .reesha-footer {
+      --sig-gold-dark: #8E6533;
+      --sig-gold-mid: #C9A25D;
+      --sig-gold-light: #E8CFA0;
+      --sig-text-muted: #D4B475;
 
-        /* 2. رسم انحناء الحبل تلقائياً حسب حجم الشاشة */
-        function updateRopePath() {
-            const path = document.getElementById('ropePath');
-            const w = window.innerWidth;
-            const h = window.innerHeight;
-            // رسم منحنى ناعم يمر قطرياً
-            path.setAttribute('d', `M 0,0 Q ${w*0.5},${h*0.6} ${w},${h}`);
+      width: 100%;
+      padding: 36px 16px 28px;
+      margin-top: 40px;
+      text-align: center;
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-top: 1px solid rgba(201, 162, 93, 0.22);
+    }
+
+    .reesha-signature-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      opacity: 0.88;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .reesha-signature-link:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .reesha-svg-logo {
+      width: 145px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .reesha-credit-note {
+      margin-top: 6px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 11px;
+      color: var(--sig-text-muted);
+      letter-spacing: 0.5px;
+      opacity: 0.85;
+    }
+  </style>
+
+  <footer class="reesha-footer" id="reesha-signature">
+    <a href="[https://instagram.com/](https://instagram.com/)" target="_blank" rel="noopener" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+      <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+        <defs>
+          <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C59B48" />
+            <stop offset="35%" stop-color="#E2C07D" />
+            <stop offset="65%" stop-color="#F5E2B8" />
+            <stop offset="100%" stop-color="#B08438" />
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#reeshaMetallic)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="74" y="48" width="92" height="58" rx="3" />
+          <polyline points="74,48 120,20 166,48" />
+          <line x1="74" y1="48" x2="103" y2="75" />
+          <line x1="166" y1="48" x2="137" y2="75" />
+          <line x1="74" y1="106" x2="102" y2="81" />
+          <line x1="166" y1="106" x2="138" y2="81" />
+        </g>
+        <g direction="ltr">
+          <text x="115" y="92" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold">S</text>
+          <text x="127" y="96" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" opacity="0.92">R</text>
+        </g>
+        <g fill="none" stroke="url(#reeshaMetallic)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 138 56 C 147 34, 166 18, 187 11 C 183 27, 173 42, 158 51 C 150 56, 143 57, 138 56 Z" stroke-width="2" fill="rgba(201, 162, 93, 0.12)" />
+          <path d="M 131 66 Q 158 38 187 11" stroke-width="1.8" />
+          <line x1="154" y1="36" x2="163" y2="38" stroke-width="1.3" />
+          <line x1="163" y1="27" x2="173" y2="29" stroke-width="1.3" />
+          <line x1="147" y1="45" x2="155" y2="47" stroke-width="1.3" />
+        </g>
+        <text x="120" y="150" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Amiri', serif" font-size="36" font-weight="700">ريشة</text>
+        <text x="120" y="176" direction="ltr" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="600" letter-spacing="5">REESHA</text>
+        <text x="120" y="196" direction="ltr" text-anchor="middle" fill="#D4B475" font-family="'Tajawal', sans-serif" font-size="9.5" letter-spacing="1">DIGITAL INVITATIONS • للدعوات الرقمية</text>
+      </svg>
+      <span class="reesha-credit-note">صُمّم بكل حب وإتقان • By Salam</span>
+    </a>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE SPARKLING HEARTS, MULTILINGUAL POPUPS & GSAP
+  ========================================================= -->
+  <script>
+    // سهولة تعديل الأسماء من هنا مستقبلاً
+    const GREETING_CONFIG = {
+      recipientName: "سارة",
+      senderLine: "صديقتكِ راما"
+    };
+
+    const MULTILINGUAL_WISHES = [
+      { text: "عيد ميلاد سعيد", lang: "ar", font: "'Amiri', serif" },
+      { text: "Happy Birthday", lang: "en", font: "'Cinzel', serif" },
+      { text: "Joyeux Anniversaire", lang: "fr", font: "'Cinzel', serif" },
+      { text: "Feliz Cumpleaños", lang: "es", font: "'Tajawal', sans-serif" },
+      { text: "Buon Compleanno", lang: "it", font: "'Cinzel', serif" },
+      { text: "İyi Ki Doğdun", lang: "tr", font: "'Tajawal', sans-serif" },
+      { text: "Alles Gute zum Geburtstag", lang: "de", font: "'Tajawal', sans-serif" },
+      { text: "Feliz Aniversário", lang: "pt", font: "'Tajawal', sans-serif" },
+      { text: "お誕生日おめでとう", lang: "ja", font: "sans-serif" },
+      { text: "생일 축하해", lang: "ko", font: "sans-serif" },
+      { text: "С днём рождения", lang: "ru", font: "sans-serif" },
+      { text: "Χρόνια Πολλά", lang: "el", font: "serif" },
+      { text: "Selamat Ulang Tahun", lang: "ms", font: "'Tajawal', sans-serif" },
+      { text: "生日快乐", lang: "zh", font: "sans-serif" }
+    ];
+
+    const SPARKLE_COLORS = ["#F8E2A8", "#F5B8A8", "#FFF7E6", "#FFD89B"];
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("hero-recipient").textContent = GREETING_CONFIG.recipientName;
+      document.getElementById("card-recipient").textContent = GREETING_CONFIG.recipientName;
+      document.getElementById("card-sender").textContent = GREETING_CONFIG.senderLine;
+
+      const stage = document.getElementById("sparkle-stage");
+      const MAX_ACTIVE_ITEMS = 24;
+      let wishIndex = 0;
+
+      // Build Hollow Glittering Heart SVG
+      function createHollowHeartElement() {
+        const size = Math.floor(Math.random() * 28) + 28; // 28px - 56px
+        const strokeColor = SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
+        const dur = (Math.random() * 2.2 + 4.4).toFixed(2) + "s";
+        const rot = Math.floor(Math.random() * 32 - 16) + "deg";
+        const drift = Math.floor(Math.random() * 44 - 22) + "px";
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "floating-heart";
+        wrapper.style.width = size + "px";
+        wrapper.style.height = size + "px";
+        wrapper.style.left = (Math.random() * 86 + 5).toFixed(1) + "%";
+        wrapper.style.top = (Math.random() * 82 + 8).toFixed(1) + "%";
+        wrapper.style.setProperty("--dur", dur);
+        wrapper.style.setProperty("--rot", rot);
+        wrapper.style.setProperty("--drift", drift);
+
+        wrapper.innerHTML = `
+          <svg viewBox="0 0 64 64" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+            <path d="M32 54 C32 54 8 38 8 21 C8 13.5 14 8 21 8 C25.5 8 29.5 10.4 32 14 C34.5 10.4 38.5 8 43 8 C50 8 56 13.5 56 21 C56 38 32 54 32 54 Z"
+                  stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <!-- 4-point Glitter Sparkles along the hollow heart outline -->
+            <path d="M14 10 L15 13 L18 14 L15 15 L14 18 L13 15 L10 14 L13 13 Z" fill="#FFFDF7" />
+            <path d="M51 24 L51.8 26.2 L54 27 L51.8 27.8 L51 30 L50.2 27.8 L48 27 L50.2 26.2 Z" fill="${strokeColor}" />
+            <circle cx="25" cy="46" r="1.4" fill="#FFFDF7" />
+            <circle cx="43" cy="11" r="1.2" fill="#FFFDF7" />
+          </svg>
+        `;
+
+        wrapper.addEventListener("animationend", () => wrapper.remove());
+        return wrapper;
+      }
+
+      // Build Multilingual "Happy Birthday" Floating Phrase
+      function createMultilingualWishElement() {
+        const item = MULTILINGUAL_WISHES[wishIndex % MULTILINGUAL_WISHES.length];
+        wishIndex++;
+
+        const color = SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
+        const dur = (Math.random() * 2 + 4.8).toFixed(2) + "s";
+        const rot = Math.floor(Math.random() * 18 - 9) + "deg";
+        const fontSize = Math.floor(Math.random() * 7 + 14) + "px";
+
+        const el = document.createElement("span");
+        el.className = "floating-wish";
+        el.textContent = item.text;
+        el.setAttribute("lang", item.lang);
+        el.style.fontFamily = item.font;
+        el.style.fontSize = fontSize;
+        el.style.left = (Math.random() * 74 + 8).toFixed(1) + "%";
+        el.style.top = (Math.random() * 78 + 10).toFixed(1) + "%";
+        el.style.setProperty("--wish-color", color);
+        el.style.setProperty("--dur", dur);
+        el.style.setProperty("--rot", rot);
+
+        el.addEventListener("animationend", () => el.remove());
+        return el;
+      }
+
+      // Initial gentle burst so screen feels alive immediately
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          if (stage.childElementCount < MAX_ACTIVE_ITEMS) {
+            stage.appendChild(i % 2 === 0 ? createHollowHeartElement() : createMultilingualWishElement());
+          }
+        }, i * 320);
+      }
+
+      // Continuous spawning loop
+      setInterval(() => {
+        if (document.hidden || stage.childElementCount >= MAX_ACTIVE_ITEMS) return;
+        stage.appendChild(createHollowHeartElement());
+        if (Math.random() > 0.32 && stage.childElementCount < MAX_ACTIVE_ITEMS) {
+          stage.appendChild(createMultilingualWishElement());
         }
-        window.addEventListener('resize', updateRopePath);
-        updateRopePath();
+      }, 950);
 
-        /* 3. محرك المفرقعات النارية التفاعلية (Fireworks) */
-        const canvas = document.getElementById('fireworksCanvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        class Particle {
-            constructor(x, y, color) {
-                this.x = x;
-                this.y = y;
-                this.color = color;
-                this.radius = Math.random() * 3 + 1;
-                this.velocity = {
-                    x: (Math.random() - 0.5) * 8,
-                    y: (Math.random() - 0.5) * 8
-                };
-                this.alpha = 1;
-                this.friction = 0.96;
-                this.gravity = 0.08;
-            }
-
-            draw() {
-                ctx.save();
-                ctx.globalAlpha = this.alpha;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = this.color;
-                ctx.fill();
-                ctx.restore();
-            }
-
-            update() {
-                this.velocity.x *= this.friction;
-                this.velocity.y *= this.friction;
-                this.velocity.y += this.gravity;
-                this.x += this.velocity.x;
-                this.y += this.velocity.y;
-                this.alpha -= 0.012;
-            }
-        }
-
-        function createFirework(x, y) {
-            const colors = ['#ffeaa7', '#ff7675', '#74b9ff', '#55efc4', '#fd79a8'];
-            const color = colors[Math.floor(Math.random() * colors.length)];
-            for (let i = 0; i < 40; i++) {
-                particles.push(new Particle(x, y, color));
-            }
-        }
-
-        // إطلاق مفرقعات عند ضغط المستخدم على الشاشة
-        window.addEventListener('click', (e) => {
-            createFirework(e.clientX, e.clientY);
+      // GSAP & ScrollTrigger Animations
+      if (typeof gsap !== "undefined") {
+        gsap.from(".gsap-hero", {
+          opacity: 0,
+          y: 22,
+          duration: 1,
+          stagger: 0.2,
+          ease: "power2.out"
         });
 
-        // إطلاق مفرقعات عشوائية في الخلفية
-        setInterval(() => {
-            const rx = Math.random() * canvas.width;
-            const ry = Math.random() * (canvas.height * 0.7);
-            createFirework(rx, ry);
-        }, 1500);
+        if (typeof ScrollTrigger !== "undefined") {
+          gsap.registerPlugin(ScrollTrigger);
 
-        function animateFireworks() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach((p, index) => {
-                if (p.alpha > 0) {
-                    p.update();
-                    p.draw();
-                } else {
-                    particles.splice(index, 1);
+          let confettiFired = false;
+          gsap.from(".gsap-greeting-card", {
+            opacity: 0,
+            y: 36,
+            scale: 0.97,
+            duration: 0.95,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: ".gsap-greeting-card",
+              start: "top 82%",
+              onEnter: () => {
+                if (!confettiFired && typeof confetti === "function") {
+                  confettiFired = true;
+                  confetti({
+                    particleCount: 70,
+                    spread: 75,
+                    origin: { y: 0.6 },
+                    colors: ["#F8E2A8", "#F5B8A8", "#C9A25D", "#FFF8EB"]
+                  });
                 }
-            });
-            requestAnimationFrame(animateFireworks);
+              }
+            }
+          });
+
+          gsap.from("#reesha-signature", {
+            opacity: 0,
+            y: 20,
+            duration: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: "#reesha-signature",
+              start: "top 95%"
+            }
+          });
         }
-        animateFireworks();
-    </script>
+      }
+    });
+  </script>
 </body>
 </html>
