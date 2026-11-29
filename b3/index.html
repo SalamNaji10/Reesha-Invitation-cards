@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070913" />
+  <title>كل عام وأنتِ/أنتَ بألف خير | ريشة</title>
+
+  <!-- Google Fonts: Amiri, Tajawal, Cinzel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP 3 + ScrollTrigger & Canvas Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <style>
+    :root {
+      --bg-deep: #060812;
+      --gold-primary: #d4af37;
+      --gold-soft: #f0d78c;
+      --gold-muted: #b89246;
+      --paper-cream: #faf7f2;
+      --paper-edge: #e9e1d2;
+      --ink-dark: #2d241a;
+      --ink-muted: #6b5b49;
+      --rope-shadow: rgba(0, 0, 0, 0.58);
+      --card-width: clamp(138px, 38vw, 165px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--bg-deep);
+    }
+
+    body {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Tajawal', sans-serif;
+      color: #f7f3ea;
+      background-color: var(--bg-deep);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* =========================================================
+       FULL-SCREEN HTML5 CANVAS NIGHT-SKY FIREWORKS BACKDROP
+       ========================================================= */
+    #fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: -3;
+      pointer-events: none;
+      display: block;
+    }
+
+    .atmosphere-vignette {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(10, 12, 24, 0.42) 0%, rgba(5, 7, 15, 0.78) 100%),
+        linear-gradient(to bottom, rgba(5, 7, 15, 0.36) 0%, rgba(5, 7, 15, 0.1) 25%, rgba(5, 7, 15, 0.25) 75%, rgba(5, 7, 15, 0.65) 100%);
+    }
+
+    /* =========================================================
+       MINIMALIST OPENING HERO HEADER
+       ========================================================= */
+    .hero-header {
+      position: relative;
+      z-index: 2;
+      min-height: 44dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: calc(46px + env(safe-area-inset-top)) 20px 28px;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(0.78rem, 2.2vw, 0.92rem);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(12, 15, 28, 0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.15rem, 6.2vw, 3.85rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: #fffaf0;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65), 0 0 36px rgba(212, 175, 55, 0.22);
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+      font-weight: 400;
+      color: rgba(244, 237, 222, 0.84);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-soft);
+      font-size: 0.82rem;
+      opacity: 0.88;
+    }
+
+    .scroll-cue-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--gold-primary), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-cue-dot {
+      position: absolute;
+      top: 0;
+      left: -2px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fff4d1;
+      box-shadow: 0 0 8px var(--gold-primary);
+      animation: scrollPulse 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    @keyframes scrollPulse {
+      0% { transform: translateY(-4px); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateY(34px); opacity: 0; }
+    }
+
+    /* =========================================================
+       EDGE-TO-EDGE ZIG-ZAG JUTE ROPE GALLERY
+       ========================================================= */
+    .rope-gallery-section {
+      position: relative;
+      width: 100%;
+      overflow: visible;
+      /* Force LTR inside the coordinate stage so x=0 is always left edge and x=100% is always right edge */
+      direction: ltr;
+      padding: 10px 0 64px;
+    }
+
+    .svg-shared-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .rope-tier {
+      position: relative;
+      width: 100%;
+      min-height: 315px;
+      margin-bottom: 24px;
+      overflow: visible;
+    }
+
+    .rope-tier:last-child {
+      margin-bottom: 0;
+    }
+
+    .rope-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .rope-pins-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Hanging Memory Unit (anchored dynamically to rope coordinates) */
+    .hanging-memory {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--card-width);
+      /* Anchor origin horizontally centered right on the rope point */
+      transform: translate3d(-50%, 0, 0);
+      pointer-events: auto;
+      will-change: transform;
+    }
+
+    /* Wooden Clothespin SVG wrapper positioned over the rope */
+    .clothespin-wrap {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      width: 28px;
+      height: 76px;
+      transform: translateX(-50%);
+      transform-origin: 50% 42%;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55));
+    }
+
+    .clothespin-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Pendulum Pivot Wrapper (hinges right under the clothespin pinch point) */
+    .card-pendulum {
+      position: relative;
+      margin-top: 10px;
+      transform-origin: 50% 0%;
+      will-change: transform;
+    }
+
+    /* Tactile Archival / Polaroid Print Frame */
+    .polaroid-card {
+      position: relative;
+      width: 100%;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.75) 0%, transparent 55%),
+        linear-gradient(155deg, #fcfaf5 0%, var(--paper-cream) 52%, #efe8da 100%);
+      padding: 9px 9px 14px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 20px 38px -8px rgba(0, 0, 0, 0.72),
+        0 6px 14px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(173, 152, 122, 0.22);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
+      cursor: pointer;
+      direction: rtl;
+    }
+
+    /* Subtle contact shadow cast by clothespin jaws onto the top paper border */
+    .polaroid-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 22px;
+      background: radial-gradient(ellipse at 50% 18%, rgba(35, 22, 10, 0.38) 0%, rgba(35, 22, 10, 0.14) 55%, transparent 78%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Subtle paper fiber grain overlay */
+    .polaroid-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 3px;
+      opacity: 0.045;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        0deg,
+        #3b2e1e 0px,
+        transparent 1px,
+        transparent 3px
+      );
+    }
+
+    .hanging-memory:hover .polaroid-card,
+    .hanging-memory:focus-within .polaroid-card {
+      transform: translateY(-4px) scale(1.028);
+      box-shadow:
+        0 28px 48px -8px rgba(0, 0, 0, 0.82),
+        0 0 24px rgba(212, 175, 55, 0.18),
+        inset 0 0 0 1px rgba(173, 152, 122, 0.32);
+    }
+
+    .photo-frame-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      overflow: hidden;
+      background: #1b1815;
+      border-radius: 1.5px;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    .photo-frame-inner img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.03) saturate(1.04);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hanging-memory:hover .photo-frame-inner img {
+      transform: scale(1.045);
+    }
+
+    .photo-caption {
+      margin-top: 10px;
+      padding: 0 4px;
+      font-family: 'Amiri', serif;
+      font-size: clamp(0.86rem, 2.3vw, 1.02rem);
+      font-weight: 700;
+      line-height: 1.45;
+      text-align: center;
+      color: var(--ink-dark);
+      min-height: 1.45em;
+    }
+
+    /* =========================================================
+       FINAL WRITTEN BIRTHDAY GREETING SECTION (POST-SCROLL)
+       ========================================================= */
+    .greeting-section {
+      position: relative;
+      z-index: 4;
+      padding: 72px 18px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .greeting-card-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .greeting-ambient-glow {
+      position: absolute;
+      inset: -24px;
+      border-radius: 36px;
+      background: radial-gradient(circle at 50% 40%, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.04) 52%, transparent 74%);
+      filter: blur(22px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .greeting-card {
+      position: relative;
+      padding: clamp(28px, 5vw, 52px) clamp(22px, 5vw, 48px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(15, 18, 32, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 20px;
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 240, 200, 0.14);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .greeting-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(240, 215, 140, 0.72), transparent);
+      pointer-events: none;
+    }
+
+    .greeting-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .greeting-badge {
+      display: inline-block;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gold-soft);
+      padding: 5px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(212, 175, 55, 0.1);
+      margin-bottom: 18px;
+    }
+
+    .greeting-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.65rem, 4.5vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: #fff8e7;
+      margin-bottom: 22px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .greeting-body {
+      font-family: 'Tajawal', sans-serif;
+      font-size: clamp(1rem, 2.3vw, 1.16rem);
+      font-weight: 400;
+      line-height: 2;
+      color: rgba(247, 242, 232, 0.92);
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .greeting-sender {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+      line-height: 1.8;
+      color: var(--gold-soft);
+      padding-top: 18px;
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      display: inline-block;
+      min-width: 210px;
+    }
+
+    .greeting-sender strong {
+      font-size: 1.18em;
+      color: #fff6dc;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       RESPONSIVE BREAKPOINTS (MOBILE, TABLET, DESKTOP)
+       ========================================================= */
+    /* iPhone & Small Mobile (360px - 430px and up to 767px) */
+    @media (max-width: 767px) {
+      :root {
+        --card-width: clamp(135px, 38vw, 165px);
+      }
+
+      .rope-tier {
+        min-height: 295px;
+        margin-bottom: 18px;
+      }
+
+      .clothespin-wrap {
+        width: 24px;
+        height: 66px;
+        top: -29px;
+      }
+
+      .polaroid-card {
+        padding: 7px 7px 11px;
+      }
+    }
+
+    /* iPad & Tablets (768px - 1024px & up to 1279px) */
+    @media (min-width: 768px) and (max-width: 1279px) {
+      :root {
+        --card-width: clamp(180px, 24vw, 220px);
+      }
+
+      .rope-tier {
+        min-height: 360px;
+        margin-bottom: 34px;
+      }
+
+      .clothespin-wrap {
+        width: 30px;
+        height: 82px;
+        top: -36px;
+      }
+    }
+
+    /* Laptops & Desktops (1280px+) */
+    @media (min-width: 1280px) {
+      :root {
+        --card-width: 240px;
+      }
+
+      .rope-tier {
+        min-height: 430px;
+        margin-bottom: 44px;
+      }
+
+      .clothespin-wrap {
+        width: 32px;
+        height: 86px;
+        top: -38px;
+      }
+
+      .polaroid-card {
+        padding: 11px 11px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       FIXED NIGHT-SKY FIREWORKS CANVAS BACKDROP
+       ========================================================= -->
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+  <div class="atmosphere-vignette" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       SHARED SVG FILTERS & TEXTURES (JUTE ROPE & WOOD GRAIN)
+       ========================================================= -->
+  <svg class="svg-shared-defs" aria-hidden="true">
+    <defs>
+      <!-- Hyper-realistic rough hemp / burlap displacement & ambient shadow -->
+      <filter id="jute-texture" x="-10%" y="-25%" width="120%" height="150%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+        <feDropShadow dx="0" dy="8" stdDeviation="4.5" flood-color="#05060b" flood-opacity="0.68" />
+      </filter>
+
+      <!-- Helical twisted hemp strand pattern -->
+      <pattern id="jute-twist-pattern" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+        <rect width="16" height="16" fill="#8E6B3E" />
+        <path d="M 0 0 L 16 0 M 0 8 L 16 8" stroke="#6E502B" stroke-width="3.2" />
+        <path d="M 0 4 L 16 4 M 0 12 L 16 12" stroke="#B38B59" stroke-width="2.1" />
+        <path d="M 0 2.5 L 16 2.5" stroke="#CFA976" stroke-width="0.9" stroke-opacity="0.7" />
+      </pattern>
+
+      <!-- Natural birch wood grain filter for clothespins -->
+      <filter id="wood-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04 0.38" numOctaves="2" seed="14" result="grain" />
+        <feColorMatrix
+          type="matrix"
+          values="
+            0 0 0 0 0.45
+            0 0 0 0 0.28
+            0 0 0 0 0.14
+            0 0 0 0.16 0"
+          in="grain"
+          result="tintedGrain"
+        />
+        <feComposite in="tintedGrain" in2="SourceGraphic" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       MINIMALIST OPENING HEADER
+       ========================================================= -->
+  <header class="hero-header">
+    <span class="hero-eyebrow">ألبوم ذكريات مضيئة</span>
+    <h1 class="hero-title">كل عام وأنتِ/أنتَ بألف خير</h1>
+    <p class="hero-subtitle">
+      مجموعة من اللحظات الجميلة التي جمعتنا معاً، معلّقة على خيوط المحبة والامتنان في ليلة ميلادك.
+    </p>
+    <div class="scroll-cue" aria-hidden="true">
+      <span>مرّر للأسفل لاستعراض الذكريات</span>
+      <div class="scroll-cue-line">
+        <span class="scroll-cue-dot"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       EDGE-TO-EDGE ZIG-ZAG JUTE ROPE GALLERY (4 TIERS / 2 SWEEPS)
+       ========================================================= -->
+  <main>
+    <section class="rope-gallery-section" id="rope-gallery" aria-label="معرض الصور المعلقة على الحبل">
+      <!-- Tier 1: Top-Right (x=100%) to Mid-Upper-Left (x=0%) -->
+      <div class="rope-tier" data-tier="0" data-direction="rtl">
+        <svg class="rope-svg" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="rope-pins-layer"></div>
+      </div>
+
+      <!-- Tier 2: Mid-Upper-Left (x=0%) to Mid-Right (x=100%) -->
+      <div class="rope-tier" data-tier="1" data-direction="ltr">
+        <svg class="rope-svg" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="rope-pins-layer"></div>
+      </div>
+
+      <!-- Tier 3: Mid-Right (x=100%) to Mid-Lower-Left (x=0%) -->
+      <div class="rope-tier" data-tier="2" data-direction="rtl">
+        <svg class="rope-svg" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="rope-pins-layer"></div>
+      </div>
+
+      <!-- Tier 4: Mid-Lower-Left (x=0%) to Bottom-Right (x=100%) -->
+      <div class="rope-tier" data-tier="3" data-direction="ltr">
+        <svg class="rope-svg" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="rope-pins-layer"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FINAL WRITTEN BIRTHDAY GREETING CARD (POST-SCROLL CLIMAX)
+         ========================================================= -->
+    <section class="greeting-section" id="greeting-section" aria-label="رسالة التهنئة">
+      <div class="greeting-card-wrapper">
+        <div class="greeting-ambient-glow" aria-hidden="true"></div>
+        <article class="greeting-card" id="greeting-card">
+          <div class="greeting-content" dir="rtl">
+            <span class="greeting-badge">في يوم ميلادك</span>
+            <h2 class="greeting-title">كل عام وأنتَ/أنتِ بخير يا [اسم صاحب عيد الميلاد]</h2>
+            <p class="greeting-body">
+              في زحمة الأيام وسرعتها، بتضل ذكرياتنا الحلوة وصورنا سوا هي أجمل شي الواحد بيوقف عندو وبيبتسم من قلبو.<br><br>
+              اليوم مو بس يوم ميلادك، هو يوم مميز لكل حدا بيعرفك وبيحب وجودك بحياتو. بتمنالك سنة جديدة تشبه طيبة قلبك، مليانة راحة بال، نجاح، وأيام حلوة تتحقق فيها كل أمانيك.<br><br>
+              دمتَ/دمتِ بخير وسعادة دايمة، وكل سنة وأنتَ/أنتِ أغلى وأقرب.
+            </p>
+            <p class="greeting-sender">بكل المحبة،<br><strong>[اسم صاحب التهنئة]</strong></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MAIN INTERACTIVE GALLERY, PHYSICS & FIREWORKS ENGINE
+       ========================================================= -->
+  <script>
+    /**
+     * =====================================================================
+     * EASY IMAGE CONFIGURATION BLOCK (GALLERY_MEMORIES)
+     * ---------------------------------------------------------------------
+     * استبدل روابط الصور (imageUrl) والعبارات (caption) بصوركم وذكرياتكم الخاصة.
+     * يمكنك استخدام مسارات محلية مثل "1.jpg" أو روابط مباشرة.
+     * - على الهواتف (أقل من 768px): يتم عرض أول 8 صور (صورتان في كل صف).
+     * - على الأجهزة اللوحية (768px - 1279px): يتم عرض 10 صور.
+     * - على الحواسيب (1280px فأكثر): يتم عرض 12 صورة (3 صور في كل صف).
+     * =====================================================================
+     */
+    const GALLERY_MEMORIES = [
+      {
+        imageUrl: "1.jpg",
+        caption: "لحظة ضحك ما بتنتسى",
+        tilt: -4.2
+      },
+      {
+        imageUrl: "2.jpg",
+        caption: "أجمل جمعة وأدفى صحبة",
+        tilt: 3.6
+      },
+      {
+        imageUrl: "3.jpg",
+        caption: "سهرة مليانة فرح وأمل",
+        tilt: -2.8
+      },
+      {
+        imageUrl: "4.jpg",
+        caption: "مشوار على طول البال",
+        tilt: 4.5
+      },
+      {
+        imageUrl: "5.jpg",
+        caption: "أيامنا الحلوة سوا",
+        tilt: -3.5
+      },
+      {
+        imageUrl: "6.jpg",
+        caption: "غروب شمس وذكريات دافية",
+        tilt: 2.9
+      },
+      {
+        imageUrl: "7.jpg",
+        caption: "تفاصيل صغيرة بتسعد القلب",
+        tilt: -4.6
+      },
+      {
+        imageUrl: "8.jpg",
+        caption: "احتفال بيشبه طيبة قلبك",
+        tilt: 3.4
+      },
+      {
+        imageUrl: "9.jpg",
+        caption: "كأس فرح وبداية سنة جديدة",
+        tilt: -3.1
+      },
+      {
+        imageUrl: "10.jpg",
+        caption: "أضواء العيد والابتسامة الصادقة",
+        tilt: 4.1
+      },
+      {
+        imageUrl: "11.jpg",
+        caption: "رفقة العمر وأحلى الأوقات",
+        tilt: -2.9
+      },
+      {
+        imageUrl: "12.jpg",
+        caption: "كل سنة وإنتَ منوّر حياتنا",
+        tilt: 3.8
+      }
+    ];
+
+    /* ===================================================================
+       1. PHOTOREALISTIC WOODEN CLOTHESPIN SVG GENERATOR
+       =================================================================== */
+    function createClothespinSVG(uniqueIndex) {
+      const woodGradId = `woodGrad-${uniqueIndex}`;
+      const woodSideId = `woodSide-${uniqueIndex}`;
+      const springGradId = `springGrad-${uniqueIndex}`;
+
+      return `
+        <svg class="clothespin-svg" viewBox="0 0 36 86" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="${woodGradId}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#E7C999" />
+              <stop offset="28%" stop-color="#DFBA86" />
+              <stop offset="68%" stop-color="#BE9157" />
+              <stop offset="100%" stop-color="#9C7240" />
+            </linearGradient>
+            <linearGradient id="${woodSideId}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#9A6F3E" />
+              <stop offset="50%" stop-color="#7B552B" />
+              <stop offset="100%" stop-color="#5E3F1E" />
+            </linearGradient>
+            <linearGradient id="${springGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F2F4F7" />
+              <stop offset="35%" stop-color="#D0D5DD" />
+              <stop offset="70%" stop-color="#667085" />
+              <stop offset="100%" stop-color="#98A2B3" />
+            </linearGradient>
+          </defs>
+
+          <!-- Rear clothespin prong (depth layer behind rope & card) -->
+          <path d="M 12 6 L 26 6 L 25 78 Q 25 82 21 82 L 15 82 Q 11 82 11 78 Z" fill="url(#${woodSideId})" opacity="0.88" />
+
+          <!-- Front wooden clothespin body with chamfered edges & rope notch -->
+          <g filter="url(#wood-grain)">
+            <path d="
+              M 11 4
+              Q 11 1 14 1
+              L 22 1
+              Q 25 1 25 4
+              L 24.4 33
+              L 22.6 37
+              L 24.4 41
+              L 25.2 76
+              Q 25.2 81 20.5 81
+              L 15.5 81
+              Q 10.8 81 10.8 76
+              L 11.6 41
+              L 13.4 37
+              L 11.6 33
+              Z"
+              fill="url(#${woodGradId})"
+              stroke="#744E26"
+              stroke-width="0.65"
+            />
+          </g>
+
+          <!-- Chamfer bevel specular highlight along left wood edge -->
+          <path d="M 12.6 4 L 12.8 32.5 M 12.9 41.5 L 12.2 75.5" stroke="#F8E7C8" stroke-width="1.15" stroke-linecap="round" opacity="0.58" />
+
+          <!-- Subtle inner wood shadow on right edge -->
+          <path d="M 23.6 5 L 23.4 32 M 23.4 42 L 24 75.5" stroke="#5A3C1C" stroke-width="1.1" stroke-linecap="round" opacity="0.4" />
+
+          <!-- Center pinch indentation shadow -->
+          <rect x="11.2" y="34.5" width="13.6" height="5" rx="2" fill="rgba(54, 34, 14, 0.28)" />
+
+          <!-- Coiled steel wire spring mechanism -->
+          <g>
+            <!-- Wire side arms -->
+            <path d="M 9.2 31 L 9.2 44.5 Q 9.2 47 11.5 47" fill="none" stroke="url(#${springGradId})" stroke-width="2.1" stroke-linecap="round" />
+            <path d="M 26.8 31 L 26.8 44.5 Q 26.8 47 24.5 47" fill="none" stroke="url(#${springGradId})" stroke-width="2.1" stroke-linecap="round" />
+            <!-- Coiled steel bar across wood fulcrum -->
+            <rect x="8.2" y="34" width="19.6" height="4.4" rx="2.2" fill="url(#${springGradId})" stroke="#475467" stroke-width="0.55" />
+            <!-- Metallic coil ridges -->
+            <line x1="12.5" y1="34.2" x2="12.5" y2="38.2" stroke="#475467" stroke-width="0.85" />
+            <line x1="16" y1="34.2" x2="16" y2="38.2" stroke="#475467" stroke-width="0.85" />
+            <line x1="19.5" y1="34.2" x2="19.5" y2="38.2" stroke="#475467" stroke-width="0.85" />
+            <line x1="23" y1="34.2" x2="23" y2="38.2" stroke="#475467" stroke-width="0.85" />
+            <!-- Specular top reflection on steel coil -->
+            <line x1="9.6" y1="35.1" x2="26.2" y2="35.1" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.8" />
+          </g>
+        </svg>
+      `;
+    }
+
+    /* ===================================================================
+       2. FULL-SCREEN HTML5 CANVAS NIGHT-SKY FIREWORKS ENGINE (60FPS)
+       Hyper-realistic launch trails, gravity physics, glowing golden &
+       colorful sparks, soft ambient light. Runs behind the jute rope gallery.
+       =================================================================== */
+    (function initNightSkyFireworks() {
+      const canvas = document.getElementById("fireworks-canvas");
+      const ctx = canvas.getContext("2d", { alpha: false });
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // ------------------------------------------------------------------
+      // Pre-rendered glow sprites (golden + colorful) for sparkling,
+      // additive-blended particles at a locked 60fps.
+      // ------------------------------------------------------------------
+      const SPRITE = 64;
+      const glowSprites = {};
+
+      function buildGlowSprite(colorHex) {
+        const g = document.createElement("canvas");
+        g.width = SPRITE;
+        g.height = SPRITE;
+        const gctx = g.getContext("2d");
+        const grad = gctx.createRadialGradient(SPRITE / 2, SPRITE / 2, 0, SPRITE / 2, SPRITE / 2, SPRITE / 2);
+        grad.addColorStop(0, "#ffffff");
+        grad.addColorStop(0.3, colorHex);
+        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        gctx.fillStyle = grad;
+        gctx.fillRect(0, 0, SPRITE, SPRITE);
+        return g;
+      }
+
+      function getGlowSprite(colorHex) {
+        if (!glowSprites[colorHex]) {
+          glowSprites[colorHex] = buildGlowSprite(colorHex);
+        }
+        return glowSprites[colorHex];
+      }
+
+      const GOLDEN = ["#D4AF37", "#F0D78C", "#FFD700", "#FFA500", "#FF8C00", "#FFE08A"];
+      const COLORFUL = ["#FF4500", "#FF1493", "#DA70D6", "#7FFF00", "#00E5FF", "#1E90FF", "#8A2BE2", "#FF69B4", "#00FF85"];
+
+      function randomColor() {
+        return Math.random() < 0.45
+          ? GOLDEN[Math.floor(Math.random() * GOLDEN.length)]
+          : COLORFUL[Math.floor(Math.random() * COLORFUL.length)];
+      }
+
+      // ------------------------------------------------------------------
+      // Static starfield (deep night sky)
+      // ------------------------------------------------------------------
+      const stars = [];
+      for (let i = 0; i < 160; i++) {
+        stars.push({
+          x: Math.random(),
+          y: Math.random(),
+          size: 0.6 + Math.random() * 1.6,
+          alpha: 0.2 + Math.random() * 0.7,
+          blink: 0.005 + Math.random() * 0.015,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      // ------------------------------------------------------------------
+      // Resize handling (keeps the canvas crisp on high-DPR screens)
+      // ------------------------------------------------------------------
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.max(1, Math.floor(width * dpr));
+        canvas.height = Math.max(1, Math.floor(height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      // ------------------------------------------------------------------
+      // Entities
+      // ------------------------------------------------------------------
+      const rockets = [];
+      const sparks = [];
+      const ambientLights = [];
+      let lastLaunch = 0;
+
+      class Rocket {
+        constructor() {
+          this.x = width * (0.10 + Math.random() * 0.80);
+          this.y = height + 14;
+          this.vx = (Math.random() - 0.5) * 1.8;
+          this.vy = -(9 + Math.random() * 6);
+          this.targetY = height * (0.08 + Math.random() * 0.34);
+          this.prevX = this.x;
+          this.prevY = this.y;
+          this.hue = 35 + Math.random() * 55;
+        }
+        update() {
+          this.prevX = this.x;
+          this.prevY = this.y;
+          this.x += this.vx;
+          this.y += this.vy;
+          this.vy += 0.11; // gravity on the rising shell
+        }
+        draw() {
+          ctx.globalCompositeOperation = "lighter";
+          // Glowing launch trail
+          ctx.beginPath();
+          ctx.moveTo(this.prevX, this.prevY);
+          ctx.lineTo(this.x, this.y);
+          ctx.strokeStyle = `hsla(${this.hue}, 100%, 80%, 0.95)`;
+          ctx.lineWidth = 1.8;
+          ctx.lineCap = "round";
+          ctx.stroke();
+          // Shell head
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = "#fff5d6";
+          ctx.fill();
+        }
+      }
+
+      class Spark {
+        constructor(x, y, colorHex) {
+          this.x = x;
+          this.y = y;
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.8 + Math.random() * 10;
+          this.vx = Math.cos(angle) * speed;
+          this.vy = Math.sin(angle) * speed;
+          this.gravity = 0.05 + Math.random() * 0.06;
+          this.friction = 0.96 + Math.random() * 0.04;
+          this.alpha = 0.92 + Math.random() * 0.08;
+          this.decay = 0.010 + Math.random() * 0.020;
+          this.size = 1.5 + Math.random() * 3.0;
+          this.colorHex = colorHex;
+          this.sprite = getGlowSprite(colorHex);
+        }
+        update() {
+          this.vx *= this.friction;
+          this.vy *= this.friction;
+          this.vy += this.gravity; // gravity physics
+          this.x += this.vx;
+          this.y += this.vy;
+          this.alpha -= this.decay;
+          this.size *= 0.968;
+        }
+        draw() {
+          ctx.globalCompositeOperation = "lighter";
+          ctx.globalAlpha = this.alpha;
+          const s = Math.max(1, this.size * 2.2);
+          ctx.drawImage(this.sprite, this.x - s / 2, this.y - s / 2, s, s);
+          ctx.globalAlpha = 1;
+        }
+      }
+
+      function launchRocket() {
+        rockets.push(new Rocket());
+      }
+
+
+
+      function explode(x, y) {
+        const count = width < 768 ? 44 : 72;
+        const goldenBurst = Math.random() < 0.4;
+        for (let i = 0; i < count; i++) {
+          const colorHex = goldenBurst
+            ? GOLDEN[Math.floor(Math.random() * GOLDEN.length)]
+            : randomColor();
+          sparks.push(new Spark(x, y, colorHex));
+        }
+        // Soft ambient light flash that gently illuminates the night sky
+        ambientLights.push({
+          x,
+          y,
+          radius: 0,
+          maxRadius: width * (0.5 + Math.random() * 0.6),
+          alpha: 0.10 + Math.random() * 0.12,
+          decay: 0.0012 + Math.random() * 0.0018,
+          colorHex: goldenBurst ? "#F0D78C" : "#E8F0FF"
+        });
+      }
+
+      // ------------------------------------------------------------------
+      // Main animation loop (60fps via requestAnimationFrame)
+      // ------------------------------------------------------------------
+      function tick(now) {
+        // Deep night-sky gradient
+        const sky = ctx.createLinearGradient(0, 0, 0, height);
+        sky.addColorStop(0, "#010205");
+        sky.addColorStop(0.5, "#04070d");
+        sky.addColorStop(1, "#0a0e1c");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, width, height);
+
+        // Twinkling stars
+        ctx.globalCompositeOperation = "lighter";
+        stars.forEach((st) => {
+          st.alpha += Math.sin(now * st.blink + st.phase) * 0.014;
+          st.alpha = Math.min(0.95, Math.max(0.15, st.alpha));
+          ctx.globalAlpha = st.alpha;
+          ctx.fillStyle = "#e8eefb";
+          ctx.beginPath();
+          ctx.arc(st.x * width, st.y * height, st.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Soft ambient light from explosions
+        for (let i = ambientLights.length - 1; i >= 0; i--) {
+          const a = ambientLights[i];
+          a.radius += (a.maxRadius - a.radius) * 0.06;
+          a.alpha -= a.decay;
+          if (a.alpha <= 0.004) {
+            ambientLights.splice(i, 1);
+            continue;
+          }
+          const grad = ctx.createRadialGradient(a.x, a.y, 0, a.x, a.y, a.radius);
+          grad.addColorStop(0, `rgba(255, 224, 170, ${a.alpha * 0.7})`);
+          grad.addColorStop(0.5, `rgba(255, 210, 140, ${a.alpha * 0.25})`);
+          grad.addColorStop(1, "rgba(255, 224, 170, 0)");
+          ctx.fillStyle = grad;
+          ctx.fillRect(a.x - a.radius, a.y - a.radius, a.radius * 2, a.radius * 2);
+        }
+
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = 1;
+
+        // Rockets + glowing trails
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.update();
+          r.draw();
+          if (r.y <= r.targetY) {
+            explode(r.x, r.y);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Sparks + gravity physics
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.update();
+          s.draw();
+          if (s.alpha <= 0.02 || s.size < 0.3) {
+            sparks.splice(i, 1);
+          }
+        }
+
+        ctx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = 1;
+
+        // Launch cadence (throttled under reduced-motion preference)
+        const interval = reducedMotion ? 2400 : 950;
+        if (now - lastLaunch > interval && sparks.length < 400 && rockets.length < 6) {
+          launchRocket();
+          if (!reducedMotion && Math.random() > 0.65) {
+            setTimeout(() => launchRocket(), 320);
+          }
+          lastLaunch = now;
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      launchRocket();
+      requestAnimationFrame(tick);
+    })();
+
+    /* ===================================================================
+       3. CATENARY ROPE GEOMETRY, EXACT ANCHORING & GSAP SCROLL PHYSICS
+       =================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      const tiers = Array.from(document.querySelectorAll(".rope-tier"));
+      const gallerySection = document.getElementById("rope-gallery");
+      const SVG_NS = "http://www.w3.org/2000/svg";
+
+      let lastBreakpointMode = null;
+      let scrollTriggersCreated = [];
+      let pendulumElements = [];
+      let quickPendulums = [];
+
+      function getBreakpointConfig(vw) {
+        if (vw < 768) {
+          // iPhone & Small Mobile: 2 photos per rope span (8 total) at 28% and 72%
+          return {
+            mode: "mobile",
+            perTierCounts: [2, 2, 2, 2],
+            positions: {
+              2: [0.28, 0.72]
+            },
+            ropeWidth: 6.5,
+            sagRatio: 0.24
+          };
+        }
+        if (vw < 1280) {
+          // iPad & Tablets: 2 to 3 photos per span (10 total)
+          return {
+            mode: "tablet",
+            perTierCounts: [3, 2, 3, 2],
+            positions: {
+              2: [0.30, 0.70],
+              3: [0.21, 0.50, 0.79]
+            },
+            ropeWidth: 7.8,
+            sagRatio: 0.22
+          };
+        }
+        // Laptops & Desktops: 3 photos per rope span (12 total)
+        return {
+          mode: "desktop",
+          perTierCounts: [3, 3, 3, 3],
+          positions: {
+            3: [0.20, 0.50, 0.80]
+          },
+          ropeWidth: 8.6,
+          sagRatio: 0.21
+        };
+      }
+
+      function buildCatenaryPath(width, height, direction) {
+        // Diagonal edge-to-edge sweep with natural gravitational sag
+        const overshoot = 18;
+        const startY = Math.round(height * 0.14);
+        const endY = Math.round(height * 0.36);
+
+        const x0 = direction === "rtl" ? width + overshoot : -overshoot;
+        const y0 = startY;
+        const x3 = direction === "rtl" ? -overshoot : width + overshoot;
+        const y3 = endY;
+
+        // Catenary control points dipping gracefully below the diagonal line
+        const sag = Math.max(46, Math.round(height * 0.22));
+        const cx1 = x0 + (x3 - x0) * 0.34;
+        const cy1 = y0 + (y3 - y0) * 0.36 + sag;
+        const cx2 = x0 + (x3 - x0) * 0.68;
+        const cy2 = y0 + (y3 - y0) * 0.72 + sag * 0.92;
+
+        return `M ${x0.toFixed(1)} ${y0.toFixed(1)} C ${cx1.toFixed(1)} ${cy1.toFixed(1)}, ${cx2.toFixed(1)} ${cy2.toFixed(1)}, ${x3.toFixed(1)} ${y3.toFixed(1)}`;
+      }
+
+      function createSvgEl(tag, attrs) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, v);
+        }
+        return el;
+      }
+
+      function buildPhotoDomForViewport(config) {
+        let memoryCursor = 0;
+        let pinGlobalId = 0;
+
+        tiers.forEach((tierEl, tierIdx) => {
+          const pinsLayer = tierEl.querySelector(".rope-pins-layer");
+          pinsLayer.innerHTML = "";
+
+          const count = config.perTierCounts[tierIdx];
+          for (let i = 0; i < count; i++) {
+            const item = GALLERY_MEMORIES[memoryCursor % GALLERY_MEMORIES.length];
+            memoryCursor++;
+            pinGlobalId++;
+
+            const wrapper = document.createElement("div");
+            wrapper.className = "hanging-memory";
+            wrapper.dataset.tierIdx = String(tierIdx);
+            wrapper.dataset.slotIdx = String(i);
+            wrapper.dataset.baseTilt = String(item.tilt ?? (i % 2 === 0 ? -3.5 : 3.5));
+
+            wrapper.innerHTML = `
+              <div class="clothespin-wrap">
+                ${createClothespinSVG(pinGlobalId)}
+              </div>
+              <div class="card-pendulum">
+                <figure class="polaroid-card" tabindex="0">
+                  <div class="photo-frame-inner">
+                    <img src="${item.imageUrl}" alt="${item.caption}" loading="eager" decoding="async" />
+                  </div>
+                  <figcaption class="photo-caption">${item.caption}</figcaption>
+                </figure>
+              </div>
+            `;
+
+            pinsLayer.appendChild(wrapper);
+          }
+        });
+      }
+
+      function renderRopesAndAnchorCards() {
+        const vw = window.innerWidth;
+        const config = getBreakpointConfig(vw);
+        const modeChanged = config.mode !== lastBreakpointMode;
+
+        if (modeChanged) {
+          buildPhotoDomForViewport(config);
+          lastBreakpointMode = config.mode;
+        }
+
+        pendulumElements = [];
+
+        tiers.forEach((tierEl, tierIdx) => {
+          const svg = tierEl.querySelector(".rope-svg");
+          const direction = tierEl.dataset.direction;
+          const rect = tierEl.getBoundingClientRect();
+          const tierWidth = rect.width || vw;
+          const tierHeight = rect.height || 340;
+
+          svg.setAttribute("viewBox", `0 0 ${tierWidth} ${tierHeight}`);
+          svg.innerHTML = "";
+
+          const d = buildCatenaryPath(tierWidth, tierHeight, direction);
+          const strokeW = config.ropeWidth;
+
+          // Layer 1: Deep core shadow under rope
+          const coreShadowPath = createSvgEl("path", {
+            d,
+            fill: "none",
+            stroke: "#4A351C",
+            "stroke-width": strokeW + 2.2,
+            "stroke-linecap": "round",
+            opacity: "0.95"
+          });
+
+          // Layer 2: Main twisted hemp body with organic displacement & drop shadow
+          const mainBodyPath = createSvgEl("path", {
+            d,
+            fill: "none",
+            stroke: "#8E6B3E",
+            "stroke-width": strokeW,
+            "stroke-linecap": "round",
+            filter: "url(#jute-texture)"
+          });
+
+          // Layer 3: Diagonal braided helical twist pattern
+          const braidedPatternPath = createSvgEl("path", {
+            d,
+            fill: "none",
+            stroke: "url(#jute-twist-pattern)",
+            "stroke-width": strokeW * 0.92,
+            "stroke-linecap": "round",
+            opacity: "0.9"
+          });
+
+          // Layer 4: Stray micro-fiber sunlit highlights
+          const fiberHighlightPath = createSvgEl("path", {
+            d,
+            fill: "none",
+            stroke: "#D3B07A",
+            "stroke-width": 1.15,
+            "stroke-dasharray": "5 9 2 11",
+            "stroke-linecap": "round",
+            opacity: "0.55"
+          });
+
+          const ropeGroup = createSvgEl("g", { class: "rope-bundle" });
+          ropeGroup.appendChild(coreShadowPath);
+          ropeGroup.appendChild(mainBodyPath);
+          ropeGroup.appendChild(braidedPatternPath);
+          ropeGroup.appendChild(fiberHighlightPath);
+          svg.appendChild(ropeGroup);
+
+          // Exact mathematical coordinate anchoring using SVGGeometryElement.getPointAtLength()
+          const totalLen = mainBodyPath.getTotalLength();
+          const count = config.perTierCounts[tierIdx];
+          const tRatios = config.positions[count];
+          const cardWrappers = tierEl.querySelectorAll(".hanging-memory");
+
+          cardWrappers.forEach((cardEl, idx) => {
+            const t = tRatios[idx] ?? 0.5;
+            const targetDist = t * totalLen;
+            const pt = mainBodyPath.getPointAtLength(targetDist);
+            const ptBefore = mainBodyPath.getPointAtLength(Math.max(0, targetDist - 3));
+            const ptAfter = mainBodyPath.getPointAtLength(Math.min(totalLen, targetDist + 3));
+
+            // Normalize tangent angle so clothespin stays upright regardless of RTL/LTR path draw direction
+            let dx = ptAfter.x - ptBefore.x;
+            let dy = ptAfter.y - ptBefore.y;
+            if (dx < 0) {
+              dx = -dx;
+              dy = -dy;
+            }
+            const tangentDeg = Math.atan2(dy, dx) * (180 / Math.PI);
+
+            // Position the unit at exact (pt.x, pt.y) on the rope
+            cardEl.style.left = `${pt.x.toFixed(2)}px`;
+            cardEl.style.top = `${pt.y.toFixed(2)}px`;
+
+            // Align clothespin perpendicular to the local rope tangent
+            const clothespinWrap = cardEl.querySelector(".clothespin-wrap");
+            if (clothespinWrap) {
+              clothespinWrap.style.transform = `translateX(-50%) rotate(${tangentDeg.toFixed(2)}deg)`;
+            }
+
+            // Apply initial gravity hang tilt to the photo pendulum
+            const pendulum = cardEl.querySelector(".card-pendulum");
+            const baseTilt = parseFloat(cardEl.dataset.baseTilt || "0");
+            if (pendulum) {
+              pendulum.dataset.baseTilt = String(baseTilt);
+              pendulumElements.push(pendulum);
+            }
+          });
+        });
+
+        setupAnimations();
+      }
+
+      /* ===================================================================
+         4. GSAP 3 + SCROLLTRIGGER CHOREOGRAPHY & PENDULUM PHYSICS
+         =================================================================== */
+      let confettiTriggered = false;
+
+      function setupAnimations() {
+        if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Clean up old triggers on resize
+        scrollTriggersCreated.forEach((st) => st.kill());
+        scrollTriggersCreated = [];
+
+        // Initialize quickTo setters for silky 60fps pendulum sway
+        quickPendulums = pendulumElements.map((el) => {
+          const baseTilt = parseFloat(el.dataset.baseTilt || "0");
+          gsap.set(el, { rotation: baseTilt });
+          return {
+            el,
+            baseTilt,
+            setRot: gsap.quickTo(el, "rotation", { duration: 0.75, ease: "power2.out" })
+          };
+        });
+
+        // Progressive rope draw & card entrance per tier
+        tiers.forEach((tierEl) => {
+          const ropePaths = tierEl.querySelectorAll(".rope-bundle path");
+          const cards = tierEl.querySelectorAll(".hanging-memory");
+
+          ropePaths.forEach((p) => {
+            if (typeof p.getTotalLength === "function") {
+              const len = p.getTotalLength();
+              // Skip dashed highlight path's dasharray override
+              if (!p.getAttribute("stroke-dasharray")) {
+                gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+                const tween = gsap.to(p, {
+                  strokeDashoffset: 0,
+                  duration: 1.25,
+                  ease: "power2.out",
+                  scrollTrigger: {
+                    trigger: tierEl,
+                    start: "top 88%",
+                    once: true
+                  }
+                });
+                if (tween.scrollTrigger) scrollTriggersCreated.push(tween.scrollTrigger);
+              }
+            }
+          });
+
+          cards.forEach((card, i) => {
+            const tween = gsap.fromTo(
+              card,
+              { opacity: 0, y: 26 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.85,
+                delay: 0.14 * i,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: tierEl,
+                  start: "top 82%",
+                  once: true
+                }
+              }
+            );
+            if (tween.scrollTrigger) scrollTriggersCreated.push(tween.scrollTrigger);
+          });
+        });
+
+        // Scroll-velocity-reactive pendulum sway across all hanging photos
+        let swayResetTimer = null;
+        const velocityTrigger = ScrollTrigger.create({
+          trigger: gallerySection,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate: (self) => {
+            const vel = self.getVelocity();
+            const clampedSway = gsap.utils.clamp(-8.5, 8.5, vel * 0.0038);
+
+            quickPendulums.forEach((item, idx) => {
+              // Alternate phase subtly so adjacent cards sway organically rather than identically
+              const phase = idx % 2 === 0 ? 1 : -0.78;
+              item.setRot(item.baseTilt + clampedSway * phase);
+            });
+
+            clearTimeout(swayResetTimer);
+            swayResetTimer = setTimeout(() => {
+              quickPendulums.forEach((item) => {
+                item.setRot(item.baseTilt);
+              });
+            }, 140);
+          }
+        });
+        scrollTriggersCreated.push(velocityTrigger);
+
+        // Final Written Greeting Card reveal + Gold & Champagne Confetti burst
+        const greetingCard = document.getElementById("greeting-card");
+        if (greetingCard) {
+          const greetingTween = gsap.fromTo(
+            greetingCard,
+            { opacity: 0, y: 42, scale: 0.96 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 1.05,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: greetingCard,
+                start: "top 84%",
+                once: true,
+                onEnter: () => {
+                  if (!confettiTriggered) {
+                    confettiTriggered = true;
+                    fireLuxuryConfetti();
+                  }
+                }
+              }
+            }
+          );
+          if (greetingTween.scrollTrigger) scrollTriggersCreated.push(greetingTween.scrollTrigger);
+        }
+
+        ScrollTrigger.refresh();
+      }
+
+      function fireLuxuryConfetti() {
+        if (typeof confetti !== "function") return;
+        const luxuryPalette = ["#D4AF37", "#F0D78C", "#FAF7F2", "#C9A25D", "#FFF2CC"];
+
+        confetti({
+          particleCount: 55,
+          spread: 72,
+          origin: { y: 0.72 },
+          colors: luxuryPalette,
+          scalar: 0.95,
+          ticks: 220,
+          disableForReducedMotion: true
+        });
+
+        setTimeout(() => {
+          confetti({
+            particleCount: 32,
+            angle: 60,
+            spread: 52,
+            origin: { x: 0.15, y: 0.75 },
+            colors: luxuryPalette,
+            scalar: 0.85,
+            disableForReducedMotion: true
+          });
+          confetti({
+            particleCount: 32,
+            angle: 120,
+            spread: 52,
+            origin: { x: 0.85, y: 0.75 },
+            colors: luxuryPalette,
+            scalar: 0.85,
+            disableForReducedMotion: true
+          });
+        }, 280);
+      }
+
+      // Initial render + responsive ResizeObserver
+      renderRopesAndAnchorCards();
+
+      let resizeRaf = null;
+      const scheduleResize = () => {
+        if (resizeRaf) cancelAnimationFrame(resizeRaf);
+        resizeRaf = requestAnimationFrame(() => {
+          renderRopesAndAnchorCards();
+        });
+      };
+
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(scheduleResize);
+        ro.observe(gallerySection);
+      } else {
+        window.addEventListener("resize", scheduleResize, { passive: true });
+      }
+    });
+  </script>
+
+  <!-- =========================================================
+       MANDATORY ELECTRONIC SIGNATURE ("REESHA - ريشة")
+       ========================================================= -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@600&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    .reesha-footer {
+      --sig-gold-dark: #8E6533;
+      --sig-gold-mid: #C9A25D;
+      --sig-gold-light: #E8CFA0;
+      --sig-text-muted: #D4B475;
+
+      width: 100%;
+      padding: 36px 16px 28px;
+      margin-top: 40px;
+      text-align: center;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-top: 1px solid rgba(201, 162, 93, 0.22);
+    }
+
+    .reesha-signature-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      opacity: 0.88;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .reesha-signature-link:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .reesha-svg-logo {
+      width: 145px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .reesha-credit-note {
+      margin-top: 6px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 11px;
+      color: var(--sig-text-muted);
+      letter-spacing: 0.5px;
+      opacity: 0.85;
+    }
+  </style>
+
+  <footer class="reesha-footer" id="reesha-signature">
+      <a href="https://instagram.com/" target="_blank" rel="noopener" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+      
+      <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+                  <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C59B48" />
+            <stop offset="35%" stop-color="#E2C07D" />
+            <stop offset="65%" stop-color="#F5E2B8" />
+            <stop offset="100%" stop-color="#B08438" />
+          </linearGradient>
+        </defs>
+
+              <g fill="none" stroke="url(#reeshaMetallic)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="74" y="48" width="92" height="58" rx="3" />
+                  <polyline points="74,48 120,20 166,48" />
+                  <line x1="74" y1="48" x2="103" y2="75" />
+          <line x1="166" y1="48" x2="137" y2="75" />
+          <line x1="74" y1="106" x2="102" y2="81" />
+          <line x1="166" y1="106" x2="138" y2="81" />
+        </g>
+
+              <g direction="ltr">
+          <text x="115" y="92" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold">S</text>
+          <text x="127" y="96" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" opacity="0.92">R</text>
+        </g>
+
+              <g fill="none" stroke="url(#reeshaMetallic)" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M 138 56 C 147 34, 166 18, 187 11 C 183 27, 173 42, 158 51 C 150 56, 143 57, 138 56 Z" stroke-width="2" fill="rgba(201, 162, 93, 0.12)" />
+                  <path d="M 131 66 Q 158 38 187 11" stroke-width="1.8" />
+                  <line x1="154" y1="36" x2="163" y2="38" stroke-width="1.3" />
+          <line x1="163" y1="27" x2="173" y2="29" stroke-width="1.3" />
+          <line x1="147" y1="45" x2="155" y2="47" stroke-width="1.3" />
+        </g>
+
+              <text x="120" y="150" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Amiri', serif" font-size="36" font-weight="700">ريشة</text>
+
+              <text x="120" y="176" direction="ltr" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="600" letter-spacing="5">REESHA</text>
+
+              <text x="120" y="196" direction="ltr" text-anchor="middle" fill="#D4B475" font-family="'Tajawal', sans-serif" font-size="9.5" letter-spacing="1">DIGITAL INVITATIONS • للدعوات الرقمية</text>
+      </svg>
+
+      <span class="reesha-credit-note">صُمّم بكل حب وإتقان • By Salam</span>
+    </a>
+  </footer>
+</body>
+</html>

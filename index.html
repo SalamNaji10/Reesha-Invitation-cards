@@ -9,18 +9,18 @@
   <title>ريشة | REESHA — للدعوات الرقمية الفاخرة</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232A0E17'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%23C9A25D' stroke-width='2.5'/%3E%3Ctext x='26' y='43' text-anchor='middle' fill='%23E6C994' font-family='Georgia,serif' font-size='30' font-weight='bold'%3ES%3C/text%3E%3Ctext x='39' y='47' text-anchor='middle' fill='%23C9A25D' font-family='Georgia,serif' font-size='27' font-weight='bold'%3ER%3C/text%3E%3Cpath d='M42 21 C46 12,53 8,59 6 C57 13,53 18,47 21 Z' fill='%23E6C994'/%3E%3C/svg%3E">
   <script>
-    (function () {
-      try {
-        var savedTheme = localStorage.getItem('reesha_theme');
-        document.documentElement.setAttribute(
-          'data-theme',
-          savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light'
-        );
-      } catch (e) {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    })();
-  </script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('reesha_theme');
+          document.documentElement.setAttribute(
+            'data-theme',
+            savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          );
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -520,7 +520,7 @@
       color: #2C1810;
     }
     [data-theme="light"] .hamburger-line {
-      background-color: #2C1810 !important;
+      background-color: #9e732b !important;
     }
     [data-theme="dark"] .hamburger-btn {
       border: 1px solid var(--border-gold);
@@ -3081,6 +3081,33 @@
       opacity: 0.9;
     }
   </style>
+<style id="reesha-samsung-shield">
+  :root {
+    color-scheme: light only !important;
+  }
+  html:not([data-theme="dark"]),
+  html:not([data-theme="dark"]) body {
+    background-image: linear-gradient(180deg, rgba(253, 248, 242, 0.996) 0%, rgba(252, 246, 239, 0.996) 100%) !important;
+  }
+  .site-header,
+  .reesha-preloader,
+  .reesha-gallery,
+  .drawer-backdrop,
+  .mobile-drawer,
+  .reesha-toast,
+  .modal-body,
+  #startOverlay,
+  .invitation-card {
+    background-image: linear-gradient(180deg, rgba(255, 253, 250, 0.996) 0%, rgba(253, 249, 244, 0.996) 100%) !important;
+  }
+  .wedding-text,
+  .reesha-hero__card-desc,
+  .reesha-gallery__subtitle,
+  .drawer-socials-label {
+    color: #4a2511 !important;
+    -webkit-text-fill-color: #4a2511 !important;
+  }
+</style>
 </head>
 <body class="preloader-active">
   <!-- ========================================================================
@@ -5363,5 +5390,6 @@ item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
       }
     })();
   </script>
+
 </body>
 </html>
