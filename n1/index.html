@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>بشارة قدوم مولود | بلال</title>
+
+  <!-- Arabic Typography: Reem Kufi (calligraphic display), Amiri (elegant serif), & Tajawal (clean rounded body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- GSAP Core, ScrollTrigger, & Canvas-Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+
+  <style>
+    /* ==========================================================================
+       1. CSS :root ARCHITECTURE
+       ========================================================================== */
+    :root {
+      /* Viewport & Layout Metrics (Mobile-First 360x800 Stage) */
+      --stage-max-width: 420px;
+      --stage-design-width: 360px;
+      --stage-min-height: 800px;
+      --radius-card: 28px;
+      --radius-pill: 999px;
+
+      /* Sky-Blue & Cotton-White Paper-Cut Palette */
+      --sky-deep: #7BB7DF;
+      --sky-mid: #A8D5F2;
+      --sky-soft: #CFE9FA;
+      --sky-mist: #EAF5FD;
+      --sky-ambient: #F4FAFE;
+
+      --cotton-white: #FFFFFF;
+      --cotton-warm: #FCFBF7;
+      --ivory-light: #FAF6EC;
+      --ivory-mid: #EFE6D5;
+      --ivory-border: #DFD2B8;
+
+      /* Gold Foil & Wax Seal Accents */
+      --gold-highlight: #FFF3C4;
+      --gold-light: #EED082;
+      --gold-mid: #C99D44;
+      --gold-deep: #966E24;
+
+      /* Cute Brown Teddy Bear Palette */
+      --bear-deep: #8B5A2B;
+      --bear-mid: #B07D56;
+      --bear-light: #D6AD88;
+      --bear-cream: #F4E3D0;
+      --bear-blush: #E89A8E;
+      --bear-eye: #2D1A10;
+
+      /* Typography */
+      --font-sans: 'Tajawal', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Amiri', Georgia, serif;
+      --font-kufi: 'Reem Kufi', 'Amiri', sans-serif;
+      --ink-primary: #2B4558;
+      --ink-secondary: #567388;
+      --ink-muted: #7F98AA;
+
+      /* Paper-Cut Depth Shadows */
+      --shadow-paper-sm: 0 4px 12px rgba(56, 102, 138, 0.12), 0 1px 3px rgba(56, 102, 138, 0.08);
+      --shadow-paper-md: 0 10px 26px rgba(48, 92, 128, 0.16), 0 3px 8px rgba(48, 92, 128, 0.10);
+      --shadow-paper-lg: 0 18px 40px rgba(38, 79, 112, 0.22), 0 6px 14px rgba(38, 79, 112, 0.12);
+      --shadow-curtain-seam: 0 8px 28px rgba(32, 68, 98, 0.24);
+
+      /* Z-Index Layer Stack */
+      --z-sky-backdrop: 1;
+      --z-clouds-back: 10;
+      --z-bear-peek: 20;
+      --z-clouds-front: 30;
+      --z-content: 40;
+      --z-curtain-clouds: 80;
+      --z-curtain-ribbon: 90;
+      --z-curtain-seal: 100;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE MOBILE-FIRST SHELL
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background: linear-gradient(180deg, #D8ECFA 0%, #EDF6FD 50%, #E2F0FA 100%);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      /* Locked until the curtain reveal completes */
+      overflow-y: hidden;
+    }
+
+    body.is-revealed {
+      overflow-y: auto;
+    }
+
+    /* Centered 360x800 Mobile Stage Container */
+    .invitation-shell {
+      position: relative;
+      width: 100%;
+      max-width: var(--stage-max-width);
+      min-height: var(--stage-min-height);
+      background: linear-gradient(
+        180deg,
+        var(--sky-deep) 0%,
+        var(--sky-mid) 26%,
+        var(--sky-soft) 56%,
+        var(--sky-mist) 82%,
+        var(--cotton-warm) 100%
+      );
+      box-shadow: 0 0 60px rgba(42, 86, 120, 0.18);
+      overflow: hidden;
+    }
+
+    /* Subtle cotton paper grain overlay */
+    .invitation-shell::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      max-width: var(--stage-max-width);
+      margin: 0 auto;
+      pointer-events: none;
+      z-index: 65;
+      opacity: 0.22;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.7px, transparent 0.7px),
+                        radial-gradient(rgba(123, 183, 223, 0.25) 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+    }
+
+    /* ==========================================================================
+       3. LAYERED PAPER-CUT CLOUD STAGE (HERO BACKDROP)
+       ========================================================================== */
+    .stage-atmosphere {
+      position: relative;
+      width: 100%;
+      min-height: 800px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Decorative subtle twinkling stars in upper sky */
+    .sky-sparkles {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 300px;
+      z-index: var(--z-sky-backdrop);
+      pointer-events: none;
+    }
+
+    /* Upper Paper-Cut Cloud Arch + Bear 1 Peek Stage */
+    .hero-cloud-stage {
+      position: relative;
+      width: 100%;
+      padding-top: 128px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Distant Sky-Blue Paper-Cut Cloud Ridge */
+    .cloud-ridge-back {
+      position: absolute;
+      top: 42px;
+      left: -4%;
+      width: 108%;
+      height: auto;
+      z-index: var(--z-clouds-back);
+      filter: drop-shadow(0 8px 14px rgba(59, 108, 145, 0.16));
+      pointer-events: none;
+    }
+
+    /* Bear 1 (Hero Peek) nestled between back and front cloud ridges */
+    .bear-peek-wrapper {
+      position: relative;
+      width: 210px;
+      height: 155px;
+      margin-bottom: -48px;
+      z-index: var(--z-bear-peek);
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      pointer-events: none;
+    }
+
+    .bear-peek-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 6px 12px rgba(72, 46, 22, 0.22));
+    }
+
+    /* Foreground Cotton-White Paper-Cut Cloud Ridge (Bear paws rest over this edge) */
+    .cloud-ridge-front {
+      position: relative;
+      width: 110%;
+      margin-left: -5%;
+      margin-right: -5%;
+      z-index: var(--z-clouds-front);
+      filter: drop-shadow(0 -4px 12px rgba(74, 128, 168, 0.14))
+              drop-shadow(0 10px 22px rgba(56, 102, 138, 0.14));
+      pointer-events: none;
+    }
+
+    /* Bear 1 Paws Layer sitting in front of the cotton ridge */
+    .bear-paws-foreground {
+      position: relative;
+      width: 190px;
+      margin-top: -82px;
+      margin-bottom: 12px;
+      z-index: calc(var(--z-clouds-front) + 2);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       4. HERO ANNOUNCEMENT STAGE (PHASE 2 - BILAL)
+       ========================================================================== */
+    .hero-content {
+      position: relative;
+      z-index: var(--z-content);
+      width: 100%;
+      padding: 6px 22px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(168, 213, 242, 0.85);
+      box-shadow: var(--shadow-paper-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 1.52rem;
+      line-height: 1.48;
+      font-weight: 700;
+      color: var(--ink-primary);
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
+      max-width: 300px;
+    }
+
+    /* Prominent Calligraphic Newborn Nameplate */
+    .newborn-name-frame {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 38px 14px;
+      margin: 2px 0 4px;
+      border-radius: 36px 20px 36px 20px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(234, 245, 253, 0.90) 100%);
+      border: 1.5px solid rgba(168, 213, 242, 0.78);
+      outline: 1.5px dashed rgba(201, 157, 68, 0.45);
+      outline-offset: -6px;
+      box-shadow: var(--shadow-paper-md);
+    }
+
+    .newborn-name-ornament {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-mid);
+      font-size: 0.78rem;
+      line-height: 1;
+      margin-bottom: -2px;
+    }
+
+    .newborn-name-ornament-line {
+      width: 28px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+    }
+
+    .newborn-name {
+      font-family: var(--font-kufi);
+      font-size: 3.45rem;
+      font-weight: 700;
+      line-height: 1.24;
+      color: #2B4558;
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.95),
+        0 8px 18px rgba(123, 183, 223, 0.28);
+      letter-spacing: 0.01em;
+    }
+
+    .newborn-name-accent {
+      width: 72%;
+      height: 3px;
+      margin-top: 4px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, transparent, var(--sky-deep), var(--gold-mid), var(--sky-deep), transparent);
+      opacity: 0.78;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.82;
+      color: var(--ink-secondary);
+      max-width: 312px;
+      background: rgba(255, 255, 255, 0.54);
+      padding: 12px 16px;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 14px rgba(56, 102, 138, 0.06);
+    }
+
+    /* ==========================================================================
+       4B. ASYMMETRIC STITCHED PLUSH MILESTONE CARDS (WITH BEAR 2)
+       ========================================================================== */
+    .stitched-plush-card {
+      position: relative;
+      z-index: var(--z-content);
+      width: calc(100% - 32px);
+      margin: 10px auto 16px;
+      padding: 20px 18px;
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(244, 250, 254, 0.90) 100%);
+      border: 1.5px solid rgba(168, 213, 242, 0.65);
+      outline: 1.5px dashed rgba(123, 183, 223, 0.45);
+      outline-offset: -8px;
+      box-shadow: var(--shadow-paper-md);
+      backdrop-filter: blur(8px);
+    }
+
+    .stitched-plush-card--welcome {
+      border-radius: 30px 18px 34px 20px;
+      text-align: center;
+      padding: 22px 20px;
+    }
+
+    .stitched-plush-card--milestones {
+      border-radius: 20px 34px 22px 32px;
+      padding: 18px 14px 18px 16px;
+    }
+
+    .welcome-plush-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      background: var(--ivory-light);
+      border: 1px solid var(--ivory-border);
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+
+    .welcome-plush-quote {
+      font-family: var(--font-kufi);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
+    }
+
+    .welcome-plush-note {
+      font-size: 0.90rem;
+      line-height: 1.7;
+      color: var(--ink-secondary);
+    }
+
+    /* Bear 2 alongside Asymmetric Stitched Milestone Badges */
+    .milestones-layout {
+      display: grid;
+      grid-template-columns: 1fr 136px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .milestones-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .milestone-badge {
+      position: relative;
+      padding: 14px 14px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #EDF6FD 100%);
+      border: 1px solid rgba(168, 213, 242, 0.72);
+      outline: 1.5px dashed rgba(123, 183, 223, 0.45);
+      outline-offset: -8px;
+      box-shadow: var(--shadow-paper-sm);
+      text-align: right;
+    }
+
+    .milestone-badge--day {
+      border-radius: 24px 14px 26px 14px;
+    }
+
+    .milestone-badge--date {
+      border-radius: 14px 26px 14px 24px;
+      background: linear-gradient(145deg, #FFFDF8 0%, #FAF3E3 100%);
+      border-color: rgba(201, 157, 68, 0.35);
+      outline-color: rgba(201, 157, 68, 0.35);
+    }
+
+    .milestone-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .milestone-value {
+      display: block;
+      font-family: var(--font-kufi);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    .milestone-value--ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: right;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--gold-deep);
+    }
+
+    /* Bear 2 (Star-Holder Companion) Showcase beside Milestone Badges */
+    .bear-companion-stage {
+      position: relative;
+      width: 136px;
+      height: 168px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bear-companion-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 10px 14px rgba(72, 46, 22, 0.16));
+    }
+
+    /* ==========================================================================
+       4C. WARM BLESSING KEEPSAKE CARD ("دعاء وتهنئة لبلال")
+       ========================================================================== */
+    .blessing-card {
+      border-radius: 32px 20px 30px 22px;
+      padding: 24px 18px 22px;
+      margin-bottom: 24px;
+    }
+
+    .blessing-header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .blessing-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      background: var(--ivory-light);
+      border: 1px solid var(--ivory-border);
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 8px;
+    }
+
+    .blessing-title {
+      font-family: var(--font-kufi);
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .blessing-subtitle {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    .blessing-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: right;
+    }
+
+    .field-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      padding-right: 4px;
+    }
+
+    .plush-input,
+    .plush-textarea {
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(168, 213, 242, 0.85);
+      border-radius: 18px;
+      padding: 12px 14px;
+      min-height: 48px;
+      box-shadow: inset 0 2px 5px rgba(56, 102, 138, 0.05);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .plush-textarea {
+      min-height: 98px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .plush-input:focus,
+    .plush-textarea:focus {
+      outline: none;
+      border-color: var(--sky-deep);
+      box-shadow: 0 0 0 3px rgba(123, 183, 223, 0.22);
+    }
+
+    .plush-input::placeholder,
+    .plush-textarea::placeholder {
+      color: var(--ink-muted);
+    }
+
+    /* Quick-Blessing Touch Chips (min-height: 48px) */
+    .quick-chips-label {
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      text-align: right;
+      padding-right: 4px;
+    }
+
+    .quick-chips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .blessing-chip {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 18px 14px 18px 14px;
+      border: 1.5px solid rgba(168, 213, 242, 0.78);
+      background: linear-gradient(155deg, #FFFFFF 0%, #EDF6FD 100%);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.45;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-paper-sm);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .blessing-chip:active {
+      transform: scale(0.985);
+    }
+
+    .blessing-chip.is-selected {
+      background: linear-gradient(155deg, #FFFDF6 0%, #FAF0D8 100%);
+      border-color: var(--gold-mid);
+      color: #5C4212;
+    }
+
+    .blessing-chip-star {
+      flex-shrink: 0;
+      color: var(--gold-mid);
+      font-size: 0.95rem;
+    }
+
+    .form-feedback {
+      min-height: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #B45348;
+      text-align: center;
+      display: none;
+    }
+
+    .form-feedback.is-visible {
+      display: block;
+    }
+
+    /* Touch-Friendly Submit Button (min-height: 48px) */
+    .blessing-submit-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 20px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #6EB2DE 0%, #4E93C2 100%);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(78, 147, 194, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .blessing-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Confirmed Keepsake Blessing Card */
+    .keepsake-confirmed {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 22px 18px;
+      border-radius: 26px 16px 26px 16px;
+      background: linear-gradient(160deg, #FFFDF8 0%, #FAF2DF 55%, #EFF7FD 100%);
+      border: 1.5px solid rgba(201, 157, 68, 0.48);
+      outline: 1.5px dashed rgba(201, 157, 68, 0.38);
+      outline-offset: -8px;
+      box-shadow: var(--shadow-paper-md);
+    }
+
+    .keepsake-confirmed.is-visible {
+      display: flex;
+    }
+
+    .keepsake-seal-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFF3C4, #D8B15E);
+      color: #6B4D18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 4px 12px rgba(166, 126, 51, 0.25);
+    }
+
+    .keepsake-confirmed-label {
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      letter-spacing: 0.02em;
+    }
+
+    .keepsake-prayer-text {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      line-height: 1.75;
+      color: var(--ink-primary);
+    }
+
+    .keepsake-sender-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(168, 213, 242, 0.8);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+
+    .keepsake-reset-btn {
+      margin-top: 4px;
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(123, 183, 223, 0.65);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Gentle Closing Cloud Note */
+    .closing-cloud-footer {
+      position: relative;
+      z-index: var(--z-content);
+      padding: 0 24px 36px;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       5. TACTILE PRE-REVEAL CURTAIN (CLOUDS + SATIN RIBBON + WAX SEAL)
+       ========================================================================== */
+    .curtain-overlay {
+      position: fixed;
+      inset: 0;
+      margin: 0 auto;
+      width: 100%;
+      max-width: var(--stage-max-width);
+      height: 100dvh;
+      z-index: var(--z-curtain-clouds);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      /* Use LTR internally so left/right cloud panels map predictably to physical edges */
+      direction: ltr;
+      overflow: hidden;
+    }
+
+    .curtain-overlay:focus-visible {
+      outline: 3px solid var(--gold-mid);
+      outline-offset: -4px;
+    }
+
+    /* Left & Right Layered Cloud Panels */
+    .curtain-half {
+      position: absolute;
+      top: -4%;
+      bottom: -4%;
+      width: 62%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .curtain-half--left {
+      left: -4%;
+    }
+
+    .curtain-half--right {
+      right: -4%;
+    }
+
+    .curtain-cloud-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .curtain-cloud-layer--sky {
+      filter: drop-shadow(0 10px 22px rgba(45, 88, 122, 0.24));
+    }
+
+    .curtain-cloud-layer--cotton {
+      filter: drop-shadow(0 12px 26px rgba(34, 72, 104, 0.22));
+    }
+
+    /* Sky-Blue Satin Ribbon Container */
+    .curtain-ribbon-assembly {
+      position: relative;
+      z-index: var(--z-curtain-ribbon);
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .ribbon-band-svg {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 54%;
+      height: 46px;
+      overflow: visible;
+      filter: drop-shadow(0 6px 10px rgba(38, 82, 118, 0.28));
+      will-change: transform, opacity;
+    }
+
+    .ribbon-band-svg--left {
+      left: 0;
+    }
+
+    .ribbon-band-svg--right {
+      right: 0;
+    }
+
+    .ribbon-bow-svg {
+      position: relative;
+      width: 240px;
+      height: 170px;
+      overflow: visible;
+      filter: drop-shadow(0 10px 18px rgba(34, 72, 104, 0.30));
+      will-change: transform, opacity;
+    }
+
+    /* Embossed Ivory & Gold Wax Seal */
+    .wax-seal-btn {
+      position: absolute;
+      z-index: var(--z-curtain-seal);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 112px;
+      height: 112px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+    }
+
+    .wax-seal-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Subtle Arabic Tap Prompt below the Wax Seal */
+    .curtain-prompt {
+      position: absolute;
+      bottom: 13%;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: var(--z-curtain-seal);
+      direction: rtl;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid rgba(201, 157, 68, 0.35);
+      box-shadow: var(--shadow-paper-md);
+      color: var(--ink-primary);
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .curtain-prompt-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-mid);
+      box-shadow: 0 0 0 4px rgba(201, 157, 68, 0.22);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="invitation-shell" id="invitationShell">
+    <!-- ضعي ملف الصوت أو الفيديو في نفس مجلد القالب باسم newboy (يدعم mp3, mp4, wav, m4a, ogg - يعمل كصوت فقط) -->
+    <audio id="newboyAudio" src="newboy.mp3" loop preload="auto" playsinline></audio>
+    <div class="stage-atmosphere">
+
+      <!-- Upper Sky Sparkles -->
+      <svg class="sky-sparkles" viewBox="0 0 360 280" fill="none" aria-hidden="true">
+        <g opacity="0.75">
+          <path d="M54 44 L56.5 51 L63.5 53.5 L56.5 56 L54 63 L51.5 56 L44.5 53.5 L51.5 51 Z" fill="#FFFDF5" />
+          <path d="M306 34 L308 40 L314 42 L308 44 L306 50 L304 44 L298 42 L304 40 Z" fill="#FFFDF5" />
+          <path d="M104 22 L105.4 26 L109.4 27.4 L105.4 28.8 L104 32.8 L102.6 28.8 L98.6 27.4 L102.6 26 Z" fill="#FFF3C4" />
+          <path d="M254 66 L255.6 70.5 L260 72 L255.6 73.5 L254 78 L252.4 73.5 L248 72 L252.4 70.5 Z" fill="#FFF3C4" />
+          <circle cx="38" cy="112" r="2.2" fill="#FFFFFF" opacity="0.8" />
+          <circle cx="328" cy="102" r="2.5" fill="#FFFFFF" opacity="0.8" />
+        </g>
+      </svg>
+
+      <!-- ====================================================================
+           HERO STAGE: LAYERED PAPER-CUT CLOUDS + BEAR 1 (HERO PEEK)
+           ==================================================================== -->
+      <section class="hero-cloud-stage" aria-label="بشارة قدوم المولود بلال">
+
+        <!-- Back Sky-Blue Paper-Cut Cloud Ridge -->
+        <svg class="cloud-ridge-back" viewBox="0 0 400 135" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="backCloudGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DCEFFA" />
+              <stop offset="100%" stop-color="#B9DCF3" />
+            </linearGradient>
+          </defs>
+          <path d="M-10,135 L-10,78 C18,52 58,54 84,74 C106,42 152,38 184,60 C216,32 270,36 294,68 C324,48 366,50 410,80 L410,135 Z"
+                fill="url(#backCloudGrad)" />
+          <!-- Paper edge rim highlight -->
+          <path d="M-10,78 C18,52 58,54 84,74 C106,42 152,38 184,60 C216,32 270,36 294,68 C324,48 366,50 410,80"
+                stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.7" fill="none" />
+        </svg>
+
+        <!-- BEAR 1 (HERO PEEK): Multi-layered Cute Brown Teddy Bear -->
+        <div class="bear-peek-wrapper" id="bear1Peek">
+          <svg class="bear-peek-svg" viewBox="0 0 220 165" fill="none" role="img" aria-label="دبدوب لطيف يطل من خلف الغيوم">
+            <defs>
+              <!-- Bear Fur Gradients -->
+              <radialGradient id="b1HeadGrad" cx="46%" cy="38%" r="60%">
+                <stop offset="0%" stop-color="#D6AD88" />
+                <stop offset="55%" stop-color="#B07D56" />
+                <stop offset="100%" stop-color="#8B5A2B" />
+              </radialGradient>
+              <radialGradient id="b1EarGrad" cx="45%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#C6946B" />
+                <stop offset="65%" stop-color="#A67249" />
+                <stop offset="100%" stop-color="#8B5A2B" />
+              </radialGradient>
+              <radialGradient id="b1MuzzleGrad" cx="50%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FFF7EE" />
+                <stop offset="60%" stop-color="#F4E3D0" />
+                <stop offset="100%" stop-color="#DEC0A1" />
+              </radialGradient>
+              <radialGradient id="b1ShouldersGrad" cx="50%" cy="25%" r="70%">
+                <stop offset="0%" stop-color="#C38F65" />
+                <stop offset="65%" stop-color="#9E6A3D" />
+                <stop offset="100%" stop-color="#8B5A2B" />
+              </radialGradient>
+              <linearGradient id="b1NoseGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#744620" />
+                <stop offset="100%" stop-color="#4A2B11" />
+              </linearGradient>
+            </defs>
+
+            <!-- Breathing Group: Shoulders + Head -->
+            <g id="bear1BreathGroup">
+              <!-- Bear Shoulders peeking behind front cloud -->
+              <path d="M52,158 C54,124 76,108 110,108 C144,108 166,124 168,158 Z" fill="url(#b1ShouldersGrad)" />
+              <!-- Subtle neck shadow -->
+              <ellipse cx="110" cy="116" rx="34" ry="11" fill="#70441D" opacity="0.45" />
+
+              <!-- Head + Ears Tilt Group -->
+              <g id="bear1HeadGroup">
+                <!-- Left Ear -->
+                <g id="bear1EarLeft">
+                  <circle cx="56" cy="48" r="24" fill="url(#b1EarGrad)" />
+                  <circle cx="56" cy="48" r="21" stroke="#8B5A2B" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.45" />
+                  <ellipse cx="57" cy="50" rx="13.5" ry="13" transform="rotate(-18 57 50)" fill="#F4E3D0" />
+                  <ellipse cx="57" cy="51" rx="9" ry="8.5" transform="rotate(-18 57 51)" fill="#E7C5A8" opacity="0.6" />
+                </g>
+
+                <!-- Right Ear -->
+                <g id="bear1EarRight">
+                  <circle cx="164" cy="48" r="24" fill="url(#b1EarGrad)" />
+                  <circle cx="164" cy="48" r="21" stroke="#8B5A2B" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.45" />
+                  <ellipse cx="163" cy="50" rx="13.5" ry="13" transform="rotate(18 163 50)" fill="#F4E3D0" />
+                  <ellipse cx="163" cy="51" rx="9" ry="8.5" transform="rotate(18 163 51)" fill="#E7C5A8" opacity="0.6" />
+                </g>
+
+                <!-- Head Silhouette with Fluffy Cheeks & Top Tuft -->
+                <path d="M110,30
+                         C114,22 119,21 118,28
+                         C122,24 126,26 123,31
+                         C150,34 169,54 169,78
+                         C174,89 172,102 163,110
+                         C151,122 132,127 110,127
+                         C88,127 69,122 57,110
+                         C48,102 46,89 51,78
+                         C51,54 70,34 98,31
+                         C102,25 107,24 110,30 Z"
+                      fill="url(#b1HeadGrad)" />
+
+                <!-- Soft Top Head Highlight -->
+                <ellipse cx="106" cy="46" rx="28" ry="10" fill="#F4E3D0" opacity="0.22" />
+
+                <!-- Stitched Forehead & Cheek Seam Details -->
+                <path d="M110,33 L110,64" stroke="#8B5A2B" stroke-width="1.3" stroke-dasharray="3.5 3" stroke-linecap="round" opacity="0.65" />
+                <path d="M107,42 L113,42 M107,51 L113,51" stroke="#8B5A2B" stroke-width="1.1" stroke-linecap="round" opacity="0.45" />
+                <path d="M58,92 C60,101 66,108 74,113" stroke="#8B5A2B" stroke-width="1.1" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.45" />
+                <path d="M162,92 C160,101 154,108 146,113" stroke="#8B5A2B" stroke-width="1.1" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.45" />
+
+                <!-- Rosy Cheeks -->
+                <ellipse cx="71" cy="92" rx="11" ry="6.5" fill="#E89A8E" opacity="0.5" />
+                <ellipse cx="149" cy="92" rx="11" ry="6.5" fill="#E89A8E" opacity="0.5" />
+
+                <!-- Expressive Soft Eyebrows -->
+                <path d="M75,65 C80,61 88,61 92,65" stroke="#6E441E" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+                <path d="M128,65 C132,61 140,61 145,65" stroke="#6E441E" stroke-width="2.2" stroke-linecap="round" opacity="0.8" />
+
+                <!-- Glossy Dark Eyes with Dual Catchlights -->
+                <g>
+                  <circle cx="84" cy="79" r="7.5" fill="#2D1A10" />
+                  <circle cx="84" cy="79" r="9.2" stroke="#8B5A2B" stroke-width="1" opacity="0.25" />
+                  <circle cx="81.6" cy="76.2" r="2.6" fill="#FFFFFF" />
+                  <circle cx="86.5" cy="81.5" r="1.1" fill="#FFFFFF" opacity="0.85" />
+
+                  <circle cx="136" cy="79" r="7.5" fill="#2D1A10" />
+                  <circle cx="136" cy="79" r="9.2" stroke="#8B5A2B" stroke-width="1" opacity="0.25" />
+                  <circle cx="133.6" cy="76.2" r="2.6" fill="#FFFFFF" />
+                  <circle cx="138.5" cy="81.5" r="1.1" fill="#FFFFFF" opacity="0.85" />
+                </g>
+
+                <!-- Plush Cream Muzzle Patch -->
+                <ellipse cx="110" cy="97" rx="26" ry="20" fill="url(#b1MuzzleGrad)" />
+                <ellipse cx="110" cy="97" rx="23.5" ry="17.5" stroke="#B07D56" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.45" />
+
+                <!-- Nose & Gentle Smile -->
+                <path d="M101,88 C101,83.5 119,83.5 119,88 C119,93 113.5,96.5 110,96.5 C106.5,96.5 101,93 101,88 Z" fill="url(#b1NoseGrad)" />
+                <ellipse cx="107.5" cy="87" rx="3.5" ry="1.6" fill="#D6AD88" opacity="0.55" />
+                <path d="M110,96.5 L110,103.5" stroke="#5A3516" stroke-width="2" stroke-linecap="round" />
+                <path d="M99,102.5 C102.5,107 107.5,106.5 110,103.5 C112.5,106.5 117.5,107 121,102.5" stroke="#5A3516" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Front Cotton-White Paper-Cut Cloud Ridge -->
+        <svg class="cloud-ridge-front" viewBox="0 0 400 108" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="frontCloudGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="85%" stop-color="#F7FBFE" />
+              <stop offset="100%" stop-color="#EBF5FC" />
+            </linearGradient>
+          </defs>
+          <path d="M-12,108 L-12,62 C10,36 50,36 74,56 C98,24 146,20 178,46 C192,38 208,38 222,46 C254,20 302,24 326,56 C350,36 390,36 412,62 L412,108 Z"
+                fill="url(#frontCloudGrad)" />
+          <!-- Delicate cotton cardstock contour -->
+          <path d="M-12,62 C10,36 50,36 74,56 C98,24 146,20 178,46 C192,38 208,38 222,46 C254,20 302,24 326,56 C350,36 390,36 412,62"
+                stroke="#FFFFFF" stroke-width="2.5" fill="none" />
+        </svg>
+
+        <!-- Bear 1 Paws Resting Over the Cloud Edge -->
+        <svg class="bear-paws-foreground" viewBox="0 0 200 54" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="b1PawGrad" cx="45%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#D6AD88" />
+              <stop offset="65%" stop-color="#B07D56" />
+              <stop offset="100%" stop-color="#8B5A2B" />
+            </radialGradient>
+          </defs>
+          <!-- Left Paw -->
+          <g transform="translate(14, 6)">
+            <ellipse cx="26" cy="20" rx="22" ry="15" transform="rotate(-10 26 20)" fill="url(#b1PawGrad)" />
+            <ellipse cx="26" cy="20" rx="19" ry="12.5" transform="rotate(-10 26 20)" stroke="#8B5A2B" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.45" />
+            <ellipse cx="27" cy="23" rx="11" ry="7.5" transform="rotate(-10 27 23)" fill="#F4E3D0" />
+            <circle cx="17" cy="14" r="3" fill="#F4E3D0" />
+            <circle cx="25" cy="11.5" r="3.2" fill="#F4E3D0" />
+            <circle cx="33.5" cy="13" r="3" fill="#F4E3D0" />
+          </g>
+          <!-- Right Paw -->
+          <g transform="translate(134, 6)">
+            <ellipse cx="26" cy="20" rx="22" ry="15" transform="rotate(10 26 20)" fill="url(#b1PawGrad)" />
+            <ellipse cx="26" cy="20" rx="19" ry="12.5" transform="rotate(10 26 20)" stroke="#8B5A2B" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.45" />
+            <ellipse cx="25" cy="23" rx="11" ry="7.5" transform="rotate(10 25 23)" fill="#F4E3D0" />
+            <circle cx="18.5" cy="13" r="3" fill="#F4E3D0" />
+            <circle cx="27" cy="11.5" r="3.2" fill="#F4E3D0" />
+            <circle cx="35" cy="14" r="3" fill="#F4E3D0" />
+          </g>
+        </svg>
+
+        <!-- Hero Birth Announcement Content (Phase 2) -->
+        <header class="hero-content" id="heroContent">
+          <span class="hero-badge">✦ بشارة قدوم مولود ✦</span>
+          <h1 class="hero-title">بكل الحب والفرح، نزفّ إليكم بشارة قدوم مولودنا</h1>
+
+          <div class="newborn-name-frame" aria-label="اسم المولود بلال">
+            <div class="newborn-name-ornament" aria-hidden="true">
+              <span class="newborn-name-ornament-line"></span>
+              <span>✦</span>
+              <span class="newborn-name-ornament-line"></span>
+            </div>
+            <span class="newborn-name">بلال</span>
+            <span class="newborn-name-accent" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-subtitle">
+            الحمد لله الذي بنعمته تتم الصالحات، رزقنا الله بمولود أسميناه بلال، نسأل الله أن ينبته نباتاً حسناً ويجعله قرة عين لنا.
+          </p>
+        </header>
+
+      </section>
+
+      <!-- ====================================================================
+           SECTION 1: ASYMMETRIC STITCHED WARM WELCOME PLUSH CARD
+           ==================================================================== -->
+      <section class="stitched-plush-card stitched-plush-card--welcome" aria-label="رسالة ترحيب بقدوم بلال">
+        <span class="welcome-plush-eyebrow">✦ أنرت دنيانا ✦</span>
+        <h2 class="welcome-plush-quote">أهلاً بك يا بلال في عالمنا</h2>
+        <p class="welcome-plush-note">
+          بقدومك أشرقت سماء بيتنا فرحاً، وامتلأت قلوبنا حمداً وشُكراً لله على أجمل عطاياه.
+        </p>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 2: ASYMMETRIC STITCHED BIRTH MILESTONE BADGES + BEAR 2
+           ==================================================================== -->
+      <section class="stitched-plush-card stitched-plush-card--milestones" aria-label="بطاقة ميلاد بلال">
+        <div class="milestones-layout">
+          <div class="milestones-stack">
+            <div class="milestone-badge milestone-badge--day">
+              <span class="milestone-label">يوم القدوم</span>
+              <span class="milestone-value">الجمعة</span>
+            </div>
+
+            <div class="milestone-badge milestone-badge--date">
+              <span class="milestone-label">تاريخ الميلاد</span>
+              <span class="milestone-value milestone-value--ltr">15 / 01 / 2027</span>
+            </div>
+          </div>
+
+          <!-- BEAR 2 (STAR-HOLDER COMPANION): Holding a soft sky-blue/gold star -->
+          <div class="bear-companion-stage" id="bear2Companion">
+            <svg class="bear-companion-svg" viewBox="0 0 220 230" fill="none" role="img" aria-label="دبدوب بني لطيف يحمل نجمة زرقاء وذهبية">
+              <defs>
+                <!-- Bear 2 Fur Gradients -->
+                <radialGradient id="b2BodyGrad" cx="45%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#D6AD88" />
+                  <stop offset="55%" stop-color="#B07D56" />
+                  <stop offset="100%" stop-color="#8B5A2B" />
+                </radialGradient>
+                <radialGradient id="b2HeadGrad" cx="44%" cy="35%" r="62%">
+                  <stop offset="0%" stop-color="#DFBA98" />
+                  <stop offset="55%" stop-color="#B07D56" />
+                  <stop offset="100%" stop-color="#8B5A2B" />
+                </radialGradient>
+                <radialGradient id="b2BellyGrad" cx="50%" cy="35%" r="68%">
+                  <stop offset="0%" stop-color="#FFF8F0" />
+                  <stop offset="65%" stop-color="#F4E3D0" />
+                  <stop offset="100%" stop-color="#DFC2A4" />
+                </radialGradient>
+                <!-- Soft Sky-Blue & Gold Plush Star Gradients -->
+                <linearGradient id="plushStarSky" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E7F5FE" />
+                  <stop offset="50%" stop-color="#A8D5F2" />
+                  <stop offset="100%" stop-color="#7BB7DF" />
+                </linearGradient>
+                <linearGradient id="plushStarGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFF3C4" />
+                  <stop offset="50%" stop-color="#EED082" />
+                  <stop offset="100%" stop-color="#C99D44" />
+                </linearGradient>
+                <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFF3C4" stop-opacity="0.7" />
+                  <stop offset="60%" stop-color="#A8D5F2" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#A8D5F2" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Soft Ground Cloud Shadow -->
+              <ellipse cx="105" cy="212" rx="64" ry="12" fill="#A8D5F2" opacity="0.35" />
+
+              <!-- Bear 2 Body & Legs -->
+              <g id="bear2Body">
+                <!-- Seated Chubby Torso -->
+                <ellipse cx="96" cy="148" rx="46" ry="44" fill="url(#b2BodyGrad)" />
+                <!-- Stitched Cream Belly Patch -->
+                <ellipse cx="98" cy="150" rx="28" ry="29" fill="url(#b2BellyGrad)" />
+                <ellipse cx="98" cy="150" rx="25" ry="26" stroke="#B07D56" stroke-width="1" stroke-dasharray="3.5 3" opacity="0.5" />
+
+                <!-- Left Foot (seated forward) -->
+                <g transform="translate(36, 166)">
+                  <ellipse cx="22" cy="24" rx="20" ry="23" transform="rotate(-22 22 24)" fill="url(#b2BodyGrad)" />
+                  <ellipse cx="21" cy="25" rx="13" ry="15.5" transform="rotate(-22 21 25)" fill="#F4E3D0" />
+                  <ellipse cx="21" cy="25" rx="17" ry="20" transform="rotate(-22 21 25)" stroke="#8B5A2B" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.4" />
+                  <circle cx="14" cy="14" r="3" fill="#D6AD88" />
+                  <circle cx="22" cy="12" r="3.2" fill="#D6AD88" />
+                  <circle cx="29" cy="15" r="3" fill="#D6AD88" />
+                </g>
+
+                <!-- Right Foot (seated forward) -->
+                <g transform="translate(114, 168)">
+                  <ellipse cx="22" cy="24" rx="20" ry="23" transform="rotate(20 22 24)" fill="url(#b2BodyGrad)" />
+                  <ellipse cx="23" cy="25" rx="13" ry="15.5" transform="rotate(20 23 25)" fill="#F4E3D0" />
+                  <ellipse cx="23" cy="25" rx="17" ry="20" transform="rotate(20 23 25)" stroke="#8B5A2B" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.4" />
+                  <circle cx="15" cy="15" r="3" fill="#D6AD88" />
+                  <circle cx="23" cy="12" r="3.2" fill="#D6AD88" />
+                  <circle cx="30" cy="14" r="3" fill="#D6AD88" />
+                </g>
+
+                <!-- Back Arm (Left side of canvas, reaching toward star) -->
+                <path d="M58,128 C38,136 42,158 64,158 C78,158 84,148 80,136 Z" fill="url(#b2BodyGrad)" />
+              </g>
+
+              <!-- Bear 2 Expressive Head (slight affectionate tilt) -->
+              <g id="bear2Head" transform="rotate(-5 95 75)">
+                <!-- Ears -->
+                <circle cx="52" cy="48" r="20" fill="url(#b2BodyGrad)" />
+                <circle cx="52" cy="48" r="17.5" stroke="#8B5A2B" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.45" />
+                <ellipse cx="53" cy="49" rx="11.5" ry="11" transform="rotate(-15 53 49)" fill="#F4E3D0" />
+
+                <circle cx="138" cy="48" r="20" fill="url(#b2BodyGrad)" />
+                <circle cx="138" cy="48" r="17.5" stroke="#8B5A2B" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.45" />
+                <ellipse cx="137" cy="49" rx="11.5" ry="11" transform="rotate(15 137 49)" fill="#F4E3D0" />
+
+                <!-- Head Base with Cheek Tufts -->
+                <path d="M95,31
+                         C99,24 103,24 102,30
+                         C106,27 109,28 107,33
+                         C130,36 146,54 145,75
+                         C149,85 147,96 138,103
+                         C128,113 112,117 95,117
+                         C78,117 62,113 52,103
+                         C43,96 41,85 45,75
+                         C44,54 60,36 84,33
+                         C88,27 92,26 95,31 Z"
+                      fill="url(#b2HeadGrad)" />
+
+                <!-- Stitched Center Head Detail -->
+                <path d="M95,34 L95,58" stroke="#8B5A2B" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.55" />
+
+                <!-- Rosy Cheeks -->
+                <ellipse cx="62" cy="88" rx="9" ry="5.5" fill="#E89A8E" opacity="0.5" />
+                <ellipse cx="128" cy="88" rx="9" ry="5.5" fill="#E89A8E" opacity="0.5" />
+
+                <!-- Eyes & Warm Smile -->
+                <path d="M67,64 C71,60 77,60 80,64" stroke="#6E441E" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+                <path d="M110,64 C113,60 119,60 123,64" stroke="#6E441E" stroke-width="2" stroke-linecap="round" opacity="0.8" />
+
+                <circle cx="74" cy="76" r="6.4" fill="#2D1A10" />
+                <circle cx="72" cy="73.5" r="2.2" fill="#FFFFFF" />
+                <circle cx="76" cy="78" r="1" fill="#FFFFFF" opacity="0.85" />
+
+                <circle cx="116" cy="76" r="6.4" fill="#2D1A10" />
+                <circle cx="114" cy="73.5" r="2.2" fill="#FFFFFF" />
+                <circle cx="118" cy="78" r="1" fill="#FFFFFF" opacity="0.85" />
+
+                <!-- Cream Muzzle -->
+                <ellipse cx="95" cy="92" rx="22" ry="16.5" fill="url(#b2BellyGrad)" />
+                <ellipse cx="95" cy="92" rx="19.5" ry="14" stroke="#B07D56" stroke-width="0.9" stroke-dasharray="2.8 2.8" opacity="0.45" />
+                <path d="M87.5,84.5 C87.5,80.5 102.5,80.5 102.5,84.5 C102.5,88.5 98,91.5 95,91.5 C92,91.5 87.5,88.5 87.5,84.5 Z" fill="#5A3516" />
+                <ellipse cx="93" cy="83.5" rx="2.8" ry="1.3" fill="#D6AD88" opacity="0.55" />
+                <path d="M95,91.5 L95,97 M86,96.5 C89,100.5 93,100 95,97 C97,100 101,100.5 104,96.5" stroke="#5A3516" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- Soft Sky-Blue & Gold Star Held by Bear 2 -->
+              <g id="bear2StarGroup">
+                <circle cx="158" cy="126" r="46" fill="url(#starGlow)" />
+                <!-- Plush Rounded Star -->
+                <path d="M158,86
+                         C162,86 166,102 169,106
+                         C173,109 190,108 192,113
+                         C194,118 180,129 179,134
+                         C178,139 186,155 182,158
+                         C178,162 163,152 158,152
+                         C153,152 138,162 134,158
+                         C130,155 138,139 137,134
+                         C136,129 122,118 124,113
+                         C126,108 143,109 147,106
+                         C150,102 154,86 158,86 Z"
+                      fill="url(#plushStarSky)"
+                      stroke="url(#plushStarGold)"
+                      stroke-width="3"
+                      stroke-linejoin="round" />
+                <!-- Inner Stitched Gold Star Outline & Gloss -->
+                <path d="M158,95 L164,112 L182,114 L169,126 L173,144 L158,135 L143,144 L147,126 L134,114 L152,112 Z"
+                      stroke="#FFF3C4" stroke-width="1.4" stroke-dasharray="3 3" stroke-linejoin="round" opacity="0.9" />
+                <circle cx="158" cy="122" r="8" fill="#FFF3C4" opacity="0.65" />
+                <!-- Twinkle Sparks near Star -->
+                <path d="M188 84 L190 90 L196 92 L190 94 L188 100 L186 94 L180 92 L186 90 Z" fill="#EED082" />
+                <circle cx="128" cy="90" r="2.5" fill="#FFF3C4" />
+              </g>
+
+              <!-- Front Arm (Right side hugging the star) -->
+              <g id="bear2HuggingArm">
+                <path d="M126,120 C142,122 156,132 151,145 C146,156 128,152 116,140 Z" fill="url(#b2BodyGrad)" />
+                <ellipse cx="144" cy="138" rx="8" ry="7" fill="#F4E3D0" opacity="0.85" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 3: INTERACTIVE WARM BLESSING KEEPSAKE CARD ("دعاء وتهنئة لبلال")
+           ==================================================================== -->
+      <section class="stitched-plush-card blessing-card" aria-label="دعاء وتهنئة لبلال">
+        <div class="blessing-header">
+          <span class="blessing-eyebrow">✦ ذكرى محبة ودعاء ✦</span>
+          <h2 class="blessing-title">دعاء وتهنئة لبلال</h2>
+          <p class="blessing-subtitle">
+            اتركوا لبلال دعوةً صادقة وكلمةً دافئة تبقى في القلب ذكرى جميلة.
+          </p>
+        </div>
+
+        <form class="blessing-form" id="blessingForm" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="senderName">اسم المُهنّئ</label>
+            <input
+              type="text"
+              id="senderName"
+              class="plush-input"
+              placeholder="اكتب اسمك الكريم هنا..."
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <span class="quick-chips-label">اختر دعاءً سريعاً أو اكتب دعاءك الخاص:</span>
+            <div class="quick-chips-list" role="group" aria-label="أدعية جاهزة لبلال">
+              <button type="button" class="blessing-chip" data-blessing="بارك الله لكم في بلال وجعله من مواليد السعادة">
+                <span>بارك الله لكم في بلال وجعله من مواليد السعادة</span>
+                <span class="blessing-chip-star" aria-hidden="true">✦</span>
+              </button>
+              <button type="button" class="blessing-chip" data-blessing="أنبته الله نباتاً حسناً وأقرّ به أعينكم">
+                <span>أنبته الله نباتاً حسناً وأقرّ به أعينكم</span>
+                <span class="blessing-chip-star" aria-hidden="true">✦</span>
+              </button>
+              <button type="button" class="blessing-chip" data-blessing="الحمد لله على السلامة، يتربى بعزكم">
+                <span>الحمد لله على السلامة، يتربى بعزكم</span>
+                <span class="blessing-chip-star" aria-hidden="true">✦</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="blessingMessage">رسالة التهنئة والدعاء</label>
+            <textarea
+              id="blessingMessage"
+              class="plush-textarea"
+              placeholder="اكتب دعاءك وكلمتك اللطيفة لبلال..."
+              required
+            ></textarea>
+          </div>
+
+          <p class="form-feedback" id="formFeedback" role="alert"></p>
+
+          <button type="submit" class="blessing-submit-btn" id="submitBlessingBtn">
+            <span>إرسال الدعاء لبلال</span>
+            <span aria-hidden="true">✦</span>
+          </button>
+        </form>
+
+        <!-- Confirmed Keepsake Blessing Card (Revealed on Submit) -->
+        <div class="keepsake-confirmed" id="keepsakeConfirmed" aria-live="polite">
+          <div class="keepsake-seal-badge" aria-hidden="true">✦</div>
+          <span class="keepsake-confirmed-label">بطاقة دعاء محفوظة لبلال</span>
+          <p class="keepsake-prayer-text" id="confirmedPrayerText"></p>
+          <span class="keepsake-sender-pill" id="confirmedSenderName"></span>
+          <button type="button" class="keepsake-reset-btn" id="writeAnotherBtn">
+            كتابة دعاء وتهنئة أخرى
+          </button>
+        </div>
+      </section>
+
+      <footer class="closing-cloud-footer">
+        بُورك لكم في الموهوب، وشكرتم الواهب، وبلغ أشده، ورُزقتم برّه ✦
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       TACTILE PRE-REVEAL CURTAIN OVERLAY
+       ======================================================================== -->
+  <div class="curtain-overlay"
+       id="curtainOverlay"
+       role="button"
+       tabindex="0"
+       aria-label="اضغط لفك الشريط السماوي وفتح البشارة">
+
+    <!-- LEFT CURTAIN CLOUD PANEL -->
+    <div class="curtain-half curtain-half--left" id="curtainLeft">
+      <!-- Outer Sky-Blue Scalloped Cloud Layer -->
+      <svg class="curtain-cloud-layer curtain-cloud-layer--sky" id="curtainLeftSky" viewBox="0 0 240 820" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="cLeftSkyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#9BD0F0" />
+            <stop offset="50%" stop-color="#BFE2F7" />
+            <stop offset="100%" stop-color="#99CEEF" />
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L205,0
+                 C225,38 228,88 202,126
+                 C230,164 232,224 204,264
+                 C234,308 232,374 202,414
+                 C234,458 232,520 202,562
+                 C230,602 228,664 200,704
+                 C226,742 224,788 202,820
+                 L0,820 Z"
+              fill="url(#cLeftSkyGrad)" />
+      </svg>
+
+      <!-- Inner Cotton-White Paper-Cut Cloud Layer -->
+      <svg class="curtain-cloud-layer curtain-cloud-layer--cotton" id="curtainLeftCotton" viewBox="0 0 240 820" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="cLeftCottonGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="82%" stop-color="#FCFDFD" />
+            <stop offset="100%" stop-color="#EEF7FD" />
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L176,0
+                 C204,44 202,96 174,138
+                 C208,180 206,242 176,284
+                 C212,330 210,394 178,438
+                 C210,482 208,546 176,590
+                 C206,634 204,696 174,738
+                 C198,770 198,798 176,820
+                 L0,820 Z"
+              fill="url(#cLeftCottonGrad)" />
+        <path d="M176,0 C204,44 202,96 174,138 C208,180 206,242 176,284 C212,330 210,394 178,438 C210,482 208,546 176,590 C206,634 204,696 174,738 C198,770 198,798 176,820"
+              stroke="#FFFFFF" stroke-width="2.5" fill="none" />
+      </svg>
+    </div>
+
+    <!-- RIGHT CURTAIN CLOUD PANEL -->
+    <div class="curtain-half curtain-half--right" id="curtainRight">
+      <!-- Outer Sky-Blue Scalloped Cloud Layer -->
+      <svg class="curtain-cloud-layer curtain-cloud-layer--sky" id="curtainRightSky" viewBox="0 0 240 820" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="cRightSkyGrad" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9BD0F0" />
+            <stop offset="50%" stop-color="#BFE2F7" />
+            <stop offset="100%" stop-color="#99CEEF" />
+          </linearGradient>
+        </defs>
+        <path d="M240,0 L35,0
+                 C15,38 12,88 38,126
+                 C10,164 8,224 36,264
+                 C6,308 8,374 38,414
+                 C6,458 8,520 38,562
+                 C10,602 12,664 40,704
+                 C14,742 16,788 38,820
+                 L240,820 Z"
+              fill="url(#cRightSkyGrad)" />
+      </svg>
+
+      <!-- Inner Cotton-White Paper-Cut Cloud Layer -->
+      <svg class="curtain-cloud-layer curtain-cloud-layer--cotton" id="curtainRightCotton" viewBox="0 0 240 820" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="cRightCottonGrad" x1="1" y1="0" x2="0" y2="0">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="82%" stop-color="#FCFDFD" />
+            <stop offset="100%" stop-color="#EEF7FD" />
+          </linearGradient>
+        </defs>
+        <path d="M240,0 L64,0
+                 C36,44 38,96 66,138
+                 C32,180 34,242 64,284
+                 C28,330 30,394 62,438
+                 C30,482 32,546 64,590
+                 C34,634 36,696 66,738
+                 C42,770 42,798 64,820
+                 L240,820 Z"
+              fill="url(#cRightCottonGrad)" />
+        <path d="M64,0 C36,44 38,96 66,138 C32,180 34,242 64,284 C28,330 30,394 62,438 C30,482 32,546 64,590 C34,634 36,696 66,738 C42,770 42,798 64,820"
+              stroke="#FFFFFF" stroke-width="2.5" fill="none" />
+      </svg>
+    </div>
+
+    <!-- MULTI-GRADIENT SKY-BLUE SATIN RIBBON & BOW -->
+    <div class="curtain-ribbon-assembly" aria-hidden="true">
+      <!-- Left Satin Strap -->
+      <svg class="ribbon-band-svg ribbon-band-svg--left" id="ribbonBandLeft" viewBox="0 0 200 46" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="satinBandGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#76B8E2" />
+            <stop offset="18%" stop-color="#BAE1F8" />
+            <stop offset="46%" stop-color="#E7F6FE" />
+            <stop offset="68%" stop-color="#9BD0F1" />
+            <stop offset="100%" stop-color="#60A6D6" />
+          </linearGradient>
+          <linearGradient id="satinEdgeSheen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.2" />
+            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.7" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.2" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="6" width="200" height="34" fill="url(#satinBandGrad)" />
+        <line x1="0" y1="9" x2="200" y2="9" stroke="url(#satinEdgeSheen)" stroke-width="1.2" />
+        <line x1="0" y1="37" x2="200" y2="37" stroke="#5094C4" stroke-width="1" opacity="0.6" />
+      </svg>
+
+      <!-- Right Satin Strap -->
+      <svg class="ribbon-band-svg ribbon-band-svg--right" id="ribbonBandRight" viewBox="0 0 200 46" preserveAspectRatio="none">
+        <rect x="0" y="6" width="200" height="34" fill="url(#satinBandGrad)" />
+        <line x1="0" y1="9" x2="200" y2="9" stroke="url(#satinEdgeSheen)" stroke-width="1.2" />
+        <line x1="0" y1="37" x2="200" y2="37" stroke="#5094C4" stroke-width="1" opacity="0.6" />
+      </svg>
+
+      <!-- Center Satin Bow Loops & Tails -->
+      <svg class="ribbon-bow-svg" id="ribbonBow" viewBox="0 0 240 170">
+        <defs>
+          <linearGradient id="satinLoopFront" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E6F5FE" />
+            <stop offset="38%" stop-color="#9ED3F2" />
+            <stop offset="78%" stop-color="#6EB2DE" />
+            <stop offset="100%" stop-color="#569BC9" />
+          </linearGradient>
+          <linearGradient id="satinLoopInner" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4A8CBD" />
+            <stop offset="100%" stop-color="#78BAE3" />
+          </linearGradient>
+          <linearGradient id="satinTailGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#69AEDB" />
+            <stop offset="45%" stop-color="#B0DDF6" />
+            <stop offset="100%" stop-color="#7FC0E7" />
+          </linearGradient>
+        </defs>
+
+        <!-- Draped Satin Tails -->
+        <g id="bowTails">
+          <path d="M108,82 C92,108 72,134 52,158 L72,148 L78,166 C94,142 108,116 116,86 Z"
+                fill="url(#satinTailGrad)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.9" />
+          <path d="M132,82 C148,108 168,134 188,158 L168,148 L162,166 C146,142 132,116 124,86 Z"
+                fill="url(#satinTailGrad)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="0.9" />
+        </g>
+
+        <!-- Left Satin Bow Loop -->
+        <g id="bowLoopLeft">
+          <path d="M114,74 C88,36 28,28 24,62 C20,96 76,100 112,82 Z" fill="url(#satinLoopInner)" />
+          <path d="M114,72 C84,30 22,22 18,58 C14,94 74,102 112,82 C88,78 72,72 64,62 C78,66 96,70 114,72 Z"
+                fill="url(#satinLoopFront)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+        </g>
+
+        <!-- Right Satin Bow Loop -->
+        <g id="bowLoopRight">
+          <path d="M126,74 C152,36 212,28 216,62 C220,96 164,100 128,82 Z" fill="url(#satinLoopInner)" />
+          <path d="M126,72 C156,30 218,22 222,58 C226,94 166,102 128,82 C152,78 168,72 176,62 C162,66 144,70 126,72 Z"
+                fill="url(#satinLoopFront)" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1" />
+        </g>
+      </svg>
+
+      <!-- EMBOSSED IVORY & GOLD WAX SEAL -->
+      <div class="wax-seal-btn" id="waxSeal">
+        <svg class="wax-seal-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <!-- Multi-layered Drop Shadow & Emboss Filters -->
+            <filter id="waxSealShadow" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#22445E" flood-opacity="0.34" />
+              <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#6B4D18" flood-opacity="0.25" />
+            </filter>
+
+            <!-- Organic Ivory Wax Base Gradient -->
+            <radialGradient id="ivoryWaxBase" cx="38%" cy="32%" r="72%">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="35%" stop-color="#FAF4E6" />
+              <stop offset="75%" stop-color="#EAE0CA" />
+              <stop offset="100%" stop-color="#D2C2A2" />
+            </radialGradient>
+
+            <!-- Recessed Inner Seal Well Gradient -->
+            <radialGradient id="ivoryWaxWell" cx="60%" cy="65%" r="65%">
+              <stop offset="0%" stop-color="#FAF4E7" />
+              <stop offset="70%" stop-color="#E7DAC1" />
+              <stop offset="100%" stop-color="#CFC0A1" />
+            </radialGradient>
+
+            <!-- Metallic Gold Embossed Foil Gradient -->
+            <linearGradient id="goldFoilGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFF5CC" />
+              <stop offset="28%" stop-color="#E7C26B" />
+              <stop offset="58%" stop-color="#C5983E" />
+              <stop offset="85%" stop-color="#F2D788" />
+              <stop offset="100%" stop-color="#9B7226" />
+            </linearGradient>
+          </defs>
+
+          <g filter="url(#waxSealShadow)">
+            <!-- Organic Hand-Poured Wax Perimeter -->
+            <path d="M60,8
+                     C73,7 84,12 94,18
+                     C104,24 111,36 112,48
+                     C114,61 112,75 104,87
+                     C96,99 86,109 72,111
+                     C58,114 43,112 31,105
+                     C19,98 11,86 9,72
+                     C6,58 9,43 16,31
+                     C24,19 36,11 49,9
+                     C53,8 56,8 60,8 Z"
+                  fill="url(#ivoryWaxBase)"
+                  stroke="#FFFDF7"
+                  stroke-width="1.2" />
+
+            <!-- Raised Gold Rim Ring -->
+            <circle cx="60" cy="60" r="39" fill="none" stroke="url(#goldFoilGrad)" stroke-width="3.2" />
+            <!-- Debossed Inner Wax Cavity -->
+            <circle cx="60" cy="60" r="34.5" fill="url(#ivoryWaxWell)" stroke="#C7B695" stroke-width="0.9" />
+            <!-- Fine Dotted Gold Inner Ring -->
+            <circle cx="60" cy="60" r="29" fill="none" stroke="url(#goldFoilGrad)" stroke-width="1.2" stroke-dasharray="2.5 2.5" />
+
+            <!-- Embossed Gold Emblem (Mini Cloud & Star Crest) -->
+            <g transform="translate(60, 60)">
+              <!-- Embossed Star -->
+              <path d="M0,-20 L4,-8 L16,-6 L6,2 L9,14 L0,7 L-9,14 L-6,2 L-16,-6 L-4,-8 Z"
+                    fill="url(#goldFoilGrad)"
+                    stroke="#FFF6D6"
+                    stroke-width="0.7"
+                    stroke-linejoin="round" />
+              <!-- Mini Gold Cloud Accent at Base -->
+              <path d="M-15,15 C-15,11 -11,9 -8,10 C-6,6 0,5 4,8 C7,7 12,9 12,13 C14,14 14,18 10,18 L-12,18 C-15,18 -16,16 -15,15 Z"
+                    fill="url(#goldFoilGrad)"
+                    stroke="#FFF6D6"
+                    stroke-width="0.6" />
+            </g>
+
+            <!-- Specular Wax Sheen Highlight -->
+            <path d="M26,34 C34,20 48,15 64,16" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.65" fill="none" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Tap Prompt -->
+    <div class="curtain-prompt" id="curtainPrompt">
+      <span class="curtain-prompt-dot"></span>
+      <span>اضغط على الختم لفك الشريط وفتح البشارة</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       GSAP CHOREOGRAPHY, SCROLLTRIGGER PARALLAX, & BLESSING KEEPSAKE SCRIPT
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* ----------------------------------------------------------------------
+         Phase 1 & 3: GSAP Idle Loops, ScrollTrigger Parallax, & Curtain Reveal
+         ---------------------------------------------------------------------- */
+      if (typeof gsap !== 'undefined') {
+        if (typeof ScrollTrigger !== 'undefined') {
+          gsap.registerPlugin(ScrollTrigger);
+        }
+
+        // 1. Bear 1 (Hero Peek) Subtle GSAP Idle Breathing & Ear-Tilt Loop
+        const bear1IdleTl = gsap.timeline({
+          repeat: -1,
+          yoyo: true,
+          defaults: { ease: 'sine.inOut' }
+        });
+
+        gsap.set('#bear1BreathGroup', { transformOrigin: '50% 95%' });
+        gsap.set('#bear1HeadGroup', { transformOrigin: '50% 85%' });
+        gsap.set('#bear1EarLeft', { transformOrigin: '78% 72%' });
+        gsap.set('#bear1EarRight', { transformOrigin: '22% 72%' });
+
+        bear1IdleTl
+          .to('#bear1BreathGroup', {
+            scaleY: 1.028,
+            scaleX: 0.992,
+            y: -2.2,
+            duration: 2.3
+          }, 0)
+          .to('#bear1HeadGroup', {
+            rotation: 1.6,
+            duration: 3.1
+          }, 0)
+          .to('#bear1EarLeft', {
+            rotation: -4.5,
+            duration: 2.2
+          }, 0.2)
+          .to('#bear1EarRight', {
+            rotation: 4.5,
+            duration: 2.2
+          }, 0.4);
+
+        // 2. Bear 2 (Star-Holder Companion) Gentle Ambient Star Glow & Sway
+        gsap.set('#bear2StarGroup', { transformOrigin: '50% 50%' });
+        gsap.to('#bear2StarGroup', {
+          y: -4,
+          rotation: 2.5,
+          duration: 2.4,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+
+        // 3. Subtle Wax Seal & Prompt Attention Pulse (Before Tap)
+        const sealAttentionTween = gsap.to('#waxSeal', {
+          scale: 1.045,
+          duration: 1.5,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+
+        const promptFloatTween = gsap.to('#curtainPrompt', {
+          y: -5,
+          duration: 1.4,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+
+        // 4. Multi-Plane ScrollTrigger Parallax, Staggered Cards, & Signature Entrance
+        if (typeof ScrollTrigger !== 'undefined') {
+          const mm = gsap.matchMedia();
+
+          mm.add('(prefers-reduced-motion: no-preference)', () => {
+            // Bear 2 Multi-Plane Parallax Depth
+            gsap.to('#bear2Companion', {
+              y: -14,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#bear2Companion',
+                start: 'top 90%',
+                end: 'bottom 20%',
+                scrub: 1
+              }
+            });
+
+            gsap.to('#bear2StarGroup', {
+              yPercent: 7,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#bear2Companion',
+                start: 'top 90%',
+                end: 'bottom 20%',
+                scrub: 1
+              }
+            });
+
+            gsap.set('#bear2Head', { transformOrigin: '50% 85%' });
+            gsap.to('#bear2Head', {
+              rotation: 3,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: '#bear2Companion',
+                start: 'top 90%',
+                end: 'bottom 20%',
+                scrub: 1
+              }
+            });
+
+            // Staggered Scroll-Triggered Fade-Up Entrances for Stitched Plush Cards
+            gsap.set('.stitched-plush-card', { y: 22, opacity: 0 });
+            ScrollTrigger.batch('.stitched-plush-card', {
+              start: 'top 90%',
+              once: true,
+              onEnter: (batch) => {
+                gsap.to(batch, {
+                  y: 0,
+                  opacity: 1,
+                  duration: 0.75,
+                  stagger: 0.14,
+                  ease: 'power2.out',
+                  clearProps: 'transform,opacity'
+                });
+              }
+            });
+
+            // Brand Signature Entrance Animation
+            gsap.from('#reesha-signature', {
+              opacity: 0,
+              y: 20,
+              duration: 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: '#reesha-signature',
+                start: 'top 95%'
+              }
+            });
+          });
+        }
+
+        // 5. Choreographed GSAP Timeline: Untie Ribbon & Part Clouds Smoothly
+        const curtainOverlay = document.getElementById('curtainOverlay');
+        let hasRevealed = false;
+
+        gsap.set('#heroContent', { opacity: 0, y: 18 });
+        gsap.set('#bear1Peek', { y: 14, opacity: 0.6 });
+
+        const revealTimeline = gsap.timeline({
+          paused: true,
+          onComplete: () => {
+            curtainOverlay.style.pointerEvents = 'none';
+            curtainOverlay.style.display = 'none';
+            document.body.classList.add('is-revealed');
+            if (typeof ScrollTrigger !== 'undefined') {
+              ScrollTrigger.refresh();
+            }
+          }
+        });
+
+        revealTimeline
+          // Step A: Tactile seal press & pop-off lift
+          .to('#curtainPrompt', {
+            opacity: 0,
+            y: 10,
+            duration: 0.28,
+            ease: 'power2.in'
+          }, 0)
+          .to('#waxSeal', {
+            scale: 0.91,
+            duration: 0.12,
+            ease: 'power2.out'
+          }, 0)
+          .to('#waxSeal', {
+            scale: 1.12,
+            y: -26,
+            rotation: -14,
+            opacity: 0,
+            duration: 0.45,
+            ease: 'back.in(1.4)'
+          }, 0.12)
+
+          // Step B: Untie Satin Bow Loops & Relax Draped Tails
+          .to('#bowLoopLeft', {
+            scaleX: 1.18,
+            scaleY: 0.72,
+            x: -24,
+            rotation: -12,
+            opacity: 0,
+            transformOrigin: '100% 50%',
+            duration: 0.5,
+            ease: 'power2.inOut'
+          }, 0.20)
+          .to('#bowLoopRight', {
+            scaleX: 1.18,
+            scaleY: 0.72,
+            x: 24,
+            rotation: 12,
+            opacity: 0,
+            transformOrigin: '0% 50%',
+            duration: 0.5,
+            ease: 'power2.inOut'
+          }, 0.20)
+          .to('#bowTails', {
+            y: 28,
+            scaleY: 1.08,
+            opacity: 0,
+            duration: 0.48,
+            ease: 'power2.in'
+          }, 0.22)
+
+          // Step C: Retract Left & Right Satin Ribbon Straps outward
+          .to('#ribbonBandLeft', {
+            xPercent: -110,
+            opacity: 0,
+            duration: 0.62,
+            ease: 'power3.inOut'
+          }, 0.30)
+          .to('#ribbonBandRight', {
+            xPercent: 110,
+            opacity: 0,
+            duration: 0.62,
+            ease: 'power3.inOut'
+          }, 0.30)
+
+          // Step D: Multi-Layered Paper-Cut Clouds Part Smoothly with Parallax
+          .to('#curtainLeftCotton', {
+            xPercent: -112,
+            duration: 1.15,
+            ease: 'power3.inOut'
+          }, 0.44)
+          .to('#curtainRightCotton', {
+            xPercent: 112,
+            duration: 1.15,
+            ease: 'power3.inOut'
+          }, 0.44)
+          .to('#curtainLeftSky', {
+            xPercent: -116,
+            duration: 1.25,
+            ease: 'power3.inOut'
+          }, 0.52)
+          .to('#curtainRightSky', {
+            xPercent: 116,
+            duration: 1.25,
+            ease: 'power3.inOut'
+          }, 0.52)
+
+          // Step E: Reveal Hero Stage & Bear 1 Peek smoothly as clouds part
+          .to('#bear1Peek', {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: 'power2.out'
+          }, 0.72)
+          .to('#heroContent', {
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            ease: 'power2.out'
+          }, 0.82);
+
+        function startNewboyAudio() {
+          const audio = document.getElementById('newboyAudio');
+          if (!audio || !audio.paused) return;
+          audio.muted = false;
+          audio.volume = 0.65;
+          const playPromise = audio.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                if (typeof syncSoundUI === 'function') syncSoundUI(true);
+              })
+              .catch((err) => {
+                console.warn('Audio playback blocked or failed:', err.name, err.message, audio.error);
+                if (typeof syncSoundUI === 'function') syncSoundUI(false);
+              });
+          }
+        }
+
+        function triggerReveal() {
+          if (hasRevealed) return;
+          hasRevealed = true;
+          sealAttentionTween.kill();
+          promptFloatTween.kill();
+          revealTimeline.play();
+          startNewboyAudio();
+        }
+
+        curtainOverlay.addEventListener('click', triggerReveal);
+        curtainOverlay.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            triggerReveal();
+          }
+        });
+
+        const waxSeal = document.getElementById('waxSeal');
+        if (waxSeal) {
+          const waxSealAudio = () => {
+            startNewboyAudio();
+          };
+          waxSeal.addEventListener('pointerdown', waxSealAudio);
+          waxSeal.addEventListener('click', waxSealAudio);
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         Phase 2: Interactive "دعاء وتهنئة لبلال" Keepsake Card & Confetti
+         ---------------------------------------------------------------------- */
+      const blessingForm = document.getElementById('blessingForm');
+      const senderNameInput = document.getElementById('senderName');
+      const blessingTextarea = document.getElementById('blessingMessage');
+      const quickChips = document.querySelectorAll('.blessing-chip');
+      const formFeedback = document.getElementById('formFeedback');
+      const keepsakeConfirmed = document.getElementById('keepsakeConfirmed');
+      const confirmedPrayerText = document.getElementById('confirmedPrayerText');
+      const confirmedSenderName = document.getElementById('confirmedSenderName');
+      const writeAnotherBtn = document.getElementById('writeAnotherBtn');
+
+      const confettiPalette = ['#A8D5F2', '#FFFFFF', '#D6AD88', '#C99D44'];
+
+      function fireBlessingConfetti() {
+        if (typeof confetti !== 'function') return;
+
+        confetti({
+          particleCount: 55,
+          spread: 72,
+          origin: { y: 0.72 },
+          colors: confettiPalette,
+          disableForReducedMotion: true
+        });
+
+        setTimeout(() => {
+          confetti({
+            particleCount: 30,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0.1, y: 0.75 },
+            colors: confettiPalette,
+            disableForReducedMotion: true
+          });
+          confetti({
+            particleCount: 30,
+            angle: 120,
+            spread: 55,
+            origin: { x: 0.9, y: 0.75 },
+            colors: confettiPalette,
+            disableForReducedMotion: true
+          });
+        }, 180);
+      }
+
+      quickChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const text = chip.getAttribute('data-blessing') || '';
+          blessingTextarea.value = text;
+          quickChips.forEach((c) => c.classList.remove('is-selected'));
+          chip.classList.add('is-selected');
+          formFeedback.classList.remove('is-visible');
+          formFeedback.textContent = '';
+        });
+      });
+
+      blessingTextarea.addEventListener('input', () => {
+        const currentVal = blessingTextarea.value.trim();
+        quickChips.forEach((chip) => {
+          chip.classList.toggle('is-selected', chip.getAttribute('data-blessing') === currentVal);
+        });
+        if (formFeedback.classList.contains('is-visible')) {
+          formFeedback.classList.remove('is-visible');
+          formFeedback.textContent = '';
+        }
+      });
+
+      blessingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const sender = senderNameInput.value.trim();
+        const prayer = blessingTextarea.value.trim();
+
+        if (!sender) {
+          formFeedback.textContent = 'فضلاً اكتب اسمك الكريم قبل إرسال الدعاء.';
+          formFeedback.classList.add('is-visible');
+          senderNameInput.focus();
+          return;
+        }
+
+        if (!prayer) {
+          formFeedback.textContent = 'فضلاً اختر أحد الأدعية أو اكتب دعاءك لبلال.';
+          formFeedback.classList.add('is-visible');
+          blessingTextarea.focus();
+          return;
+        }
+
+        formFeedback.classList.remove('is-visible');
+        formFeedback.textContent = '';
+
+        confirmedPrayerText.textContent = `«${prayer}»`;
+        confirmedSenderName.textContent = `بمحبة: ${sender}`;
+
+        blessingForm.style.display = 'none';
+        keepsakeConfirmed.classList.add('is-visible');
+
+        if (typeof gsap !== 'undefined') {
+          gsap.fromTo(
+            keepsakeConfirmed,
+            { opacity: 0, y: 14, scale: 0.96 },
+            { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'power2.out' }
+          );
+        }
+
+        fireBlessingConfetti();
+      });
+
+      writeAnotherBtn.addEventListener('click', () => {
+        keepsakeConfirmed.classList.remove('is-visible');
+        blessingForm.style.display = 'flex';
+        blessingTextarea.value = '';
+        quickChips.forEach((c) => c.classList.remove('is-selected'));
+
+        if (typeof gsap !== 'undefined') {
+          gsap.fromTo(
+            blessingForm,
+            { opacity: 0, y: 10 },
+            { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }
+          );
+        }
+
+        blessingTextarea.focus();
+      });
+    });
+  </script>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@600&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  .reesha-footer {
+    --sig-gold-dark: #8E6533;
+    --sig-gold-mid: #C9A25D;
+    --sig-gold-light: #E8CFA0;
+    --sig-text-muted: #9A7B56;
+
+    width: 100%;
+    max-width: var(--stage-max-width);
+    padding: 36px 16px 28px;
+    margin-top: 0;
+    text-align: center;
+    background: var(--cotton-warm);
+    box-shadow: 0 24px 60px rgba(42, 86, 120, 0.18);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid rgba(201, 162, 93, 0.22);
+  }
+
+  .reesha-signature-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    opacity: 0.88;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .reesha-signature-link:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  .reesha-svg-logo {
+    width: 145px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .reesha-credit-note {
+    margin-top: 6px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 11px;
+    color: var(--sig-text-muted);
+    letter-spacing: 0.5px;
+    opacity: 0.85;
+  }
+</style>
+
+<footer class="reesha-footer" id="reesha-signature">
+  <a href="https://instagram.com/reesha_invitations10" target="_blank" rel="noopener" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+    <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#8E6533" />
+          <stop offset="35%" stop-color="#C9A25D" />
+          <stop offset="65%" stop-color="#E6C994" />
+          <stop offset="100%" stop-color="#7A5226" />
+        </linearGradient>
+      </defs>
+
+      <g fill="none" stroke="url(#reeshaMetallic)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="74" y="48" width="92" height="58" rx="3" />
+        <polyline points="74,48 120,20 166,48" />
+        <line x1="74" y1="48" x2="103" y2="75" />
+        <line x1="166" y1="48" x2="137" y2="75" />
+        <line x1="74" y1="106" x2="102" y2="81" />
+        <line x1="166" y1="106" x2="138" y2="81" />
+      </g>
+
+      <g direction="ltr">
+        <text x="115" y="92" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold">S</text>
+        <text x="127" y="96" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" opacity="0.92">R</text>
+      </g>
+
+      <g fill="none" stroke="url(#reeshaMetallic)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 138 56 C 147 34, 166 18, 187 11 C 183 27, 173 42, 158 51 C 150 56, 143 57, 138 56 Z" stroke-width="2" fill="rgba(201, 162, 93, 0.12)" />
+        <path d="M 131 66 Q 158 38 187 11" stroke-width="1.8" />
+        <line x1="154" y1="36" x2="163" y2="38" stroke-width="1.3" />
+        <line x1="163" y1="27" x2="173" y2="29" stroke-width="1.3" />
+        <line x1="147" y1="45" x2="155" y2="47" stroke-width="1.3" />
+      </g>
+
+      <text x="120" y="150" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Amiri', serif" font-size="36" font-weight="700">ريشة</text>
+      <text x="120" y="176" direction="ltr" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="600" letter-spacing="5">REESHA</text>
+      <text x="120" y="196" direction="ltr" text-anchor="middle" fill="#9A7B56" font-family="'Tajawal', sans-serif" font-size="9.5" letter-spacing="1">DIGITAL INVITATIONS • للدعوات الرقمية</text>
+    </svg>
+
+    <span class="reesha-credit-note">صُمّم بكل حب وإتقان • By Salam</span>
+  </a>
+</footer>
+
+</body>
+</html>

@@ -4603,8 +4603,8 @@
       },
       {
         id: 'n1',
-        title: 'قالب n1: استقبال مولود',
-        description: 'دعوة ناعمة بلمسة ذهبية دافئة للترحيب بقدوم المولود الجديد.',
+        title: 'بشارة مولود',
+        description: 'بشارة ولادة ناعمة مع سحابات ورقية، دباديب محببة، وختم شمعي تفاعلي للترحيب بالمولود الجديد.',
         category: 'newborn',
         categoryLabel: 'استقبال مولود',
         path: 'n1/index.html',
@@ -4749,7 +4749,7 @@ item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
               ${motifGraphic}
               <line x1="62" y1="126" x2="122" y2="126" class="reesha-svg-muted-line" stroke-width="1.4" stroke-linecap="round" />
               <line x1="72" y1="136" x2="112" y2="136" class="reesha-svg-muted-line" stroke-width="1.1" stroke-linecap="round" />
-              <text x="92" y="152" text-anchor="middle" font-size="8" class="reesha-svg-text-cinzel">${template.id} • REESHA</text>
+              <text x="92" y="152" text-anchor="middle" font-size="8" class="reesha-svg-text-cinzel">${template.id === 'n1' ? 'ريشة' : template.id} • REESHA</text>
             </g>
             <g>
               <rect x="150" y="24" width="92" height="148" rx="12" class="${cardRightClass}" stroke-width="1.5" />
