@@ -6,6 +6,7 @@
     <meta name="supported-color-schemes" content="light only">
   <meta name="color-scheme" content="light only">
   <title>جريدة الصيدلة الأكاديمية — دعوة مناقشة مشروع تخرج سهى البطل</title>
+  <meta name="robots" content="noindex, nofollow">
 
   <!-- Google Fonts: Cairo (700, 900), Amiri (700), IBM Plex Sans Arabic (300, 400, 500, 700) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1677,10 +1678,10 @@
         const rawTo = params.get("to");
         if (!rawTo || !rawTo.trim()) return "ضيفنا الكريم";
         try {
-          const decoded = decodeURIComponent(rawTo).replace(/[-_]+/g, " ").trim();
+          const decoded = decodeURIComponent(rawTo).replace(/[<>]/g, '').replace(/[-_]+/g, " ").trim().slice(0, 60);
           return decoded || "ضيفنا الكريم";
         } catch (err) {
-          return rawTo.replace(/[-_]+/g, " ").trim() || "ضيفنا الكريم";
+          return rawTo.replace(/[<>]/g, '').replace(/[-_]+/g, " ").trim().slice(0, 60) || "ضيفنا الكريم";
         }
       }
 

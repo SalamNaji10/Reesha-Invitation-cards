@@ -1,959 +1,1551 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html dir="rtl" lang="ar">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-  <title>دعوة حضور حفل عيد ميلاد • ريشة</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="supported-color-schemes" content="light">
+  <title>دعوة حفل عيد ميلاد سلمى</title>
+  <meta name="robots" content="noindex, nofollow">
 
-  <!-- Google Fonts: Amiri, Tajawal & Cinzel -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;600;700&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 
-  <!-- GSAP 3, ScrollTrigger & Canvas-Confetti -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <!-- GSAP 3.12.5 + ScrollTrigger + Canvas-Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <style>
     :root {
-      --bg-deep: #070A14;
-      --bg-navy: #0E1326;
-      --bg-card: rgba(16, 21, 40, 0.78);
-      --bg-card-solid: #101528;
-      --gold-dark: #9B7232;
+      color-scheme: only light;
+
+      /* Cotton Paper & Canvas */
+      --bg-cotton: #FFFDF9;
+      --bg-warm: #FAF5EE;
+
+      /* Celebratory Palette */
+      --lilac: #8B5CF6;
+      --lilac-deep: #6D28D9;
+      --lilac-pastel: #EDE9FE;
+      --lilac-soft: #F5F3FF;
+
+      --turquoise: #06B6D4;
+      --turquoise-deep: #0E7490;
+      --turquoise-pastel: #CFFAFE;
+
+      --coral: #F43F5E;
+      --coral-deep: #BE123C;
+      --coral-pastel: #FFE4E6;
+
+      --amber: #F59E0B;
+      --amber-pastel: #FEF3C7;
+
+      /* Metallic Gold Foil */
+      --gold-dark: #8E6533;
       --gold-mid: #C9A25D;
-      --gold-light: #EAD19E;
-      --gold-pale: #F8E8C4;
-      --text-ivory: #F7F4EC;
-      --text-muted: #C7BFA9;
-      --border-gold: rgba(226, 192, 125, 0.28);
-      --shadow-luxury: 0 24px 60px rgba(0, 0, 0, 0.65);
+      --gold-light: #E8CFA0;
+
+      /* Ink & Typography */
+      --ink-primary: #2D2235;
+      --ink-secondary: #5B4B69;
+      --ink-muted: #7C6D8A;
+
+      /* Elevation & Motion */
+      --shadow-card:
+        0 18px 40px -14px rgba(72, 46, 102, 0.14),
+        0 6px 16px -6px rgba(142, 101, 51, 0.12);
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
     html {
+      font-size: 16px;
       scroll-behavior: smooth;
-      background-color: var(--bg-deep);
-      color: var(--text-ivory);
-      overflow-x: hidden;
-    }
-
-    body {
-      font-family: 'Tajawal', sans-serif;
-      background: radial-gradient(circle at 50% 0%, #141B36 0%, var(--bg-deep) 68%);
-      color: var(--text-ivory);
-      min-height: 100dvh;
-      overflow-x: hidden;
-      line-height: 1.75;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    body.envelope-locked {
-      overflow: hidden;
-      height: 100dvh;
-    }
-
-    /* Ambient Starlight Canvas */
-    #starlight-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Subtle Ambient Golden Glow */
-    .ambient-halo {
-      position: fixed;
-      top: -18vh;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(760px, 130vw);
-      height: 55vh;
-      background: radial-gradient(ellipse at center, rgba(201, 162, 93, 0.14) 0%, rgba(201, 162, 93, 0) 70%);
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* =========================================================
-       INTERACTIVE 3D WAX SEAL ENVELOPE ENTRANCE
-    ========================================================= */
-    .envelope-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background: #060912;
-    }
-
-    .envelope-panel {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50.5%;
-      background: linear-gradient(160deg, #11172E 0%, #080B17 100%);
-      z-index: 1;
-    }
-
-    .envelope-panel.left {
-      left: 0;
-      border-right: 1px solid rgba(226, 192, 125, 0.25);
-      box-shadow: inset -20px 0 50px rgba(0, 0, 0, 0.6);
-    }
-
-    .envelope-panel.right {
-      right: 0;
-      border-left: 1px solid rgba(226, 192, 125, 0.25);
-      box-shadow: inset 20px 0 50px rgba(0, 0, 0, 0.6);
-    }
-
-    .envelope-frame {
-      position: absolute;
-      inset: 16px;
-      border: 1px solid rgba(226, 192, 125, 0.22);
-      border-radius: 14px;
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .envelope-center-content {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 24px;
-      max-width: 420px;
-    }
-
-    .envelope-tag {
-      font-size: 13px;
-      letter-spacing: 1px;
-      color: var(--gold-light);
-      border: 1px solid rgba(226, 192, 125, 0.35);
-      background: rgba(201, 162, 93, 0.08);
-      padding: 6px 18px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .envelope-heading {
-      font-family: 'Amiri', serif;
-      font-size: clamp(28px, 6vw, 38px);
-      font-weight: 700;
-      color: var(--gold-pale);
-      margin-bottom: 8px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-    }
-
-    .envelope-sub {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin-bottom: 28px;
-    }
-
-    .wax-seal-btn {
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      position: relative;
-      width: 142px;
-      height: 142px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      transition: transform 0.35s ease;
+      background-color: var(--bg-cotton);
       -webkit-tap-highlight-color: transparent;
     }
 
-    .wax-seal-btn:hover {
-      transform: scale(1.06);
+    body {
+      min-height: 100dvh;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      color: var(--ink-primary);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(237, 233, 254, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 85% 22%, rgba(207, 250, 254, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 50% 80%, rgba(255, 228, 230, 0.45) 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg-cotton) 0%, var(--bg-warm) 100%);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.75;
     }
 
-    .wax-seal-btn:active {
-      transform: scale(0.96);
+    body.curtain-active {
+      overflow: hidden;
+      height: 100dvh;
     }
 
-    .wax-seal-pulse {
-      position: absolute;
-      inset: -8px;
+    body.curtain-active .reesha-footer {
+      visibility: hidden;
+    }
+
+    /* Global Cotton Paper Grain Overlay */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.36;
+      mix-blend-mode: multiply;
+    }
+
+    /* ============================================================
+       FLOATING TOP-LEFT CLOSE / REPLAY BUTTON (48x48px)
+    ============================================================ */
+    .replay-btn {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
-      border: 1.5px solid rgba(234, 209, 158, 0.45);
-      animation: sealPulse 2.4s infinite ease-out;
+      border: 1.5px solid rgba(201, 162, 93, 0.6);
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        0 8px 22px rgba(72, 46, 102, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 850;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.8);
+      transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s ease;
+    }
+
+    .replay-btn:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 10px 26px rgba(139, 92, 246, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .replay-btn:active {
+      transform: scale(0.95);
+    }
+
+    .replay-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    /* ============================================================
+       PRE-REVEAL FESTIVE GARLAND & GOLDEN STAR CURTAIN
+       (NO wax seal & NO text button/pill below the star)
+    ============================================================ */
+    .curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(255, 253, 249, 0.98) 0%, rgba(237, 233, 254, 0.92) 52%, rgba(250, 245, 238, 0.98) 100%);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .curtain-paper-filter {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.28;
+      mix-blend-mode: multiply;
+    }
+
+    .curtain-sparkles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
     }
 
-    @keyframes sealPulse {
-      0% { transform: scale(0.95); opacity: 0.85; }
-      100% { transform: scale(1.28); opacity: 0; }
+    .sparkle-node {
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
-    .wax-seal-svg {
-      width: 136px;
-      height: 136px;
-      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.75));
-    }
-
-    .seal-prompt {
-      margin-top: 18px;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--gold-light);
-      letter-spacing: 0.4px;
-    }
-
-    /* =========================================================
-       MAIN INVITATION LAYOUT
-    ========================================================= */
-    .invitation-wrapper {
+    .garland-stage {
       position: relative;
-      z-index: 2;
       width: 100%;
-      max-width: 780px;
-      margin: 0 auto;
-      padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 28px) 20px;
+      max-width: 960px;
+      height: min(64vh, 480px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
     }
 
-    .luxury-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-gold);
-      border-radius: 22px;
-      padding: clamp(26px, 5vw, 44px) clamp(20px, 4.5vw, 38px);
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-luxury);
+    .garland-svg {
+      position: absolute;
+      top: 0;
+      width: 56%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 10px 16px rgba(72, 46, 102, 0.1));
+    }
+
+    .garland-svg--right {
+      right: -2%;
+      transform-origin: top right;
+    }
+
+    .garland-svg--left {
+      left: -2%;
+      transform-origin: top left;
+    }
+
+    .star-trigger {
       position: relative;
+      z-index: 10;
+      width: 132px;
+      height: 132px;
+      min-width: 96px;
+      min-height: 96px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      outline: none;
+      margin-top: 28px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .star-trigger:focus-visible {
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.35);
+    }
+
+    .star-aura {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 207, 160, 0.55) 0%, rgba(139, 92, 246, 0.16) 48%, transparent 72%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .star-ornament-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 14px 24px rgba(142, 101, 51, 0.28));
+    }
+
+    /* ============================================================
+       MAIN INVITATION FLOW (SUSPENDED CLOTHESPIN PAPER CARDS)
+    ============================================================ */
+    .invitation-canvas {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 64px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 46px;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .ambient-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
       overflow: hidden;
     }
 
-    .luxury-card::before {
-      content: "";
+    .ambient-decor svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .suspended-card-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 48px;
+      z-index: 2;
+      transform-origin: top center;
+    }
+
+    .card-rigging {
       position: absolute;
-      inset: 8px;
-      border: 1px solid rgba(226, 192, 125, 0.12);
-      border-radius: 16px;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 76px;
       pointer-events: none;
+      z-index: 6;
+      overflow: visible;
     }
 
-    /* Hero Card */
-    .hero-card {
+    .paper-card {
+      position: relative;
+      width: 100%;
+      border-radius: 26px;
+      padding: 40px 22px 34px;
+      box-shadow: var(--shadow-card);
+      overflow: visible;
+      transform-origin: top center;
+    }
+
+    /* Card 1: Lilac-Pastel Scalloped Hero Card */
+    .paper-card--hero {
+      background: linear-gradient(165deg, #FAF7FF 0%, var(--lilac-pastel) 54%, #E6DFFC 100%);
+      transform: rotate(-1.6deg);
+      border: 1.5px solid rgba(201, 162, 93, 0.45);
+      padding-top: 48px;
+      padding-bottom: 44px;
+    }
+
+    /* Card 2: Turquoise-Pastel Clipped Card (+1.5deg) */
+    .paper-card--details {
+      background: linear-gradient(165deg, #F4FDFF 0%, var(--turquoise-pastel) 56%, #BBEFF8 100%);
+      transform: rotate(1.5deg);
+      border: 1.5px solid rgba(201, 162, 93, 0.45);
+    }
+
+    /* Card 3: Coral-Pastel Clipped Card (-1.3deg) */
+    .paper-card--rsvp {
+      background: linear-gradient(165deg, #FFF7F8 0%, var(--coral-pastel) 58%, #FAD5DB 100%);
+      transform: rotate(-1.3deg);
+      border: 1.5px solid rgba(201, 162, 93, 0.45);
+    }
+
+    .scalloped-edge-svg {
+      position: absolute;
+      inset: -10px;
+      width: calc(100% + 20px);
+      height: calc(100% + 20px);
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 12px 26px rgba(109, 40, 217, 0.1));
+    }
+
+    .card-grain {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0.25;
+      mix-blend-mode: multiply;
+      z-index: 1;
+    }
+
+    .card-foil-frame {
+      position: relative;
+      z-index: 2;
+      border: 1px solid rgba(201, 162, 93, 0.5);
+      border-radius: 20px;
+      padding: 26px 18px 28px;
+      background: rgba(255, 253, 249, 0.62);
+      backdrop-filter: blur(4px);
       text-align: center;
-      padding-top: clamp(34px, 6vw, 54px);
-      padding-bottom: clamp(34px, 6vw, 54px);
     }
 
-    .crest-svg {
-      width: 74px;
-      height: 74px;
-      margin: 0 auto 14px;
-      display: block;
+    /* Dynamic Tilted Guest Tag Clipped to Card 1 (?to=...) */
+    .guest-tag {
+      position: relative;
+      display: none;
+      margin: -10px auto 18px;
+      padding: 8px 18px 8px 16px;
+      background: linear-gradient(135deg, #FFFDF9 0%, #FEF3C7 100%);
+      border: 1.5px solid rgba(201, 162, 93, 0.8);
+      border-radius: 12px;
+      box-shadow: 0 8px 18px -6px rgba(142, 101, 51, 0.22);
+      transform: rotate(2.2deg);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 92%;
     }
 
-    .invitation-pill {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--gold-light);
-      background: rgba(201, 162, 93, 0.12);
-      border: 1px solid rgba(226, 192, 125, 0.32);
-      padding: 6px 20px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+    .guest-tag.is-visible {
+      display: inline-flex;
     }
 
-    .host-invitation-text {
-      font-size: clamp(16px, 2.8vw, 19px);
-      color: var(--text-muted);
-      max-width: 520px;
+    .guest-tag-pin {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Hero Typography & Illustration */
+    .hero-emblem {
+      width: 132px;
+      height: 106px;
       margin: 0 auto 12px;
-    }
-
-    .celebrant-name {
-      font-family: 'Amiri', serif;
-      font-size: clamp(38px, 8.5vw, 62px);
-      font-weight: 700;
-      line-height: 1.25;
-      background: linear-gradient(135deg, #C59B48 0%, #F5E2B8 48%, #C9A25D 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin: 8px 0 16px;
-    }
-
-    .hero-sub-message {
-      font-size: clamp(15px, 2.6vw, 17px);
-      color: var(--text-ivory);
-      opacity: 0.9;
-      max-width: 540px;
-      margin: 0 auto 24px;
-    }
-
-    .divider-svg {
-      width: min(260px, 75%);
-      height: 24px;
-      margin: 0 auto;
       display: block;
+      overflow: visible;
+      filter: drop-shadow(0 8px 14px rgba(142, 101, 51, 0.18));
     }
 
-    /* Section Titles */
-    .section-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      font-family: 'Amiri', serif;
-      font-size: clamp(24px, 4.8vw, 32px);
-      font-weight: 700;
-      color: var(--gold-pale);
-      margin-bottom: 4px;
-    }
-
-    .section-subtitle {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    /* Countdown Timer */
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: clamp(8px, 2.5vw, 16px);
-      max-width: 540px;
-      margin: 0 auto;
-      direction: ltr;
-    }
-
-    .time-box {
-      background: rgba(9, 13, 26, 0.72);
-      border: 1px solid rgba(226, 192, 125, 0.26);
-      border-radius: 16px;
-      padding: clamp(14px, 3vw, 20px) 8px;
-      text-align: center;
-      box-shadow: inset 0 0 20px rgba(201, 162, 93, 0.05);
-    }
-
-    .time-value {
-      display: block;
-      font-family: 'Cinzel', 'Amiri', serif;
-      font-size: clamp(24px, 5.5vw, 36px);
-      font-weight: 600;
-      color: var(--gold-light);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.15;
-    }
-
-    .time-label {
-      display: block;
+    .hero-host-line {
       font-family: 'Tajawal', sans-serif;
-      font-size: clamp(12px, 2.4vw, 14px);
-      color: var(--text-muted);
-      margin-top: 6px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      line-height: 1.85;
+      margin-bottom: 8px;
     }
 
-    /* Event Details Grid */
-    .details-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 26px;
+    .hero-celebrant-name {
+      display: block;
+      font-family: 'Amiri', 'Reem Kufi', serif;
+      font-size: clamp(3rem, 13vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 4px 0 10px;
+      background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-mid) 28%, var(--lilac-deep) 68%, var(--lilac) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 1px rgba(142, 101, 51, 0.14));
     }
 
-    .detail-item {
-      background: rgba(9, 13, 26, 0.62);
-      border: 1px solid rgba(226, 192, 125, 0.18);
-      border-radius: 16px;
-      padding: 18px 16px;
+    .hero-divider {
+      width: 150px;
+      height: 18px;
+      margin: 6px auto 16px;
+      display: block;
+    }
+
+    .hero-note {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      max-width: 34ch;
+      margin: 0 auto;
+      line-height: 1.9;
+    }
+
+    /* ============================================================
+       CARD 2: DETAILS & ACTION BUTTONS
+    ============================================================ */
+    .card-header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.85);
+      border: 1px solid rgba(201, 162, 93, 0.55);
+      font-family: 'Reem Kufi', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    .card-heading {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.65rem, 6.5vw, 2.05rem);
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 18px;
+      line-height: 1.35;
+    }
+
+    .details-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: right;
+      margin-bottom: 22px;
+    }
+
+    .detail-row {
       display: flex;
       align-items: flex-start;
-      gap: 14px;
-    }
-
-    .detail-icon {
-      width: 42px;
-      height: 42px;
-      min-width: 42px;
-      border-radius: 12px;
-      background: rgba(201, 162, 93, 0.12);
-      border: 1px solid rgba(226, 192, 125, 0.3);
-      display: grid;
-      place-items: center;
-      color: var(--gold-light);
-    }
-
-    .detail-text h3 {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--gold-light);
-      margin-bottom: 3px;
-    }
-
-    .detail-text p {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-ivory);
-      line-height: 1.45;
-    }
-
-    .detail-text span {
-      display: block;
-      font-size: 13px;
-      font-weight: 400;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Action Buttons */
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
       gap: 12px;
-      justify-content: center;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1px solid rgba(201, 162, 93, 0.35);
+      box-shadow: 0 4px 12px rgba(14, 116, 144, 0.06);
     }
 
-    .btn-gold, .btn-outline {
+    .detail-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--lilac-soft), #FFFDF9);
+      border: 1px solid rgba(201, 162, 93, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .detail-icon-box svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .detail-text-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .detail-label {
+      display: block;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--turquoise-deep);
+      margin-bottom: 2px;
+    }
+
+    .detail-value {
+      display: block;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.55;
+    }
+
+    .details-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-luxury {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 13px 24px;
-      border-radius: 12px;
-      font-family: 'Tajawal', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
+      gap: 10px;
       cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-      min-height: 48px;
+      transition: transform 0.25s var(--ease-luxury), box-shadow 0.25s ease, background-color 0.25s ease;
     }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #B88B3E 0%, #E6C786 50%, #B88B3E 100%);
-      color: #0B0E1A;
-      border: none;
-      box-shadow: 0 10px 25px rgba(201, 162, 93, 0.28);
+    .btn-luxury:active {
+      transform: scale(0.98);
     }
 
-    .btn-gold:hover {
+    .btn-luxury--primary {
+      border: 1px solid rgba(142, 101, 51, 0.4);
+      background: linear-gradient(135deg, var(--lilac) 0%, var(--lilac-deep) 100%);
+      color: #FFFDF9;
+      box-shadow: 0 10px 22px -8px rgba(109, 40, 217, 0.45);
+    }
+
+    .btn-luxury--primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(201, 162, 93, 0.4);
+      box-shadow: 0 14px 26px -8px rgba(109, 40, 217, 0.55);
     }
 
-    .btn-outline {
-      background: rgba(201, 162, 93, 0.08);
-      color: var(--gold-pale);
-      border: 1px solid rgba(226, 192, 125, 0.42);
+    .btn-luxury--gold {
+      border: 1.5px solid rgba(201, 162, 93, 0.85);
+      background: linear-gradient(135deg, #FFFDF9 0%, #FEF3C7 100%);
+      color: var(--gold-dark);
+      box-shadow: 0 8px 18px -8px rgba(142, 101, 51, 0.25);
     }
 
-    .btn-outline:hover {
-      background: rgba(201, 162, 93, 0.18);
+    .btn-luxury--gold:hover {
       transform: translateY(-2px);
+      box-shadow: 0 12px 22px -8px rgba(142, 101, 51, 0.35);
     }
 
-    /* RSVP Form */
+    .btn-luxury--coral {
+      border: 1px solid rgba(190, 18, 60, 0.25);
+      background: linear-gradient(135deg, #FB7185 0%, var(--coral) 52%, #E11D48 100%);
+      color: #FFFDF9;
+      box-shadow: 0 12px 24px -8px rgba(244, 63, 94, 0.45);
+    }
+
+    .btn-luxury--coral:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(244, 63, 94, 0.55);
+    }
+
+    .btn-luxury--whatsapp {
+      border: 1px solid rgba(21, 128, 61, 0.25);
+      background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+      color: #FFFFFF;
+      box-shadow: 0 12px 24px -8px rgba(22, 163, 74, 0.4);
+    }
+
+    .btn-luxury--whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(22, 163, 74, 0.5);
+    }
+
+    .btn-luxury svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       CARD 3: INTERACTIVE RSVP & BIRTHDAY WISH FORM
+    ============================================================ */
     .rsvp-form {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      max-width: 540px;
-      margin: 0 auto;
+      text-align: right;
     }
 
-    .form-group {
+    .form-field {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
-    .form-group label {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--gold-light);
+    .form-label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink-primary);
     }
 
-    .form-control {
+    .form-input,
+    .form-textarea {
       width: 100%;
-      background: rgba(8, 11, 22, 0.85);
-      border: 1px solid rgba(226, 192, 125, 0.28);
-      border-radius: 12px;
-      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(201, 162, 93, 0.48);
+      background: rgba(255, 253, 249, 0.92);
+      padding: 12px 14px;
       font-family: 'Tajawal', sans-serif;
-      font-size: 15px;
-      color: var(--text-ivory);
+      font-size: 1rem;
+      color: var(--ink-primary);
       outline: none;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .form-control::placeholder {
-      color: rgba(199, 191, 169, 0.55);
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--lilac);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16);
     }
 
-    .form-control:focus {
-      border-color: var(--gold-light);
-      box-shadow: 0 0 0 3px rgba(201, 162, 93, 0.16);
+    .form-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.7;
     }
 
-    .radio-pills {
+    .attendance-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
-    .radio-pill input {
-      display: none;
+    .attendance-option {
+      position: relative;
     }
 
-    .radio-pill span {
+    .attendance-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .attendance-pill {
+      min-height: 48px;
+      padding: 10px 10px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(201, 162, 93, 0.45);
+      background: rgba(255, 253, 249, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 12px 10px;
-      border-radius: 12px;
-      background: rgba(8, 11, 22, 0.78);
-      border: 1px solid rgba(226, 192, 125, 0.24);
-      color: var(--text-muted);
-      font-size: 14px;
+      gap: 6px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
       font-weight: 700;
+      color: var(--ink-secondary);
       cursor: pointer;
-      transition: all 0.25s ease;
+      text-align: center;
+      transition: all 0.25s var(--ease-luxury);
     }
 
-    .radio-pill input:checked + span {
-      background: rgba(201, 162, 93, 0.2);
-      border-color: var(--gold-light);
-      color: var(--gold-pale);
-      box-shadow: 0 6px 18px rgba(201, 162, 93, 0.18);
+    .attendance-option input:checked + .attendance-pill--yes {
+      background: linear-gradient(135deg, var(--lilac-pastel), #FFFDF9);
+      border-color: var(--lilac);
+      color: var(--lilac-deep);
+      box-shadow: 0 6px 16px -6px rgba(139, 92, 246, 0.35);
     }
 
-    .rsvp-success {
+    .attendance-option input:checked + .attendance-pill--no {
+      background: linear-gradient(135deg, var(--coral-pastel), #FFFDF9);
+      border-color: var(--coral);
+      color: var(--coral-deep);
+      box-shadow: 0 6px 16px -6px rgba(244, 63, 94, 0.3);
+    }
+
+    .guest-count-wrap {
+      overflow: hidden;
+      transition: max-height 0.35s var(--ease-luxury), opacity 0.3s ease, margin 0.3s ease;
+      max-height: 120px;
+      opacity: 1;
+    }
+
+    .guest-count-wrap.is-hidden {
+      max-height: 0;
+      opacity: 0;
+      margin-top: -8px;
+      pointer-events: none;
+    }
+
+    .count-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .count-option {
+      position: relative;
+    }
+
+    .count-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .count-pill {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(201, 162, 93, 0.45);
+      background: rgba(255, 253, 249, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', 'Cairo', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .count-option input:checked + .count-pill {
+      background: linear-gradient(135deg, #FEF3C7, #FFFDF9);
+      border-color: var(--gold-mid);
+      color: var(--gold-dark);
+      box-shadow: 0 6px 14px -6px rgba(142, 101, 51, 0.3);
+    }
+
+    .form-error {
+      display: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--coral-deep);
+      background: rgba(255, 228, 230, 0.8);
+      border-radius: 10px;
+      padding: 8px 12px;
+      text-align: center;
+    }
+
+    .form-error.is-visible {
+      display: block;
+    }
+
+    .rsvp-keepsake {
       display: none;
       text-align: center;
-      padding: 26px 18px;
-      background: rgba(201, 162, 93, 0.1);
-      border: 1px solid rgba(226, 192, 125, 0.35);
-      border-radius: 16px;
+      padding: 6px 4px;
     }
 
-    .rsvp-success h3 {
+    .rsvp-keepsake.is-visible {
+      display: block;
+    }
+
+    .keepsake-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      display: block;
+    }
+
+    .keepsake-title {
       font-family: 'Amiri', serif;
-      font-size: 26px;
-      color: var(--gold-pale);
-      margin-bottom: 8px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 6px;
     }
 
-    .rsvp-success p {
-      font-size: 15px;
-      color: var(--text-ivory);
+    .keepsake-status {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--lilac-pastel);
+      color: var(--lilac-deep);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
-    /* Responsive Adjustments */
-    @media (max-width: 640px) {
-      .details-grid {
-        grid-template-columns: 1fr;
+    .keepsake-wish-box {
+      background: rgba(255, 253, 249, 0.86);
+      border: 1px dashed rgba(201, 162, 93, 0.75);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 0 auto 18px;
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      color: var(--ink-secondary);
+      line-height: 1.8;
+    }
+
+    .keepsake-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .keepsake-edit-btn {
+      background: transparent;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    /* Desktop / Tablet Scaling */
+    @media (min-width: 640px) {
+      .invitation-canvas {
+        max-width: 580px;
+        padding: 76px 24px 32px;
       }
 
-      .actions-row .btn-gold,
-      .actions-row .btn-outline {
-        width: 100%;
+      .paper-card {
+        padding: 48px 34px 42px;
       }
 
-      .radio-pills {
-        grid-template-columns: 1fr;
+      .paper-card--hero {
+        padding: 56px 36px 50px;
+      }
+
+      .card-foil-frame {
+        padding: 34px 28px 36px;
+      }
+
+      .garland-svg {
+        width: 52%;
+      }
+
+      .star-trigger {
+        width: 148px;
+        height: 148px;
+      }
+
+      .details-actions {
+        flex-direction: row;
+      }
+    }
+
+    /* ============================================================
+       ACCESSIBILITY: PREFERS-REDUCED-MOTION
+    ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      #reesha-signature {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
 </head>
-<body class="envelope-locked">
+<body class="curtain-active">
 
-  <!-- Ambient Starlight Canvas -->
-  <canvas id="starlight-canvas" aria-hidden="true"></canvas>
-  <div class="ambient-halo" aria-hidden="true"></div>
+  <!-- Global SVG Filter Definitions & Cotton Paper Grain Overlay -->
+  <svg class="paper-grain-overlay" aria-hidden="true">
+    <defs>
+      <filter id="cotton-paper-noise" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="
+          0 0 0 0 0.72
+          0 0 0 0 0.65
+          0 0 0 0 0.56
+          0 0 0 0.22 0" in="noise" result="tintedNoise" />
+      </filter>
 
-  <!-- =========================================================
-       INTERACTIVE 3D WAX SEAL ENVELOPE ENTRANCE
-  ========================================================= -->
-  <div class="envelope-overlay" id="envelope-overlay" role="dialog" aria-modal="true" aria-label="غلاف الدعوة">
-    <div class="envelope-panel left" id="env-left"></div>
-    <div class="envelope-panel right" id="env-right"></div>
-    <div class="envelope-frame" id="env-frame"></div>
+      <linearGradient id="gold-foil-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#E8CFA0" />
+        <stop offset="35%" stop-color="#C9A25D" />
+        <stop offset="68%" stop-color="#F3DFB8" />
+        <stop offset="100%" stop-color="#8E6533" />
+      </linearGradient>
 
-    <div class="envelope-center-content" id="env-center">
-      <span class="envelope-tag">دعوة خاصة لحضور حفل ميلاد</span>
-      <h1 class="envelope-heading">يسعدنا تشريفكم وحضوركم</h1>
-      <p class="envelope-sub">ليلة مميزة نحتفي فيها معاً بأجمل اللحظات</p>
+      <linearGradient id="gold-foil-vertical" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#F2DCB2" />
+        <stop offset="50%" stop-color="#C9A25D" />
+        <stop offset="100%" stop-color="#8E6533" />
+      </linearGradient>
 
-      <button type="button" class="wax-seal-btn" id="open-seal-btn" aria-label="اضغط على الختم لفتح الدعوة">
-        <span class="wax-seal-pulse"></span>
-        <!-- Multi-layered 3D Gold/Copper Wax Seal SVG -->
-        <svg class="wax-seal-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <linearGradient id="wood-pin-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#D9BA84" />
+        <stop offset="45%" stop-color="#EBD4A7" />
+        <stop offset="100%" stop-color="#B08448" />
+      </linearGradient>
+    </defs>
+    <rect width="100%" height="100%" filter="url(#cotton-paper-noise)" />
+  </svg>
+
+  <!-- Ambient Celebratory Shapes Behind Cards -->
+  <div class="ambient-decor" aria-hidden="true">
+    <svg viewBox="0 0 360 800" preserveAspectRatio="xMidYMid slice">
+      <circle cx="48" cy="140" r="5" fill="#8B5CF6" opacity="0.16" />
+      <circle cx="312" cy="210" r="6" fill="#06B6D4" opacity="0.18" />
+      <circle cx="72" cy="480" r="4" fill="#F43F5E" opacity="0.16" />
+      <circle cx="305" cy="610" r="7" fill="#F59E0B" opacity="0.16" />
+      <path d="M292 105 L295 113 L303 116 L295 119 L292 127 L289 119 L281 116 L289 113 Z" fill="url(#gold-foil-grad)" opacity="0.45" />
+      <path d="M56 320 L58 326 L64 328 L58 330 L56 336 L54 330 L48 328 L54 326 Z" fill="url(#gold-foil-grad)" opacity="0.4" />
+    </svg>
+  </div>
+
+  <!-- Top-Left Floating 48x48px Close/Replay Button -->
+  <button
+    type="button"
+    id="replayBtn"
+    class="replay-btn"
+    aria-label="إغلاق الدعوة وإعادة تشغيل العرض"
+    title="إعادة تشغيل العرض"
+  >
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M19 7.5A8 8 0 0 0 5.6 5.6M5 3.5v4.2h4.2"
+        stroke="url(#gold-foil-grad)"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M5 16.5a8 8 0 0 0 13.4 1.9M19 20.5v-4.2h-4.2"
+        stroke="#8B5CF6"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </button>
+
+  <!-- ============================================================
+       PRE-REVEAL FESTIVE GARLAND & GOLDEN STAR CURTAIN
+       (NO wax seal & NO text button/pill below the star)
+  ============================================================ -->
+  <section id="curtainOverlay" class="curtain-overlay" aria-label="ستارة افتتاح الدعوة">
+    <svg class="curtain-paper-filter" aria-hidden="true">
+      <rect width="100%" height="100%" filter="url(#cotton-paper-noise)" />
+    </svg>
+
+    <svg class="curtain-sparkles" viewBox="0 0 360 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="sparkle-node" data-sparkle>
+        <path d="M64 168 L67 177 L76 180 L67 183 L64 192 L61 183 L52 180 L61 177 Z" fill="url(#gold-foil-grad)" opacity="0.7" />
+      </g>
+      <g class="sparkle-node" data-sparkle>
+        <path d="M294 148 L296 155 L303 157 L296 159 L294 166 L292 159 L285 157 L292 155 Z" fill="#8B5CF6" opacity="0.45" />
+      </g>
+      <g class="sparkle-node" data-sparkle>
+        <path d="M46 540 L49 549 L58 552 L49 555 L46 564 L43 555 L34 552 L43 549 Z" fill="#06B6D4" opacity="0.45" />
+      </g>
+      <g class="sparkle-node" data-sparkle>
+        <path d="M312 520 L315 529 L324 532 L315 535 L312 544 L309 535 L300 532 L309 529 Z" fill="url(#gold-foil-grad)" opacity="0.75" />
+      </g>
+      <g class="sparkle-node" data-sparkle>
+        <circle cx="96" cy="630" r="3.5" fill="#F43F5E" opacity="0.38" />
+      </g>
+      <g class="sparkle-node" data-sparkle>
+        <circle cx="268" cy="650" r="4" fill="#F59E0B" opacity="0.4" />
+      </g>
+      <g class="sparkle-node" data-sparkle>
+        <circle cx="180" cy="112" r="3" fill="url(#gold-foil-grad)" opacity="0.6" />
+      </g>
+    </svg>
+
+    <div class="garland-stage">
+      <!-- Right Draped Party Bunting Garland -->
+      <svg id="garlandRight" class="garland-svg garland-svg--right" viewBox="0 0 260 210" fill="none" aria-hidden="true">
+        <path d="M262 12 Q145 142 6 128" stroke="url(#gold-foil-grad)" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M258 26 Q152 152 12 136" stroke="#E8CFA0" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.85" />
+        <polygon points="244,27 215,54 246,74" fill="#8B5CF6" />
+        <polygon points="244,27 230,52 246,74" fill="#A78BFA" opacity="0.45" />
+        <polygon points="204,63 173,86 202,110" fill="#06B6D4" />
+        <polygon points="204,63 188,88 202,110" fill="#67E8F9" opacity="0.4" />
+        <polygon points="160,94 127,111 151,140" fill="url(#gold-foil-grad)" />
+        <polygon points="113,116 79,125 97,156" fill="#F43F5E" />
+        <polygon points="113,116 96,129 97,156" fill="#FDA4AF" opacity="0.38" />
+        <polygon points="65,127 31,129 45,160" fill="#EDE9FE" stroke="#C9A25D" stroke-width="1" />
+        <circle cx="244" cy="27" r="2.6" fill="#F3DFB8" />
+        <circle cx="204" cy="63" r="2.6" fill="#F3DFB8" />
+        <circle cx="160" cy="94" r="2.6" fill="#F3DFB8" />
+        <circle cx="113" cy="116" r="2.6" fill="#F3DFB8" />
+        <circle cx="65" cy="127" r="2.6" fill="#F3DFB8" />
+      </svg>
+
+      <!-- Left Draped Party Bunting Garland -->
+      <svg id="garlandLeft" class="garland-svg garland-svg--left" viewBox="0 0 260 210" fill="none" aria-hidden="true">
+        <path d="M-2 12 Q115 142 254 128" stroke="url(#gold-foil-grad)" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M2 26 Q108 152 248 136" stroke="#E8CFA0" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.85" />
+        <polygon points="16,27 45,54 14,74" fill="#F43F5E" />
+        <polygon points="16,27 30,52 14,74" fill="#FDA4AF" opacity="0.4" />
+        <polygon points="56,63 87,86 58,110" fill="url(#gold-foil-grad)" />
+        <polygon points="100,94 133,111 109,140" fill="#8B5CF6" />
+        <polygon points="100,94 116,114 109,140" fill="#C4B5FD" opacity="0.4" />
+        <polygon points="147,116 181,125 163,156" fill="#06B6D4" />
+        <polygon points="147,116 164,129 163,156" fill="#A5F3FC" opacity="0.4" />
+        <polygon points="195,127 229,129 215,160" fill="#FFE4E6" stroke="#C9A25D" stroke-width="1" />
+        <circle cx="16" cy="27" r="2.6" fill="#F3DFB8" />
+        <circle cx="56" cy="63" r="2.6" fill="#F3DFB8" />
+        <circle cx="100" cy="94" r="2.6" fill="#F3DFB8" />
+        <circle cx="147" cy="116" r="2.6" fill="#F3DFB8" />
+        <circle cx="195" cy="127" r="2.6" fill="#F3DFB8" />
+      </svg>
+
+      <!-- Central Sculptural 3D Multi-Point Celebration Star & Ribbon Rosette -->
+      <button
+        type="button"
+        id="starTrigger"
+        class="star-trigger"
+        aria-label="افتح بطاقة الدعوة"
+      >
+        <span class="star-aura" aria-hidden="true"></span>
+        <svg class="star-ornament-svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">
           <defs>
-            <radialGradient id="waxBody" cx="35%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#F6DFAD" />
-              <stop offset="35%" stop-color="#CFA456" />
-              <stop offset="75%" stop-color="#9A712C" />
-              <stop offset="100%" stop-color="#6B4B19" />
+            <radialGradient id="rosette-lilac" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#DDD6FE" />
+              <stop offset="55%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#5B21B6" />
             </radialGradient>
-            <radialGradient id="waxInner" cx="65%" cy="70%" r="65%">
-              <stop offset="0%" stop-color="#E7C888" />
-              <stop offset="60%" stop-color="#B08438" />
-              <stop offset="100%" stop-color="#78551E" />
-            </radialGradient>
-            <linearGradient id="sealStamp" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFF2D2" />
-              <stop offset="100%" stop-color="#8C6323" />
+            <linearGradient id="ribbon-coral" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FB7185" />
+              <stop offset="100%" stop-color="#E11D48" />
+            </linearGradient>
+            <linearGradient id="ribbon-turquoise" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#67E8F9" />
+              <stop offset="100%" stop-color="#0891B2" />
+            </linearGradient>
+            <linearGradient id="star-facet-light" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF7E2" />
+              <stop offset="50%" stop-color="#E8CFA0" />
+              <stop offset="100%" stop-color="#C9A25D" />
+            </linearGradient>
+            <linearGradient id="star-facet-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C9A25D" />
+              <stop offset="100%" stop-color="#7A5427" />
             </linearGradient>
           </defs>
-          <!-- Organic Wax Rim -->
-          <path d="M80 8 C96 7, 113 13, 126 23 C140 34, 150 50, 152 68 C154 86, 149 105, 138 120 C126 135, 109 147, 90 150 C71 153, 51 148, 36 136 C21 124, 11 106, 9 87 C7 68, 12 48, 24 33 C36 18, 58 9, 80 8 Z" fill="url(#waxBody)" />
-          <!-- Outer Embossed Ring -->
-          <circle cx="80" cy="80" r="56" fill="url(#waxInner)" stroke="#F6DFAD" stroke-width="1.5" stroke-opacity="0.55" />
-          <circle cx="80" cy="80" r="49" fill="none" stroke="#6B4B19" stroke-width="2" stroke-opacity="0.6" />
-          <!-- Celebratory Crown & Star Emblem -->
-          <g fill="none" stroke="url(#sealStamp)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M54 94 L59 68 L71 80 L80 61 L89 80 L101 68 L106 94 Z" fill="rgba(255, 242, 210, 0.14)" />
-            <line x1="54" y1="101" x2="106" y2="101" />
-            <circle cx="80" cy="51" r="2.2" fill="#FFF2D2" />
-            <circle cx="57" cy="61" r="1.8" fill="#FFF2D2" />
-            <circle cx="103" cy="61" r="1.8" fill="#FFF2D2" />
+
+          <path d="M62 112 L46 152 L60 144 L72 154 L76 116 Z" fill="url(#ribbon-coral)" />
+          <path d="M98 112 L114 152 L100 144 L88 154 L84 116 Z" fill="url(#ribbon-turquoise)" />
+          <path d="M62 112 L46 152 L60 144 L72 154 L76 116 Z" stroke="#F3DFB8" stroke-width="0.9" opacity="0.7" />
+          <path d="M98 112 L114 152 L100 144 L88 154 L84 116 Z" stroke="#F3DFB8" stroke-width="0.9" opacity="0.7" />
+
+          <g transform="translate(80, 76)">
+            <circle cx="0" cy="0" r="46" fill="url(#rosette-lilac)" stroke="url(#gold-foil-grad)" stroke-width="2" />
+            <circle cx="0" cy="0" r="40" fill="none" stroke="#EDE9FE" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.85" />
+            <g stroke="#C4B5FD" stroke-width="1" opacity="0.45">
+              <line x1="0" y1="-44" x2="0" y2="-32" />
+              <line x1="22" y1="-38" x2="16" y2="-27" />
+              <line x1="38" y1="-22" x2="27" y2="-16" />
+              <line x1="44" y1="0" x2="32" y2="0" />
+              <line x1="38" y1="22" x2="27" y2="16" />
+              <line x1="22" y1="38" x2="16" y2="27" />
+              <line x1="0" y1="44" x2="0" y2="32" />
+              <line x1="-22" y1="38" x2="-16" y2="27" />
+              <line x1="-38" y1="22" x2="-27" y2="16" />
+              <line x1="-44" y1="0" x2="-32" y2="0" />
+              <line x1="-38" y1="-22" x2="-27" y2="-16" />
+              <line x1="-22" y1="-38" x2="-16" y2="-27" />
+            </g>
+
+            <path
+              d="M0,-54 L9,-18 L42,-34 L18,-9 L54,0 L18,9 L34,42 L9,18 L0,54 L-9,18 L-34,42 L-18,9 L-54,0 L-18,-9 L-42,-34 L-9,-18 Z"
+              fill="url(#gold-foil-grad)"
+              opacity="0.92"
+            />
+
+            <g>
+              <polygon points="0,-46 0,0 12,-14" fill="url(#star-facet-light)" />
+              <polygon points="0,-46 0,0 -12,-14" fill="#FFFDF9" />
+              <polygon points="44,-14 0,0 12,-14" fill="#FFF7E2" />
+              <polygon points="44,-14 0,0 19,6" fill="url(#star-facet-dark)" />
+              <polygon points="27,37 0,0 19,6" fill="url(#star-facet-light)" />
+              <polygon points="27,37 0,0 0,19" fill="url(#star-facet-dark)" />
+              <polygon points="-27,37 0,0 0,19" fill="url(#star-facet-light)" />
+              <polygon points="-27,37 0,0 -19,6" fill="url(#star-facet-dark)" />
+              <polygon points="-44,-14 0,0 -19,6" fill="url(#star-facet-light)" />
+              <polygon points="-44,-14 0,0 -12,-14" fill="#F3DFB8" />
+            </g>
+
+            <circle cx="0" cy="0" r="10.5" fill="#FFFDF9" stroke="url(#gold-foil-grad)" stroke-width="2" />
+            <circle cx="0" cy="0" r="5.5" fill="url(#gold-foil-grad)" />
           </g>
         </svg>
       </button>
-
-      <span class="seal-prompt">اضغط على الختم لفتح الدعوة</span>
     </div>
-  </div>
+  </section>
 
-  <!-- =========================================================
-       MAIN BIRTHDAY PARTY INVITATION CONTENT
-  ========================================================= -->
-  <main class="invitation-wrapper" id="main-content">
+  <!-- ============================================================
+       MAIN INVITATION LAYOUT: SUSPENDED CLOTHESPIN PAPER CARDS
+  ============================================================ -->
+  <main id="invitationCanvas" class="invitation-canvas" aria-hidden="true">
 
-    <!-- 1. Hero Invitation Card -->
-    <section class="luxury-card hero-card gsap-reveal">
-      <!-- Ornamental Birthday Crest SVG -->
-      <svg class="crest-svg" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <defs>
-          <linearGradient id="crestGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#C59B48" />
-            <stop offset="50%" stop-color="#F5E2B8" />
-            <stop offset="100%" stop-color="#B08438" />
-          </linearGradient>
-        </defs>
-        <circle cx="45" cy="45" r="38" fill="none" stroke="url(#crestGold)" stroke-width="1.2" stroke-dasharray="3 3" />
-        <circle cx="45" cy="45" r="32" fill="rgba(201, 162, 93, 0.06)" stroke="url(#crestGold)" stroke-width="1.5" />
-        <!-- Minimalist Candle & Star Spark -->
-        <rect x="41" y="42" width="8" height="20" rx="2" fill="none" stroke="url(#crestGold)" stroke-width="1.8" />
-        <path d="M45 27 C48 31, 49 35, 45 38 C41 35, 42 31, 45 27 Z" fill="url(#crestGold)" />
-        <line x1="30" y1="62" x2="60" y2="62" stroke="url(#crestGold)" stroke-width="1.8" stroke-linecap="round" />
+    <!-- CARD 1: Lilac-Pastel Scalloped Hero Card (-1.6deg) -->
+    <div class="suspended-card-wrap" data-card="hero">
+      <svg class="card-rigging" viewBox="0 0 360 76" fill="none" aria-hidden="true">
+        <path d="M-12 6 Q76 48 180 34 Q284 20 372 4" stroke="url(#gold-foil-grad)" stroke-width="1.6" />
+        <g transform="translate(56, 22) rotate(-8)">
+          <rect x="-7" y="0" width="14" height="36" rx="3.5" fill="url(#wood-pin-grad)" stroke="#8E6533" stroke-width="1" />
+          <line x1="0" y1="14" x2="0" y2="35" stroke="#8E6533" stroke-width="0.9" opacity="0.65" />
+          <rect x="-8.5" y="13" width="17" height="5" rx="2" fill="url(#gold-foil-grad)" stroke="#8E6533" stroke-width="0.7" />
+          <circle cx="0" cy="5.5" r="2" fill="#FFFDF9" opacity="0.75" />
+        </g>
+        <g transform="translate(292, 13) rotate(7)">
+          <rect x="-7" y="0" width="14" height="36" rx="3.5" fill="url(#wood-pin-grad)" stroke="#8E6533" stroke-width="1" />
+          <line x1="0" y1="14" x2="0" y2="35" stroke="#8E6533" stroke-width="0.9" opacity="0.65" />
+          <rect x="-8.5" y="13" width="17" height="5" rx="2" fill="url(#gold-foil-grad)" stroke="#8E6533" stroke-width="0.7" />
+          <circle cx="0" cy="5.5" r="2" fill="#FFFDF9" opacity="0.75" />
+        </g>
       </svg>
 
-      <span class="invitation-pill">دعوة حضور حفل عيد ميلاد</span>
-      <p class="host-invitation-text" id="ui-host-line">بكل الحب والسرور ندعوكم لمشاركتنا فرحة وحضور حفل عيد ميلاد</p>
-      <h2 class="celebrant-name" id="ui-celebrant-name">سلمى</h2>
-      <p class="hero-sub-message" id="ui-hero-note">
-        تكتمل بهجة هذه الليلة بوجودكم ومشاركتكم لنا أجمل الأوقات والذكريات السعيدة. حضوركم يسعدنا ويزيد الحفل تألقاً.
-      </p>
+      <article class="paper-card paper-card--hero" aria-label="بطاقة الترحيب بحفل عيد الميلاد">
+        <svg class="scalloped-edge-svg" viewBox="0 0 360 460" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="scallop-top" width="24" height="12" patternUnits="userSpaceOnUse">
+              <circle cx="12" cy="12" r="10.5" fill="#F5F3FF" stroke="rgba(201,162,93,0.45)" stroke-width="1" />
+            </pattern>
+            <pattern id="scallop-bottom" width="24" height="12" patternUnits="userSpaceOnUse">
+              <circle cx="12" cy="0" r="10.5" fill="#E6DFFC" stroke="rgba(201,162,93,0.45)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect x="18" y="0" width="324" height="12" fill="url(#scallop-top)" />
+          <rect x="18" y="448" width="324" height="12" fill="url(#scallop-bottom)" />
+        </svg>
 
-      <!-- Ornamental Divider SVG -->
-      <svg class="divider-svg" viewBox="0 0 280 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <line x1="10" y1="12" x2="115" y2="12" stroke="#C9A25D" stroke-width="1" stroke-opacity="0.45" />
-        <polygon points="140,4 148,12 140,20 132,12" fill="none" stroke="#EAD19E" stroke-width="1.4" />
-        <circle cx="123" cy="12" r="2" fill="#C9A25D" />
-        <circle cx="157" cy="12" r="2" fill="#C9A25D" />
-        <line x1="165" y1="12" x2="270" y2="12" stroke="#C9A25D" stroke-width="1" stroke-opacity="0.45" />
+        <svg class="card-grain" aria-hidden="true">
+          <rect width="100%" height="100%" filter="url(#cotton-paper-noise)" />
+        </svg>
+
+        <div class="card-foil-frame">
+          <!-- Dynamic Personalized Guest Tag (?to=...) -->
+          <div id="guestTag" class="guest-tag" aria-live="polite">
+            <svg class="guest-tag-pin" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" fill="url(#gold-foil-grad)" stroke="#8E6533" stroke-width="1" />
+              <circle cx="8" cy="8" r="2.2" fill="#FFFDF9" />
+            </svg>
+            <span id="guestTagText"></span>
+          </div>
+
+          <!-- Celebratory Birthday Star-and-Crown Inline SVG Illustration -->
+          <svg class="hero-emblem" viewBox="0 0 160 128" fill="none" aria-hidden="true">
+            <ellipse cx="80" cy="68" rx="54" ry="38" fill="#EDE9FE" opacity="0.75" />
+            <ellipse cx="80" cy="68" rx="44" ry="30" stroke="url(#gold-foil-grad)" stroke-width="1" stroke-dasharray="3 4" opacity="0.85" />
+            <path d="M26 42 L28 48 L34 50 L28 52 L26 58 L24 52 L18 50 L24 48 Z" fill="#06B6D4" />
+            <path d="M134 36 L136 42 L142 44 L136 46 L134 52 L132 46 L126 44 L132 42 Z" fill="#F43F5E" />
+            <circle cx="38" cy="92" r="3" fill="#F59E0B" />
+            <circle cx="124" cy="90" r="3.5" fill="#8B5CF6" opacity="0.75" />
+            <path
+              d="M38 86 L28 46 L56 64 L80 34 L104 64 L132 46 L122 86 Z"
+              fill="url(#gold-foil-grad)"
+              stroke="#8E6533"
+              stroke-width="1.3"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M44 82 L37 54 L58 68 L80 43 L102 68 L123 54 L116 82 Z"
+              fill="#8B5CF6"
+              opacity="0.22"
+            />
+            <rect x="36" y="84" width="88" height="11" rx="5.5" fill="url(#gold-foil-vertical)" stroke="#8E6533" stroke-width="1.2" />
+            <circle cx="28" cy="44" r="4.5" fill="#06B6D4" stroke="#FFFDF9" stroke-width="1.2" />
+            <circle cx="132" cy="44" r="4.5" fill="#F43F5E" stroke="#FFFDF9" stroke-width="1.2" />
+            <circle cx="80" cy="89.5" r="3" fill="#FFFDF9" />
+            <circle cx="58" cy="89.5" r="2.3" fill="#CFFAFE" />
+            <circle cx="102" cy="89.5" r="2.3" fill="#FFE4E6" />
+            <path
+              d="M80 10 L84.5 22 L97 22 L87 29.5 L90.8 42 L80 34.5 L69.2 42 L73 29.5 L63 22 L75.5 22 Z"
+              fill="#FFFDF9"
+              stroke="url(#gold-foil-grad)"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <circle cx="80" cy="27" r="3" fill="#F59E0B" />
+          </svg>
+
+          <p id="heroHostLine" class="hero-host-line"></p>
+
+          <h1 id="heroCelebrantName" class="hero-celebrant-name"></h1>
+
+          <svg class="hero-divider" viewBox="0 0 150 18" fill="none" aria-hidden="true">
+            <line x1="6" y1="9" x2="58" y2="9" stroke="url(#gold-foil-grad)" stroke-width="1.2" />
+            <path d="M75 2 L79 9 L75 16 L71 9 Z" fill="url(#gold-foil-grad)" />
+            <circle cx="63" cy="9" r="2" fill="#8B5CF6" />
+            <circle cx="87" cy="9" r="2" fill="#06B6D4" />
+            <line x1="92" y1="9" x2="144" y2="9" stroke="url(#gold-foil-grad)" stroke-width="1.2" />
+          </svg>
+
+          <p id="heroNote" class="hero-note"></p>
+        </div>
+      </article>
+    </div>
+
+    <!-- CARD 2: Turquoise-Pastel Clipped Card (+1.5deg) — Time & Venue Details -->
+    <div class="suspended-card-wrap" data-card="details">
+      <svg class="card-rigging" viewBox="0 0 360 76" fill="none" aria-hidden="true">
+        <path d="M-12 4 Q96 36 182 32 Q268 28 372 10" stroke="url(#gold-foil-grad)" stroke-width="1.6" />
+        <g transform="translate(62, 16) rotate(-6)">
+          <rect x="-7" y="0" width="14" height="36" rx="3.5" fill="url(#wood-pin-grad)" stroke="#8E6533" stroke-width="1" />
+          <line x1="0" y1="14" x2="0" y2="35" stroke="#8E6533" stroke-width="0.9" opacity="0.65" />
+          <rect x="-8.5" y="13" width="17" height="5" rx="2" fill="url(#gold-foil-grad)" stroke="#8E6533" stroke-width="0.7" />
+          <circle cx="0" cy="5.5" r="2" fill="#FFFDF9" opacity="0.75" />
+        </g>
+        <g transform="translate(298, 22) rotate(9)">
+          <rect x="-7" y="0" width="14" height="36" rx="3.5" fill="url(#wood-pin-grad)" stroke="#8E6533" stroke-width="1" />
+          <line x1="0" y1="14" x2="0" y2="35" stroke="#8E6533" stroke-width="0.9" opacity="0.65" />
+          <rect x="-8.5" y="13" width="17" height="5" rx="2" fill="url(#gold-foil-grad)" stroke="#8E6533" stroke-width="0.7" />
+          <circle cx="0" cy="5.5" r="2" fill="#FFFDF9" opacity="0.75" />
+        </g>
       </svg>
-    </section>
 
-    <!-- 2. Live Countdown Section -->
-    <section class="luxury-card gsap-reveal">
-      <div class="section-header">
-        <h2 class="section-title">العدّ التنازلي للحفل</h2>
-        <p class="section-subtitle">نترقب لحظة لقائكم بكل شوق</p>
-      </div>
+      <article class="paper-card paper-card--details" aria-label="تفاصيل موعد ومكان الحفل">
+        <svg class="card-grain" aria-hidden="true">
+          <rect width="100%" height="100%" filter="url(#cotton-paper-noise)" />
+        </svg>
 
-      <div class="countdown-grid" id="countdown-grid">
-        <div class="time-box">
-          <span class="time-value" id="cd-days">00</span>
-          <span class="time-label">يوم</span>
-        </div>
-        <div class="time-box">
-          <span class="time-value" id="cd-hours">00</span>
-          <span class="time-label">ساعة</span>
-        </div>
-        <div class="time-box">
-          <span class="time-value" id="cd-minutes">00</span>
-          <span class="time-label">دقيقة</span>
-        </div>
-        <div class="time-box">
-          <span class="time-value" id="cd-seconds">00</span>
-          <span class="time-label">ثانية</span>
-        </div>
-      </div>
-    </section>
+        <div class="card-foil-frame">
+          <span class="card-header-badge">✦ تفاصيل الاحتفال ✦</span>
+          <h2 class="card-heading">يسعدنا لقاؤكم في</h2>
 
-    <!-- 3. Event Details & Location Card -->
-    <section class="luxury-card gsap-reveal">
-      <div class="section-header">
-        <h2 class="section-title">تفاصيل الزمان والمكان</h2>
-        <p class="section-subtitle">يسعدنا استقبالكم في الموعد المحدد</p>
-      </div>
+          <div class="details-list">
+            <div class="detail-row">
+              <div class="detail-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="5" width="18" height="16" rx="3.5" stroke="url(#gold-foil-grad)" stroke-width="1.8" />
+                  <path d="M3 10h18" stroke="#8B5CF6" stroke-width="1.6" />
+                  <path d="M8 3v4M16 3v4" stroke="url(#gold-foil-grad)" stroke-width="1.8" stroke-linecap="round" />
+                  <circle cx="12" cy="15.5" r="2" fill="#8B5CF6" />
+                </svg>
+              </div>
+              <div class="detail-text-wrap">
+                <span class="detail-label">التاريخ</span>
+                <span id="detailDate" class="detail-value"></span>
+              </div>
+            </div>
 
-      <div class="details-grid">
-        <!-- Date -->
-        <div class="detail-item">
-          <div class="detail-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
+            <div class="detail-row">
+              <div class="detail-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" stroke="url(#gold-foil-grad)" stroke-width="1.8" />
+                  <path d="M12 7.5V12l3 2" stroke="#8B5CF6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="12" cy="12" r="1.2" fill="url(#gold-foil-grad)" />
+                </svg>
+              </div>
+              <div class="detail-text-wrap">
+                <span class="detail-label">الوقت</span>
+                <span id="detailTime" class="detail-value"></span>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <div class="detail-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"
+                    stroke="url(#gold-foil-grad)"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="12" cy="10" r="2.4" fill="#8B5CF6" />
+                </svg>
+              </div>
+              <div class="detail-text-wrap">
+                <span class="detail-label">المكان</span>
+                <span id="detailVenue" class="detail-value"></span>
+              </div>
+            </div>
+
+            <div class="detail-row">
+              <div class="detail-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 3l2.1 5.2L19.5 10l-5.4 1.8L12 17l-2.1-5.2L4.5 10l5.4-1.8L12 3Z"
+                    stroke="url(#gold-foil-grad)"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="18.5" cy="18" r="1.6" fill="#8B5CF6" />
+                  <circle cx="5.5" cy="17.5" r="1.4" fill="url(#gold-foil-grad)" />
+                </svg>
+              </div>
+              <div class="detail-text-wrap">
+                <span class="detail-label">أجواء الأمسية</span>
+                <span id="detailNote" class="detail-value"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="details-actions">
+            <a
+              id="mapsActionBtn"
+              href="https://maps.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-luxury btn-luxury--primary"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" stroke="currentColor" stroke-width="1.8" />
+                <circle cx="12" cy="10" r="2.2" fill="currentColor" />
+              </svg>
+              <span>موقع الحفل على الخريطة</span>
+            </a>
+
+            <button type="button" id="calendarActionBtn" class="btn-luxury btn-luxury--gold">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8" />
+                <path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <span>حفظ الموعد في التقويم</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- CARD 3: Coral-Pastel Clipped Card (-1.3deg) — Interactive RSVP & Birthday Wish -->
+    <div class="suspended-card-wrap" data-card="rsvp">
+      <svg class="card-rigging" viewBox="0 0 360 76" fill="none" aria-hidden="true">
+        <path d="M-12 10 Q90 44 180 33 Q270 22 372 6" stroke="url(#gold-foil-grad)" stroke-width="1.6" />
+        <g transform="translate(58, 22) rotate(-9)">
+          <rect x="-7" y="0" width="14" height="36" rx="3.5" fill="url(#wood-pin-grad)" stroke="#8E6533" stroke-width="1" />
+          <line x1="0" y1="14" x2="0" y2="35" stroke="#8E6533" stroke-width="0.9" opacity="0.65" />
+          <rect x="-8.5" y="13" width="17" height="5" rx="2" fill="url(#gold-foil-grad)" stroke="#8E6533" stroke-width="0.7" />
+          <circle cx="0" cy="5.5" r="2" fill="#FFFDF9" opacity="0.75" />
+        </g>
+        <g transform="translate(294, 15) rotate(6)">
+          <rect x="-7" y="0" width="14" height="36" rx="3.5" fill="url(#wood-pin-grad)" stroke="#8E6533" stroke-width="1" />
+          <line x1="0" y1="14" x2="0" y2="35" stroke="#8E6533" stroke-width="0.9" opacity="0.65" />
+          <rect x="-8.5" y="13" width="17" height="5" rx="2" fill="url(#gold-foil-grad)" stroke="#8E6533" stroke-width="0.7" />
+          <circle cx="0" cy="5.5" r="2" fill="#FFFDF9" opacity="0.75" />
+        </g>
+      </svg>
+
+      <article class="paper-card paper-card--rsvp" aria-label="تأكيد الحضور وتهنئة عيد الميلاد">
+        <svg class="card-grain" aria-hidden="true">
+          <rect width="100%" height="100%" filter="url(#cotton-paper-noise)" />
+        </svg>
+
+        <div class="card-foil-frame">
+          <span class="card-header-badge">✦ تأكيد الحضور ✦</span>
+          <h2 class="card-heading">نسعد بتأكيد حضوركم</h2>
+
+          <form id="rsvpForm" class="rsvp-form" novalidate>
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+            <div class="form-field">
+              <label for="guestNameInput" class="form-label">الاسم الكريم</label>
+              <input
+                id="guestNameInput"
+                name="guestName"
+                type="text"
+                class="form-input"
+                placeholder="اكتب اسمك الكريم هنا..."
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">هل ستشاركوننا الفرحة؟</span>
+              <div class="attendance-grid" role="radiogroup" aria-label="حالة الحضور">
+                <label class="attendance-option">
+                  <input type="radio" name="attendance" value="yes" checked />
+                  <span class="attendance-pill attendance-pill--yes">سأحضر بكل سرور</span>
+                </label>
+                <label class="attendance-option">
+                  <input type="radio" name="attendance" value="no" />
+                  <span class="attendance-pill attendance-pill--no">أعتذر عن الحضور</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="guestCountWrap" class="form-field guest-count-wrap">
+              <span class="form-label">عدد الحضور</span>
+              <div class="count-grid" role="radiogroup" aria-label="عدد الضيوف">
+                <label class="count-option">
+                  <input type="radio" name="guestCount" value="1" checked />
+                  <span class="count-pill">1</span>
+                </label>
+                <label class="count-option">
+                  <input type="radio" name="guestCount" value="2" />
+                  <span class="count-pill">2</span>
+                </label>
+                <label class="count-option">
+                  <input type="radio" name="guestCount" value="3" />
+                  <span class="count-pill">3</span>
+                </label>
+                <label class="count-option">
+                  <input type="radio" name="guestCount" value="4" />
+                  <span class="count-pill">4</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="wishTextarea" class="form-label">كلمة أو تهنئة لـ سلمى (اختياري)</label>
+              <textarea
+                id="wishTextarea"
+                name="birthdayWish"
+                class="form-textarea"
+                placeholder="اكتب أمنية لطيفة لعيد ميلادها..."
+              ></textarea>
+            </div>
+
+            <p id="rsvpError" class="form-error" role="alert"></p>
+
+            <button type="submit" class="btn-luxury btn-luxury--coral">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>إرسال التأكيد والتهنئة</span>
+            </button>
+          </form>
+          <script>
+            (function(){
+              var form = document.getElementById('rsvpForm');
+              if (!form) return;
+              form.addEventListener('submit', function (e) {
+                var honey = form.querySelector('input[name="_honey"]');
+                if (honey && honey.value.trim() !== '') { e.preventDefault(); return false; }
+                var now = Date.now();
+                var last = parseInt(localStorage.getItem('reesha_form_submit_' + form.id) || '0', 10);
+                if (now - last < 60000) {
+                  e.preventDefault();
+                  var err = document.getElementById('rsvpError');
+                  if (err) { err.textContent = 'يرجى الانتظار دقيقة واحدة قبل الإرسال مرة أخرى.'; err.classList.add('is-visible'); }
+                  setTimeout(function(){ if (err) err.classList.remove('is-visible'); }, 60000);
+                  return false;
+                }
+                localStorage.setItem('reesha_form_submit_' + form.id, String(now));
+              });
+            })();
+          </script>
+
+          <div id="rsvpKeepsake" class="rsvp-keepsake" aria-live="polite">
+            <svg class="keepsake-icon" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+              <circle cx="36" cy="36" r="32" fill="#EDE9FE" stroke="url(#gold-foil-grad)" stroke-width="2" />
+              <path
+                d="M36 14l4.5 11.2L52 28l-9.2 7.8L45.6 48 36 41.6 26.4 48l2.8-12.2L20 28l11.5-2.8L36 14Z"
+                fill="url(#gold-foil-grad)"
+                stroke="#8E6533"
+                stroke-width="1.2"
+                stroke-linejoin="round"
+              />
+              <circle cx="36" cy="32" r="3.5" fill="#FFFDF9" />
             </svg>
-          </div>
-          <div class="detail-text">
-            <h3>التاريخ</h3>
-            <p id="ui-display-date">الجمعة، ٢٥ ديسمبر ٢٠٢٦</p>
-            <span>نتشرف بحضوركم</span>
-          </div>
-        </div>
 
-        <!-- Time -->
-        <div class="detail-item">
-          <div class="detail-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
-          </div>
-          <div class="detail-text">
-            <h3>الوقت</h3>
-            <p id="ui-display-time">الساعة ٨:٠٠ مساءً</p>
-            <span>يبدأ استقبال الضيوف</span>
-          </div>
-        </div>
+            <h3 id="keepsakeTitle" class="keepsake-title"></h3>
+            <span id="keepsakeStatus" class="keepsake-status"></span>
 
-        <!-- Venue -->
-        <div class="detail-item">
-          <div class="detail-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-              <circle cx="12" cy="10" r="3" />
-            </svg>
-          </div>
-          <div class="detail-text">
-            <h3>المكان</h3>
-            <p id="ui-venue-name">قاعة ليلك للاحتفالات</p>
-            <span id="ui-venue-address">الشارقة - القصباء</span>
+            <div id="keepsakeWishBox" class="keepsake-wish-box"></div>
+
+            <div class="keepsake-actions">
+              <a
+                id="whatsappConfirmBtn"
+                href="https://wa.me/971500000000"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-luxury btn-luxury--whatsapp"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M20 11.5a8.4 8.4 0 0 1-12.3 7.4L4 20l1.1-3.6A8.4 8.4 0 1 1 20 11.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9.5 9.2c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.4c.1.2.1.4-.1.6l-.4.5c.6 1 1.4 1.8 2.4 2.4l.5-.4c.2-.2.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.5.3-1.5.5-2.7 0-1.6-.6-3.7-2.6-4.3-4.3-.5-1.2-.3-2.2 0-2.7Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>إرسال التأكيد عبر واتساب</span>
+              </a>
+
+              <button type="button" id="editRsvpBtn" class="keepsake-edit-btn">
+                تعديل البيانات
+              </button>
+            </div>
           </div>
         </div>
-
-        <!-- Note / Dress Code -->
-        <div class="detail-item">
-          <div class="detail-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-          </div>
-          <div class="detail-text">
-            <h3>ملاحظة الحفل</h3>
-            <p id="ui-party-note">أمسية احتفالية دافئة</p>
-            <span>نرجو تأكيد الحضور مسبقاً</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="actions-row">
-        <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-gold" id="ui-maps-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          <span>موقع الحفل على الخريطة</span>
-        </a>
-
-        <button type="button" class="btn-outline" id="download-ics-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-            <line x1="16" y1="2" x2="16" y2="6" />
-            <line x1="8" y1="2" x2="8" y2="6" />
-            <line x1="3" y1="10" x2="21" y2="10" />
-          </svg>
-          <span>حفظ الموعد في التقويم</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- 4. Guest Attendance Confirmation (RSVP) -->
-    <section class="luxury-card gsap-reveal">
-      <div class="section-header">
-        <h2 class="section-title">تأكيد الحضور</h2>
-        <p class="section-subtitle">يسعدنا معرفة تشريفكم لنا في هذه المناسبة</p>
-      </div>
-
-      <form class="rsvp-form" id="rsvp-form">
-        <div class="form-group">
-          <label for="guest-name">الاسم الكريم *</label>
-          <input type="text" id="guest-name" class="form-control" placeholder="اكتب اسمك الكامل هنا" required />
-        </div>
-
-        <div class="form-group">
-          <label>حالة الحضور *</label>
-          <div class="radio-pills">
-            <label class="radio-pill">
-              <input type="radio" name="attendance" value="attending" checked />
-              <span>سأحضر بكل سرور</span>
-            </label>
-            <label class="radio-pill">
-              <input type="radio" name="attendance" value="declining" />
-              <span>أعتذر عن الحضور</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="form-group" id="guests-count-group">
-          <label for="guests-count">عدد الحضور</label>
-          <select id="guests-count" class="form-control">
-            <option value="1">شخص واحد (١)</option>
-            <option value="2">شخصان (٢)</option>
-            <option value="3">ثلاثة أشخاص (٣)</option>
-            <option value="4">أربعة أشخاص (٤)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="guest-message">كلمة لطيفة لصاحب الحفل (اختياري)</label>
-          <textarea id="guest-message" class="form-control" rows="3" placeholder="اترك معايدة أو ملاحظة جميلة..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-gold" style="width: 100%;">
-          <span>إرسال تأكيد الحضور</span>
-        </button>
-      </form>
-
-      <div class="rsvp-success" id="rsvp-success">
-        <h3 id="rsvp-success-title">تم تسجيل ردك بكل سرور</h3>
-        <p id="rsvp-success-body">شكراً لتأكيد حضورك، بانتظار رؤيتك ومشاركتك لنا أجمل اللحظات في الحفل!</p>
-      </div>
-    </section>
+      </article>
+    </div>
 
   </main>
 
-  <!-- =========================================================
-       MANDATORY ELECTRONIC SIGNATURE ("REESHA - ريشة")
-  ========================================================= -->
-  <style>
-    .reesha-footer {
-      --sig-gold-dark: #8E6533;
-      --sig-gold-mid: #C9A25D;
-      --sig-gold-light: #E8CFA0;
-      --sig-text-muted: #D4B475;
-
-      width: 100%;
-      padding: 36px 16px 28px;
-      margin-top: 40px;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border-top: 1px solid rgba(201, 162, 93, 0.22);
-    }
-
-    .reesha-signature-link {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      text-decoration: none;
-      opacity: 0.88;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .reesha-signature-link:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-    }
-
-    .reesha-svg-logo {
-      width: 145px;
-      height: auto;
-      overflow: visible;
-    }
-
-    .reesha-credit-note {
-      margin-top: 6px;
-      font-family: 'Tajawal', sans-serif;
-      font-size: 11px;
-      color: var(--sig-text-muted);
-      letter-spacing: 0.5px;
-      opacity: 0.85;
-    }
-  </style>
-
-  <footer class="reesha-footer" id="reesha-signature">
-    <a href="https://www.instagram.com/reesha_invitations10/" target="_blank" rel="noopener" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
-      <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#C59B48" />
-            <stop offset="35%" stop-color="#E2C07D" />
-            <stop offset="65%" stop-color="#F5E2B8" />
-            <stop offset="100%" stop-color="#B08438" />
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke="url(#reeshaMetallic)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="74" y="48" width="92" height="58" rx="3" />
-          <polyline points="74,48 120,20 166,48" />
-          <line x1="74" y1="48" x2="103" y2="75" />
-          <line x1="166" y1="48" x2="137" y2="75" />
-          <line x1="74" y1="106" x2="102" y2="81" />
-          <line x1="166" y1="106" x2="138" y2="81" />
-        </g>
-        <g direction="ltr">
-          <text x="115" y="92" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold">S</text>
-          <text x="127" y="96" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" opacity="0.92">R</text>
-        </g>
-        <g fill="none" stroke="url(#reeshaMetallic)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M 138 56 C 147 34, 166 18, 187 11 C 183 27, 173 42, 158 51 C 150 56, 143 57, 138 56 Z" stroke-width="2" fill="rgba(201, 162, 93, 0.12)" />
-          <path d="M 131 66 Q 158 38 187 11" stroke-width="1.8" />
-          <line x1="154" y1="36" x2="163" y2="38" stroke-width="1.3" />
-          <line x1="163" y1="27" x2="173" y2="29" stroke-width="1.3" />
-          <line x1="147" y1="45" x2="155" y2="47" stroke-width="1.3" />
-        </g>
-        <text x="120" y="150" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Amiri', serif" font-size="36" font-weight="700">ريشة</text>
-        <text x="120" y="176" direction="ltr" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="600" letter-spacing="5">REESHA</text>
-        <text x="120" y="196" direction="ltr" text-anchor="middle" fill="#D4B475" font-family="'Tajawal', sans-serif" font-size="9.5" letter-spacing="1">DIGITAL INVITATIONS • للدعوات الرقمية</text>
-      </svg>
-      <span class="reesha-credit-note">صُمّم بكل حب وإتقان • By Salam</span>
-    </a>
-  </footer>
-
-  <!-- =========================================================
-       CONFIGURATION & INTERACTIVE LOGIC
-  ========================================================= -->
   <script>
-    // 1. EASY PARTY CONFIGURATION (تعديل بيانات الحفل من هنا بسهولة)
     const PARTY_CONFIG = {
       celebrantName: "سلمى",
       hostLine: "بكل الحب والسرور ندعوكم لمشاركتنا فرحة وحضور حفل عيد ميلاد",
       heroNote: "تكتمل بهجة هذه الليلة بوجودكم ومشاركتكم لنا أجمل الأوقات والذكريات السعيدة. حضوركم يسعدنا ويزيد الحفل تألقاً.",
-      // اتركها "AUTO_DEMO" ليعمل العدّ التنازلي تلقائياً في المعاينة، أو ضع تاريخاً بصيغة "2026-12-25T20:00:00"
-      eventDateISO: "AUTO_DEMO",
       displayDate: "الجمعة، ٢٥ ديسمبر ٢٠٢٦",
       displayTime: "الساعة ٨:٠٠ مساءً",
       venueName: "قاعة ليلك للاحتفالات",
@@ -962,205 +1554,610 @@
       mapsUrl: "https://maps.google.com"
     };
 
-    document.addEventListener("DOMContentLoaded", () => {
-      // Populate UI from PARTY_CONFIG
-      document.getElementById("ui-celebrant-name").textContent = PARTY_CONFIG.celebrantName;
-      document.getElementById("ui-host-line").textContent = PARTY_CONFIG.hostLine;
-      document.getElementById("ui-hero-note").textContent = PARTY_CONFIG.heroNote;
-      document.getElementById("ui-display-date").textContent = PARTY_CONFIG.displayDate;
-      document.getElementById("ui-display-time").textContent = PARTY_CONFIG.displayTime;
-      document.getElementById("ui-venue-name").textContent = PARTY_CONFIG.venueName;
-      document.getElementById("ui-venue-address").textContent = PARTY_CONFIG.venueAddress;
-      document.getElementById("ui-party-note").textContent = PARTY_CONFIG.partyNote;
-      document.getElementById("ui-maps-btn").href = PARTY_CONFIG.mapsUrl;
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Hydrate Party Config & Dynamic Guest Personalization (?to=...)
+      const urlParams = new URLSearchParams(window.location.search);
+      const guestParamRaw = urlParams.get('to');
+      const guestNameParam = guestParamRaw ? ((guestParamRaw.trim()).replace(/[<>]/g, '').slice(0, 60)) : '';
 
-      // 2. AMBIENT STARLIGHT & GOLDEN DUST CANVAS
-      const canvas = document.getElementById("starlight-canvas");
-      const ctx = canvas.getContext("2d");
-      let stars = [];
+      document.getElementById('heroHostLine').textContent = PARTY_CONFIG.hostLine;
+      document.getElementById('heroCelebrantName').textContent = PARTY_CONFIG.celebrantName;
+      document.getElementById('heroNote').textContent = PARTY_CONFIG.heroNote;
 
-      function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        const count = Math.min(85, Math.floor((canvas.width * canvas.height) / 14000));
-        stars = Array.from({ length: count }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 1.8 + 0.5,
-          alpha: Math.random() * 0.7 + 0.2,
-          delta: (Math.random() * 0.015 + 0.005) * (Math.random() < 0.5 ? 1 : -1),
-          vy: -(Math.random() * 0.22 + 0.06)
-        }));
+      document.getElementById('detailDate').textContent = PARTY_CONFIG.displayDate;
+      document.getElementById('detailTime').textContent = PARTY_CONFIG.displayTime;
+      document.getElementById('detailVenue').textContent = `${PARTY_CONFIG.venueName} — ${PARTY_CONFIG.venueAddress}`;
+      document.getElementById('detailNote').textContent = PARTY_CONFIG.partyNote;
+      document.getElementById('mapsActionBtn').href = PARTY_CONFIG.mapsUrl;
+
+      const guestTag = document.getElementById('guestTag');
+      const guestTagText = document.getElementById('guestTagText');
+      const guestNameInput = document.getElementById('guestNameInput');
+
+      if (guestNameParam) {
+        guestTagText.textContent = `إلى ضيفنا العزيز / ${guestNameParam}`;
+        guestTag.classList.add('is-visible');
+        guestNameInput.value = guestNameParam;
       }
 
-      function animateStars() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (const s of stars) {
-          s.alpha += s.delta;
-          if (s.alpha >= 0.92 || s.alpha <= 0.15) s.delta *= -1;
-          s.y += s.vy;
-          if (s.y < -5) {
-            s.y = canvas.height + 5;
-            s.x = Math.random() * canvas.width;
-          }
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(234, 209, 158, ${s.alpha.toFixed(2)})`;
-          ctx.fill();
-        }
-        requestAnimationFrame(animateStars);
-      }
-
-      resizeCanvas();
-      animateStars();
-      window.addEventListener("resize", resizeCanvas);
-
-      // 3. INTERACTIVE WAX SEAL ENVELOPE OPENING
-      const openBtn = document.getElementById("open-seal-btn");
-      const overlay = document.getElementById("envelope-overlay");
-      const envLeft = document.getElementById("env-left");
-      const envRight = document.getElementById("env-right");
-      const envCenter = document.getElementById("env-center");
-      const envFrame = document.getElementById("env-frame");
-
-      function triggerGoldConfetti() {
-        if (typeof confetti === "function") {
-          confetti({
-            particleCount: 65,
-            spread: 70,
-            origin: { y: 0.55 },
-            colors: ["#C59B48", "#F5E2B8", "#E2C07D", "#FFFFFF"]
-          });
-        }
-      }
-
-      openBtn.addEventListener("click", () => {
-        triggerGoldConfetti();
-        document.body.classList.remove("envelope-locked");
-
-        if (typeof gsap !== "undefined") {
-          const tl = gsap.timeline({
-            onComplete: () => {
-              overlay.style.display = "none";
-            }
-          });
-          tl.to([envCenter, envFrame], { opacity: 0, scale: 0.94, duration: 0.45, ease: "power2.in" })
-            .to(envLeft, { xPercent: -102, duration: 0.9, ease: "power3.inOut" }, "-=0.15")
-            .to(envRight, { xPercent: 102, duration: 0.9, ease: "power3.inOut" }, "<")
-            .from(".gsap-reveal", {
-              opacity: 0,
-              y: 26,
-              duration: 0.75,
-              stagger: 0.14,
-              ease: "power2.out"
-            }, "-=0.45");
-        } else {
-          overlay.style.display = "none";
-        }
-      });
-
-      // Signature Entrance Animation
-      if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
-        gsap.registerPlugin(ScrollTrigger);
-        gsap.from("#reesha-signature", {
-          opacity: 0,
-          y: 20,
-          duration: 1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: "#reesha-signature",
-            start: "top 95%"
-          }
-        });
-      }
-
-      // 4. LIVE COUNTDOWN TIMER
-      const targetTimestamp = PARTY_CONFIG.eventDateISO === "AUTO_DEMO"
-        ? Date.now() + 12 * 24 * 60 * 60 * 1000 + 5 * 60 * 60 * 1000
-        : new Date(PARTY_CONFIG.eventDateISO).getTime();
-
-      const elDays = document.getElementById("cd-days");
-      const elHours = document.getElementById("cd-hours");
-      const elMinutes = document.getElementById("cd-minutes");
-      const elSeconds = document.getElementById("cd-seconds");
-
-      function updateCountdown() {
-        const diff = Math.max(0, targetTimestamp - Date.now());
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-
-        elDays.textContent = String(days).padStart(2, "0");
-        elHours.textContent = String(hours).padStart(2, "0");
-        elMinutes.textContent = String(minutes).padStart(2, "0");
-        elSeconds.textContent = String(seconds).padStart(2, "0");
-      }
-
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-
-      // 5. DOWNLOAD .ICS CALENDAR FILE
-      document.getElementById("download-ics-btn").addEventListener("click", () => {
-        const start = new Date(targetTimestamp);
-        const end = new Date(targetTimestamp + 3 * 60 * 60 * 1000);
-        const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-
+      // 2. Calendar .ics File Download (Dec 25, 2026 at 8:00 PM Asia/Dubai)
+      const calendarActionBtn = document.getElementById('calendarActionBtn');
+      calendarActionBtn.addEventListener('click', () => {
         const icsContent = [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          "PRODID:-//REESHA Digital Invitations//AR",
-          "BEGIN:VEVENT",
-          `DTSTART:${fmt(start)}`,
-          `DTEND:${fmt(end)}`,
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Birthday Invitation//AR',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'BEGIN:VTIMEZONE',
+          'TZID:Asia/Dubai',
+          'BEGIN:STANDARD',
+          'DTSTART:19700101T000000',
+          'TZOFFSETFROM:+0400',
+          'TZOFFSETTO:+0400',
+          'TZNAME:GST',
+          'END:STANDARD',
+          'END:VTIMEZONE',
+          'BEGIN:VEVENT',
+          'UID:birthday-salma-20261225@invitation.local',
+          'DTSTAMP:20260101T000000Z',
+          'DTSTART;TZID=Asia/Dubai:20261225T200000',
+          'DTEND;TZID=Asia/Dubai:20261225T233000',
           `SUMMARY:حفل عيد ميلاد ${PARTY_CONFIG.celebrantName}`,
+          `DESCRIPTION:${PARTY_CONFIG.hostLine} ${PARTY_CONFIG.celebrantName} - ${PARTY_CONFIG.partyNote}`,
           `LOCATION:${PARTY_CONFIG.venueName} - ${PARTY_CONFIG.venueAddress}`,
-          `DESCRIPTION:${PARTY_CONFIG.hostLine} ${PARTY_CONFIG.celebrantName}`,
-          "END:VEVENT",
-          "END:VCALENDAR"
-        ].join("\r\n");
+          'STATUS:CONFIRMED',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
 
-        const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = "birthday-invitation.ics";
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'birthday-invitation-salma.ics';
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
       });
 
-      // 6. INTERACTIVE RSVP FORM HANDLING
-      const rsvpForm = document.getElementById("rsvp-form");
-      const guestsGroup = document.getElementById("guests-count-group");
-      const attendanceInputs = document.querySelectorAll('input[name="attendance"]');
+      // 3. Interactive RSVP & Birthday Wish Form
+      const rsvpForm = document.getElementById('rsvpForm');
+      const rsvpError = document.getElementById('rsvpError');
+      const guestCountWrap = document.getElementById('guestCountWrap');
+      const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+      const rsvpKeepsake = document.getElementById('rsvpKeepsake');
+      const keepsakeTitle = document.getElementById('keepsakeTitle');
+      const keepsakeStatus = document.getElementById('keepsakeStatus');
+      const keepsakeWishBox = document.getElementById('keepsakeWishBox');
+      const whatsappConfirmBtn = document.getElementById('whatsappConfirmBtn');
+      const editRsvpBtn = document.getElementById('editRsvpBtn');
 
-      attendanceInputs.forEach((radio) => {
-        radio.addEventListener("change", (e) => {
-          guestsGroup.style.display = e.target.value === "attending" ? "flex" : "none";
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      attendanceRadios.forEach(radio => {
+        radio.addEventListener('change', (e) => {
+          if (e.target.value === 'no') {
+            guestCountWrap.classList.add('is-hidden');
+          } else {
+            guestCountWrap.classList.remove('is-hidden');
+          }
         });
       });
 
-      rsvpForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const guestName = document.getElementById("guest-name").value.trim();
-        const status = document.querySelector('input[name="attendance"]:checked').value;
-        const successBox = document.getElementById("rsvp-success");
-        const successTitle = document.getElementById("rsvp-success-title");
-        const successBody = document.getElementById("rsvp-success-body");
+      function fireRsvpConfetti() {
+        if (prefersReducedMotion || typeof confetti !== 'function') return;
+        const palette = ['#8B5CF6', '#06B6D4', '#F43F5E', '#C9A25D', '#E8CFA0'];
+        confetti({
+          particleCount: 75,
+          spread: 80,
+          startVelocity: 36,
+          origin: { x: 0.5, y: 0.65 },
+          colors: palette,
+          disableForReducedMotion: true
+        });
+      }
 
-        if (status === "attending") {
-          successTitle.textContent = `أهلاً بك يا ${guestName}، تم تأكيد حضورك!`;
-          successBody.textContent = "يسعدنا جداً تشريفك لنا، بانتظار رؤيتك ومشاركتك أجمل اللحظات في الحفل.";
-          triggerGoldConfetti();
-        } else {
-          successTitle.textContent = `شكراً لتواصلك يا ${guestName}`;
-          successBody.textContent = "تم تسجيل اعتذارك بكل ود، نرجو أن نراك في مناسبات سعيدة قادمة بإذن الله.";
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        rsvpError.classList.remove('is-visible');
+
+        const guestName = guestNameInput.value.trim();
+        if (!guestName) {
+          rsvpError.textContent = 'يرجى كتابة الاسم الكريم قبل إرسال التأكيد.';
+          rsvpError.classList.add('is-visible');
+          guestNameInput.focus();
+          return;
         }
 
-        rsvpForm.style.display = "none";
-        successBox.style.display = "block";
+        const attendance = document.querySelector('input[name="attendance"]:checked').value;
+        const guestCount = document.querySelector('input[name="guestCount"]:checked').value;
+        const wish = document.getElementById('wishTextarea').value.trim();
+
+        const isAttending = attendance === 'yes';
+
+        keepsakeTitle.textContent = isAttending
+          ? `نسعد بحضورك يا ${guestName}`
+          : `شكراً للطفك يا ${guestName}`;
+
+        keepsakeStatus.textContent = isAttending
+          ? `تم تأكيد الحضور • عدد الضيوف: ${guestCount}`
+          : 'تم تسجيل الاعتذار مع أطيب التمنيات';
+
+        if (wish) {
+          keepsakeWishBox.textContent = `«${wish}»`;
+          keepsakeWishBox.style.display = 'block';
+        } else {
+          keepsakeWishBox.textContent = isAttending
+            ? `نتطلع بشوق للقائكم في حفل عيد ميلاد ${PARTY_CONFIG.celebrantName} يوم ${PARTY_CONFIG.displayDate}.`
+            : `سنفتقد حضوركم في هذه الليلة السعيدة، ونتمنى لكم دوام الصحة والفرح.`;
+          keepsakeWishBox.style.display = 'block';
+        }
+
+        const waLines = [
+          `مرحباً، أنا ${guestName}`,
+          isAttending
+            ? `أؤكد حضوري لحفل عيد ميلاد ${PARTY_CONFIG.celebrantName} بكل سرور (عدد الحضور: ${guestCount}).`
+            : `أعتذر عن الحضور لحفل عيد ميلاد ${PARTY_CONFIG.celebrantName} وأتمنى لها عيد ميلاد سعيداً.`
+        ];
+        if (wish) {
+          waLines.push(`تهنئتي: ${wish}`);
+        }
+        whatsappConfirmBtn.href = `https://wa.me/971500000000?text=${encodeURIComponent(waLines.join('\n'))}`;
+
+        if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+          gsap.to(rsvpForm, {
+            opacity: 0,
+            y: -10,
+            duration: 0.25,
+            onComplete: () => {
+              rsvpForm.style.display = 'none';
+              rsvpKeepsake.classList.add('is-visible');
+              gsap.fromTo(
+                rsvpKeepsake,
+                { opacity: 0, y: 14, scale: 0.96 },
+                { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(1.4)' }
+              );
+              fireRsvpConfetti();
+            }
+          });
+        } else {
+          rsvpForm.style.display = 'none';
+          rsvpKeepsake.classList.add('is-visible');
+          fireRsvpConfetti();
+        }
       });
+
+      editRsvpBtn.addEventListener('click', () => {
+        rsvpKeepsake.classList.remove('is-visible');
+        rsvpForm.style.display = 'flex';
+        if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+          gsap.fromTo(rsvpForm, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3 });
+        } else {
+          rsvpForm.style.opacity = '1';
+        }
+      });
+
+      // 4. Stage 1 Curtain Reveal & Stage 3 Suspended Clothespin ScrollTrigger Choreography
+      if (typeof gsap === 'undefined') return;
+      if (typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+      }
+
+      const curtainOverlay = document.getElementById('curtainOverlay');
+      const starTrigger = document.getElementById('starTrigger');
+      const starOrnament = starTrigger.querySelector('.star-ornament-svg');
+      const starAura = starTrigger.querySelector('.star-aura');
+      const garlandRight = document.getElementById('garlandRight');
+      const garlandLeft = document.getElementById('garlandLeft');
+      const sparkles = document.querySelectorAll('[data-sparkle]');
+      const invitationCanvas = document.getElementById('invitationCanvas');
+      const replayBtn = document.getElementById('replayBtn');
+      const heroCardWrap = document.querySelector('[data-card="hero"]');
+      const detailsCardWrap = document.querySelector('[data-card="details"]');
+      const rsvpCardWrap = document.querySelector('[data-card="rsvp"]');
+
+      let isRevealed = false;
+      let isAnimating = false;
+      let idleTweens = [];
+
+      function startIdleAnimations() {
+        stopIdleAnimations();
+        if (prefersReducedMotion) return;
+
+        const pulseTween = gsap.to(starOrnament, {
+          scale: 1.07,
+          duration: 1.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+
+        const auraTween = gsap.to(starAura, {
+          scale: 1.18,
+          opacity: 0.9,
+          duration: 1.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+
+        const swayRight = gsap.to(garlandRight, {
+          rotation: 1.4,
+          duration: 2.8,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+
+        const swayLeft = gsap.to(garlandLeft, {
+          rotation: -1.4,
+          duration: 3.1,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+
+        const sparkleTween = gsap.to(sparkles, {
+          scale: 1.28,
+          opacity: 0.95,
+          duration: 1.6,
+          stagger: { each: 0.25, repeat: -1, yoyo: true },
+          ease: 'sine.inOut'
+        });
+
+        idleTweens.push(pulseTween, auraTween, swayRight, swayLeft, sparkleTween);
+      }
+
+      function stopIdleAnimations() {
+        idleTweens.forEach(tw => tw.kill());
+        idleTweens = [];
+      }
+
+      function fireCelebrationConfetti() {
+        if (prefersReducedMotion || typeof confetti !== 'function') return;
+
+        const rect = starTrigger.getBoundingClientRect();
+        const originX = (rect.left + rect.width / 2) / window.innerWidth;
+        const originY = (rect.top + rect.height / 2) / window.innerHeight;
+        const palette = ['#8B5CF6', '#06B6D4', '#F43F5E', '#C9A25D', '#E8CFA0'];
+
+        confetti({
+          particleCount: 85,
+          spread: 86,
+          startVelocity: 42,
+          ticks: 180,
+          origin: { x: originX, y: originY },
+          colors: palette,
+          disableForReducedMotion: true
+        });
+
+        setTimeout(() => {
+          confetti({
+            particleCount: 45,
+            angle: 60,
+            spread: 58,
+            origin: { x: 0.15, y: 0.55 },
+            colors: palette,
+            disableForReducedMotion: true
+          });
+          confetti({
+            particleCount: 45,
+            angle: 120,
+            spread: 58,
+            origin: { x: 0.85, y: 0.55 },
+            colors: palette,
+            disableForReducedMotion: true
+          });
+        }, 180);
+      }
+
+      function setupScrollReveals() {
+        if (prefersReducedMotion || typeof ScrollTrigger === 'undefined') return;
+
+        const hangingCards = [
+          { el: detailsCardWrap, swingAngle: -4.2 },
+          { el: rsvpCardWrap, swingAngle: 4.2 }
+        ];
+
+        hangingCards.forEach(({ el, swingAngle }) => {
+          if (!el || el.dataset.scrollBound) return;
+          el.dataset.scrollBound = 'true';
+
+          gsap.fromTo(
+            el,
+            {
+              y: 44,
+              opacity: 0,
+              rotation: swingAngle
+            },
+            {
+              y: 0,
+              opacity: 1,
+              rotation: 0,
+              duration: 1.25,
+              ease: 'elastic.out(1, 0.55)',
+              transformOrigin: 'top center',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 84%',
+                once: true
+              }
+            }
+          );
+        });
+      }
+
+      function openInvitation() {
+        if (isRevealed || isAnimating) return;
+        isAnimating = true;
+        stopIdleAnimations();
+
+        if (prefersReducedMotion) {
+          gsap.set(curtainOverlay, { autoAlpha: 0, display: 'none' });
+          document.body.classList.remove('curtain-active');
+          gsap.set(invitationCanvas, { autoAlpha: 1 });
+          invitationCanvas.setAttribute('aria-hidden', 'false');
+          gsap.set(replayBtn, { autoAlpha: 1, scale: 1 });
+          isRevealed = true;
+          isAnimating = false;
+          if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+          return;
+        }
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            isRevealed = true;
+            isAnimating = false;
+            curtainOverlay.style.display = 'none';
+            setupScrollReveals();
+            if (typeof ScrollTrigger !== 'undefined') {
+              ScrollTrigger.refresh();
+            }
+          }
+        });
+
+        tl.to(starTrigger, {
+          scale: 1.32,
+          rotation: 360,
+          duration: 0.68,
+          ease: 'back.in(1.4)',
+          onComplete: fireCelebrationConfetti
+        })
+        .to(starTrigger, {
+          scale: 2.1,
+          autoAlpha: 0,
+          duration: 0.34,
+          ease: 'power2.out'
+        }, '+=0.04')
+        .to(garlandRight, {
+          xPercent: 55,
+          yPercent: -135,
+          rotation: 18,
+          autoAlpha: 0,
+          duration: 0.85,
+          ease: 'back.in(1.2)'
+        }, '-=0.35')
+        .to(garlandLeft, {
+          xPercent: -55,
+          yPercent: -135,
+          rotation: -18,
+          autoAlpha: 0,
+          duration: 0.85,
+          ease: 'back.in(1.2)'
+        }, '<')
+        .to(curtainOverlay, {
+          autoAlpha: 0,
+          duration: 0.55,
+          ease: 'power2.out',
+          onStart: () => {
+            document.body.classList.remove('curtain-active');
+            invitationCanvas.setAttribute('aria-hidden', 'false');
+          }
+        }, '-=0.45')
+        .set(invitationCanvas, { autoAlpha: 1 }, '-=0.35')
+        .fromTo(
+          heroCardWrap,
+          { y: -42, opacity: 0, scale: 0.94 },
+          { y: 0, opacity: 1, scale: 1, duration: 0.85, ease: 'elastic.out(1, 0.72)' },
+          '-=0.3'
+        )
+        .to(replayBtn, {
+          autoAlpha: 1,
+          scale: 1,
+          duration: 0.45,
+          ease: 'back.out(1.7)'
+        }, '-=0.5');
+      }
+
+      function closeAndReplay() {
+        if (!isRevealed || isAnimating) return;
+        isAnimating = true;
+
+        if (prefersReducedMotion) {
+          window.scrollTo({ top: 0 });
+          gsap.set(replayBtn, { autoAlpha: 0, scale: 0.8 });
+          gsap.set(invitationCanvas, { autoAlpha: 0 });
+          invitationCanvas.setAttribute('aria-hidden', 'true');
+          curtainOverlay.style.display = 'flex';
+          gsap.set([curtainOverlay, starTrigger, garlandRight, garlandLeft], {
+            autoAlpha: 1,
+            clearProps: 'transform'
+          });
+          document.body.classList.add('curtain-active');
+          isRevealed = false;
+          isAnimating = false;
+          return;
+        }
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            document.body.classList.add('curtain-active');
+            invitationCanvas.setAttribute('aria-hidden', 'true');
+            isRevealed = false;
+            isAnimating = false;
+            startIdleAnimations();
+          }
+        });
+
+        tl.to(replayBtn, {
+          autoAlpha: 0,
+          scale: 0.75,
+          duration: 0.25,
+          ease: 'power2.in'
+        })
+        .to(invitationCanvas, {
+          autoAlpha: 0,
+          duration: 0.3,
+          ease: 'power2.in'
+        }, '<')
+        .set(curtainOverlay, { display: 'flex', autoAlpha: 0 })
+        .set([starTrigger, starOrnament, starAura], {
+          scale: 0.75,
+          rotation: 0,
+          autoAlpha: 0
+        })
+        .set(garlandRight, { xPercent: 45, yPercent: -110, rotation: 12, autoAlpha: 0 })
+        .set(garlandLeft, { xPercent: -45, yPercent: -110, rotation: -12, autoAlpha: 0 })
+        .to(curtainOverlay, {
+          autoAlpha: 1,
+          duration: 0.4,
+          ease: 'power2.out'
+        })
+        .to([garlandRight, garlandLeft], {
+          xPercent: 0,
+          yPercent: 0,
+          rotation: 0,
+          autoAlpha: 1,
+          duration: 0.75,
+          ease: 'elastic.out(1, 0.78)'
+        }, '-=0.15')
+        .to(starTrigger, {
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.6,
+          ease: 'back.out(1.7)'
+        }, '-=0.55')
+        .set([starOrnament, starAura], { scale: 1, autoAlpha: 1 }, '<');
+      }
+
+      starTrigger.addEventListener('click', openInvitation);
+      replayBtn.addEventListener('click', closeAndReplay);
+
+      startIdleAnimations();
     });
   </script>
+
+<style>
+  .reesha-footer {
+    --sig-gold-dark: #8E6533;
+    --sig-gold-mid: #C9A25D;
+    --sig-gold-light: #E8CFA0;
+    --sig-text-muted: #9A7B56;
+
+    width: 100%;
+    padding: 36px 16px 28px;
+    margin-top: 40px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid rgba(201, 162, 93, 0.22);
+  }
+
+  .reesha-signature-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    opacity: 0.88;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .reesha-signature-link:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  .reesha-svg-logo {
+    width: 145px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .reesha-credit-note {
+    margin-top: 6px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 11px;
+    color: var(--sig-text-muted);
+    letter-spacing: 0.5px;
+    opacity: 0.85;
+  }
+</style>
+
+<footer class="reesha-footer" id="reesha-signature">
+    <a href="https://instagram.com/reesha_invitations10" target="_blank" rel="noopener noreferrer" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+    
+    <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#8E6533" />
+          <stop offset="35%" stop-color="#C9A25D" />
+          <stop offset="65%" stop-color="#E6C994" />
+          <stop offset="100%" stop-color="#7A5226" />
+        </linearGradient>
+      </defs>
+
+      <g fill="none" stroke="url(#reeshaMetallic)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="74" y="48" width="92" height="58" rx="3" />
+        <polyline points="74,48 120,20 166,48" />
+        <line x1="74" y1="48" x2="103" y2="75" />
+        <line x1="166" y1="48" x2="137" y2="75" />
+        <line x1="74" y1="106" x2="102" y2="81" />
+        <line x1="166" y1="106" x2="138" y2="81" />
+      </g>
+
+      <g direction="ltr">
+        <text x="115" y="92" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold">S</text>
+        <text x="127" y="96" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" opacity="0.92">R</text>
+      </g>
+
+      <g fill="none" stroke="url(#reeshaMetallic)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 138 56 C 147 34, 166 18, 187 11 C 183 27, 173 42, 158 51 C 150 56, 143 57, 138 56 Z" stroke-width="2" fill="rgba(201, 162, 93, 0.12)" />
+        <path d="M 131 66 Q 158 38 187 11" stroke-width="1.8" />
+        <line x1="154" y1="36" x2="163" y2="38" stroke-width="1.3" />
+        <line x1="163" y1="27" x2="173" y2="29" stroke-width="1.3" />
+        <line x1="147" y1="45" x2="155" y2="47" stroke-width="1.3" />
+      </g>
+
+      <text x="120" y="150" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Amiri', serif" font-size="36" font-weight="700">ريشة</text>
+
+      <text x="120" y="176" direction="ltr" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="600" letter-spacing="5">REESHA</text>
+
+      <text x="120" y="196" direction="ltr" text-anchor="middle" fill="#9A7B56" font-family="'Tajawal', sans-serif" font-size="9.5" letter-spacing="1">DIGITAL INVITATIONS • للدعوات الرقمية</text>
+    </svg>
+
+    <span class="reesha-credit-note">صُمّم بكل حب وإتقان • By Salam</span>
+  </a>
+</footer>
+
+<script>
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+  gsap.from("#reesha-signature", {
+    opacity: 0,
+    y: 20,
+    duration: 1,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: "#reesha-signature",
+      start: "top 95%"
+    }
+  });
+}
+</script>
 </body>
 </html>

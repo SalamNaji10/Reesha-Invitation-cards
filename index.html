@@ -1428,14 +1428,15 @@
 
     .reesha-gallery__grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(1, 1fr);
       gap: 0.75rem;
       width: 100%;
+      overflow: visible;
     }
 
     @media (min-width: 992px) {
       .reesha-gallery__grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(3, 1fr);
         gap: 1.75rem;
       }
     }
@@ -1873,6 +1874,7 @@
     }
 
     .reesha-modal__stage {
+      position: relative;
       flex: 1 1 auto;
       display: flex;
       align-items: center;
@@ -1883,6 +1885,8 @@
     }
 
     .reesha-modal__frame-shell {
+      position: relative;
+      z-index: 10;
       display: flex;
       flex-direction: column;
       height: 100%;
@@ -1892,6 +1896,8 @@
 
     .reesha-modal__frame-shell.is-mobile {
       width: 360px;
+      max-height: calc(100vh - 155px);
+      aspect-ratio: 9 / 19;
       max-width: 100%;
       padding: 0.55rem 0.45rem;
       border-radius: 30px;
@@ -2012,6 +2018,133 @@
       to {
         transform: rotate(360deg);
       }
+    }
+
+    /* ==========================================================================
+       LUXURY SHOWCASE MODAL: bottom bar, theme glow, floating motifs
+       ========================================================================== */
+    .reesha-modal__bottom-bar {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      gap: 1rem;
+      background: linear-gradient(
+        to top,
+        rgba(250, 248, 245, 0.92),
+        rgba(250, 248, 245, 0)
+      );
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-top: 1px solid var(--border-gold);
+      z-index: 10;
+    }
+
+    .reesha-modal__nav-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .reesha-modal__nav-arrow {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      min-height: 48px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold-strong);
+      background-color: var(--bg-surface-strong);
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .reesha-modal__nav-arrow:hover {
+      background-color: var(--gold-primary);
+      color: var(--text-on-accent);
+      border-color: var(--gold-primary);
+      transform: scale(1.05);
+    }
+
+    .reesha-modal__cta-pill {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0 32px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dark);
+      background: var(--gold-gradient);
+      color: var(--text-on-accent);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .reesha-modal__cta-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glow-gold);
+      filter: brightness(1.05);
+    }
+
+    .reesha-modal__luxury-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .reesha-modal__luxury-aura {
+      position: absolute;
+      inset: -20%;
+      z-index: 0;
+      opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(
+        circle at center,
+        #C9A25D 0%,
+        transparent 70%
+      );
+      transition: background 0.7s ease, opacity 0.7s ease;
+    }
+
+    .reesha-modal__silk-ribbon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .reesha-modal__luxury-motifs {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .reesha-modal__luxury-motif {
+      position: absolute;
+      opacity: 0;
+    }
+
+    .reesha-modal__luxury-motif--blur {
+      filter: blur(2px);
     }
 
     @media (max-width: 575px) {
@@ -3678,6 +3811,7 @@
                 src="about:blank"
                 title="معاينة حية للقالب التفاعلي"
                 loading="lazy"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               ></iframe>
             </div>
 
@@ -3686,6 +3820,37 @@
             </div>
           </div>
         </div>
+
+        <div class="reesha-modal__bottom-bar" aria-hidden="true">
+          <div class="reesha-modal__nav-group" aria-label="تنقل بين القوالب">
+            <button
+              type="button"
+              class="reesha-modal__nav-arrow"
+              data-modal-nav="prev"
+              aria-label="القالب السابق"
+            >
+              <
+            </button>
+            <button
+              type="button"
+              class="reesha-modal__nav-arrow"
+              data-modal-nav="next"
+              aria-label="القالب التالي"
+            >
+              >
+            </button>
+          </div>
+          <button
+            type="button"
+            class="reesha-modal__cta-pill"
+            data-modal-cta
+            aria-label="معاينة حية للقالب الحالي"
+          >
+            <span>معاينة حية</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+
       </div>
     </div>
     <!-- [END SECTION 3: GALLERY] -->
@@ -3875,6 +4040,7 @@
             </header>
 
             <form id="reesha-order-form" class="reesha-order__form" novalidate>
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
               <div class="reesha-order__grid">
                 <div class="reesha-order__field reesha-order__field--full">
                   <label for="order-fullname" class="reesha-order__label">
@@ -4042,7 +4208,7 @@
         </div>
 
         <footer class="reesha-footer" id="reesha-signature">
-          <a href="https://www.instagram.com/reesha_invitations10/" target="_blank" rel="noopener" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+          <a href="https://www.instagram.com/reesha_invitations10/" target="_blank" rel="noopener noreferrer" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
             <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -4682,6 +4848,154 @@ item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
       let activeCategory = 'all';
       let lastFocusedTrigger = null;
       let previousBodyOverflow = '';
+      let activeModalIndex = 0;
+
+      // Theme configuration: category → motif type & ambient glow color
+      const THEME_CONFIG = {
+        wedding: {
+          label: 'زفاف',
+          motif: 'rose-petals',
+          glowColor: '#7A1C33',
+          accentColor: '#C9A25D',
+        },
+        engagement: {
+          label: 'خطوبة',
+          motif: 'stars-sparkles',
+          glowColor: '#6B4C8C',
+          accentColor: '#C9A25D',
+        },
+        graduation: {
+          label: 'تخرج',
+          motif: 'stars-sparkles',
+          glowColor: '#1E3A5F',
+          accentColor: '#C9A25D',
+        },
+        birthday: {
+          label: 'عيد ميلاد',
+          motif: 'festive-ribbons',
+          glowColor: '#1F6E75',
+          accentColor: '#C9A25D',
+        },
+        newborn: {
+          label: 'استقبال مولود',
+          motif: 'layered-clouds',
+          glowColor: '#7BB5D8',
+          accentColor: '#C9A25D',
+        },
+        greeting: {
+          label: 'تهنئة',
+          motif: 'royal-seal',
+          glowColor: '#C9A25D',
+          accentColor: '#C9A25D',
+        },
+      };
+
+      // Build elegant side framing motifs for modal stage
+      function buildModalMotifs(template) {
+        const theme = THEME_CONFIG[template.category] || THEME_CONFIG.greeting;
+        const glowColor = theme.glowColor;
+        const accentColor = theme.accentColor;
+
+        const motifSvgs = [];
+
+        // 4 soft decorative motifs exclusively in left/right margins (65px-80px)
+        motifSvgs.push(buildLuxuryMotif('sharp', 'left', 'top', 10, 18, 70, glowColor, accentColor, theme.motif));
+        motifSvgs.push(buildLuxuryMotif('sharp', 'left', 'bottom', 12, 72, 70, glowColor, accentColor, theme.motif));
+        motifSvgs.push(buildLuxuryMotif('sharp', 'right', 'top', 82, 18, 80, glowColor, accentColor, theme.motif));
+        motifSvgs.push(buildLuxuryMotif('sharp', 'right', 'bottom', 82, 72, 80, glowColor, accentColor, theme.motif));
+
+        return motifSvgs.join('');
+      }
+
+      function buildLuxuryMotif(type, side, vertPos, leftPct, topPct, size, glowColor, accentColor, motifType) {
+        const isBlur = type === 'blur';
+        const zIndex = isBlur ? 4 : 1;
+        const filter = isBlur ? ' style="filter: blur(2px)"' : '';
+
+        // Theme-specific soft opacity for elegant side framing
+        let baseOpacity = 0.55;
+        if (motifType === 'rose-petals') baseOpacity = 0.55;
+        if (motifType === 'stars-sparkles') baseOpacity = 0.55;
+        if (motifType === 'layered-clouds') baseOpacity = 0.55;
+        if (motifType === 'festive-ribbons') baseOpacity = 0.55;
+
+        const opacity = isBlur ? 0.4 : baseOpacity;
+        const leftStyle = side === 'left' ? `left: ${leftPct}%` : `right: ${100 - leftPct - size / 10}%`;
+        const topStyle = `top: ${topPct}%`;
+        const widthHeight = `width: ${size}px; height: ${size}px`;
+
+        let innerContent = '';
+
+        switch (motifType) {
+          case 'rose-petals':
+            innerContent = `<defs><linearGradient id="petalGradSoft" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${glowColor}" stop-opacity="0.5" /><stop offset="100%" stop-color="#E8CFA0" stop-opacity="0.3" /></linearGradient><linearGradient id="petalGrad2Soft" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C9A25D" stop-opacity="0.4" /><stop offset="100%" stop-color="#F5E2B8" stop-opacity="0.25" /></linearGradient></defs><path d="M 22 30 Q 14 22 34 20 Q 52 20 48 30 Q 40 38 34 34 Q 30 38 22 30 Z" fill="url(#petalGradSoft)" opacity="0.9" /><path d="M 36 24 Q 30 18 48 18 Q 64 18 62 28 Q 54 36 50 32 Q 44 40 36 24 Z" fill="url(#petalGrad2Soft)" opacity="0.85" /><path d="M 30 32 Q 22 28 40 28 Q 58 28 52 36 Q 46 44 44 42 Q 40 46 30 32 Z" fill="${glowColor}" opacity="0.55" />`;
+            break;
+          case 'stars-sparkles':
+            innerContent = `<defs><radialGradient id="starGlowSoft" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5" /><stop offset="100%" stop-color="${accentColor}" stop-opacity="0" /></radialGradient></defs><path d="M 50 8 L 48 16 L 32 18 L 42 26 L 36 36 L 50 30 L 64 36 L 58 26 L 68 18 L 52 16 L 50 8 Z" fill="${accentColor}" opacity="0.9" /><circle cx="50" cy="24" r="10" fill="url(#starGlowSoft)" opacity="0.4" /><path d="M 46 12 L 50 8 L 54 12 M 50 34 L 46 30 L 54 30" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.8" />`;
+            break;
+          case 'festive-ribbons':
+            innerContent = `<defs><linearGradient id="ribbonGradSoft" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="${glowColor}" stop-opacity="0.5" /><stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.3" /><stop offset="100%" stop-color="${glowColor}" stop-opacity="0.5" /></linearGradient></defs><path d="M 18 50 Q 30 24 50 50 Q 70 24 82 50" fill="none" stroke="url(#ribbonGradSoft)" stroke-width="3" stroke-linecap="round" opacity="0.8" /><path d="M 36 32 Q 44 26 52 32 Q 44 38 36 38 Z" fill="${accentColor}" opacity="0.75" /><path d="M 44 62 Q 52 68 44 68 Q 36 62 44 62 Z" fill="${accentColor}" opacity="0.7" /><path d="M 60 30 L 68 24 L 60 28 Z M 32 66 L 24 72 L 32 66 Z" fill="${glowColor}" opacity="0.6" />`;
+            break;
+          case 'layered-clouds':
+            innerContent = `<defs><linearGradient id="cloudGradSoft" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.6" /><stop offset="100%" stop-color="#CBE4F5" stop-opacity="0.45" /></linearGradient></defs><path d="M 20 54 Q 10 50 16 40 Q 32 32 50 40 Q 68 48 84 56 Q 80 68 68 62 Q 52 70 36 64 Q 24 60 20 54 Z" fill="url(#cloudGradSoft)" opacity="0.9" /><path d="M 32 47 Q 27 42 34 37 Q 42 34 50 40 Q 42 47 32 47 Z" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.6" /><circle cx="52" cy="54" r="2.5" fill="#FFFFFF" opacity="0.8" /><circle cx="44" cy="46" r="1.5" fill="#FFFFFF" opacity="0.7" /><circle cx="60" cy="60" r="1.5" fill="#FFFFFF" opacity="0.7" />`;
+            break;
+          default:
+            innerContent = `<circle cx="50" cy="50" r="20" fill="none" stroke="${accentColor}" stroke-width="2" opacity="0.7" /><circle cx="50" cy="50" r="12" fill="${glowColor}" opacity="0.5" /><circle cx="50" cy="50" r="5" fill="${accentColor}" opacity="0.8" />`;
+            break;
+        }
+
+        return `<svg class="reesha-modal__luxury-motif ${isBlur ? 'reesha-modal__luxury-motif--blur' : ''}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="${leftStyle}; ${topStyle}; ${widthHeight}; z-index: ${zIndex}; opacity: ${opacity};"${filter}>${innerContent}</svg>`;
+      }
+
+      function runModalThemeAnimation(template) {
+        if (typeof window.gsap === 'undefined') return;
+
+        const theme = THEME_CONFIG[template.category] || THEME_CONFIG.greeting;
+        const glowColor = theme.glowColor;
+        const stage = document.querySelector('.reesha-modal__stage');
+        const aura = document.querySelector('.reesha-modal__luxury-aura');
+        const frameShell = document.getElementById('reesha-modal-frame-shell');
+        const sharpMotifs = document.querySelectorAll('.reesha-modal__luxury-motif');
+
+        if (aura) {
+          aura.style.background = `radial-gradient(circle at center, ${glowColor}77 0%, ${glowColor}00 70%)`;
+          window.gsap.to(aura, {
+            opacity: 0.45,
+            duration: 0.7,
+            ease: 'power2.out',
+          });
+        }
+
+        if (frameShell) {
+          window.gsap.fromTo(
+            frameShell,
+            { x: 70, scale: 0.94, opacity: 0, rotationY: 15 },
+            { x: 0, scale: 1, opacity: 1, rotationY: 0, duration: 0.65, ease: 'power3.out' }
+          );
+        }
+
+        sharpMotifs.forEach((m, i) => {
+          const startX = i % 2 === 0 ? -180 : 180;
+          window.gsap.fromTo(
+            m,
+            { opacity: 0, scale: 0.5, rotation: -35, x: startX },
+            { opacity: 0.75, scale: 1, rotation: 0, x: 0, duration: 0.7, ease: 'power3.out', delay: i * 0.06 }
+          );
+        });
+
+        const floatElements = [...sharpMotifs].filter(Boolean);
+        if (floatElements.length > 0) {
+          window.gsap.to(floatElements, {
+            y: '+=10',
+            rotation: '+=3',
+            duration: 3.5,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+            stagger: 0.2,
+          });
+        }
+      }
 
       function buildMiniatureSvg(template) {
         const isBurgundy = template.accent === 'burgundy';
@@ -4795,7 +5109,7 @@ item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
                 <button
                   type="button"
                   class="reesha-gallery__cta"
-                  data-open-preview="${template.id}"
+                  data-open-url="${template.path}"
                   aria-label="معاينة حية لـ ${template.title}"
                 >
                   <span>معاينة حية</span>
@@ -4882,6 +5196,29 @@ item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
 
         modalIframeEl.src = template.path;
 
+        // Set active index for nav cycling
+        activeModalIndex = REESHA_TEMPLATES.findIndex((item) => item.id === templateId);
+
+        // Inject luxury stage into modal stage
+        const stage = document.querySelector('.reesha-modal__stage');
+        if (stage) {
+          const existingAura = stage.querySelector('.reesha-modal__luxury-aura');
+          const existingRibbon = stage.querySelector('.reesha-modal__silk-ribbon');
+          const existingMotifs = stage.querySelector('.reesha-modal__luxury-motifs');
+          if (existingAura) existingAura.remove();
+          if (existingRibbon) existingRibbon.remove();
+          if (existingMotifs) existingMotifs.remove();
+
+          const allMotifs = buildModalMotifs(template);
+          const motifsHtml = '<div class="reesha-modal__luxury-motifs" aria-hidden="true">' +
+            allMotifs +
+            '</div>';
+          stage.insertAdjacentHTML('afterbegin', '<div class="reesha-modal__luxury-aura" aria-hidden="true"></div>' + motifsHtml);
+        }
+
+        // Run theme-adaptive GSAP animation
+        runModalThemeAnimation(template);
+
         const closeBtn = document.getElementById('reesha-modal-close');
         if (closeBtn) {
           window.setTimeout(() => closeBtn.focus(), 60);
@@ -4921,6 +5258,12 @@ item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
       });
 
       gridEl.addEventListener('click', (event) => {
+        const cta = event.target.closest('.reesha-gallery__cta[data-open-url]');
+        if (cta) {
+          event.stopPropagation();
+          window.location.href = cta.dataset.openUrl;
+          return;
+        }
         const trigger = event.target.closest('[data-open-preview]');
         if (!trigger) return;
         openPreviewModal(trigger.dataset.openPreview, trigger);
@@ -4949,6 +5292,60 @@ item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
       modalCloseTriggers.forEach((el) => {
         el.addEventListener('click', closePreviewModal);
       });
+
+      // Luxury Showcase Modal: nav arrows + CTA pill
+      const navPrev = document.querySelector('[data-modal-nav="prev"]');
+      const navNext = document.querySelector('[data-modal-nav="next"]');
+      const ctaPill = document.querySelector('[data-modal-cta]');
+
+      function switchModalTemplate(delta) {
+        if (!modalEl.classList.contains('is-open')) return;
+        const nextIndex = (activeModalIndex + delta + REESHA_TEMPLATES.length) % REESHA_TEMPLATES.length;
+        const nextTemplate = REESHA_TEMPLATES[nextIndex];
+        if (!nextTemplate) return;
+        activeModalIndex = nextIndex;
+        if (modalTitleEl) modalTitleEl.textContent = nextTemplate.title;
+        if (modalExternalEl) modalExternalEl.href = nextTemplate.path;
+        modalIframeEl.src = nextTemplate.path;
+
+        // Re-inject luxury stage for new template
+        const stage = document.querySelector('.reesha-modal__stage');
+        if (stage) {
+          const existingAura = stage.querySelector('.reesha-modal__luxury-aura');
+          const existingRibbon = stage.querySelector('.reesha-modal__silk-ribbon');
+          const existingMotifs = stage.querySelector('.reesha-modal__luxury-motifs');
+          if (existingAura) existingAura.remove();
+          if (existingRibbon) existingRibbon.remove();
+          if (existingMotifs) existingMotifs.remove();
+
+          const allMotifs = buildModalMotifs(nextTemplate);
+          const motifsHtml = '<div class="reesha-modal__luxury-motifs" aria-hidden="true">' +
+            allMotifs +
+            '</div>';
+          stage.insertAdjacentHTML('afterbegin', '<div class="reesha-modal__luxury-aura" aria-hidden="true"></div>' + motifsHtml);
+        }
+
+        // Animate phone mockup + run theme animation
+        const frameShell = document.getElementById('reesha-modal-frame-shell');
+        if (frameShell) {
+          window.gsap.fromTo(
+            frameShell,
+            { x: 70, scale: 0.94, opacity: 0, rotationY: 15 },
+            { x: 0, scale: 1, opacity: 1, rotationY: 0, duration: 0.65, ease: 'power3.out' }
+          );
+        }
+
+        runModalThemeAnimation(nextTemplate);
+      }
+
+      if (navPrev) navPrev.addEventListener('click', () => switchModalTemplate(-1));
+      if (navNext) navNext.addEventListener('click', () => switchModalTemplate(1));
+      if (ctaPill) {
+        ctaPill.addEventListener('click', () => {
+          const current = REESHA_TEMPLATES[activeModalIndex];
+          if (current) window.location.href = current.path;
+        });
+      }
 
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && modalEl.classList.contains('is-open')) {
@@ -5356,6 +5753,17 @@ item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
         }
 
         form.addEventListener('submit', function (event) {
+          var honey = form.querySelector('input[name="_honey"]');
+          if (honey && honey.value.trim() !== '') { event.preventDefault(); return false; }
+          var now = Date.now();
+          var last = parseInt(localStorage.getItem('reesha_form_submit_order') || '0', 10);
+          if (now - last < 60000) {
+            event.preventDefault();
+            showToast('يرجى الانتظار دقيقة واحدة قبل الإرسال مرة أخرى.');
+            return false;
+          }
+          localStorage.setItem('reesha_form_submit_order', String(now));
+
           event.preventDefault();
 
           var isNameValid = validateField(fullNameInput, errorFullName, 'يرجى إدخال اسم صاحب الدعوة.');

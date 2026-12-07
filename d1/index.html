@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light only">
     <meta name="supported-color-schemes" content="light only">
     <title>دعوة زفاف - آدم وسارة 💍</title>
+    <meta name="robots" content="noindex, nofollow">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -253,7 +254,7 @@
 
             <div class="btn-group">
                 <button class="btn" onclick="openRSVP()">💌 تأكيد الحضور (RSVP)</button>
-                <a href="https://maps.google.com" target="_blank" class="btn btn-secondary">📍 موقع القاعة على الخريطة</a>
+                <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">📍 موقع القاعة على الخريطة</a>
             </div>
         </div>
     </div>
@@ -264,6 +265,7 @@
             <button class="close-btn" onclick="closeRSVP()">&times;</button>
             <h3 style="color: var(--accent-color); margin-bottom: 15px;">يسعدنا حضوركم! ✨</h3>
             <form onsubmit="submitRSVP(event)">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
                 <input type="text" class="form-input" placeholder="الاسم الكريم" required>
                 <select class="form-input">
                     <option value="1">شخص واحد</option>
@@ -322,6 +324,16 @@
         function closeRSVP() { document.getElementById('rsvpModal').style.display = 'none'; }
         function submitRSVP(e) {
             e.preventDefault();
+            var form = e.target;
+            var honey = form.querySelector('input[name="_honey"]');
+            if (honey && honey.value.trim() !== '') { return false; }
+            var now = Date.now();
+            var last = parseInt(localStorage.getItem('reesha_form_submit_rsvpModal') || '0', 10);
+            if (now - last < 60000) {
+                alert('يرجى الانتظار دقيقة واحدة قبل الإرسال مرة أخرى.');
+                return false;
+            }
+            localStorage.setItem('reesha_form_submit_rsvpModal', String(now));
             alert('تم تأكيد الحضور بنجاح!');
             closeRSVP();
         }

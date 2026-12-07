@@ -7,6 +7,7 @@
   <meta name="supported-color-schemes" content="light only">
   <title>دعوة زفاف | المهندس مهند و الصيدلانية آلاء</title>
   <meta name="description" content="دعوة زفاف ملكية — آل فرحان وآل السعيد — الجمعة ٢٣ تشرين الأول ٢٠٢٦ — قاعة الجلاء الملكية، دمشق" />
+  <meta name="robots" content="noindex, nofollow">
 
   <!-- Google Fonts Fallbacks (Royal Arabic Calligraphy & Luxury Editorial Sans/Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -3323,7 +3324,7 @@
             const params = new URLSearchParams(window.location.search);
             const urlGuest = params.get('to');
             if (urlGuest && urlGuest.trim()) {
-              const cleanGuest = urlGuest.trim();
+              const cleanGuest = ((urlGuest.trim()).replace(/[<>]/g, '').slice(0, 60));
               if (DOM.guestNameInput) DOM.guestNameInput.value = cleanGuest;
               syncGuestName(cleanGuest);
               return;

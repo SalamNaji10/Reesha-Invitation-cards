@@ -2,706 +2,2759 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="color-scheme" content="dark" />
-  <title>تهنئة عيد ميلاد • ريشة</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="supported-color-schemes" content="light" />
+  <title>دعوة عيد ميلاد سعيد — ليان المنصور</title>
+  <meta name="robots" content="noindex, nofollow">
 
-  <!-- Google Fonts: Amiri, Tajawal & Cinzel -->
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)" />
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin />
-  <link href="[https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600&family=Tajawal:wght@400;500;700&display=swap](https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600&family=Tajawal:wght@400;500;700&display=swap)" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;600;700&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
 
-  <!-- GSAP 3, ScrollTrigger & Canvas-Confetti -->
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js](https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js)" defer></script>
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js](https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js)" defer></script>
-  <script src="[https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js](https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js)" defer></script>
+  <!-- GSAP 3.12.5 + ScrollTrigger + Canvas-Confetti -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <style>
     :root {
-      --sunset-deep: #140E24;
-      --sunset-plum: #3B1E3D;
-      --sunset-rose: #9E4B4B;
-      --sunset-amber: #D98A4E;
-      --gold-light: #F8E2A8;
-      --gold-mid: #D4AF6A;
-      --rose-gold: #F5B8A8;
-      --text-ivory: #FFF9F0;
-      --text-soft: #EADBC8;
+      color-scheme: only light;
+
+      /* Warm Cotton-Cream Canvas */
+      --bg-cream: #FFFDF8;
+      --bg-cream-warm: #FBF6EC;
+
+      /* Bright Pastel Palette */
+      --sky-soft: #BAE6FD;
+      --sky-light: #E0F2FE;
+      --sky-vivid: #38BDF8;
+      --coral-soft: #FECDD3;
+      --coral-light: #FFE4E6;
+      --coral-vivid: #FB7185;
+      --lilac-soft: #DDD6FE;
+      --lilac-light: #EDE9FE;
+      --lilac-vivid: #A78BFA;
+      --butter-soft: #FEF08A;
+      --butter-light: #FEF9C3;
+      --butter-vivid: #F59E0B;
+
+      /* Metallic Gold, Navy & Ink */
+      --gold: #C9A25D;
+      --gold-light: #E8CFA0;
+      --gold-deep: #9F7A36;
+      --navy: #1E293B;
+      --ink-primary: #3D312A;
+      --ink-secondary: #6B5B50;
+      --ink-muted: #8E7D70;
+
+      /* Elevation & Radii */
+      --shadow-paper: 0 14px 32px -10px rgba(94, 72, 46, 0.16), 0 4px 10px -4px rgba(94, 72, 46, 0.08);
+      --shadow-btn: 0 8px 20px -4px rgba(159, 122, 54, 0.28), 0 2px 6px rgba(61, 49, 42, 0.08);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
+      font-size: 16px;
       scroll-behavior: smooth;
-      background-color: var(--sunset-deep);
-      color: var(--text-ivory);
-      overflow-x: hidden;
+      background-color: var(--bg-cream);
+      color: var(--ink-primary);
     }
 
     body {
-      font-family: 'Tajawal', sans-serif;
-      background: transparent;
-      color: var(--text-ivory);
+      margin: 0;
+      padding: 0;
       min-height: 100dvh;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      color: var(--ink-primary);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(254, 240, 138, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(186, 230, 253, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 22% 72%, rgba(254, 205, 211, 0.30) 0%, transparent 48%),
+        radial-gradient(circle at 82% 84%, rgba(221, 214, 254, 0.30) 0%, transparent 46%),
+        linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-cream-warm) 100%);
       overflow-x: hidden;
-      line-height: 1.8;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      -webkit-font-smoothing: antialiased;
+      position: relative;
     }
 
-    /* =========================================================
-       1. FULL-VIEWPORT SUNSET FRIENDSHIP BACKGROUND
-    ========================================================= */
-    .sunset-bg-wrapper {
+    body.is-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Global Cotton-Paper Grain Overlay */
+    .paper-grain-overlay {
       position: fixed;
       inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      z-index: 0;
-      background: linear-gradient(180deg, #17112B 0%, #4A2346 34%, #A8504A 68%, #E09453 100%);
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .sunset-bg-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 45%;
-      display: block;
-      filter: saturate(1.12) contrast(1.04);
-      transform: scale(1.03);
-    }
-
-    .sunset-vignette {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      z-index: 1;
       pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(16, 11, 28, 0.44) 0%,
-        rgba(22, 14, 34, 0.28) 45%,
-        rgba(14, 10, 24, 0.72) 82%,
-        rgba(10, 7, 18, 0.88) 100%
-      );
+      z-index: 90;
+      opacity: 0.34;
+      mix-blend-mode: multiply;
     }
 
-    /* =========================================================
-       2. FLOATING HOLLOW GLITTERING HEARTS & MULTILINGUAL LAYER
-    ========================================================= */
-    #sparkle-stage {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      z-index: 2;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .floating-heart {
-      position: absolute;
-      will-change: transform, opacity;
-      pointer-events: none;
-      animation: floatSparkleItem var(--dur, 5.5s) ease-in-out forwards;
-    }
-
-    .floating-heart svg {
-      display: block;
+    .paper-grain-overlay svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 0 8px rgba(248, 226, 168, 0.85)) drop-shadow(0 0 16px rgba(245, 184, 168, 0.45));
-      animation: twinklePulse 1.6s ease-in-out infinite alternate;
-    }
-
-    .floating-wish {
-      position: absolute;
-      white-space: nowrap;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: var(--wish-color, #FFF7E6);
-      text-shadow:
-        0 0 12px rgba(248, 226, 168, 0.85),
-        0 0 24px rgba(224, 148, 83, 0.55),
-        0 2px 6px rgba(0, 0, 0, 0.75);
-      will-change: transform, opacity;
-      pointer-events: none;
-      animation: floatWishText var(--dur, 5.8s) ease-in-out forwards;
-    }
-
-    @keyframes floatSparkleItem {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 14px, 0) scale(0.3) rotate(var(--rot, 0deg));
-      }
-      18% {
-        opacity: 1;
-        transform: translate3d(calc(var(--drift, 12px) * 0.3), -6px, 0) scale(1.08) rotate(var(--rot, 0deg));
-      }
-      30% {
-        transform: translate3d(calc(var(--drift, 12px) * 0.5), -18px, 0) scale(1) rotate(var(--rot, 0deg));
-      }
-      80% {
-        opacity: 0.92;
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(var(--drift, 12px), -78px, 0) scale(0.92) rotate(calc(var(--rot, 0deg) + 8deg));
-      }
-    }
-
-    @keyframes floatWishText {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, 12px, 0) scale(0.55) rotate(var(--rot, 0deg));
-      }
-      20% {
-        opacity: 0.98;
-        transform: translate3d(0, -4px, 0) scale(1.04) rotate(var(--rot, 0deg));
-      }
-      32% {
-        transform: translate3d(0, -12px, 0) scale(1) rotate(var(--rot, 0deg));
-      }
-      80% {
-        opacity: 0.9;
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(0, -56px, 0) scale(0.95) rotate(var(--rot, 0deg));
-      }
-    }
-
-    @keyframes twinklePulse {
-      0% { opacity: 0.72; transform: scale(0.96); }
-      100% { opacity: 1; transform: scale(1.05); }
+      display: block;
     }
 
     /* =========================================================
-       3. SCROLLABLE FOREGROUND CONTENT
-    ========================================================= */
-    .foreground-flow {
-      position: relative;
-      z-index: 5;
-      width: 100%;
-    }
-
-    /* Stage 1: Full-Viewport Sunset Hero */
-    .sunset-hero {
-      min-height: 100dvh;
-      width: 100%;
-      max-width: 780px;
-      margin: 0 auto;
-      padding: clamp(36px, 7vh, 72px) 20px clamp(28px, 5vh, 44px);
+       FLOATING TOP CONTROLS (CLOSE/REPLAY + MUSIC)
+       ========================================================= */
+    .floating-ctrl-btn {
+      position: fixed;
+      top: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(201, 162, 93, 0.55);
+      background: rgba(255, 253, 248, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-btn);
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      text-align: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 80;
+      color: var(--ink-primary);
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.82);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      padding: 0;
     }
 
-    .hero-top-group {
-      margin-top: clamp(8px, 3vh, 28px);
+    .floating-ctrl-btn:hover {
+      transform: scale(1.06);
+      background: #FFFFFF;
+      box-shadow: 0 10px 24px -4px rgba(159, 122, 54, 0.35);
     }
 
-    .hero-badge {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--gold-light);
-      background: rgba(20, 14, 36, 0.45);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(248, 226, 168, 0.38);
-      padding: 6px 20px;
-      border-radius: 999px;
-      margin-bottom: 16px;
+    .floating-ctrl-btn:active {
+      transform: scale(0.95);
     }
 
-    .hero-title {
-      font-family: 'Amiri', serif;
-      font-size: clamp(32px, 7.2vw, 54px);
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--text-ivory);
-      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
-      margin-bottom: 12px;
+    .floating-ctrl-btn:focus-visible {
+      outline: 2px solid var(--sky-vivid);
+      outline-offset: 3px;
     }
 
-    .hero-title span {
-      background: linear-gradient(135deg, #F8E2A8 0%, #FFD6BA 50%, #E8C078 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    #replay-btn {
+      left: 16px;
     }
 
-    .hero-subtitle {
-      font-size: clamp(15px, 2.8vw, 18px);
-      color: var(--text-soft);
-      max-width: 520px;
-      margin: 0 auto;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+    #music-btn {
+      right: 16px;
     }
 
-    /* Scroll Down Cue */
-    .scroll-cue {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--gold-light);
-      font-size: 14px;
-      font-weight: 500;
-      padding: 10px 22px;
-      border-radius: 999px;
-      background: rgba(16, 11, 28, 0.48);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(248, 226, 168, 0.28);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-      transition: transform 0.3s ease, background 0.3s ease;
+    #music-btn .music-wave {
+      transform-origin: center;
     }
 
-    .scroll-cue:hover {
-      background: rgba(16, 11, 28, 0.68);
-      transform: translateY(-2px);
+    #music-btn.is-playing .music-bar-1 {
+      animation: eqPulse 0.9s ease-in-out infinite alternate;
+    }
+    #music-btn.is-playing .music-bar-2 {
+      animation: eqPulse 0.7s ease-in-out 0.2s infinite alternate;
+    }
+    #music-btn.is-playing .music-bar-3 {
+      animation: eqPulse 1.05s ease-in-out 0.1s infinite alternate;
     }
 
-    .scroll-chevron {
-      animation: bounceDown 1.8s infinite ease-in-out;
+    #music-btn:not(.is-playing) .music-slash {
+      opacity: 1;
+    }
+    #music-btn.is-playing .music-slash {
+      opacity: 0;
     }
 
-    @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(5px); }
+    @keyframes eqPulse {
+      0% { transform: scaleY(0.45); }
+      100% { transform: scaleY(1.1); }
     }
 
-    /* Stage 2: Heartfelt Greeting Card Section */
-    .greeting-section {
-      width: 100%;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: clamp(32px, 6vh, 64px) clamp(16px, 4vw, 28px) 24px;
-    }
-
-    .greeting-card {
-      background: rgba(18, 13, 30, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(245, 215, 155, 0.36);
-      border-radius: 26px;
-      padding: clamp(30px, 5.5vw, 52px) clamp(22px, 5vw, 44px);
-      text-align: center;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.62);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .greeting-card::before {
-      content: "";
-      position: absolute;
-      inset: 9px;
-      border: 1px solid rgba(248, 226, 168, 0.14);
-      border-radius: 19px;
-      pointer-events: none;
-    }
-
-    .card-ornament {
-      margin: 0 auto 14px;
-      display: grid;
-      place-items: center;
-      filter: drop-shadow(0 0 10px rgba(248, 226, 168, 0.45));
-    }
-
-    .greeting-label {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--rose-gold);
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-    }
-
-    .greeting-heading {
-      font-family: 'Amiri', serif;
-      font-size: clamp(28px, 6vw, 42px);
-      font-weight: 700;
-      background: linear-gradient(135deg, #F8E2A8 0%, #FFD6BA 55%, #D4AF6A 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 20px;
-      line-height: 1.3;
-    }
-
-    .greeting-text {
-      font-size: clamp(16px, 2.9vw, 18.5px);
-      color: var(--text-ivory);
-      line-height: 1.95;
-      max-width: 560px;
-      margin: 0 auto 28px;
-      font-weight: 400;
-    }
-
-    .greeting-divider {
-      width: min(220px, 65%);
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(248, 226, 168, 0.45), transparent);
-      margin: 0 auto 22px;
-    }
-
-    .greeting-signoff {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .greeting-signoff span {
-      font-size: 14px;
-      color: var(--text-soft);
-    }
-
-    .greeting-signoff strong {
-      font-family: 'Amiri', serif;
-      font-size: clamp(22px, 4.5vw, 28px);
-      font-weight: 700;
-      color: var(--gold-light);
-    }
-  </style>
-</head>
-<body>
-
-  <!-- 1. Sunset Friendship Background -->
-  <div class="sunset-bg-wrapper" aria-hidden="true">
-    <img
-      class="sunset-bg-img"
-      src="[https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80](https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1600&q=80)"
-      alt="صديقتان تشاهدان غروب الشمس"
-      onerror="this.style.display='none'"
-    />
-  </div>
-  <div class="sunset-vignette" aria-hidden="true"></div>
-
-  <!-- 2. Randomly Popping Hollow Glittering Hearts & Multilingual Wishes -->
-  <div id="sparkle-stage" aria-hidden="true"></div>
-
-  <!-- 3. Scrollable Content -->
-  <main class="foreground-flow">
-
-    <!-- Stage 1: Sunset Opening -->
-    <section class="sunset-hero">
-      <div class="hero-top-group gsap-hero">
-        <span class="hero-badge">في يوم ميلادكِ</span>
-        <h1 class="hero-title">كل عام وأنتِ أجمل أقداري يا <span id="hero-recipient">سارة</span></h1>
-        <p class="hero-subtitle">
-          بين ألوان الغروب ولمعة القلوب، أرسل لكِ أمنيات تشبه نقاء روحكِ ودفء صداقتنا
-        </p>
-      </div>
-
-      <a href="#greeting-message" class="scroll-cue gsap-hero">
-        <span>مرّري للأسفل لقراءة رسالتكِ</span>
-        <svg class="scroll-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
-      </a>
-    </section>
-
-    <!-- Stage 2: Heartfelt Message from Rama to Sara -->
-    <section class="greeting-section" id="greeting-message">
-      <div class="greeting-card gsap-greeting-card" dir="rtl">
-        <div class="card-ornament" aria-hidden="true">
-          <svg width="56" height="56" viewBox="0 0 60 60" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
-            <path d="M30 50 C30 50 8 36 8 20 C8 13 13.5 8 20 8 C24.2 8 27.9 10.2 30 13.5 C32.1 10.2 35.8 8 40 8 C46.5 8 52 13 52 20 C52 36 30 50 30 50 Z" stroke="#F8E2A8" stroke-width="1.8" fill="none"/>
-            <circle cx="30" cy="4" r="1.5" fill="#F8E2A8"/>
-            <circle cx="14" cy="5" r="1.2" fill="#F5B8A8"/>
-            <circle cx="46" cy="5" r="1.2" fill="#F5B8A8"/>
-          </svg>
-        </div>
-
-        <span class="greeting-label">رسالة من القلب</span>
-        <h2 class="greeting-heading">كل عام وأنتِ بألف خير يا <span id="card-recipient">سارة</span></h2>
-
-        <p class="greeting-text">
-          في يوم ميلادكِ، حبيت أذكّركِ قدّيش وجودكِ بحياتي نعمة كبيرة وفرق حقيقي بكل تفاصيلي. أنتِ مو بس صديقة، أنتِ الأمان والضحكة الصادقة والرفيقة اللي بتهوّن كل شي.<br><br>
-          بتمنالكِ سنة جديدة تشبه روحكِ الحلوة، مليانة راحة بال، فرح يغمر قلبكِ، ونجاحات تليق بطموحكِ وتعبكِ. إن شاء الله تبقى أيامنا سوا مليانة ذكريات دافية متل لحظات الغروب اللي بنحبها، وتتحقق فيها كل أمانيكِ.<br><br>
-          دمتِ لي أختاً وصديقة ما بتتعوّض، وكل سنة وأنتِ بخير وسعادة ما بتنتهي.
-        </p>
-
-        <div class="greeting-divider"></div>
-
-        <div class="greeting-signoff">
-          <span>بكل الحب والامتنان،</span>
-          <strong id="card-sender">صديقتكِ راما</strong>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- =========================================================
-       MANDATORY ELECTRONIC SIGNATURE ("REESHA - ريشة")
-  ========================================================= -->
-  <style>
-    .reesha-footer {
-      --sig-gold-dark: #8E6533;
-      --sig-gold-mid: #C9A25D;
-      --sig-gold-light: #E8CFA0;
-      --sig-text-muted: #D4B475;
-
-      width: 100%;
-      padding: 36px 16px 28px;
-      margin-top: 40px;
-      text-align: center;
-      position: relative;
-      z-index: 5;
+    /* =========================================================
+       PRE-REVEAL 3D STANDING GIFT BOX CURTAIN
+       ========================================================= */
+    #pre-reveal-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      border-top: 1px solid rgba(201, 162, 93, 0.22);
+      perspective: 1200px;
+      perspective-origin: 50% 45%;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(254, 240, 138, 0.26) 0%, rgba(255, 253, 248, 0.94) 55%),
+        radial-gradient(circle at 18% 20%, rgba(186, 230, 253, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 84% 25%, rgba(254, 205, 211, 0.36) 0%, transparent 44%),
+        radial-gradient(circle at 50% 85%, rgba(221, 214, 254, 0.32) 0%, transparent 50%),
+        linear-gradient(180deg, #FFFDF8 0%, #FBF6EC 100%);
+      overflow: hidden;
+      user-select: none;
     }
 
-    .reesha-signature-link {
-      display: inline-flex;
+    .curtain-ambience {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .curtain-sparkle {
+      position: absolute;
+      opacity: 0.75;
+      animation: floatSparkle 5.5s ease-in-out infinite;
+    }
+
+    .curtain-sparkle:nth-child(2) { animation-delay: -1.4s; animation-duration: 6.4s; }
+    .curtain-sparkle:nth-child(3) { animation-delay: -2.8s; animation-duration: 5.8s; }
+    .curtain-sparkle:nth-child(4) { animation-delay: -0.9s; animation-duration: 7.0s; }
+    .curtain-sparkle:nth-child(5) { animation-delay: -3.5s; animation-duration: 6.1s; }
+
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.55; }
+      50% { transform: translateY(-12px) rotate(12deg) scale(1.12); opacity: 0.95; }
+    }
+
+    /* Positioned slightly below center for ample headroom above */
+    .gift-stage {
+      position: relative;
+      width: 240px;
+      height: 220px;
+      margin-top: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    /* Soft ground shadow beneath box & left landing zone */
+    .gift-floor-shadow {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      width: 220px;
+      height: 36px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(132, 102, 65, 0.24) 0%, rgba(132, 102, 65, 0.08) 52%, transparent 75%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Radiant Golden Light Beam erupting from box mouth */
+    .light-burst-container {
+      position: absolute;
+      bottom: 132px;
+      left: 50%;
+      width: 420px;
+      height: 520px;
+      transform: translateX(-50%) scaleY(0.1) scaleX(0.3);
+      transform-origin: 50% 100%;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+    }
+
+    .light-radial-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 62% 78% at 50% 94%,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(254, 240, 138, 0.90) 24%,
+        rgba(232, 207, 160, 0.62) 48%,
+        rgba(254, 205, 211, 0.22) 70%,
+        transparent 88%
+      );
+      filter: blur(4px);
+    }
+
+    .light-rays-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Fullscreen golden flash during climax */
+    .golden-screen-bloom {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 65;
+      background: radial-gradient(
+        circle at 50% 56%,
+        #FFFFFF 0%,
+        rgba(254, 249, 195, 0.95) 35%,
+        rgba(232, 207, 160, 0.85) 68%,
+        rgba(255, 253, 248, 0.95) 100%
+      );
+    }
+
+    /* 3D Standing Rectangular Gift Box Base */
+    .gift-box-base {
+      position: relative;
+      width: 176px;
+      height: 164px;
+      margin-top: 26px;
+      transform-style: preserve-3d;
+      z-index: 5;
+      border-radius: 6px 6px 10px 10px;
+      background: linear-gradient(155deg, #E0F2FE 0%, #BAE6FD 48%, #F0F9FF 78%, #FFFDF8 100%);
+      box-shadow:
+        inset 12px 0 22px rgba(255, 255, 255, 0.65),
+        inset -16px 0 24px rgba(56, 189, 248, 0.22),
+        inset 0 -10px 18px rgba(159, 122, 54, 0.14),
+        0 18px 34px -10px rgba(94, 72, 46, 0.24);
+      border: 1.5px solid rgba(201, 162, 93, 0.45);
+    }
+
+    .gift-box-base::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        repeating-linear-gradient(
+          -35deg,
+          rgba(255, 255, 255, 0.22) 0px,
+          rgba(255, 255, 255, 0.22) 8px,
+          transparent 8px,
+          transparent 18px
+        );
+      pointer-events: none;
+    }
+
+    /* Inner dark-gold open mouth rim */
+    .gift-box-mouth {
+      position: absolute;
+      top: 0;
+      left: 4px;
+      right: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #8B6532 0%, #C9A25D 55%, #FEF08A 100%);
+      opacity: 0;
+      transform: translateY(0);
+      box-shadow: inset 0 6px 12px rgba(61, 49, 42, 0.55);
+      pointer-events: none;
+    }
+
+    /* Vertical coral-pink & metallic gold satin ribbon stripe down the front */
+    .gift-vertical-ribbon {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 34px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        #C9A25D 0%,
+        #E8CFA0 10%,
+        #FB7185 16%,
+        #FECDD3 48%,
+        #FB7185 84%,
+        #E8CFA0 90%,
+        #C9A25D 100%
+      );
+      box-shadow: 0 2px 8px rgba(159, 122, 54, 0.22);
+      pointer-events: none;
+    }
+
+    .gift-vertical-ribbon::after {
+      content: "";
+      position: absolute;
+      inset: 0 5px;
+      border-left: 1px solid rgba(255, 253, 248, 0.55);
+      border-right: 1px solid rgba(255, 253, 248, 0.55);
+    }
+
+    /* Box Lid (slightly wider overhanging lid) */
+    .gift-lid-group {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      width: 194px;
+      height: 46px;
+      margin-left: -97px;
+      z-index: 10;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      pointer-events: auto;
+    }
+
+    .gift-lid-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 7px;
+      background: linear-gradient(160deg, #FFFDF8 0%, #BAE6FD 55%, #7DD3FC 100%);
+      border: 1.5px solid rgba(201, 162, 93, 0.58);
+      box-shadow:
+        inset 0 4px 10px rgba(255, 255, 255, 0.85),
+        inset 0 -6px 12px rgba(56, 189, 248, 0.22),
+        0 10px 18px -6px rgba(61, 49, 42, 0.25);
+      overflow: hidden;
+    }
+
+    .lid-ribbon-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 16px;
+      transform: translateY(-50%);
+      background: linear-gradient(
+        180deg,
+        #C9A25D 0%,
+        #E8CFA0 15%,
+        #DDD6FE 28%,
+        #A78BFA 72%,
+        #E8CFA0 85%,
+        #C9A25D 100%
+      );
+      opacity: 0.92;
+    }
+
+    .lid-ribbon-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 36px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        90deg,
+        #C9A25D 0%,
+        #E8CFA0 10%,
+        #FB7185 16%,
+        #FECDD3 48%,
+        #FB7185 84%,
+        #E8CFA0 90%,
+        #C9A25D 100%
+      );
+      box-shadow: 0 0 8px rgba(159, 122, 54, 0.2);
+    }
+
+    /* Interactive 3D Ribbon Bow Button (>= 90x90px touch target) */
+    .ribbon-bow-btn {
+      position: absolute;
+      top: -64px;
+      left: 50%;
+      width: 112px;
+      height: 98px;
+      margin-left: -56px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: 50% 78%;
+      animation: bowBreath 2.6s ease-in-out infinite;
+    }
+
+    .ribbon-bow-btn:focus-visible {
+      outline: 2px dashed var(--gold);
+      outline-offset: 4px;
+      border-radius: 50%;
+    }
+
+    .ribbon-bow-btn svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 6px 12px rgba(159, 122, 54, 0.25));
+    }
+
+    @keyframes bowBreath {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.06) translateY(-2px); }
+    }
+
+    .ribbon-bow-btn.is-untying {
+      animation: none;
+    }
+
+    /* =========================================================
+       MAIN INVITATION & LACED ORGANIC PASTEL PAPER-SCRAPS
+       ========================================================= */
+    #invitation-main {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      min-height: 100dvh;
+      padding: 76px 14px 12px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #invitation-main.is-revealed {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .scraps-cascade {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
       flex-direction: column;
       align-items: center;
-      text-decoration: none;
-      opacity: 0.88;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      gap: 38px;
     }
 
-    .reesha-signature-link:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-    }
-
-    .reesha-svg-logo {
-      width: 145px;
-      height: auto;
+    /* Continuous SVG Lacing Cord Layer linking all scraps through corner eyelets */
+    .continuous-lacing-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
       overflow: visible;
     }
 
-    .reesha-credit-note {
-      margin-top: 6px;
+    /* Individual Organic Wavy Paper Scrap */
+    .paper-scrap {
+      position: relative;
+      width: 100%;
+      padding: 40px 26px 38px;
+      z-index: 15;
+      filter: drop-shadow(0 14px 26px rgba(94, 72, 46, 0.14)) drop-shadow(0 3px 6px rgba(94, 72, 46, 0.07));
+      transition: transform 0.35s ease;
+    }
+
+    /* Alternating playful tilts */
+    .scrap-tilt-1 { transform: rotate(-1.8deg); }
+    .scrap-tilt-2 { transform: rotate(1.8deg); }
+    .scrap-tilt-3 { transform: rotate(-1.6deg); }
+    .scrap-tilt-4 { transform: rotate(1.4deg); }
+
+    /* Organic Wavy Deckled-Edge SVG Background Shape */
+    .scrap-svg-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .scrap-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* 4 Punched Circular Eyelets / Holes near the 4 corners */
+    .scrap-eyelet {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      z-index: 20;
+      background: radial-gradient(circle at 42% 40%, #E7DCCB 0%, #F8F1E4 55%, #FFFDF8 100%);
+      border: 2px solid var(--gold);
+      box-shadow:
+        inset 0 2px 4px rgba(61, 49, 42, 0.34),
+        0 1px 2px rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+    }
+
+    .scrap-eyelet.tl { top: 20px; left: 22px; }
+    .scrap-eyelet.tr { top: 20px; right: 22px; }
+    .scrap-eyelet.bl { bottom: 20px; left: 22px; }
+    .scrap-eyelet.br { bottom: 20px; right: 22px; }
+
+    /* Shared Scrap Headings & Dividers */
+    .scrap-kicker {
+      font-family: 'Reem Kufi', 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gold-deep);
+      margin: 0 0 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scrap-heading {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.65rem, 6.2vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--navy);
+      margin: 0 0 12px;
+    }
+
+    .scrap-divider {
+      width: 150px;
+      height: 16px;
+      margin: 2px auto 16px;
+      display: block;
+    }
+
+    /* Touch-Friendly Luxury Pastel Buttons (>= 48px height) */
+    .scrap-action-btn {
+      min-height: 48px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(201, 162, 93, 0.65);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+      box-shadow: 0 8px 18px -6px rgba(94, 72, 46, 0.22);
+    }
+
+    .scrap-action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 22px -6px rgba(94, 72, 46, 0.28);
+    }
+
+    .scrap-action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .scrap-action-btn:focus-visible {
+      outline: 2px solid var(--sky-vivid);
+      outline-offset: 3px;
+    }
+
+    .btn-gold-pastel {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FEF08A 55%, #E8CFA0 100%);
+      color: var(--ink-primary);
+    }
+
+    .btn-sky-pastel {
+      background: linear-gradient(135deg, #FFFDF8 0%, #BAE6FD 60%, #7DD3FC 100%);
+      color: var(--navy);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    .btn-lilac-pastel {
+      background: linear-gradient(135deg, #FFFDF8 0%, #DDD6FE 58%, #C4B5FD 100%);
+      color: #2E1F4E;
+      border-color: rgba(167, 139, 250, 0.65);
+    }
+
+    /* =========================================================
+       SCRAP 1: HERO TITLE SCRAP (BUTTER-YELLOW & COTTON-IVORY)
+       ========================================================= */
+    .guest-ribbon-tag {
+      display: none;
+      position: relative;
+      margin: -12px auto 12px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FFE4E6 0%, #FFFDF8 50%, #E0F2FE 100%);
+      border: 1.5px solid rgba(201, 162, 93, 0.68);
+      box-shadow: 0 6px 14px -4px rgba(159, 122, 54, 0.22);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+    }
+
+    .guest-ribbon-tag.is-visible {
+      display: inline-flex;
+    }
+
+    .guest-ribbon-pin {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #FEF08A, #C9A25D);
+      border: 1px solid #9F7A36;
+      flex-shrink: 0;
+    }
+
+    .hero-illustration {
+      width: 100%;
+      max-width: 248px;
+      height: auto;
+      margin: 2px auto 10px;
+      display: block;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Reem Kufi', 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--gold-deep);
+      margin: 0 0 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2.1rem, 8.2vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0 0 6px;
+      color: var(--ink-primary);
+    }
+
+    .celebrant-name {
+      font-family: 'Reem Kufi', 'Amiri', serif;
+      font-size: clamp(2.25rem, 9.2vw, 3.05rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 8px;
+      background: linear-gradient(135deg, #FB7185 0%, #C9A25D 50%, #9F7A36 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(255, 255, 255, 0.7));
+    }
+
+    .hero-ornament-divider {
+      width: 168px;
+      height: 18px;
+      margin: 4px auto 14px;
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-family: 'Amiri', 'Cairo', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.85;
+      color: var(--ink-primary);
+      margin: 0 0 10px;
+      max-width: 315px;
+    }
+
+    .hero-poetic-note {
       font-family: 'Tajawal', sans-serif;
-      font-size: 11px;
-      color: var(--sig-text-muted);
-      letter-spacing: 0.5px;
-      opacity: 0.85;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.85;
+      color: var(--ink-secondary);
+      margin: 0 0 16px;
+      max-width: 305px;
+    }
+
+    .hero-celebrate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.78);
+      border: 1px dashed rgba(201, 162, 93, 0.72);
+      font-family: 'Cinzel', 'Amiri', serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold-deep);
+    }
+
+    /* =========================================================
+       SCRAP 2: PASTEL SKY-BLUE — INTERACTIVE BIRTHDAY CANDLE
+       ========================================================= */
+    .candle-stage-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 4px 16px;
+      margin: 4px 0 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+    }
+
+    .candle-stage-btn:focus-visible {
+      outline: 2px dashed var(--gold);
+      outline-offset: 4px;
+    }
+
+    .candle-svg {
+      width: 170px;
+      height: 205px;
+      overflow: visible;
+      display: block;
+      filter: drop-shadow(0 8px 14px rgba(30, 41, 59, 0.10));
+    }
+
+    .candle-wish-prompt {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--ink-secondary);
+      margin: 0 0 16px;
+      max-width: 295px;
+    }
+
+    .candle-wish-revealed {
+      display: none;
+      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 253, 248, 0.86);
+      border: 1.5px dashed rgba(201, 162, 93, 0.75);
+      box-shadow: inset 0 0 14px rgba(254, 240, 138, 0.28);
+      max-width: 310px;
+    }
+
+    .candle-wish-revealed.is-shown {
+      display: block;
+    }
+
+    .candle-wish-revealed h3 {
+      font-family: 'Amiri', serif;
+      font-size: 1.32rem;
+      color: var(--gold-deep);
+      margin: 0 0 6px;
+    }
+
+    .candle-wish-revealed p {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.8;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    /* =========================================================
+       SCRAP 3: PASTEL CORAL-PINK — EVENT DETAILS (NO COUNTDOWN)
+       ========================================================= */
+    .event-details-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 4px 0 20px;
+    }
+
+    .event-detail-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: rgba(255, 253, 248, 0.78);
+      border: 1px solid rgba(201, 162, 93, 0.42);
+      text-align: right;
+    }
+
+    .event-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #FFFDF8 0%, #FEF9C3 100%);
+      border: 1px solid rgba(201, 162, 93, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .event-detail-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .event-detail-label {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+    }
+
+    .event-detail-value {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.45;
+    }
+
+    .event-actions-grid {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .event-actions-grid .scrap-action-btn {
+      width: 100%;
+    }
+
+    /* =========================================================
+       SCRAP 4: PASTEL LILAC — INTERACTIVE WISHES & RSVP
+       ========================================================= */
+    .rsvp-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: right;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      padding-right: 4px;
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid rgba(201, 162, 93, 0.52);
+      background: rgba(255, 253, 248, 0.90);
+      padding: 12px 14px;
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      font-size: 0.96rem;
+      color: var(--ink-primary);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--lilac-vivid);
+      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.22);
+      background: #FFFFFF;
+    }
+
+    .form-textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+
+    .attendance-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .attendance-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(201, 162, 93, 0.45);
+      background: rgba(255, 253, 248, 0.82);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .attendance-option input[type="radio"] {
+      accent-color: #9F7A36;
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .attendance-option:has(input:checked) {
+      background: linear-gradient(135deg, #FFFDF8 0%, #FEF9C3 100%);
+      border-color: var(--gold);
+      box-shadow: 0 4px 12px -4px rgba(159, 122, 54, 0.24);
+    }
+
+    .rsvp-error-msg {
+      display: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #BE123C;
+      margin: -4px 0 0;
+      text-align: center;
+    }
+
+    .rsvp-error-msg.is-visible {
+      display: block;
+    }
+
+    /* Keepsake Wish Card after RSVP submission */
+    .rsvp-keepsake-card {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 8px 4px;
+    }
+
+    .rsvp-keepsake-card.is-visible {
+      display: flex;
+    }
+
+    .keepsake-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.9);
+      border: 1px solid rgba(201, 162, 93, 0.65);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+    }
+
+    .keepsake-guest-name {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .keepsake-quote {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 253, 248, 0.85);
+      border: 1px dashed rgba(167, 139, 250, 0.72);
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .keepsake-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .keepsake-actions .scrap-action-btn {
+      width: 100%;
+    }
+
+    .btn-whatsapp-pastel {
+      background: linear-gradient(135deg, #FFFDF8 0%, #DCFCE7 48%, #86EFAC 100%);
+      color: #14532D;
+      border-color: rgba(34, 197, 94, 0.55);
+    }
+
+    /* =========================================================
+       DESKTOP RESPONSIVE SCALING
+       ========================================================= */
+    @media (min-width: 600px) {
+      #invitation-main {
+        padding: 92px 24px 18px;
+      }
+      .scraps-cascade {
+        max-width: 480px;
+        gap: 44px;
+      }
+      .paper-scrap {
+        padding: 46px 36px 44px;
+      }
+      .gift-stage {
+        transform: scale(1.08);
+      }
+    }
+
+    /* =========================================================
+       PREFERS-REDUCED-MOTION SUPPORT
+       ========================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .curtain-sparkle,
+      .ribbon-bow-btn,
+      #music-btn.is-playing .music-bar-1,
+      #music-btn.is-playing .music-bar-2,
+      #music-btn.is-playing .music-bar-3 {
+        animation: none !important;
+      }
+      .floating-ctrl-btn,
+      .paper-scrap,
+      .scrap-action-btn {
+        transition: none !important;
+      }
     }
   </style>
+</head>
+<body class="is-locked">
 
-  <footer class="reesha-footer" id="reesha-signature">
-    <a href="https://www.instagram.com/reesha_invitations10/" target="_blank" rel="noopener" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
-      <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
-        <defs>
-          <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#C59B48" />
-            <stop offset="35%" stop-color="#E2C07D" />
-            <stop offset="65%" stop-color="#F5E2B8" />
-            <stop offset="100%" stop-color="#B08438" />
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke="url(#reeshaMetallic)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="74" y="48" width="92" height="58" rx="3" />
-          <polyline points="74,48 120,20 166,48" />
-          <line x1="74" y1="48" x2="103" y2="75" />
-          <line x1="166" y1="48" x2="137" y2="75" />
-          <line x1="74" y1="106" x2="102" y2="81" />
-          <line x1="166" y1="106" x2="138" y2="81" />
-        </g>
-        <g direction="ltr">
-          <text x="115" y="92" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold">S</text>
-          <text x="127" y="96" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" opacity="0.92">R</text>
-        </g>
-        <g fill="none" stroke="url(#reeshaMetallic)" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M 138 56 C 147 34, 166 18, 187 11 C 183 27, 173 42, 158 51 C 150 56, 143 57, 138 56 Z" stroke-width="2" fill="rgba(201, 162, 93, 0.12)" />
-          <path d="M 131 66 Q 158 38 187 11" stroke-width="1.8" />
-          <line x1="154" y1="36" x2="163" y2="38" stroke-width="1.3" />
-          <line x1="163" y1="27" x2="173" y2="29" stroke-width="1.3" />
-          <line x1="147" y1="45" x2="155" y2="47" stroke-width="1.3" />
-        </g>
-        <text x="120" y="150" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Amiri', serif" font-size="36" font-weight="700">ريشة</text>
-        <text x="120" y="176" direction="ltr" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="600" letter-spacing="5">REESHA</text>
-        <text x="120" y="196" direction="ltr" text-anchor="middle" fill="#D4B475" font-family="'Tajawal', sans-serif" font-size="9.5" letter-spacing="1">DIGITAL INVITATIONS • للدعوات الرقمية</text>
-      </svg>
-      <span class="reesha-credit-note">صُمّم بكل حب وإتقان • By Salam</span>
-    </a>
-  </footer>
+  <!-- Global SVG Cotton-Paper Grain Overlay -->
+  <div class="paper-grain-overlay" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <filter id="cotton-paper-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="4" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="
+          0 0 0 0 0.76
+          0 0 0 0 0.67
+          0 0 0 0 0.54
+          0 0 0 0.28 0" in="noise" result="coloredNoise" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#cotton-paper-grain)" />
+    </svg>
+  </div>
+
+  <!-- Background Audio -->
+  <audio id="bg-music" preload="auto" loop>
+    <source src="https://assets.mixkit.co/music/preview/mixkit-happy-birthday-tune-530.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Top-Left Floating Close / Replay Gift Box Button (48x48px) -->
+  <button
+    type="button"
+    id="replay-btn"
+    class="floating-ctrl-btn"
+    aria-label="إغلاق الهدية وإعادة العرض"
+    title="إعادة فتح الهدية"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+      <path d="M3 3v5h5" />
+    </svg>
+  </button>
+
+  <!-- Top-Right Floating Music Toggle Button (48x48px) -->
+  <button
+    type="button"
+    id="music-btn"
+    class="floating-ctrl-btn"
+    aria-label="تشغيل أو إيقاف الموسيقى"
+    title="الموسيقى"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l11-2v13" />
+      <circle cx="6" cy="18" r="3" fill="#FECDD3" stroke="currentColor" />
+      <circle cx="17" cy="16" r="3" fill="#BAE6FD" stroke="currentColor" />
+      <line class="music-bar-1" x1="3" y1="9" x2="3" y2="13" stroke="#FB7185" />
+      <line class="music-bar-2" x1="21" y1="7" x2="21" y2="12" stroke="#38BDF8" />
+      <line class="music-bar-3" x1="13" y1="9" x2="13" y2="13" stroke="#C9A25D" />
+      <line class="music-slash" x1="3" y1="3" x2="21" y2="21" stroke="#FB7185" stroke-width="2.1" />
+    </svg>
+  </button>
+
+  <!-- Golden Screen Bloom Overlay -->
+  <div class="golden-screen-bloom" id="golden-bloom" aria-hidden="true"></div>
 
   <!-- =========================================================
-       INTERACTIVE SPARKLING HEARTS, MULTILINGUAL POPUPS & GSAP
-  ========================================================= -->
-  <script>
-    // سهولة تعديل الأسماء من هنا مستقبلاً
-    const GREETING_CONFIG = {
-      recipientName: "سارة",
-      senderLine: "صديقتكِ راما"
-    };
+       PRE-REVEAL 3D STANDING GIFT BOX CURTAIN
+       ========================================================= -->
+  <section id="pre-reveal-curtain" aria-label="هدية دعوة عيد الميلاد">
+    <div class="curtain-ambience" aria-hidden="true">
+      <svg class="curtain-sparkle" style="top:14%; left:16%;" width="26" height="26" viewBox="0 0 24 24">
+        <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2Z" fill="#FEF08A" stroke="#C9A25D" stroke-width="0.8"/>
+      </svg>
+      <svg class="curtain-sparkle" style="top:18%; right:15%;" width="22" height="22" viewBox="0 0 24 24">
+        <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2Z" fill="#BAE6FD" stroke="#38BDF8" stroke-width="0.8"/>
+      </svg>
+      <svg class="curtain-sparkle" style="top:34%; left:10%;" width="18" height="18" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" fill="#FECDD3" />
+      </svg>
+      <svg class="curtain-sparkle" style="top:28%; right:12%;" width="20" height="20" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" fill="#DDD6FE" />
+      </svg>
+      <svg class="curtain-sparkle" style="bottom:18%; left:22%;" width="24" height="24" viewBox="0 0 24 24">
+        <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2Z" fill="#FECDD3" stroke="#FB7185" stroke-width="0.8"/>
+      </svg>
+    </div>
 
-    const MULTILINGUAL_WISHES = [
-      { text: "عيد ميلاد سعيد", lang: "ar", font: "'Amiri', serif" },
-      { text: "Happy Birthday", lang: "en", font: "'Cinzel', serif" },
-      { text: "Joyeux Anniversaire", lang: "fr", font: "'Cinzel', serif" },
-      { text: "Feliz Cumpleaños", lang: "es", font: "'Tajawal', sans-serif" },
-      { text: "Buon Compleanno", lang: "it", font: "'Cinzel', serif" },
-      { text: "İyi Ki Doğdun", lang: "tr", font: "'Tajawal', sans-serif" },
-      { text: "Alles Gute zum Geburtstag", lang: "de", font: "'Tajawal', sans-serif" },
-      { text: "Feliz Aniversário", lang: "pt", font: "'Tajawal', sans-serif" },
-      { text: "お誕生日おめでとう", lang: "ja", font: "sans-serif" },
-      { text: "생일 축하해", lang: "ko", font: "sans-serif" },
-      { text: "С днём рождения", lang: "ru", font: "sans-serif" },
-      { text: "Χρόνια Πολλά", lang: "el", font: "serif" },
-      { text: "Selamat Ulang Tahun", lang: "ms", font: "'Tajawal', sans-serif" },
-      { text: "生日快乐", lang: "zh", font: "sans-serif" }
-    ];
+    <!-- 3D Standing Gift Box Stage (margin-top: 80px for lid arc & light burst headroom) -->
+    <div class="gift-stage" id="gift-stage" role="button" tabindex="0" aria-label="اضغط لفتح صندوق الهدية">
+      <div class="gift-floor-shadow" id="gift-floor-shadow"></div>
 
-    const SPARKLE_COLORS = ["#F8E2A8", "#F5B8A8", "#FFF7E6", "#FFD89B"];
+      <!-- Radiant Golden Light Beam + Inline SVG Light Rays -->
+      <div class="light-burst-container" id="light-burst">
+        <div class="light-radial-glow"></div>
+        <svg class="light-rays-svg" viewBox="0 0 420 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="rayGold1" x1="210" y1="520" x2="210" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+              <stop offset="35%" stop-color="#FEF08A" stop-opacity="0.82"/>
+              <stop offset="75%" stop-color="#E8CFA0" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#FFFDF8" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="rayPastel" x1="210" y1="520" x2="210" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.9"/>
+              <stop offset="50%" stop-color="#FECDD3" stop-opacity="0.38"/>
+              <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <polygon points="180,520 70,10 135,10 205,520" fill="url(#rayGold1)" />
+          <polygon points="196,520 165,0 255,0 224,520" fill="url(#rayGold1)" />
+          <polygon points="215,520 285,10 350,10 240,520" fill="url(#rayGold1)" />
+          <polygon points="168,520 12,80 58,45 190,520" fill="url(#rayPastel)" />
+          <polygon points="232,520 362,45 408,80 252,520" fill="url(#rayPastel)" />
+          <path d="M210 140L214 152L226 156L214 160L210 172L206 160L194 156L206 152Z" fill="#FFFFFF" opacity="0.95"/>
+          <path d="M142 195L145 203L153 206L145 209L142 217L139 209L131 206L139 203Z" fill="#FEF08A" opacity="0.9"/>
+          <path d="M278 180L281 188L289 191L281 194L278 202L275 194L267 191L275 188Z" fill="#FFFFFF" opacity="0.9"/>
+        </svg>
+      </div>
 
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("hero-recipient").textContent = GREETING_CONFIG.recipientName;
-      document.getElementById("card-recipient").textContent = GREETING_CONFIG.recipientName;
-      document.getElementById("card-sender").textContent = GREETING_CONFIG.senderLine;
+      <!-- Gift Box Base -->
+      <div class="gift-box-base" id="gift-box-base">
+        <div class="gift-box-mouth" id="gift-box-mouth"></div>
+        <div class="gift-vertical-ribbon"></div>
+      </div>
 
-      const stage = document.getElementById("sparkle-stage");
-      const MAX_ACTIVE_ITEMS = 24;
-      let wishIndex = 0;
+      <!-- Gift Box Overhanging Lid + Colorful 3D Ribbon Bow -->
+      <div class="gift-lid-group" id="gift-lid-group">
+        <button type="button" class="ribbon-bow-btn" id="ribbon-bow-btn" aria-label="افتح صندوق الهدية">
+          <svg viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="bowLeftGrad" x1="12" y1="20" x2="66" y2="75" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FECDD3"/>
+                <stop offset="55%" stop-color="#FB7185"/>
+                <stop offset="100%" stop-color="#E11D48"/>
+              </linearGradient>
+              <linearGradient id="bowRightGrad" x1="128" y1="20" x2="74" y2="75" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#BAE6FD"/>
+                <stop offset="55%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#0284C7"/>
+              </linearGradient>
+              <linearGradient id="bowInnerLilac" x1="35" y1="28" x2="105" y2="72" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#DDD6FE"/>
+                <stop offset="50%" stop-color="#A78BFA"/>
+                <stop offset="100%" stop-color="#7C3AED"/>
+              </linearGradient>
+              <linearGradient id="bowGoldKnot" x1="55" y1="45" x2="85" y2="78" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="48%" stop-color="#E8CFA0"/>
+                <stop offset="100%" stop-color="#C9A25D"/>
+              </linearGradient>
+            </defs>
 
-      // Build Hollow Glittering Heart SVG
-      function createHollowHeartElement() {
-        const size = Math.floor(Math.random() * 28) + 28; // 28px - 56px
-        const strokeColor = SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
-        const dur = (Math.random() * 2.2 + 4.4).toFixed(2) + "s";
-        const rot = Math.floor(Math.random() * 32 - 16) + "deg";
-        const drift = Math.floor(Math.random() * 44 - 22) + "px";
+            <g id="bow-tail-left">
+              <path d="M62 66 C48 80, 32 95, 22 108 L38 104 L46 114 C54 98, 62 82, 68 70 Z" fill="url(#bowLeftGrad)" stroke="#C9A25D" stroke-width="1.4"/>
+              <path d="M59 72 C49 84, 38 96, 31 104" stroke="#FFFDF8" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/>
+            </g>
+            <g id="bow-tail-right">
+              <path d="M78 66 C92 80, 108 95, 118 108 L102 104 L94 114 C86 98, 78 82, 72 70 Z" fill="url(#bowRightGrad)" stroke="#C9A25D" stroke-width="1.4"/>
+              <path d="M81 72 C91 84, 102 96, 109 104" stroke="#FFFDF8" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/>
+            </g>
 
-        const wrapper = document.createElement("div");
-        wrapper.className = "floating-heart";
-        wrapper.style.width = size + "px";
-        wrapper.style.height = size + "px";
-        wrapper.style.left = (Math.random() * 86 + 5).toFixed(1) + "%";
-        wrapper.style.top = (Math.random() * 82 + 8).toFixed(1) + "%";
-        wrapper.style.setProperty("--dur", dur);
-        wrapper.style.setProperty("--rot", rot);
-        wrapper.style.setProperty("--drift", drift);
+            <g id="bow-back-loops">
+              <path d="M66 56 C46 32, 28 28, 30 48 C32 62, 50 64, 65 60 Z" fill="url(#bowInnerLilac)" stroke="#C9A25D" stroke-width="1.2"/>
+              <path d="M74 56 C94 32, 112 28, 110 48 C108 62, 90 64, 75 60 Z" fill="url(#bowInnerLilac)" stroke="#C9A25D" stroke-width="1.2"/>
+            </g>
 
-        wrapper.innerHTML = `
-          <svg viewBox="0 0 64 64" fill="none" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
-            <path d="M32 54 C32 54 8 38 8 21 C8 13.5 14 8 21 8 C25.5 8 29.5 10.4 32 14 C34.5 10.4 38.5 8 43 8 C50 8 56 13.5 56 21 C56 38 32 54 32 54 Z"
-                  stroke="${strokeColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-            <!-- 4-point Glitter Sparkles along the hollow heart outline -->
-            <path d="M14 10 L15 13 L18 14 L15 15 L14 18 L13 15 L10 14 L13 13 Z" fill="#FFFDF7" />
-            <path d="M51 24 L51.8 26.2 L54 27 L51.8 27.8 L51 30 L50.2 27.8 L48 27 L50.2 26.2 Z" fill="${strokeColor}" />
-            <circle cx="25" cy="46" r="1.4" fill="#FFFDF7" />
-            <circle cx="43" cy="11" r="1.2" fill="#FFFDF7" />
+            <g id="bow-loop-left">
+              <path d="M64 58 C44 18, 10 24, 14 52 C17 72, 46 72, 64 62 Z" fill="url(#bowLeftGrad)" stroke="#C9A25D" stroke-width="1.6"/>
+              <path d="M58 55 C44 34, 24 36, 25 51 C26 60, 42 61, 58 58 Z" fill="#FFFDF8" fill-opacity="0.28"/>
+            </g>
+
+            <g id="bow-loop-right">
+              <path d="M76 58 C96 18, 130 24, 126 52 C123 72, 94 72, 76 62 Z" fill="url(#bowRightGrad)" stroke="#C9A25D" stroke-width="1.6"/>
+              <path d="M82 55 C96 34, 116 36, 115 51 C114 60, 98 61, 82 58 Z" fill="#FFFDF8" fill-opacity="0.28"/>
+            </g>
+
+            <g id="bow-knot">
+              <rect x="57" y="48" width="26" height="24" rx="11" fill="url(#bowGoldKnot)" stroke="#9F7A36" stroke-width="1.4"/>
+              <path d="M63 54 C67 51, 73 51, 77 54" stroke="#FFFDF8" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+            </g>
           </svg>
-        `;
+        </button>
 
-        wrapper.addEventListener("animationend", () => wrapper.remove());
-        return wrapper;
+        <div class="gift-lid-body">
+          <div class="lid-ribbon-h"></div>
+          <div class="lid-ribbon-v"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN INVITATION: LACED ORGANIC PASTEL PAPER-SCRAPS
+       ========================================================= -->
+  <main id="invitation-main" aria-hidden="true">
+    <div class="scraps-cascade" id="scraps-cascade">
+
+      <!-- Continuous Colorful Stitched Cord SVG Lacing Through All Scraps' Corner Eyelets -->
+      <svg class="continuous-lacing-layer" id="continuous-lacing-layer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="cordRainbowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FB7185"/>
+            <stop offset="28%" stop-color="#C9A25D"/>
+            <stop offset="56%" stop-color="#38BDF8"/>
+            <stop offset="82%" stop-color="#A78BFA"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
+          </linearGradient>
+          <filter id="cordShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#5E482E" flood-opacity="0.25"/>
+          </filter>
+        </defs>
+        <path id="lacing-cord-path" fill="none" stroke="url(#cordRainbowGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#cordShadow)" />
+        <path id="lacing-cord-stitch" fill="none" stroke="#FFFDF8" stroke-width="1.2" stroke-dasharray="4 6" stroke-linecap="round" opacity="0.72" />
+      </svg>
+
+      <!-- =====================================================
+           SCRAP 1: HERO TITLE SCRAP (BUTTER-YELLOW & COTTON-IVORY)
+           ===================================================== -->
+      <article class="paper-scrap scrap-tilt-1" id="scrap-hero" data-scrap-index="1">
+        <svg class="scrap-svg-bg" viewBox="0 0 400 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="scrap1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FEF9C3"/>
+              <stop offset="48%" stop-color="#FFFDF8"/>
+              <stop offset="100%" stop-color="#FEF08A"/>
+            </linearGradient>
+          </defs>
+          <path
+            d="M 14,12
+               Q 74,4 134,11 T 258,7 T 386,14
+               Q 396,86 390,164 T 395,342 T 387,526
+               Q 320,535 248,528 T 126,534 T 13,525
+               Q 4,444 10,348 T 5,176 T 14,12 Z"
+            fill="url(#scrap1Grad)"
+            stroke="#E8CFA0"
+            stroke-width="2"
+          />
+          <path
+            d="M 28,26
+               Q 100,19 200,23 T 372,26
+               Q 380,140 376,270 T 373,512
+               Q 270,518 200,514 T 27,511
+               Q 20,380 24,255 T 28,26 Z"
+            fill="none"
+            stroke="#C9A25D"
+            stroke-opacity="0.38"
+            stroke-width="1.3"
+            stroke-dasharray="5 6"
+          />
+        </svg>
+
+        <span class="scrap-eyelet tl" aria-hidden="true"></span>
+        <span class="scrap-eyelet tr" aria-hidden="true"></span>
+        <span class="scrap-eyelet bl" aria-hidden="true"></span>
+        <span class="scrap-eyelet br" aria-hidden="true"></span>
+
+        <div class="scrap-inner">
+          <!-- Dynamic ?to=... Personalization Pastel Ribbon Tag -->
+          <div class="guest-ribbon-tag" id="guest-ribbon-tag">
+            <span class="guest-ribbon-pin" aria-hidden="true"></span>
+            <span id="guest-ribbon-text"></span>
+          </div>
+
+          <!-- Bespoke Inline SVG Festive Birthday Illustration -->
+          <svg class="hero-illustration" viewBox="0 0 280 170" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="زينة وكعكة عيد ميلاد احتفالية">
+            <defs>
+              <linearGradient id="cakeTier1" x1="78" y1="98" x2="202" y2="146" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FECDD3"/>
+                <stop offset="100%" stop-color="#FB7185"/>
+              </linearGradient>
+              <linearGradient id="cakeTier2" x1="98" y1="64" x2="182" y2="98" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E0F2FE"/>
+                <stop offset="100%" stop-color="#BAE6FD"/>
+              </linearGradient>
+              <linearGradient id="plateGold" x1="56" y1="145" x2="224" y2="156" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E8CFA0"/>
+                <stop offset="50%" stop-color="#C9A25D"/>
+                <stop offset="100%" stop-color="#E8CFA0"/>
+              </linearGradient>
+            </defs>
+
+            <path d="M16 26 Q140 58 264 26" stroke="#C9A25D" stroke-width="1.6" stroke-dasharray="3 2" fill="none"/>
+            <polygon points="34,30 54,34 42,54" fill="#FB7185" stroke="#FFFDF8" stroke-width="1"/>
+            <polygon points="68,37 89,40 76,60" fill="#BAE6FD" stroke="#FFFDF8" stroke-width="1"/>
+            <polygon points="104,41 124,42 113,63" fill="#DDD6FE" stroke="#FFFDF8" stroke-width="1"/>
+            <polygon points="156,42 176,41 167,63" fill="#FEF08A" stroke="#C9A25D" stroke-width="1"/>
+            <polygon points="191,40 212,37 204,60" fill="#FECDD3" stroke="#FFFDF8" stroke-width="1"/>
+            <polygon points="226,34 246,30 238,54" fill="#38BDF8" stroke="#FFFDF8" stroke-width="1"/>
+
+            <path d="M40 94L43 102L51 105L43 108L40 116L37 108L29 105L37 102Z" fill="#F59E0B" opacity="0.85"/>
+            <path d="M240 88L243 96L251 99L243 102L240 110L237 102L229 99L237 96Z" fill="#A78BFA" opacity="0.85"/>
+            <circle cx="58" cy="76" r="4" fill="#38BDF8" opacity="0.8"/>
+            <circle cx="222" cy="72" r="4.5" fill="#FB7185" opacity="0.8"/>
+            <path d="M44 126 C52 118, 58 134, 66 125" stroke="#C9A25D" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M214 124 C222 116, 228 132, 236 123" stroke="#FB7185" stroke-width="1.6" stroke-linecap="round"/>
+
+            <ellipse cx="140" cy="148" rx="84" ry="10" fill="url(#plateGold)"/>
+            <path d="M126 155 L154 155 L162 164 L118 164 Z" fill="#C9A25D"/>
+
+            <rect x="80" y="100" width="120" height="46" rx="10" fill="url(#cakeTier1)" stroke="#C9A25D" stroke-width="1.3"/>
+            <path d="M80 104 Q92 120 104 106 Q116 122 128 106 Q140 123 152 106 Q164 122 176 106 Q188 120 200 104 L200 100 L80 100 Z" fill="#FFFDF8"/>
+            <circle cx="98" cy="134" r="2.5" fill="#FEF08A"/>
+            <circle cx="119" cy="134" r="2.5" fill="#FFFDF8"/>
+            <circle cx="140" cy="134" r="2.5" fill="#FEF08A"/>
+            <circle cx="161" cy="134" r="2.5" fill="#FFFDF8"/>
+            <circle cx="182" cy="134" r="2.5" fill="#FEF08A"/>
+
+            <rect x="98" y="66" width="84" height="36" rx="9" fill="url(#cakeTier2)" stroke="#C9A25D" stroke-width="1.3"/>
+            <path d="M98 70 Q108 82 118 71 Q128 84 140 71 Q152 84 162 71 Q172 82 182 70 L182 66 L98 66 Z" fill="#DDD6FE"/>
+
+            <rect x="114" y="42" width="7" height="24" rx="3" fill="#FECDD3" stroke="#FB7185" stroke-width="1"/>
+            <rect x="136.5" y="36" width="7" height="30" rx="3" fill="#FEF08A" stroke="#C9A25D" stroke-width="1"/>
+            <rect x="159" y="42" width="7" height="24" rx="3" fill="#DDD6FE" stroke="#A78BFA" stroke-width="1"/>
+
+            <path d="M117.5 30 C121 35, 121 41, 117.5 41 C114 41, 114 35, 117.5 30 Z" fill="#F59E0B"/>
+            <path d="M140 22 C144.5 28, 144.5 35, 140 35 C135.5 35, 135.5 28, 140 22 Z" fill="#F59E0B"/>
+            <path d="M140 26 C142 29, 142 33, 140 33 C138 33, 138 29, 140 26 Z" fill="#FEF9C3"/>
+            <path d="M162.5 30 C166 35, 166 41, 162.5 41 C159 41, 159 35, 162.5 30 Z" fill="#F59E0B"/>
+          </svg>
+
+          <p class="hero-eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#FB7185"/>
+            </svg>
+            دعوة مبهجة للاحتفال
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#38BDF8"/>
+            </svg>
+          </p>
+
+          <h1 class="hero-title">عيد ميلاد سعيد</h1>
+          <h2 class="celebrant-name">ليان المنصور</h2>
+
+          <svg class="hero-ornament-divider" viewBox="0 0 180 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 9 H68" stroke="#C9A25D" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M112 9 H174" stroke="#C9A25D" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M90 2 L96 9 L90 16 L84 9 Z" fill="#FB7185" stroke="#C9A25D" stroke-width="1"/>
+            <circle cx="75" cy="9" r="2.5" fill="#38BDF8"/>
+            <circle cx="105" cy="9" r="2.5" fill="#A78BFA"/>
+          </svg>
+
+          <p class="hero-subtitle">
+            عامٌ جديدٌ يُشرق كالنور، تتفتح فيه الأحلام وتزهر الضحكات في القلوب
+          </p>
+
+          <p class="hero-poetic-note">
+            يسعدنا أن تشاركونا أمسية دافئة نحتفي فيها ببهجة العمر، ونصنع معاً ذكرياتٍ تبقى مضيئة بالمحبة والفرح.
+          </p>
+
+          <div class="hero-celebrate-badge">
+            <span>JOYFUL CELEBRATION</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================
+           SCRAP 2: PASTEL SKY-BLUE — INTERACTIVE BIRTHDAY CANDLE
+           ===================================================== -->
+      <article class="paper-scrap scrap-tilt-2" id="scrap-candle" data-scrap-index="2">
+        <svg class="scrap-svg-bg" viewBox="0 0 400 470" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="scrap2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E0F2FE"/>
+              <stop offset="50%" stop-color="#FFFDF8"/>
+              <stop offset="100%" stop-color="#BAE6FD"/>
+            </linearGradient>
+          </defs>
+          <path
+            d="M 12,15
+               Q 86,5 162,13 T 286,7 T 388,16
+               Q 395,94 389,188 T 394,352 T 386,456
+               Q 308,465 218,458 T 106,464 T 14,454
+               Q 5,362 11,264 T 6,138 T 12,15 Z"
+            fill="url(#scrap2Grad)"
+            stroke="#7DD3FC"
+            stroke-width="2"
+          />
+          <path
+            d="M 27,28
+               Q 118,21 204,25 T 373,29
+               Q 379,145 375,245 T 372,442
+               Q 265,448 198,444 T 28,441
+               Q 21,325 25,222 T 27,28 Z"
+            fill="none"
+            stroke="#C9A25D"
+            stroke-opacity="0.38"
+            stroke-width="1.3"
+            stroke-dasharray="5 6"
+          />
+        </svg>
+
+        <span class="scrap-eyelet tl" aria-hidden="true"></span>
+        <span class="scrap-eyelet tr" aria-hidden="true"></span>
+        <span class="scrap-eyelet bl" aria-hidden="true"></span>
+        <span class="scrap-eyelet br" aria-hidden="true"></span>
+
+        <div class="scrap-inner">
+          <p class="scrap-kicker">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#F59E0B"/>
+            </svg>
+            لحظة الأمنيات السعيدة
+          </p>
+          <h2 class="scrap-heading">شمعة الميلاد</h2>
+
+          <!-- Interactive Striped Birthday Candle on Golden Holder -->
+          <button
+            type="button"
+            class="candle-stage-btn"
+            id="candle-stage-btn"
+            aria-label="تمنَّ أمنية وأطفئ الشمعة"
+          >
+            <svg class="candle-svg" viewBox="0 0 180 215" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="flameAuraGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.92"/>
+                  <stop offset="55%" stop-color="#FDE047" stop-opacity="0.35"/>
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="flameOuterGrad" x1="90" y1="22" x2="90" y2="68" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="55%" stop-color="#F59E0B"/>
+                  <stop offset="100%" stop-color="#FB7185"/>
+                </linearGradient>
+                <linearGradient id="holderGoldGrad" x1="42" y1="168" x2="138" y2="195" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="45%" stop-color="#C9A25D"/>
+                  <stop offset="100%" stop-color="#9F7A36"/>
+                </linearGradient>
+                <clipPath id="candleBodyClip">
+                  <rect x="70" y="76" width="40" height="94" rx="10"/>
+                </clipPath>
+              </defs>
+
+              <!-- Delicate Smoke Curls (revealed on extinguish) -->
+              <g id="candle-smoke" opacity="0">
+                <path class="smoke-curl-1" d="M90 68 C82 54, 98 44, 88 28 C82 18, 92 10, 96 4" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                <path class="smoke-curl-2" d="M93 66 C103 54, 84 40, 96 26 C102 18, 94 10, 88 4" stroke="#CBD5E1" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+                <circle class="smoke-puff" cx="89" cy="36" r="4" fill="#E2E8F0" opacity="0.7"/>
+              </g>
+
+              <!-- Soft Flame Aura & Flickering Flame -->
+              <g id="candle-flame-group" style="transform-origin: 90px 66px;">
+                <circle cx="90" cy="46" r="34" fill="url(#flameAuraGrad)" />
+                <path
+                  d="M90 18 C104 36, 105 58, 90 66 C75 58, 76 36, 90 18 Z"
+                  fill="url(#flameOuterGrad)"
+                />
+                <path
+                  d="M90 32 C97 43, 97 56, 90 62 C83 56, 83 43, 90 32 Z"
+                  fill="#FFFDF8"
+                />
+              </g>
+
+              <!-- Candle Wick -->
+              <path d="M90 64 L90 77" stroke="#3D312A" stroke-width="2.6" stroke-linecap="round"/>
+
+              <!-- Striped Birthday Candle Body -->
+              <g clip-path="url(#candleBodyClip)">
+                <rect x="70" y="76" width="40" height="94" fill="#FFFDF8"/>
+                <path d="M60 92 L120 72 L120 84 L60 104 Z" fill="#FB7185" opacity="0.88"/>
+                <path d="M60 116 L120 96 L120 108 L60 128 Z" fill="#38BDF8" opacity="0.85"/>
+                <path d="M60 140 L120 120 L120 132 L60 152 Z" fill="#A78BFA" opacity="0.85"/>
+                <path d="M60 164 L120 144 L120 156 L60 176 Z" fill="#F59E0B" opacity="0.78"/>
+                <rect x="70" y="76" width="10" height="94" fill="#FFFFFF" opacity="0.38"/>
+                <rect x="100" y="76" width="10" height="94" fill="#1E293B" opacity="0.08"/>
+              </g>
+              <rect x="70" y="76" width="40" height="94" rx="10" stroke="#C9A25D" stroke-width="1.5"/>
+
+              <!-- Melted Pastel Wax Drips at Top -->
+              <path d="M70 84 Q76 96 81 84 Q86 98 92 85 Q98 95 103 84 Q107 92 110 84 L110 76 L70 76 Z" fill="#FECDD3" opacity="0.92"/>
+
+              <!-- Golden Candle Holder -->
+              <ellipse cx="90" cy="172" rx="46" ry="8" fill="url(#holderGoldGrad)" stroke="#9F7A36" stroke-width="1.2"/>
+              <path d="M78 178 L102 178 L108 194 L72 194 Z" fill="url(#holderGoldGrad)" stroke="#9F7A36" stroke-width="1.2"/>
+              <ellipse cx="90" cy="195" rx="34" ry="6" fill="#C9A25D" stroke="#9F7A36" stroke-width="1.2"/>
+              <circle cx="60" cy="172" r="2" fill="#FFFDF8"/>
+              <circle cx="120" cy="172" r="2" fill="#FFFDF8"/>
+            </svg>
+          </button>
+
+          <p class="candle-wish-prompt" id="candle-wish-prompt">
+            أغمضوا أعينكم لحظة، وتمنّوا لليان أجمل الأمنيات في عامها الجديد.
+          </p>
+
+          <button
+            type="button"
+            class="scrap-action-btn btn-gold-pastel"
+            id="blow-candle-btn"
+          >
+            <span>تمنَّ أمنية وأطفئ الشمعة ✨</span>
+          </button>
+
+          <div class="candle-wish-revealed" id="candle-wish-revealed" role="status" aria-live="polite">
+            <h3>تحققت الأمنيات بإذن الله ✨</h3>
+            <p>
+              أُطفئت الشمعة لتُضاء سماء ليان بألف فرحة، شكراً لدفء أمنياتكم الصادقة!
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================
+           SCRAP 3: PASTEL CORAL-PINK — EVENT DETAILS (NO COUNTDOWN)
+           ===================================================== -->
+      <article class="paper-scrap scrap-tilt-3" id="scrap-details" data-scrap-index="3">
+        <svg class="scrap-svg-bg" viewBox="0 0 400 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="scrap3Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFE4E6"/>
+              <stop offset="48%" stop-color="#FFFDF8"/>
+              <stop offset="100%" stop-color="#FECDD3"/>
+            </linearGradient>
+          </defs>
+          <path
+            d="M 15,13
+               Q 92,4 176,12 T 296,6 T 386,15
+               Q 395,104 389,204 T 394,376 T 385,486
+               Q 304,495 212,488 T 98,494 T 13,484
+               Q 5,384 11,278 T 6,144 T 15,13 Z"
+            fill="url(#scrap3Grad)"
+            stroke="#FDA4AF"
+            stroke-width="2"
+          />
+          <path
+            d="M 28,27
+               Q 120,20 206,24 T 372,28
+               Q 379,150 375,260 T 371,472
+               Q 262,478 198,474 T 27,471
+               Q 21,346 25,235 T 28,27 Z"
+            fill="none"
+            stroke="#C9A25D"
+            stroke-opacity="0.38"
+            stroke-width="1.3"
+            stroke-dasharray="5 6"
+          />
+        </svg>
+
+        <span class="scrap-eyelet tl" aria-hidden="true"></span>
+        <span class="scrap-eyelet tr" aria-hidden="true"></span>
+        <span class="scrap-eyelet bl" aria-hidden="true"></span>
+        <span class="scrap-eyelet br" aria-hidden="true"></span>
+
+        <div class="scrap-inner">
+          <p class="scrap-kicker">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#FB7185"/>
+            </svg>
+            موعد اللقاء والاحتفال
+          </p>
+          <h2 class="scrap-heading">تفاصيل الأمسية</h2>
+
+          <svg class="scrap-divider" viewBox="0 0 150 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 8 H54" stroke="#C9A25D" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M96 8 H142" stroke="#C9A25D" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="75" cy="8" r="4.5" fill="#FECDD3" stroke="#C9A25D" stroke-width="1.3"/>
+          </svg>
+
+          <div class="event-details-list">
+            <div class="event-detail-row">
+              <div class="event-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="5" width="18" height="16" rx="3" stroke="#1E293B" stroke-width="1.7" fill="#FFFDF8"/>
+                  <path d="M3 10H21" stroke="#C9A25D" stroke-width="1.7"/>
+                  <path d="M8 3V6M16 3V6" stroke="#C9A25D" stroke-width="1.9" stroke-linecap="round"/>
+                  <circle cx="12" cy="15" r="2.2" fill="#C9A25D"/>
+                </svg>
+              </div>
+              <div class="event-detail-text">
+                <span class="event-detail-label">التاريخ</span>
+                <span class="event-detail-value">الخميس، 20 أغسطس 2026</span>
+              </div>
+            </div>
+
+            <div class="event-detail-row">
+              <div class="event-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" stroke="#1E293B" stroke-width="1.7" fill="#FFFDF8"/>
+                  <path d="M12 7V12L15.5 14" stroke="#C9A25D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="1.4" fill="#1E293B"/>
+                </svg>
+              </div>
+              <div class="event-detail-text">
+                <span class="event-detail-label">الوقت</span>
+                <span class="event-detail-value">الساعة 8:00 مساءً</span>
+              </div>
+            </div>
+
+            <div class="event-detail-row">
+              <div class="event-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 21C12 21 18.5 14.8 18.5 9.8C18.5 6.04 15.59 3 12 3C8.41 3 5.5 6.04 5.5 9.8C5.5 14.8 12 21 12 21Z" stroke="#1E293B" stroke-width="1.7" fill="#FFFDF8"/>
+                  <circle cx="12" cy="9.8" r="2.6" fill="#C9A25D" stroke="#1E293B" stroke-width="1.1"/>
+                </svg>
+              </div>
+              <div class="event-detail-text">
+                <span class="event-detail-label">المكان</span>
+                <span class="event-detail-value">قاعة الياسمين للاحتفالات — دبي</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="event-actions-grid">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=%D9%82%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D9%8A%D8%A7%D8%B3%D9%85%D9%8A%D9%86+%D9%84%D9%84%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7%D8%AA+%D8%AF%D8%A8%D9%8A"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="scrap-action-btn btn-sky-pastel"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 21C12 21 18 15.2 18 10C18 6.69 15.31 4 12 4C8.69 4 6 6.69 6 10C6 15.2 12 21 12 21Z" stroke="#1E293B" stroke-width="1.8"/>
+                <circle cx="12" cy="10" r="2.3" fill="#C9A25D"/>
+              </svg>
+              <span>موقع الحفل على الخريطة</span>
+            </a>
+
+            <button
+              type="button"
+              id="add-calendar-btn"
+              class="scrap-action-btn btn-gold-pastel"
+            >
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="16" rx="3" stroke="#1E293B" stroke-width="1.8"/>
+                <path d="M3 10H21" stroke="#C9A25D" stroke-width="1.8"/>
+                <path d="M12 13V18M9.5 15.5H14.5" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>إضافة إلى التقويم</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- =====================================================
+           SCRAP 4: PASTEL LILAC — INTERACTIVE WISHES & RSVP
+           ===================================================== -->
+      <article class="paper-scrap scrap-tilt-4" id="scrap-rsvp" data-scrap-index="4">
+        <svg class="scrap-svg-bg" viewBox="0 0 400 540" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="scrap4Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#EDE9FE"/>
+              <stop offset="50%" stop-color="#FFFDF8"/>
+              <stop offset="100%" stop-color="#DDD6FE"/>
+            </linearGradient>
+          </defs>
+          <path
+            d="M 14,14
+               Q 94,5 178,13 T 298,7 T 387,15
+               Q 396,108 390,218 T 395,392 T 386,526
+               Q 306,535 214,528 T 102,534 T 13,525
+               Q 4,418 10,308 T 5,158 T 14,14 Z"
+            fill="url(#scrap4Grad)"
+            stroke="#C4B5FD"
+            stroke-width="2"
+          />
+          <path
+            d="M 28,28
+               Q 118,21 206,25 T 372,29
+               Q 379,156 375,274 T 372,512
+               Q 264,518 198,514 T 27,511
+               Q 21,372 25,252 T 28,28 Z"
+            fill="none"
+            stroke="#C9A25D"
+            stroke-opacity="0.38"
+            stroke-width="1.3"
+            stroke-dasharray="5 6"
+          />
+        </svg>
+
+        <span class="scrap-eyelet tl" aria-hidden="true"></span>
+        <span class="scrap-eyelet tr" aria-hidden="true"></span>
+        <span class="scrap-eyelet bl" aria-hidden="true"></span>
+        <span class="scrap-eyelet br" aria-hidden="true"></span>
+
+        <div class="scrap-inner">
+          <p class="scrap-kicker">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#A78BFA"/>
+            </svg>
+            تأكيد الحضور وبطاقة التهنئة
+          </p>
+          <h2 class="scrap-heading">أمنياتكم وتأكيد الحضور</h2>
+
+          <svg class="scrap-divider" viewBox="0 0 150 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 8 H54" stroke="#C9A25D" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M96 8 H142" stroke="#C9A25D" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M75 2 L80 8 L75 14 L70 8 Z" fill="#DDD6FE" stroke="#C9A25D" stroke-width="1.3"/>
+          </svg>
+
+          <!-- RSVP & Wish Form -->
+          <form class="rsvp-form" id="rsvp-form" novalidate>
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+            <div class="form-field">
+              <label class="form-label" for="guest-name-input">اسم الضيف الكريم</label>
+              <input
+                type="text"
+                id="guest-name-input"
+                name="guestName"
+                class="form-input"
+                placeholder="اكتب اسمك هنا..."
+                required
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-field">
+              <span class="form-label">هل ستنيرون الحفل بحضوركم؟</span>
+              <div class="attendance-options" role="radiogroup" aria-label="حالة الحضور">
+                <label class="attendance-option">
+                  <input type="radio" name="attendance" value="سأشارككم الفرحة بالحضور" checked />
+                  <span>سأشارككم الفرحة بالحضور</span>
+                </label>
+                <label class="attendance-option">
+                  <input type="radio" name="attendance" value="أعتذر مع أطيب الأمنيات" />
+                  <span>أعتذر مع أطيب الأمنيات</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label" for="guest-wish-input">أمنيتك لليان في عيد ميلادها</label>
+              <textarea
+                id="guest-wish-input"
+                name="guestWish"
+                class="form-textarea"
+                placeholder="اكتب كلمة مبهجة أو أمنية دافئة لليان..."
+              ></textarea>
+            </div>
+
+            <p class="rsvp-error-msg" id="rsvp-error-msg" role="alert">
+              فضلاً أدخل اسمك الكريم للمتابعة.
+            </p>
+
+            <button type="submit" class="scrap-action-btn btn-lilac-pastel">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5Z" fill="#C9A25D"/>
+              </svg>
+              <span>حفظ البطاقة وإرسال التهنئة</span>
+            </button>
+          </form>
+          <script>
+            (function(){
+              var form = document.getElementById('rsvp-form');
+              if (!form) return;
+              form.addEventListener('submit', function (e) {
+                var honey = form.querySelector('input[name="_honey"]');
+                if (honey && honey.value.trim() !== '') { e.preventDefault(); return false; }
+                var now = Date.now();
+                var last = parseInt(localStorage.getItem('reesha_form_submit_' + form.id) || '0', 10);
+                if (now - last < 60000) {
+                  e.preventDefault();
+                  var msg = document.getElementById('rsvp-error-msg');
+                  if (msg) { msg.textContent = 'يرجى الانتظار دقيقة واحدة قبل الإرسال مرة أخرى.'; msg.classList.add('is-visible'); }
+                  setTimeout(function(){ if (msg) msg.classList.remove('is-visible'); }, 60000);
+                  return false;
+                }
+                localStorage.setItem('reesha_form_submit_' + form.id, String(now));
+              });
+            })();
+          </script>
+
+          <!-- Personalized Keepsake Wish Scrap (shown after submit) -->
+          <div class="rsvp-keepsake-card" id="rsvp-keepsake-card" aria-live="polite">
+            <div class="keepsake-badge" id="keepsake-attendance-badge"></div>
+            <h3 class="keepsake-guest-name" id="keepsake-guest-name"></h3>
+            <blockquote class="keepsake-quote" id="keepsake-quote"></blockquote>
+
+            <div class="keepsake-actions">
+              <a
+                href="https://wa.me/971500000000"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="whatsapp-confirm-btn"
+                class="scrap-action-btn btn-whatsapp-pastel"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 11.5C20 16.19 16.19 20 11.5 20C9.96 20 8.51 19.59 7.26 18.87L3 20L4.16 15.86C3.42 14.58 3 13.09 3 11.5C3 6.81 6.81 3 11.5 3C16.19 3 20 6.81 20 11.5Z" stroke="#14532D" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M9.2 9.2C9.5 8.7 9.9 8.7 10.2 9.2L10.8 10.3C11 10.6 10.9 11 10.6 11.3L10.2 11.7C10.8 12.7 11.6 13.5 12.6 14.1L13 13.7C13.3 13.4 13.7 13.3 14 13.5L15.1 14.1C15.6 14.4 15.6 14.8 15.1 15.1C14.3 15.7 13.2 15.8 12.2 15.3C10.4 14.4 8.9 12.9 8 11.1C7.5 10.1 7.6 9 8.2 8.2" stroke="#14532D" stroke-width="1.4" stroke-linecap="round"/>
+                </svg>
+                <span>تأكيد عبر واتساب</span>
+              </a>
+
+              <button
+                type="button"
+                id="edit-rsvp-btn"
+                class="scrap-action-btn btn-gold-pastel"
+              >
+                <span>تعديل البطاقة</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <script>
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.gsap && window.ScrollTrigger) {
+        gsap.registerPlugin(ScrollTrigger);
       }
 
-      // Build Multilingual "Happy Birthday" Floating Phrase
-      function createMultilingualWishElement() {
-        const item = MULTILINGUAL_WISHES[wishIndex % MULTILINGUAL_WISHES.length];
-        wishIndex++;
+      const body = document.body;
+      const curtain = document.getElementById('pre-reveal-curtain');
+      const giftStage = document.getElementById('gift-stage');
+      const bowBtn = document.getElementById('ribbon-bow-btn');
+      const lidGroup = document.getElementById('gift-lid-group');
+      const boxMouth = document.getElementById('gift-box-mouth');
+      const floorShadow = document.getElementById('gift-floor-shadow');
+      const lightBurst = document.getElementById('light-burst');
+      const goldenBloom = document.getElementById('golden-bloom');
+      const invitationMain = document.getElementById('invitation-main');
+      const reeshaFooter = document.getElementById('reesha-signature');
+      const replayBtn = document.getElementById('replay-btn');
+      const musicBtn = document.getElementById('music-btn');
+      const bgMusic = document.getElementById('bg-music');
 
-        const color = SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
-        const dur = (Math.random() * 2 + 4.8).toFixed(2) + "s";
-        const rot = Math.floor(Math.random() * 18 - 9) + "deg";
-        const fontSize = Math.floor(Math.random() * 7 + 14) + "px";
+      const bowLoopLeft = document.getElementById('bow-loop-left');
+      const bowLoopRight = document.getElementById('bow-loop-right');
+      const bowBackLoops = document.getElementById('bow-back-loops');
+      const bowTailLeft = document.getElementById('bow-tail-left');
+      const bowTailRight = document.getElementById('bow-tail-right');
+      const bowKnot = document.getElementById('bow-knot');
 
-        const el = document.createElement("span");
-        el.className = "floating-wish";
-        el.textContent = item.text;
-        el.setAttribute("lang", item.lang);
-        el.style.fontFamily = item.font;
-        el.style.fontSize = fontSize;
-        el.style.left = (Math.random() * 74 + 8).toFixed(1) + "%";
-        el.style.top = (Math.random() * 78 + 10).toFixed(1) + "%";
-        el.style.setProperty("--wish-color", color);
-        el.style.setProperty("--dur", dur);
-        el.style.setProperty("--rot", rot);
+      let isOpening = false;
+      let isOpened = false;
+      let openTimeline = null;
 
-        el.addEventListener("animationend", () => el.remove());
-        return el;
+      /* Keep footer hidden while gift curtain is closed */
+      if (reeshaFooter) {
+        reeshaFooter.style.display = 'none';
       }
 
-      // Initial gentle burst so screen feels alive immediately
-      for (let i = 0; i < 6; i++) {
-        setTimeout(() => {
-          if (stage.childElementCount < MAX_ACTIVE_ITEMS) {
-            stage.appendChild(i % 2 === 0 ? createHollowHeartElement() : createMultilingualWishElement());
-          }
-        }, i * 320);
-      }
+      /* =========================================================
+         1. DYNAMIC GUEST PERSONALIZATION (?to=...)
+         ========================================================= */
+      const urlParams = new URLSearchParams(window.location.search);
+      const guestQueryName = ((urlParams.get('to') || '').trim()).replace(/[<>]/g, '').slice(0, 60);
+      const guestRibbonTag = document.getElementById('guest-ribbon-tag');
+      const guestRibbonText = document.getElementById('guest-ribbon-text');
+      const guestNameInput = document.getElementById('guest-name-input');
 
-      // Continuous spawning loop
-      setInterval(() => {
-        if (document.hidden || stage.childElementCount >= MAX_ACTIVE_ITEMS) return;
-        stage.appendChild(createHollowHeartElement());
-        if (Math.random() > 0.32 && stage.childElementCount < MAX_ACTIVE_ITEMS) {
-          stage.appendChild(createMultilingualWishElement());
+      if (guestQueryName) {
+        guestRibbonText.textContent = `إهداء خاص إلى / ${guestQueryName}`;
+        guestRibbonTag.classList.add('is-visible');
+        if (guestNameInput) {
+          guestNameInput.value = guestQueryName;
         }
-      }, 950);
+      }
 
-      // GSAP & ScrollTrigger Animations
-      if (typeof gsap !== "undefined") {
-        gsap.from(".gsap-hero", {
-          opacity: 0,
-          y: 22,
-          duration: 1,
-          stagger: 0.2,
-          ease: "power2.out"
+      /* =========================================================
+         CONTINUOUS STITCHED CORD LACING CALCULATOR + PROGRESS
+         ========================================================= */
+      const cordProgress = { value: prefersReducedMotion ? 1 : 0.28 };
+
+      function applyCordProgress() {
+        const cordPath = document.getElementById('lacing-cord-path');
+        const cordStitch = document.getElementById('lacing-cord-stitch');
+        if (!cordPath || !cordStitch) return;
+
+        if (prefersReducedMotion || cordProgress.value >= 0.995) {
+          cordPath.style.strokeDasharray = 'none';
+          cordPath.style.strokeDashoffset = '0';
+          cordStitch.style.opacity = '0.72';
+          return;
+        }
+
+        const totalLen = cordPath.getTotalLength();
+        if (totalLen > 0) {
+          cordPath.style.strokeDasharray = `${totalLen}`;
+          cordPath.style.strokeDashoffset = `${totalLen * (1 - cordProgress.value)}`;
+          cordStitch.style.opacity = `${(0.2 + 0.52 * cordProgress.value).toFixed(2)}`;
+        }
+      }
+
+      function updateLacingCords() {
+        const cascade = document.getElementById('scraps-cascade');
+        const cordPath = document.getElementById('lacing-cord-path');
+        const cordStitch = document.getElementById('lacing-cord-stitch');
+        if (!cascade || !cordPath || !cordStitch) return;
+
+        const scraps = Array.from(cascade.querySelectorAll('.paper-scrap'));
+        if (!scraps.length) return;
+
+        const cRect = cascade.getBoundingClientRect();
+        if (!cRect.width || !cRect.height) return;
+
+        const getPt = (el) => {
+          const r = el.getBoundingClientRect();
+          return {
+            x: (r.left - cRect.left) + r.width / 2,
+            y: (r.top - cRect.top) + r.height / 2
+          };
+        };
+
+        let d = '';
+        scraps.forEach((scrap, idx) => {
+          const tl = scrap.querySelector('.scrap-eyelet.tl');
+          const tr = scrap.querySelector('.scrap-eyelet.tr');
+          const bl = scrap.querySelector('.scrap-eyelet.bl');
+          const br = scrap.querySelector('.scrap-eyelet.br');
+          if (!tl || !tr || !bl || !br) return;
+
+          const pTL = getPt(tl);
+          const pTR = getPt(tr);
+          const pBL = getPt(bl);
+          const pBR = getPt(br);
+
+          if (idx === 0) {
+            const midTopX = (pTL.x + pTR.x) / 2;
+            const midTopY = Math.min(pTL.y, pTR.y) - 18;
+            d += `M ${pTL.x.toFixed(1)} ${pTL.y.toFixed(1)} `;
+            d += `Q ${midTopX.toFixed(1)} ${midTopY.toFixed(1)} ${pTR.x.toFixed(1)} ${pTR.y.toFixed(1)} `;
+            d += `Q ${(pTR.x + 12).toFixed(1)} ${((pTR.y + pBR.y) / 2).toFixed(1)} ${pBR.x.toFixed(1)} ${pBR.y.toFixed(1)} `;
+            d += `M ${pTL.x.toFixed(1)} ${pTL.y.toFixed(1)} `;
+            d += `Q ${(pTL.x - 12).toFixed(1)} ${((pTL.y + pBL.y) / 2).toFixed(1)} ${pBL.x.toFixed(1)} ${pBL.y.toFixed(1)} `;
+          } else {
+            const prevScrap = scraps[idx - 1];
+            const prevBL = getPt(prevScrap.querySelector('.scrap-eyelet.bl'));
+            const prevBR = getPt(prevScrap.querySelector('.scrap-eyelet.br'));
+
+            d += `M ${prevBL.x.toFixed(1)} ${prevBL.y.toFixed(1)} `;
+            d += `C ${(prevBL.x - 16).toFixed(1)} ${(prevBL.y + 18).toFixed(1)}, ${(pTL.x - 16).toFixed(1)} ${(pTL.y - 18).toFixed(1)}, ${pTL.x.toFixed(1)} ${pTL.y.toFixed(1)} `;
+            d += `Q ${(pTL.x - 12).toFixed(1)} ${((pTL.y + pBL.y) / 2).toFixed(1)} ${pBL.x.toFixed(1)} ${pBL.y.toFixed(1)} `;
+
+            d += `M ${prevBR.x.toFixed(1)} ${prevBR.y.toFixed(1)} `;
+            d += `C ${(prevBR.x + 16).toFixed(1)} ${(prevBR.y + 18).toFixed(1)}, ${(pTR.x + 16).toFixed(1)} ${(pTR.y - 18).toFixed(1)}, ${pTR.x.toFixed(1)} ${pTR.y.toFixed(1)} `;
+            d += `Q ${(pTR.x + 12).toFixed(1)} ${((pTR.y + pBR.y) / 2).toFixed(1)} ${pBR.x.toFixed(1)} ${pBR.y.toFixed(1)} `;
+          }
+
+          if (idx === scraps.length - 1) {
+            const midBotX = (pBL.x + pBR.x) / 2;
+            const midBotY = Math.max(pBL.y, pBR.y) + 18;
+            d += `M ${pBL.x.toFixed(1)} ${pBL.y.toFixed(1)} `;
+            d += `Q ${midBotX.toFixed(1)} ${midBotY.toFixed(1)} ${pBR.x.toFixed(1)} ${pBR.y.toFixed(1)} `;
+          }
         });
 
-        if (typeof ScrollTrigger !== "undefined") {
-          gsap.registerPlugin(ScrollTrigger);
+        cordPath.setAttribute('d', d);
+        cordStitch.setAttribute('d', d);
+        applyCordProgress();
+      }
 
-          let confettiFired = false;
-          gsap.from(".gsap-greeting-card", {
-            opacity: 0,
-            y: 36,
-            scale: 0.97,
-            duration: 0.95,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: ".gsap-greeting-card",
-              start: "top 82%",
-              onEnter: () => {
-                if (!confettiFired && typeof confetti === "function") {
-                  confettiFired = true;
-                  confetti({
-                    particleCount: 70,
-                    spread: 75,
-                    origin: { y: 0.6 },
-                    colors: ["#F8E2A8", "#F5B8A8", "#C9A25D", "#FFF8EB"]
-                  });
-                }
-              }
-            }
+      window.updateLacingCords = updateLacingCords;
+      window.addEventListener('resize', updateLacingCords);
+
+      if (window.ResizeObserver) {
+        const cascadeEl = document.getElementById('scraps-cascade');
+        const ro = new ResizeObserver(() => {
+          requestAnimationFrame(updateLacingCords);
+        });
+        if (cascadeEl) ro.observe(cascadeEl);
+      }
+
+      /* =========================================================
+         MUSIC CONTROL
+         ========================================================= */
+      function setMusicUI(playing) {
+        musicBtn.classList.toggle('is-playing', playing);
+        musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      }
+
+      function tryPlayMusic() {
+        if (!bgMusic) return;
+        bgMusic.volume = 0.45;
+        const playPromise = bgMusic.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => setMusicUI(true))
+            .catch(() => setMusicUI(false));
+        }
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (!bgMusic) return;
+        if (bgMusic.paused) {
+          tryPlayMusic();
+        } else {
+          bgMusic.pause();
+          setMusicUI(false);
+        }
+      });
+
+      /* =========================================================
+         CONFETTI STAR BURST
+         ========================================================= */
+      function fireBirthdayStarConfetti(originY = 0.56) {
+        if (prefersReducedMotion || typeof window.confetti !== 'function') return;
+        const colors = ['#C9A25D', '#38BDF8', '#FB7185', '#A78BFA', '#FEF08A'];
+
+        confetti({
+          particleCount: 75,
+          spread: 86,
+          startVelocity: 46,
+          origin: { x: 0.5, y: originY },
+          shapes: ['star'],
+          colors,
+          scalar: 1.1,
+          ticks: 240,
+          zIndex: 75
+        });
+
+        setTimeout(() => {
+          confetti({
+            particleCount: 42,
+            angle: 60,
+            spread: 60,
+            origin: { x: 0.15, y: originY + 0.05 },
+            shapes: ['star'],
+            colors,
+            scalar: 0.95,
+            zIndex: 75
           });
+          confetti({
+            particleCount: 42,
+            angle: 120,
+            spread: 60,
+            origin: { x: 0.85, y: originY + 0.05 },
+            shapes: ['star'],
+            colors,
+            scalar: 0.95,
+            zIndex: 75
+          });
+        }, 220);
+      }
 
-          gsap.from("#reesha-signature", {
-            opacity: 0,
-            y: 20,
-            duration: 1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: "#reesha-signature",
-              start: "top 95%"
+      /* =========================================================
+         FLOATING BUTTONS VISIBILITY
+         ========================================================= */
+      function showFloatingControls() {
+        gsap.to([replayBtn, musicBtn], {
+          autoAlpha: 1,
+          scale: 1,
+          duration: 0.45,
+          stagger: 0.08,
+          ease: 'back.out(1.7)'
+        });
+      }
+
+      function hideFloatingControls() {
+        gsap.to([replayBtn, musicBtn], {
+          autoAlpha: 0,
+          scale: 0.82,
+          duration: 0.25,
+          ease: 'power2.in'
+        });
+      }
+
+      /* =========================================================
+         STAGE 3: GSAP SCROLLTRIGGER CHOREOGRAPHY
+         Animates Scraps 2, 3, 4 into tilted positions + stitched cord
+         ========================================================= */
+      let scrollTriggersCreated = false;
+      function initScrapScrollAnimations() {
+        if (scrollTriggersCreated || prefersReducedMotion || !window.gsap || !window.ScrollTrigger) return;
+        scrollTriggersCreated = true;
+
+        const scrapTargets = [
+          { selector: '#scrap-candle', tilt: 1.8 },
+          { selector: '#scrap-details', tilt: -1.6 },
+          { selector: '#scrap-rsvp', tilt: 1.4 }
+        ];
+
+        scrapTargets.forEach(({ selector, tilt }) => {
+          const el = document.querySelector(selector);
+          if (!el) return;
+
+          gsap.fromTo(
+            el,
+            { y: 38, opacity: 0, rotation: 0, scale: 0.96 },
+            {
+              y: 0,
+              opacity: 1,
+              rotation: tilt,
+              scale: 1,
+              duration: 0.85,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 85%',
+                once: true
+              },
+              onUpdate: updateLacingCords,
+              onComplete: updateLacingCords
             }
+          );
+        });
+
+        // Smoothly lace the continuous stitched cord down through all scraps on scroll
+        gsap.to(cordProgress, {
+          value: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#scraps-cascade',
+            start: 'top 68%',
+            end: 'bottom 88%',
+            scrub: 0.55
+          },
+          onUpdate: applyCordProgress
+        });
+      }
+
+      /* =========================================================
+         GIFT BOX OPENING CHOREOGRAPHY
+         ========================================================= */
+      function openGiftBox() {
+        if (isOpening || isOpened) return;
+        isOpening = true;
+
+        bowBtn.classList.add('is-untying');
+        tryPlayMusic();
+
+        if (prefersReducedMotion) {
+          gsap.set(curtain, { autoAlpha: 0 });
+          body.classList.remove('is-locked');
+          invitationMain.classList.add('is-revealed');
+          invitationMain.setAttribute('aria-hidden', 'false');
+          if (reeshaFooter) reeshaFooter.style.display = 'flex';
+          gsap.set(invitationMain, { autoAlpha: 1 });
+          cordProgress.value = 1;
+          showFloatingControls();
+          updateLacingCords();
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+          isOpening = false;
+          isOpened = true;
+          return;
+        }
+
+        openTimeline = gsap.timeline({
+          onComplete: () => {
+            isOpening = false;
+            isOpened = true;
+            initScrapScrollAnimations();
+            updateLacingCords();
+            if (window.ScrollTrigger) ScrollTrigger.refresh();
+          }
+        });
+
+        openTimeline
+          .to(bowKnot, {
+            scale: 1.18,
+            duration: 0.24,
+            ease: 'power2.out'
+          }, 0)
+          .to(bowLoopLeft, {
+            x: -18,
+            y: -6,
+            rotation: -22,
+            scale: 1.16,
+            opacity: 0.85,
+            transformOrigin: '85% 65%',
+            duration: 0.42,
+            ease: 'power2.out'
+          }, 0.04)
+          .to(bowLoopRight, {
+            x: 18,
+            y: -6,
+            rotation: 22,
+            scale: 1.16,
+            opacity: 0.85,
+            transformOrigin: '15% 65%',
+            duration: 0.42,
+            ease: 'power2.out'
+          }, 0.04)
+          .to(bowBackLoops, {
+            scale: 1.24,
+            opacity: 0.45,
+            transformOrigin: '50% 60%',
+            duration: 0.4,
+            ease: 'power2.out'
+          }, 0.05)
+          .to([bowTailLeft, bowTailRight], {
+            y: 10,
+            scaleY: 1.1,
+            opacity: 0.6,
+            duration: 0.38,
+            ease: 'power2.out'
+          }, 0.08)
+
+          .to(boxMouth, {
+            opacity: 1,
+            duration: 0.25
+          }, 0.36)
+          .to(lidGroup, {
+            x: -54,
+            y: -86,
+            rotation: -32,
+            duration: 0.42,
+            ease: 'power2.out'
+          }, 0.34)
+          .to(lidGroup, {
+            x: -115,
+            y: 88,
+            rotation: -76,
+            duration: 0.52,
+            ease: 'bounce.out'
+          }, 0.76)
+          .to(floorShadow, {
+            width: 270,
+            x: -18,
+            duration: 0.5,
+            ease: 'power2.out'
+          }, 0.72)
+
+          .to(lightBurst, {
+            opacity: 1,
+            scaleY: 1.15,
+            scaleX: 1.25,
+            duration: 0.72,
+            ease: 'power3.out',
+            onStart: () => fireBirthdayStarConfetti(0.56)
+          }, 0.46)
+          .to(goldenBloom, {
+            opacity: 0.92,
+            duration: 0.55,
+            ease: 'power2.inOut'
+          }, 0.92)
+
+          .add(() => {
+            body.classList.remove('is-locked');
+            invitationMain.classList.add('is-revealed');
+            invitationMain.setAttribute('aria-hidden', 'false');
+            if (reeshaFooter) reeshaFooter.style.display = 'flex';
+            initScrapScrollAnimations();
+            updateLacingCords();
+            if (window.ScrollTrigger) ScrollTrigger.refresh();
+          }, 1.32)
+          .set(invitationMain, { autoAlpha: 1 }, 1.32)
+          .to(curtain, {
+            autoAlpha: 0,
+            duration: 0.6,
+            ease: 'power2.out'
+          }, 1.36)
+          .to(goldenBloom, {
+            opacity: 0,
+            duration: 0.75,
+            ease: 'power2.out'
+          }, 1.42)
+          .from('#scrap-hero', {
+            y: 28,
+            scale: 0.96,
+            opacity: 0,
+            duration: 0.75,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            onUpdate: updateLacingCords,
+            onComplete: updateLacingCords
+          }, 1.44)
+          .add(() => {
+            showFloatingControls();
+          }, 1.6);
+      }
+
+      /* =========================================================
+         CLOSE & REPLAY GIFT BOX ANIMATION FROM BEGINNING
+         ========================================================= */
+      function resetAndReplayGiftBox() {
+        if (isOpening) return;
+        if (openTimeline) {
+          openTimeline.kill();
+          openTimeline = null;
+        }
+
+        isOpened = false;
+        isOpening = false;
+        hideFloatingControls();
+
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        body.classList.add('is-locked');
+        invitationMain.classList.remove('is-revealed');
+        invitationMain.setAttribute('aria-hidden', 'true');
+        if (reeshaFooter) reeshaFooter.style.display = 'none';
+
+        gsap.set(invitationMain, { autoAlpha: 0 });
+        gsap.set('#scrap-hero', { clearProps: 'transform,opacity' });
+        gsap.set(goldenBloom, { opacity: 0 });
+        gsap.set(lightBurst, { opacity: 0, scaleY: 0.1, scaleX: 0.3 });
+        gsap.set(boxMouth, { opacity: 0 });
+        gsap.set(floorShadow, { width: 220, x: 0 });
+        gsap.set(lidGroup, { x: 0, y: 0, rotation: 0 });
+        gsap.set([bowKnot, bowLoopLeft, bowLoopRight, bowBackLoops, bowTailLeft, bowTailRight], {
+          clearProps: 'all'
+        });
+
+        bowBtn.classList.remove('is-untying');
+
+        gsap.to(curtain, {
+          autoAlpha: 1,
+          duration: 0.45,
+          ease: 'power2.out'
+        });
+      }
+
+      bowBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openGiftBox();
+      });
+
+      giftStage.addEventListener('click', () => {
+        openGiftBox();
+      });
+
+      giftStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openGiftBox();
+        }
+      });
+
+      replayBtn.addEventListener('click', resetAndReplayGiftBox);
+
+      /* =========================================================
+         2. SCRAP 2 — INTERACTIVE BIRTHDAY CANDLE
+         ========================================================= */
+      const flameGroup = document.getElementById('candle-flame-group');
+      const smokeGroup = document.getElementById('candle-smoke');
+      const candleStageBtn = document.getElementById('candle-stage-btn');
+      const blowCandleBtn = document.getElementById('blow-candle-btn');
+      const candleWishRevealed = document.getElementById('candle-wish-revealed');
+      const candleWishPrompt = document.getElementById('candle-wish-prompt');
+
+      let candleExtinguished = false;
+      let flickerTween = null;
+
+      if (!prefersReducedMotion && window.gsap && flameGroup) {
+        flickerTween = gsap.to(flameGroup, {
+          scaleY: 1.1,
+          scaleX: 0.92,
+          rotation: 3.5,
+          duration: 0.42,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
+        });
+      }
+
+      function extinguishCandle() {
+        if (candleExtinguished) return;
+        candleExtinguished = true;
+
+        if (flickerTween) {
+          flickerTween.kill();
+          flickerTween = null;
+        }
+
+        if (prefersReducedMotion) {
+          gsap.set(flameGroup, { opacity: 0, scale: 0 });
+          gsap.set(smokeGroup, { opacity: 0.85 });
+        } else {
+          const tl = gsap.timeline();
+          tl.to(flameGroup, {
+            scaleY: 0.1,
+            scaleX: 1.35,
+            opacity: 0,
+            duration: 0.28,
+            ease: 'power2.in'
+          })
+          .fromTo(
+            smokeGroup,
+            { opacity: 0, y: 8, scale: 0.85 },
+            { opacity: 0.9, y: -16, scale: 1.08, duration: 1.2, ease: 'power1.out' },
+            0.12
+          )
+          .to(smokeGroup, {
+            opacity: 0.25,
+            y: -28,
+            duration: 1.4,
+            ease: 'sine.out'
           });
         }
+
+        candleWishPrompt.style.display = 'none';
+        blowCandleBtn.style.display = 'none';
+        candleWishRevealed.classList.add('is-shown');
+
+        if (!prefersReducedMotion) {
+          gsap.from(candleWishRevealed, {
+            y: 12,
+            opacity: 0,
+            duration: 0.5,
+            ease: 'back.out(1.6)'
+          });
+        }
+
+        fireBirthdayStarConfetti(0.5);
+        requestAnimationFrame(() => {
+          updateLacingCords();
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+        });
+      }
+
+      candleStageBtn.addEventListener('click', extinguishCandle);
+      blowCandleBtn.addEventListener('click', extinguishCandle);
+
+      /* =========================================================
+         3. SCRAP 3 — ADD TO CALENDAR (.ICS DOWNLOAD)
+         ========================================================= */
+      const addCalendarBtn = document.getElementById('add-calendar-btn');
+      if (addCalendarBtn) {
+        addCalendarBtn.addEventListener('click', () => {
+          const icsLines = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Birthday Invitation//AR//EN',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'BEGIN:VEVENT',
+            'UID:layan-birthday-20260820@celebration',
+            'DTSTAMP:20260101T120000Z',
+            'DTSTART:20260820T160000Z',
+            'DTEND:20260820T193000Z',
+            'SUMMARY:حفل عيد ميلاد ليان المنصور',
+            'DESCRIPTION:دعوة مبهجة للاحتفال بعيد ميلاد ليان المنصور. حضوركم يسعدنا!',
+            'LOCATION:قاعة الياسمين للاحتفالات — دبي',
+            'STATUS:CONFIRMED',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ];
+
+          const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = 'layan-birthday-2026.ics';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+      }
+
+      /* =========================================================
+         4. SCRAP 4 — INTERACTIVE WISHES & RSVP
+         ========================================================= */
+      const rsvpForm = document.getElementById('rsvp-form');
+      const rsvpErrorMsg = document.getElementById('rsvp-error-msg');
+      const guestWishInput = document.getElementById('guest-wish-input');
+      const keepsakeCard = document.getElementById('rsvp-keepsake-card');
+      const keepsakeBadge = document.getElementById('keepsake-attendance-badge');
+      const keepsakeGuestName = document.getElementById('keepsake-guest-name');
+      const keepsakeQuote = document.getElementById('keepsake-quote');
+      const whatsappConfirmBtn = document.getElementById('whatsapp-confirm-btn');
+      const editRsvpBtn = document.getElementById('edit-rsvp-btn');
+
+      if (rsvpForm) {
+        rsvpForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = (guestNameInput.value || '').trim();
+          const wishVal = (guestWishInput.value || '').trim();
+          const attendanceEl = rsvpForm.querySelector('input[name="attendance"]:checked');
+          const attendanceVal = attendanceEl ? attendanceEl.value : 'سأشارككم الفرحة بالحضور';
+
+          if (!nameVal) {
+            rsvpErrorMsg.classList.add('is-visible');
+            guestNameInput.focus();
+            return;
+          }
+          rsvpErrorMsg.classList.remove('is-visible');
+
+          const finalWish = wishVal || 'كل عام وليان بألف خير وسعادة، وعقبال أعوام مديدة مليئة بالبهجة والنجاح!';
+
+          keepsakeBadge.textContent = attendanceVal;
+          keepsakeGuestName.textContent = `من: ${nameVal}`;
+          keepsakeQuote.textContent = `"${finalWish}"`;
+
+          const waText = `مرحباً، أود تأكيد الرد على دعوة عيد ميلاد ليان المنصور:%0Aالاسم: ${encodeURIComponent(nameVal)}%0Aالحالة: ${encodeURIComponent(attendanceVal)}%0Aالتهنئة: ${encodeURIComponent(finalWish)}`;
+          whatsappConfirmBtn.href = `https://wa.me/971500000000?text=${waText}`;
+
+          rsvpForm.style.display = 'none';
+          keepsakeCard.classList.add('is-visible');
+
+          if (!prefersReducedMotion) {
+            gsap.from(keepsakeCard, {
+              scale: 0.94,
+              opacity: 0,
+              duration: 0.52,
+              ease: 'back.out(1.6)',
+              onComplete: () => {
+                updateLacingCords();
+                if (window.ScrollTrigger) ScrollTrigger.refresh();
+              }
+            });
+          }
+
+          fireBirthdayStarConfetti(0.55);
+          requestAnimationFrame(() => {
+            updateLacingCords();
+            if (window.ScrollTrigger) ScrollTrigger.refresh();
+          });
+        });
+      }
+
+      if (editRsvpBtn) {
+        editRsvpBtn.addEventListener('click', () => {
+          keepsakeCard.classList.remove('is-visible');
+          rsvpForm.style.display = 'flex';
+          requestAnimationFrame(() => {
+            updateLacingCords();
+            if (window.ScrollTrigger) ScrollTrigger.refresh();
+          });
+        });
+      }
+
+      // Ensure fonts/layout settle and cords align
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateLacingCords);
+      } else {
+        updateLacingCords();
       }
     });
   </script>
+
+<style>
+  .reesha-footer {
+    --sig-gold-dark: #8E6533;
+    --sig-gold-mid: #C9A25D;
+    --sig-gold-light: #E8CFA0;
+    --sig-text-muted: #9A7B56;
+
+    width: 100%;
+    padding: 36px 16px 28px;
+    margin-top: 40px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid rgba(201, 162, 93, 0.22);
+  }
+
+  .reesha-signature-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    opacity: 0.88;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .reesha-signature-link:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  .reesha-svg-logo {
+    width: 145px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .reesha-credit-note {
+    margin-top: 6px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 11px;
+    color: var(--sig-text-muted);
+    letter-spacing: 0.5px;
+    opacity: 0.85;
+  }
+</style>
+
+<footer class="reesha-footer" id="reesha-signature">
+    <a href="https://instagram.com/reesha_invitations10" target="_blank" rel="noopener noreferrer" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+    
+    <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#8E6533" />
+          <stop offset="35%" stop-color="#C9A25D" />
+          <stop offset="65%" stop-color="#E6C994" />
+          <stop offset="100%" stop-color="#7A5226" />
+        </linearGradient>
+      </defs>
+
+      <g fill="none" stroke="url(#reeshaMetallic)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="74" y="48" width="92" height="58" rx="3" />
+        <polyline points="74,48 120,20 166,48" />
+        <line x1="74" y1="48" x2="103" y2="75" />
+        <line x1="166" y1="48" x2="137" y2="75" />
+        <line x1="74" y1="106" x2="102" y2="81" />
+        <line x1="166" y1="106" x2="138" y2="81" />
+      </g>
+
+      <g direction="ltr">
+        <text x="115" y="92" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold">S</text>
+        <text x="127" y="96" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" opacity="0.92">R</text>
+      </g>
+
+      <g fill="none" stroke="url(#reeshaMetallic)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 138 56 C 147 34, 166 18, 187 11 C 183 27, 173 42, 158 51 C 150 56, 143 57, 138 56 Z" stroke-width="2" fill="rgba(201, 162, 93, 0.12)" />
+        <path d="M 131 66 Q 158 38 187 11" stroke-width="1.8" />
+        <line x1="154" y1="36" x2="163" y2="38" stroke-width="1.3" />
+        <line x1="163" y1="27" x2="173" y2="29" stroke-width="1.3" />
+        <line x1="147" y1="45" x2="155" y2="47" stroke-width="1.3" />
+      </g>
+
+      <text x="120" y="150" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Amiri', serif" font-size="36" font-weight="700">ريشة</text>
+
+      <text x="120" y="176" direction="ltr" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="600" letter-spacing="5">REESHA</text>
+
+      <text x="120" y="196" direction="ltr" text-anchor="middle" fill="#9A7B56" font-family="'Tajawal', sans-serif" font-size="9.5" letter-spacing="1">DIGITAL INVITATIONS • للدعوات الرقمية</text>
+    </svg>
+
+    <span class="reesha-credit-note">صُمّم بكل حب وإتقان • By Salam</span>
+  </a>
+</footer>
+
+<script>
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+  gsap.from("#reesha-signature", {
+    opacity: 0,
+    y: 20,
+    duration: 1,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: "#reesha-signature",
+      start: "top 95%"
+    }
+  });
+}
+</script>
 </body>
 </html>

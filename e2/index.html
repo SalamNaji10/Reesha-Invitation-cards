@@ -6,6 +6,7 @@
     <meta name="color-scheme" content="light only">
     <meta name="supported-color-schemes" content="light only">
     <title>دعوة خطوبة — السيد خالد والآنسة مريم</title>
+    <meta name="robots" content="noindex, nofollow">
 
     <!-- Typography: Classical Arabic Calligraphy & Editorial Serif -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1296,7 +1297,7 @@
             const urlParams = new URLSearchParams(window.location.search);
             const rawGuest = urlParams.get('to');
             const initialGuestName = (rawGuest && rawGuest.trim().length > 0)
-                ? rawGuest.trim().slice(0, 60)
+                ? ((rawGuest.trim()).replace(/[<>]/g, '').slice(0, 60))
                 : 'ضيفنا الكريم';
 
             const dynamicGuestEl = document.getElementById('dynamic-guest-name');

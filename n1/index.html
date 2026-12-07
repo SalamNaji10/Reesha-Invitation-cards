@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>بشارة قدوم مولود | بلال</title>
+  <meta name="robots" content="noindex, nofollow">
 
   <!-- Arabic Typography: Reem Kufi (calligraphic display), Amiri (elegant serif), & Tajawal (clean rounded body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1325,6 +1326,7 @@
         </div>
 
         <form class="blessing-form" id="blessingForm" novalidate>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
           <div class="field-group">
             <label class="field-label" for="senderName">اسم المُهنّئ</label>
             <input
@@ -1372,6 +1374,26 @@
             <span aria-hidden="true">✦</span>
           </button>
         </form>
+        <script>
+          (function(){
+            var form = document.getElementById('blessingForm');
+            if (!form) return;
+            form.addEventListener('submit', function (e) {
+              var honey = form.querySelector('input[name="_honey"]');
+              if (honey && honey.value.trim() !== '') { e.preventDefault(); return false; }
+              var now = Date.now();
+              var last = parseInt(localStorage.getItem('reesha_form_submit_' + form.id) || '0', 10);
+              if (now - last < 60000) {
+                e.preventDefault();
+                var fb = document.getElementById('formFeedback');
+                if (fb) { fb.textContent = 'يرجى الانتظار دقيقة واحدة قبل الإرسال مرة أخرى.'; fb.classList.add('is-visible'); }
+                setTimeout(function(){ if (fb) fb.classList.remove('is-visible'); }, 60000);
+                return false;
+              }
+              localStorage.setItem('reesha_form_submit_' + form.id, String(now));
+            });
+          })();
+        </script>
 
         <!-- Confirmed Keepsake Blessing Card (Revealed on Submit) -->
         <div class="keepsake-confirmed" id="keepsakeConfirmed" aria-live="polite">
@@ -2141,7 +2163,7 @@
 </style>
 
 <footer class="reesha-footer" id="reesha-signature">
-  <a href="https://instagram.com/reesha_invitations10" target="_blank" rel="noopener" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+  <a href="https://instagram.com/reesha_invitations10" target="_blank" rel="noopener noreferrer" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
     <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">

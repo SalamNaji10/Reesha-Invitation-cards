@@ -1,427 +1,2880 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="supported-color-schemes" content="light only">
-  <meta name="color-scheme" content="light only">
-  <meta name="theme-color" content="#120c24">
-  <meta name="description" content="دعوة لحضور مناقشة مشروع التخرج في كلية الهندسة المعلوماتية.">
-  <title>دعوة مناقشة مشروع التخرج | كود النجاح</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'deep-purple': '#120c24',
-            'royal-blue': '#0d1b2a',
-            'electric-cyan': '#00f0ff'
-          },
-          fontFamily: {
-            sans: ['Tajawal', 'sans-serif'],
-            mono: ['Fira Code', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080E1E" />
+  <title></title>
+
+  <!-- Google Fonts: Amiri, Reem Kufi, Tajawal, Cairo, Cinzel, DM Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Cinzel:wght@500;600;700&family=DM+Mono:wght@400;500&family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- GSAP 3.12.5 + ScrollTrigger + TextPlugin + Canvas-Confetti -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
   <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & TYPOGRAPHY SYSTEM — REESHA (ريشة)
+       ========================================================================== */
     :root {
-      color-scheme: only light;
-      --ink: #120c24;
-      --blue: #0d1b2a;
-      --cyan: #00f0ff;
-      --white: #f4f4fb;
-      --muted: #a7a5bb;
-      --glass: rgba(15, 20, 42, .55);
-      --line: rgba(195, 205, 255, .13);
+      --navy-deep: #080E1E;
+      --navy-card: #0E1730;
+      --navy-elevated: #131F40;
+      --turquoise: #00E5FF;
+      --turquoise-soft: rgba(0, 229, 255, 0.35);
+      --turquoise-glow: rgba(0, 229, 255, 0.18);
+      --lilac: #8B7BFF;
+      --lilac-glow: rgba(139, 123, 255, 0.22);
+      --ivory: #F7F4EC;
+      --ivory-muted: #DFD9CA;
+      --gold: #C9A25D;
+      --gold-light: #E8CFA0;
+      --gold-dark: #8F6D32;
+
+      --scroll-progress: 0;
+
+      --font-display-ar: 'Reem Kufi', 'Cairo', sans-serif;
+      --font-serif-ar: 'Amiri', serif;
+      --font-body-ar: 'Tajawal', 'Cairo', sans-serif;
+      --font-latin-luxury: 'Cinzel', serif;
+      --font-mono: 'DM Mono', monospace;
+
+      --shadow-luxury:
+        0 24px 60px -15px rgba(2, 5, 14, 0.85),
+        0 10px 26px -8px rgba(0, 229, 255, 0.12),
+        0 0 0 1px rgba(201, 162, 93, 0.2);
+
+      --shadow-paper-cut:
+        0 18px 40px -12px rgba(3, 6, 16, 0.78),
+        0 6px 16px -4px rgba(0, 0, 0, 0.55);
+
+      --radius-asym-primary: 28px 8px 28px 8px;
+      --radius-asym-secondary: 8px 28px 8px 28px;
     }
 
-    * { box-sizing: border-box; }
-    :root, html, body, * {
-        color-scheme: only light !important; forced-color-adjust: none !important; -webkit-forced-color-adjust: none !important;
-    }
-
-    html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
-    body {
+    /* ==========================================================================
+       2. RESET & BASE LAYOUT (MOBILE-FIRST 360x800 BASE)
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
       margin: 0;
-      min-width: 320px;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      background-color: var(--navy-deep);
+      color: var(--ivory);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: var(--font-body-ar);
+      background-color: var(--navy-deep);
+      background-image:
+        radial-gradient(circle at 82% 14%, rgba(0, 229, 255, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 16% 78%, rgba(139, 123, 255, 0.11) 0%, transparent 48%),
+        radial-gradient(circle at 50% 45%, rgba(201, 162, 93, 0.05) 0%, transparent 55%),
+        linear-gradient(165deg, #060B18 0%, #080E1E 45%, #0B1328 100%);
+      color: var(--ivory);
       overflow-x: hidden;
-      background: var(--ink);
-      background-image: linear-gradient(180deg, var(--ink) 0%, var(--ink) 100%) !important;
-      color: var(--white);
-      font-family: 'Tajawal', sans-serif;
+      line-height: 1.7;
+      position: relative;
     }
-    body.locked { overflow: hidden; }
-    body::before {
+
+    body.curtain-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Tactile Paper-Grain SVG Overlay across entire viewport */
+    .paper-grain-overlay {
       position: fixed;
       inset: 0;
-      z-index: -2;
-      content: '';
-      background:
-        radial-gradient(ellipse at 82% 18%, rgba(35, 91, 126, .22), transparent 42%),
-        radial-gradient(ellipse at 10% 76%, rgba(96, 42, 151, .2), transparent 44%),
-        linear-gradient(135deg, #120c24 0%, #10172c 52%, #0d1b2a 100%);
-    }
-    body::after {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      content: '';
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      opacity: .14;
-      background-image: linear-gradient(rgba(185, 207, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(185, 207, 255, .035) 1px, transparent 1px);
-      background-size: 52px 52px;
-      mask-image: linear-gradient(to bottom, black, transparent 85%);
-    }
-    a { color: inherit; }
-    button { font: inherit; }
-    .font-mono { font-family: 'DM Mono', monospace; }
-    .site-shell { opacity: 0; visibility: hidden; transition: opacity .8s ease, visibility .8s ease; }
-    .site-shell.is-open { opacity: 1; visibility: visible; }
-    .ambient-code { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-    .ambient-line { position: absolute; max-width: 45vw; overflow: hidden; color: rgba(0, 240, 255, .22); white-space: nowrap; font: 11px 'DM Mono', monospace; }
-    .page-section { position: relative; z-index: 1; display: flex; min-height: 100svh; align-items: center; padding: 112px 24px; }
-    .section-inner { width: min(100%, 980px); margin-inline: auto; }
-    .glass {
-      border: 1px solid rgba(202, 215, 255, .15);
-      background: linear-gradient(145deg, rgba(22, 27, 52, .69), rgba(13, 19, 39, .46));
-      background-image: linear-gradient(180deg, var(--ink) 0%, var(--ink) 100%) !important;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .055), 0 0 44px rgba(0, 240, 255, .035);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-    .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--cyan); font: 11px 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
-    .eyebrow::before { width: 28px; height: 1px; content: ''; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
-    .terminal-window { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: rgba(3, 7, 17, .56); box-shadow: 0 0 45px rgba(0, 240, 255, .06); }
-    .terminal-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); color: #777a92; font: 10px 'DM Mono', monospace; }
-    .terminal-dot { width: 7px; height: 7px; border-radius: 50%; background: #fa6f82; }
-    .terminal-dot:nth-child(2) { background: #e8bd68; }
-    .terminal-dot:nth-child(3) { background: #63d7a4; }
-    .terminal-text { min-height: 78px; padding: 20px; direction: ltr; text-align: left; color: #7ef6c4; font: 13px/1.9 'DM Mono', monospace; }
-    .hero-title { max-width: 850px; margin: 34px 0 0; font-size: clamp(2.35rem, 5vw, 4.65rem); font-weight: 700; line-height: 1.38; }
-    .hero-title span { color: var(--cyan); text-shadow: 0 0 32px rgba(0, 240, 255, .25); }
-    .hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 54px; color: var(--muted); font: 10px 'DM Mono', monospace; }
-    .scroll-cue { display: flex; align-items: center; gap: 11px; color: #d7d6e5; text-decoration: none; }
-    .scroll-cue svg { width: 17px; color: var(--cyan); animation: bounce 1.5s ease-in-out infinite; }
-    @keyframes bounce { 50% { transform: translateY(6px); } }
-    .section-heading { margin: 18px 0 14px; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.25; }
-    .welcome-copy { max-width: 720px; margin: 0 0 36px; color: #c1bfd0; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 2; }
-    .details-card { padding: clamp(22px, 5vw, 42px); border-radius: 12px; }
-    .details-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-    .details-top h3 { margin: 0; font-size: 1.2rem; font-weight: 600; }
-    .details-top span { color: var(--cyan); font: 10px 'DM Mono', monospace; }
-    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 30px; }
-    .detail-item { min-width: 0; padding: 24px 0; border-bottom: 1px solid var(--line); }
-    .detail-label { display: block; margin-bottom: 8px; color: #9291a8; font: 10px 'DM Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
-    .detail-value { font-size: 1.05rem; font-weight: 600; line-height: 1.7; overflow-wrap: anywhere; }
-    .detail-value a { color: var(--cyan); text-decoration-color: rgba(0, 240, 255, .38); text-underline-offset: 4px; }
-    .details-note { margin: 20px 0 0; color: #85849a; font-size: .9rem; }
-    .metrics-header { margin-bottom: 32px; }
-    .metrics-header .section-heading { margin-bottom: 8px; }
-    .metrics-header p { margin: 0; color: var(--muted); font-size: 1rem; }
-    .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 42px; direction: ltr; }
-    .time-unit { padding: 19px 10px 15px; border: 1px solid rgba(0, 240, 255, .27); border-radius: 8px; background: rgba(4, 17, 35, .48); text-align: center; box-shadow: inset 0 0 25px rgba(0, 240, 255, .035); }
-    .time-number { display: block; color: var(--cyan); font: 500 clamp(1.6rem, 5vw, 2.5rem) 'DM Mono', monospace; text-shadow: 0 0 18px rgba(0, 240, 255, .28); font-variant-numeric: tabular-nums; }
-    .time-label { display: block; margin-top: 8px; color: #9f9eaf; font: 9px 'DM Mono', monospace; letter-spacing: .12em; }
-    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 42px; }
-    .stat { min-height: 132px; padding: 20px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
-    .stat-icon { display: block; margin-bottom: 12px; color: #a9a0ff; font: 18px 'DM Mono', monospace; }
-    .stat-value { display: block; color: var(--white); font: 500 1.2rem 'DM Mono', monospace; }
-    .stat-label { display: block; margin-top: 7px; color: var(--muted); font-size: .88rem; }
-    .rsvp-wrap { display: flex; justify-content: center; }
-    .rsvp-button { display: inline-flex; min-height: 58px; align-items: center; justify-content: center; gap: 12px; padding: 14px 28px; border: 1px solid rgba(0, 240, 255, .82); border-radius: 6px; background: linear-gradient(110deg, #00e3f2, #8ffaff); color: #07151f; box-shadow: 0 0 30px rgba(0, 240, 255, .2); font: 500 12px 'DM Mono', monospace; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-    .rsvp-button:hover { transform: translateY(-2px); box-shadow: 0 0 42px rgba(0, 240, 255, .34); }
-    .rsvp-button:focus-visible, .unlock:focus-visible, .scroll-cue:focus-visible { outline: 2px solid white; outline-offset: 5px; }
-    .rsvp-button.is-done { border-color: #64e7ae; background: #9cf0c7; }
-    .rsvp-button svg { width: 16px; height: 16px; }
-    .site-footer { padding: 0 24px 34px; color: #77778e; text-align: center; font: 10px 'DM Mono', monospace; }
-
-    .bug-rail { position: fixed; top: 16vh; bottom: 16vh; left: 26px; z-index: 20; width: 1px; background: rgba(199, 205, 255, .2); }
-    .bug-rail::after { position: absolute; inset: 0; content: ''; background: linear-gradient(to bottom, var(--cyan), rgba(0, 240, 255, .08)); transform: scaleY(var(--scroll-progress, 0)); transform-origin: top; }
-    .scroll-bug { position: fixed; top: calc(16vh - 15px); left: 11px; z-index: 21; display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid rgba(0, 240, 255, .55); border-radius: 50%; background: rgba(10, 20, 37, .88); color: var(--cyan); box-shadow: 0 0 18px rgba(0, 240, 255, .3); }
-    .scroll-bug svg { width: 17px; height: 17px; }
-
-    .intro-overlay { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; background: radial-gradient(ellipse at center, rgba(23, 31, 57, .92), rgba(10, 8, 24, .99) 68%); cursor: pointer; perspective: 1200px; }
-    .intro-overlay::before { position: absolute; inset: 0; content: ''; opacity: .3; background: linear-gradient(rgba(0, 240, 255, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 240, 255, .04) 1px, transparent 1px); background-size: 46px 46px; mask-image: radial-gradient(ellipse, black, transparent 72%); }
-    .laptop { position: relative; width: min(72vw, 410px); transform-style: preserve-3d; }
-    .laptop-lid { position: relative; display: grid; aspect-ratio: 1.48; place-items: center; transform-origin: bottom; transform: rotateX(0deg); border: 1px solid #536275; border-bottom: 3px solid #566477; border-radius: 15px 15px 5px 5px; background: linear-gradient(145deg, #202535, #0b101a 74%); box-shadow: 0 0 60px rgba(0, 240, 255, .11), inset 0 0 28px rgba(0, 0, 0, .8); backface-visibility: visible; }
-    .laptop-lid::before { position: absolute; top: 8px; left: 50%; width: 3px; height: 3px; content: ''; border-radius: 50%; background: #7a8a9b; box-shadow: 0 0 8px rgba(0, 240, 255, .5); }
-    .glow-s { color: var(--cyan); font: 500 clamp(5rem, 16vw, 8.5rem) Georgia, serif; text-shadow: 0 0 12px var(--cyan), 0 0 44px rgba(0, 240, 255, .72), 0 0 90px rgba(112, 0, 255, .58); }
-    .laptop-base { position: relative; width: 110%; height: 12px; margin-right: -5%; border: 1px solid #586578; border-top: 2px solid #91a0b0; border-radius: 2px 2px 12px 12px; background: linear-gradient(#647286, #242b38 50%, #111722); box-shadow: 0 20px 40px rgba(0, 0, 0, .6); }
-    .laptop-base::after { position: absolute; top: 0; left: 43%; width: 14%; height: 3px; content: ''; border-radius: 0 0 5px 5px; background: #252d39; }
-    .unlock { position: relative; z-index: 1; margin-top: 48px; padding: 10px 14px; border: 0; background: transparent; color: var(--cyan); font: 11px 'DM Mono', monospace; letter-spacing: .18em; text-transform: uppercase; cursor: pointer; text-shadow: 0 0 16px rgba(0, 240, 255, .55); animation: unlock-pulse 2s ease-in-out infinite; }
-    @keyframes unlock-pulse { 50% { opacity: .5; } }
-
-    @media (max-width: 640px) {
-      .page-section { min-height: auto; padding: 104px 22px; }
-      #hero { min-height: 100svh; padding-top: 88px; padding-bottom: 75px; }
-      .terminal-text { min-height: 72px; padding: 16px; font-size: 11px; }
-      .hero-title { margin-top: 26px; }
-      .hero-bottom { align-items: flex-start; flex-direction: column-reverse; margin-top: 38px; }
-      .detail-grid { grid-template-columns: 1fr; }
-      .detail-item { padding: 19px 0; }
-      .countdown { gap: 7px; }
-      .time-unit { padding: 15px 4px 12px; }
-      .time-label { font-size: 8px; }
-      .stats { gap: 5px; }
-      .stat { min-height: 120px; padding: 18px 4px; }
-      .stat-label { font-size: .78rem; }
-      .bug-rail { left: 9px; }
-      .scroll-bug { left: -6px; width: 30px; height: 30px; }
-      .site-footer { padding-inline: 46px; }
+      z-index: 900;
+      opacity: 0.065;
+      mix-blend-mode: overlay;
     }
 
+    .paper-grain-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Subtle ambient background grid */
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 85%);
+    }
+
+    /* Ambient Floating Code Stream Layer */
+    .ambient-code-stream {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    .ambient-code-stream.is-active {
+      opacity: 1;
+    }
+
+    .ambient-snippet {
+      position: absolute;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--turquoise);
+      opacity: 0.14;
+      white-space: nowrap;
+      direction: ltr;
+      user-select: none;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.28);
+    }
+
+    .ambient-snippet--lilac {
+      color: var(--lilac);
+      opacity: 0.16;
+    }
+
+    .ambient-snippet--gold {
+      color: var(--gold-light);
+      opacity: 0.15;
+    }
+
+    /* Background Tap Spark Burst Layer */
+    .tap-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 850;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.88rem;
+      color: var(--turquoise);
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.75);
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    /* ==========================================================================
+       3. TACTILE 3D LAPTOP PRE-REVEAL CURTAIN
+       ========================================================================== */
+    .curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(14, 23, 48, 0.96) 0%, #080E1E 70%, #050914 100%);
+      perspective: 1200px;
+      perspective-origin: 50% 48%;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .curtain-overlay.is-hidden {
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    /* Corner PCB Circuit Traces */
+    .pcb-corner {
+      position: absolute;
+      width: 128px;
+      height: 128px;
+      pointer-events: none;
+      opacity: 0.72;
+      z-index: 1;
+    }
+
+    .pcb-corner--tr { top: 12px; right: 12px; }
+    .pcb-corner--tl { top: 12px; left: 12px; transform: scaleX(-1); }
+    .pcb-corner--br { bottom: 12px; right: 12px; transform: scaleY(-1); }
+    .pcb-corner--bl { bottom: 12px; left: 12px; transform: scale(-1, -1); }
+
+    /* Curtain Top Header */
+    .curtain-brand {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .curtain-brand__latin {
+      font-family: var(--font-latin-luxury);
+      font-size: 0.72rem;
+      letter-spacing: 0.34em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .curtain-brand__ar {
+      font-family: var(--font-display-ar);
+      font-size: 1.05rem;
+      color: var(--ivory);
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .curtain-brand__dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--turquoise);
+      box-shadow: 0 0 8px var(--turquoise);
+    }
+
+    /* 3D Laptop Interactive Stage */
+    .laptop-stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 318px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      outline: none;
+    }
+
+    .laptop-stage:focus-visible .seal-hit-area {
+      outline: 2px solid var(--turquoise);
+      outline-offset: 6px;
+    }
+
+    /* Soft ambient shadow beneath laptop */
+    .laptop-ambient-glow {
+      position: absolute;
+      bottom: 34px;
+      width: 260px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 229, 255, 0.25) 0%, rgba(139, 123, 255, 0.14) 45%, transparent 72%);
+      filter: blur(12px);
+      transform: translateZ(-40px);
+      pointer-events: none;
+    }
+
+    .laptop-3d {
+      position: relative;
+      width: 286px;
+      height: 196px;
+      transform-style: preserve-3d;
+      transform: rotateX(-6deg) rotateY(0deg);
+      margin-top: 18px;
+    }
+
+    /* Laptop Lower Base (Tilted forward toward viewer: hinge at top, wrist-rest at front) */
+    .laptop-base {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 196px;
+      transform-origin: top center;
+      transform: rotateX(68deg);
+      transform-style: preserve-3d;
+      border-radius: 8px 8px 16px 16px;
+      background: linear-gradient(180deg, #162244 0%, #0D152C 55%, #091022 100%);
+      border: 1.5px solid rgba(201, 162, 93, 0.42);
+      box-shadow:
+        inset 0 1px 0 rgba(232, 207, 160, 0.28),
+        inset 0 -8px 20px rgba(0, 0, 0, 0.7),
+        0 18px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Metallic chamfer front lip */
+    .laptop-base::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 4px;
+      right: 4px;
+      height: 8px;
+      background: linear-gradient(90deg, #5F4A23, #C9A25D, #E8CFA0, #C9A25D, #5F4A23);
+      border-radius: 0 0 10px 10px;
+      transform: rotateX(-80deg);
+      transform-origin: top;
+      opacity: 0.85;
+    }
+
+    .laptop-base-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: inherit;
+    }
+
+    /* Hinge Cylinder */
+    .laptop-hinge {
+      position: absolute;
+      bottom: -3px;
+      left: 24px;
+      right: 24px;
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #E8CFA0 0%, #9E7C3E 50%, #3E2F16 100%);
+      transform: translateZ(2px);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Laptop Lid: transform-origin: bottom; closed flush at rotateX(-112deg) over 68deg base */
+    .laptop-lid {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 196px;
+      transform-origin: bottom center;
+      transform: rotateX(-112deg);
+      transform-style: preserve-3d;
+    }
+
+    /* Inner Screen Face (visible when lid opens) */
+    .laptop-screen-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translateZ(2px);
+      border-radius: 14px 14px 6px 6px;
+      background: linear-gradient(160deg, #0E1730 0%, #050914 100%);
+      border: 2px solid rgba(201, 162, 93, 0.55);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      box-shadow:
+        inset 0 0 28px rgba(0, 229, 255, 0.16),
+        0 0 20px rgba(0, 229, 255, 0.15);
+    }
+
+    .laptop-screen-bezel {
+      flex: 1;
+      border-radius: 8px;
+      background: #060B18;
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .laptop-screen-bezel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.06) 0%, transparent 42%);
+      pointer-events: none;
+    }
+
+    .screen-mini-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+      border-bottom: 1px solid rgba(0, 229, 255, 0.16);
+      padding-bottom: 6px;
+    }
+
+    .screen-mini-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .screen-mini-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .screen-mini-code {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--turquoise);
+      text-align: left;
+      direction: ltr;
+      line-height: 1.55;
+      opacity: 0.92;
+    }
+
+    .screen-mini-title {
+      font-family: var(--font-display-ar);
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      text-align: center;
+      text-shadow: 0 0 12px rgba(201, 162, 93, 0.45);
+    }
+
+    /* Outer Lid Shell (visible when closed; rotateX(180deg) keeps X un-mirrored) */
+    .laptop-outer-shell {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateX(180deg) translateZ(2px);
+      border-radius: 14px 14px 6px 6px;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(0, 229, 255, 0.11) 0%, transparent 58%),
+        linear-gradient(145deg, #172447 0%, #0D152B 52%, #070C1A 100%);
+      border: 2px solid rgba(201, 162, 93, 0.65);
+      box-shadow:
+        inset 0 0 0 1px rgba(232, 207, 160, 0.2),
+        inset 0 0 32px rgba(0, 0, 0, 0.7),
+        0 14px 30px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .outer-shell-pcb {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Monogram Badge ("S") — minimum 80x80px touch area */
+    .seal-hit-area {
+      position: relative;
+      z-index: 4;
+      width: 96px;
+      height: 96px;
+      min-width: 80px;
+      min-height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .seal-pulse-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 229, 255, 0.55);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.4);
+      animation: sealPulse 2.6s ease-in-out infinite;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.55; }
+      50% { transform: scale(1.09); opacity: 1; }
+    }
+
+    .seal-svg {
+      width: 92px;
+      height: 92px;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.75));
+    }
+
+    /* Tap to Unlock Prompt */
+    .unlock-prompt {
+      margin-top: 86px;
+      text-align: center;
+      position: relative;
+      z-index: 6;
+    }
+
+    .unlock-prompt__pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(14, 23, 48, 0.88);
+      border: 1px solid rgba(0, 229, 255, 0.38);
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.65),
+        inset 0 0 16px rgba(0, 229, 255, 0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    .unlock-prompt__mono {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--turquoise);
+      direction: ltr;
+      letter-spacing: 0.04em;
+    }
+
+    .unlock-prompt__ar {
+      font-family: var(--font-body-ar);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    /* ==========================================================================
+       4. FIXED LEFT SCROLL-BUG RAIL (#bug-rail)
+       ========================================================================== */
+    .bug-rail {
+      position: fixed;
+      top: 14vh;
+      bottom: 14vh;
+      left: 10px;
+      width: 30px;
+      z-index: 600;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .bug-rail.is-visible {
+      opacity: 1;
+    }
+
+    .bug-rail__node {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: var(--navy-deep);
+      box-shadow: 0 0 8px rgba(201, 162, 93, 0.55);
+      flex-shrink: 0;
+    }
+
+    .bug-rail__node--end {
+      border-color: var(--turquoise);
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.65);
+    }
+
+    .bug-rail__track {
+      position: relative;
+      flex: 1;
+      width: 2px;
+      margin: 6px 0;
+      background: linear-gradient(
+        180deg,
+        rgba(201, 162, 93, 0.35) 0%,
+        rgba(0, 229, 255, 0.2) 50%,
+        rgba(139, 123, 255, 0.35) 100%
+      );
+      border-radius: 999px;
+    }
+
+    .bug-rail__fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: calc(var(--scroll-progress) * 100%);
+      background: linear-gradient(180deg, var(--gold-light), var(--turquoise));
+      box-shadow: 0 0 10px var(--turquoise);
+      border-radius: inherit;
+    }
+
+    .scroll-bug {
+      position: absolute;
+      top: calc(var(--scroll-progress) * 100%);
+      left: 50%;
+      width: 26px;
+      height: 28px;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.75));
+      will-change: top, transform;
+    }
+
+    /* ==========================================================================
+       5. MAIN INVITATION SHELL & ASYMMETRIC LAYERED PAPER-CUT SKELETON
+       ========================================================================== */
+    .invitation-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 20px 18px 24px 44px; /* Extra left clearance for #bug-rail on 360px */
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .invitation-shell.is-revealed {
+      visibility: visible;
+    }
+
+    /* Align verbatim REESHA Signature Footer width with main invitation container */
+    #reesha-signature.reesha-footer {
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 44px;
+      padding-right: 18px;
+      padding-bottom: 44px;
+    }
+
+    /* Top Brand Bar */
+    .stationery-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-lockup__mark {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .brand-lockup__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-lockup__latin {
+      font-family: var(--font-latin-luxury);
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      color: var(--gold-light);
+    }
+
+    .brand-lockup__ar {
+      font-family: var(--font-display-ar);
+      font-size: 0.85rem;
+      color: var(--ivory-muted);
+    }
+
+    .edition-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--turquoise);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      background: rgba(14, 23, 48, 0.75);
+      direction: ltr;
+    }
+
+    /* Sleek macOS/Linux Terminal Header */
+    .terminal-header-card {
+      position: relative;
+      margin-bottom: 22px;
+      border-radius: 16px 6px 16px 6px;
+      background: linear-gradient(160deg, #0D162E 0%, #070C1A 100%);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      box-shadow: var(--shadow-paper-cut);
+      overflow: hidden;
+    }
+
+    .terminal-chrome {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(0, 229, 255, 0.14);
+      direction: ltr;
+    }
+
+    .terminal-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .terminal-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .terminal-dot--close { background: #FF5F56; box-shadow: 0 0 6px rgba(255, 95, 86, 0.45); }
+    .terminal-dot--min { background: #FFBD2E; box-shadow: 0 0 6px rgba(255, 189, 46, 0.45); }
+    .terminal-dot--max { background: #27C93F; box-shadow: 0 0 6px rgba(39, 201, 63, 0.45); }
+
+    .terminal-path {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--gold-light);
+      opacity: 0.86;
+    }
+
+    .terminal-body {
+      padding: 12px 14px;
+      direction: ltr;
+      text-align: left;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .terminal-output-wrap {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: var(--turquoise);
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .terminal-guest-line {
+      display: none;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(201, 162, 93, 0.1);
+      border: 1px dashed rgba(201, 162, 93, 0.48);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.55;
+      color: var(--gold-light);
+      direction: rtl;
+      text-align: right;
+    }
+
+    .terminal-guest-line.is-visible {
+      display: block;
+    }
+
+    .terminal-cursor {
+      display: inline-block;
+      width: 7px;
+      height: 13px;
+      background: var(--turquoise);
+      vertical-align: middle;
+      margin-left: 3px;
+      box-shadow: 0 0 8px var(--turquoise);
+      animation: cursorBlink 0.9s steps(2, start) infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ==========================================================================
+       6. OVERLAPPING ASYMMETRIC LAYERED CARD STACK
+       ========================================================================== */
+    .card-stack-wrapper {
+      position: relative;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Back Layer 1: Gold-Stitched Deep Navy Offset Sheet */
+    .paper-layer-back {
+      position: absolute;
+      inset: 6px -6px -10px 6px;
+      border-radius: var(--radius-asym-secondary);
+      background: linear-gradient(135deg, #162244 0%, #091022 100%);
+      border: 1px solid rgba(201, 162, 93, 0.48);
+      outline: 1.5px dashed rgba(201, 162, 93, 0.38);
+      outline-offset: -8px;
+      transform: rotate(-1.5deg);
+      box-shadow: var(--shadow-paper-cut);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Mid Layer 2: Cyan-Stitched Lilac-Tinted Sheet */
+    .paper-layer-mid {
+      position: absolute;
+      inset: -4px 5px -4px -5px;
+      border-radius: var(--radius-asym-primary);
+      background: linear-gradient(155deg, #101A38 0%, #090F22 100%);
+      border: 1px solid rgba(0, 229, 255, 0.28);
+      outline: 1.5px dashed rgba(0, 229, 255, 0.35);
+      outline-offset: -8px;
+      transform: rotate(1deg);
+      box-shadow: var(--shadow-paper-cut);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Primary Layer 3: Main Luxury Invitation Card */
+    .invitation-card {
+      position: relative;
+      z-index: 3;
+      border-radius: var(--radius-asym-primary);
+      background:
+        radial-gradient(circle at 90% 8%, rgba(0, 229, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 10% 92%, rgba(139, 123, 255, 0.1) 0%, transparent 48%),
+        linear-gradient(160deg, var(--navy-card) 0%, var(--navy-deep) 100%);
+      border: 1.5px solid rgba(201, 162, 93, 0.5);
+      outline: 1.5px dashed rgba(0, 229, 255, 0.35);
+      outline-offset: -8px;
+      box-shadow: var(--shadow-luxury);
+      padding: 28px 20px 32px;
+      overflow: hidden;
+    }
+
+    /* Tactile internal paper grain inside card */
+    .invitation-card__grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.05;
+      mix-blend-mode: screen;
+    }
+
+    /* Corner Circuit SVG Ornaments inside Primary Card */
+    .card-corner-svg {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .card-corner-svg--tr { top: 10px; right: 10px; }
+    .card-corner-svg--bl { bottom: 10px; left: 10px; transform: rotate(180deg); }
+
+    /* Cotton-Ivory Tactile Header Ribbon Inset */
+    .ivory-crest-ribbon {
+      position: relative;
+      margin: 4px auto 22px;
+      padding: 12px 16px;
+      border-radius: 16px 4px 16px 4px;
+      background: linear-gradient(145deg, #FAF7F0 0%, var(--ivory) 65%, #EAE3D3 100%);
+      color: var(--navy-deep);
+      border: 1px solid rgba(201, 162, 93, 0.75);
+      outline: 1px dashed rgba(143, 109, 50, 0.45);
+      outline-offset: -5px;
+      box-shadow:
+        0 10px 24px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 #FFFFFF;
+      text-align: center;
+    }
+
+    .ivory-crest-ribbon__sub {
+      font-family: var(--font-latin-luxury);
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .ivory-crest-ribbon__title {
+      font-family: var(--font-display-ar);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    /* Hero Skeleton Header */
+    .hero-skeleton {
+      text-align: center;
+      padding: 4px 4px 10px;
+      position: relative;
+    }
+
+    .hero-emblem-svg {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      display: block;
+      filter: drop-shadow(0 0 14px rgba(0, 229, 255, 0.25));
+    }
+
+    .hero-code-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      color: var(--turquoise);
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.34);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      direction: ltr;
+    }
+
+    .hero-title {
+      font-family: var(--font-display-ar);
+      font-size: 1.72rem;
+      line-height: 1.38;
+      background: linear-gradient(135deg, var(--ivory) 15%, var(--gold-light) 55%, var(--turquoise) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-serif-ar);
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: var(--ivory-muted);
+      max-width: 34ch;
+      margin: 0 auto;
+    }
+
+    .gold-circuit-divider {
+      width: 100%;
+      height: 22px;
+      margin: 20px 0;
+      display: block;
+    }
+
+    /* ==========================================================================
+       7. STAGE 2: EVENT.CONFIG, COUNTDOWN, METRICS & INTERACTIVE RSVP
+       ========================================================================== */
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .section-kicker__mono {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--turquoise);
+      letter-spacing: 0.06em;
+      direction: ltr;
+    }
+
+    .section-kicker__ar {
+      font-family: var(--font-display-ar);
+      font-size: 1rem;
+      color: var(--gold-light);
+    }
+
+    /* Asymmetric Event Config Card (EVENT.CONFIG) */
+    .event-config-card {
+      position: relative;
+      padding: 18px 16px;
+      border-radius: 22px 6px 22px 6px;
+      background: linear-gradient(155deg, rgba(19, 31, 64, 0.92) 0%, rgba(8, 14, 30, 0.96) 100%);
+      border: 1px solid rgba(201, 162, 93, 0.45);
+      outline: 1.5px dashed rgba(0, 229, 255, 0.3);
+      outline-offset: -7px;
+      box-shadow: var(--shadow-paper-cut);
+      margin-bottom: 18px;
+    }
+
+    .event-config-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .event-config-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 9px 10px;
+      border-radius: 12px 4px 12px 4px;
+      background: rgba(8, 14, 30, 0.62);
+      border: 1px solid rgba(201, 162, 93, 0.18);
+    }
+
+    .event-config-icon {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px 3px 10px 3px;
+      background: rgba(0, 229, 255, 0.07);
+      border: 1px solid rgba(201, 162, 93, 0.38);
+    }
+
+    .event-config-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .event-config-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .event-config-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--turquoise);
+      letter-spacing: 0.05em;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .event-config-value {
+      font-family: var(--font-body-ar);
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.45;
+    }
+
+    /* Action Buttons Row (Map + Calendar .ics) */
+    .event-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .luxury-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 11px 16px;
+      border-radius: 14px 4px 14px 4px;
+      font-family: var(--font-body-ar);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .luxury-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .luxury-btn--gold {
+      background: linear-gradient(135deg, #E8CFA0 0%, #C9A25D 55%, #A67E3B 100%);
+      color: var(--navy-deep);
+      border: 1px solid #F6E5BE;
+      box-shadow: 0 10px 24px -8px rgba(201, 162, 93, 0.5);
+    }
+
+    .luxury-btn--gold:hover,
+    .luxury-btn--gold:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(232, 207, 160, 0.65);
+      outline: none;
+    }
+
+    .luxury-btn--cyan {
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--ivory);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      box-shadow: 0 10px 24px -10px rgba(0, 229, 255, 0.28);
+    }
+
+    .luxury-btn--cyan:hover,
+    .luxury-btn--cyan:focus-visible {
+      background: rgba(0, 229, 255, 0.16);
+      border-color: var(--turquoise);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    /* Live Countdown Matrix */
+    .countdown-section {
+      margin-top: 24px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      direction: ltr;
+    }
+
+    .countdown-cell {
+      position: relative;
+      padding: 13px 8px;
+      border-radius: 16px 4px 16px 4px;
+      background: linear-gradient(165deg, rgba(19, 31, 64, 0.88) 0%, rgba(7, 12, 26, 0.96) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.32);
+      outline: 1px dashed rgba(201, 162, 93, 0.38);
+      outline-offset: -5px;
+      text-align: center;
+      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .countdown-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--turquoise);
+      text-shadow: 0 0 14px rgba(0, 229, 255, 0.4);
+      line-height: 1.15;
+    }
+
+    .countdown-unit-en {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .countdown-unit-ar {
+      display: block;
+      font-family: var(--font-body-ar);
+      font-size: 0.72rem;
+      color: var(--ivory-muted);
+    }
+
+    /* Engineering Journey Milestone Cards */
+    .metrics-section {
+      margin-top: 24px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-card {
+      position: relative;
+      padding: 14px 6px;
+      border-radius: 16px 5px 16px 5px;
+      background: linear-gradient(160deg, rgba(14, 23, 48, 0.95) 0%, rgba(8, 14, 30, 0.98) 100%);
+      border: 1px solid rgba(201, 162, 93, 0.42);
+      outline: 1px dashed rgba(0, 229, 255, 0.28);
+      outline-offset: -5px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.75);
+    }
+
+    .metric-card__icon {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    .metric-card__value {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--gold-light);
+      direction: ltr;
+      line-height: 1.2;
+    }
+
+    .metric-card__label {
+      font-family: var(--font-body-ar);
+      font-size: 0.72rem;
+      color: var(--ivory-muted);
+      line-height: 1.3;
+    }
+
+    /* Interactive "Run Code" RSVP Form Card */
+    .rsvp-section {
+      margin-top: 26px;
+    }
+
+    .rsvp-card {
+      position: relative;
+      padding: 20px 16px;
+      border-radius: 22px 6px 22px 6px;
+      background: linear-gradient(160deg, rgba(19, 31, 64, 0.9) 0%, rgba(7, 12, 26, 0.98) 100%);
+      border: 1.5px solid rgba(0, 229, 255, 0.36);
+      outline: 1.5px dashed rgba(201, 162, 93, 0.36);
+      outline-offset: -7px;
+      box-shadow: var(--shadow-paper-cut);
+    }
+
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rsvp-field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .rsvp-field-label code {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--turquoise);
+      font-weight: 400;
+      direction: ltr;
+    }
+
+    .rsvp-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: 12px 4px 12px 4px;
+      background: rgba(8, 14, 30, 0.88);
+      border: 1px solid rgba(201, 162, 93, 0.45);
+      color: var(--ivory);
+      font-family: var(--font-body-ar);
+      font-size: 0.96rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rsvp-input::placeholder {
+      color: rgba(223, 217, 202, 0.48);
+    }
+
+    .rsvp-input:focus {
+      outline: none;
+      border-color: var(--turquoise);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.18);
+    }
+
+    .rsvp-input.is-error {
+      border-color: #FF5F56;
+      box-shadow: 0 0 0 3px rgba(255, 95, 86, 0.2);
+    }
+
+    .rsvp-radio-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .rsvp-radio-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .rsvp-radio-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rsvp-radio-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px 4px 12px 4px;
+      background: rgba(8, 14, 30, 0.72);
+      border: 1px solid rgba(201, 162, 93, 0.32);
+      color: var(--ivory-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.22s ease;
+    }
+
+    .rsvp-radio-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rsvp-radio-dot::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--turquoise);
+      transform: scale(0);
+      transition: transform 0.2s ease;
+      box-shadow: 0 0 8px var(--turquoise);
+    }
+
+    .rsvp-radio-option input:checked + .rsvp-radio-pill {
+      background: rgba(0, 229, 255, 0.11);
+      border-color: var(--turquoise);
+      color: var(--ivory);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.14);
+    }
+
+    .rsvp-radio-option input:checked + .rsvp-radio-pill .rsvp-radio-dot {
+      border-color: var(--turquoise);
+    }
+
+    .rsvp-radio-option input:checked + .rsvp-radio-pill .rsvp-radio-dot::after {
+      transform: scale(1);
+    }
+
+    .rsvp-submit-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: 14px 4px 14px 4px;
+      border: 1px solid rgba(0, 229, 255, 0.65);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.22) 0%, rgba(139, 123, 255, 0.26) 55%, rgba(201, 162, 93, 0.28) 100%);
+      color: var(--ivory);
+      font-family: var(--font-body-ar);
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow:
+        0 12px 28px -10px rgba(0, 229, 255, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .rsvp-submit-btn:hover,
+    .rsvp-submit-btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -8px rgba(0, 229, 255, 0.6);
+      outline: none;
+    }
+
+    .rsvp-submit-btn__mono {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--turquoise);
+      direction: ltr;
+    }
+
+    /* Keepsake Pass (Shown after RSVP Submit) */
+    .keepsake-pass {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .keepsake-pass.is-active {
+      display: flex;
+    }
+
+    .build-status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 auto;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(39, 201, 63, 0.14);
+      border: 1px solid rgba(39, 201, 63, 0.55);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #6EE787;
+      direction: ltr;
+    }
+
+    .keepsake-ticket {
+      padding: 18px 14px;
+      border-radius: 18px 5px 18px 5px;
+      background: linear-gradient(155deg, #FAF7F0 0%, var(--ivory) 70%, #E7DFCE 100%);
+      color: var(--navy-deep);
+      border: 1.5px solid var(--gold);
+      outline: 1.5px dashed rgba(143, 109, 50, 0.52);
+      outline-offset: -6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .keepsake-ticket__label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .keepsake-ticket__name {
+      font-family: var(--font-display-ar);
+      font-size: 1.4rem;
+      color: var(--navy-deep);
+      margin: 4px 0 6px;
+    }
+
+    .keepsake-ticket__status {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--navy-deep);
+      color: var(--turquoise);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .keepsake-ticket__meta {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(8, 14, 30, 0.25);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #3D455C;
+      direction: ltr;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: 14px 4px 14px 4px;
+      background: linear-gradient(135deg, #1FA855 0%, #128C7E 100%);
+      color: #FFFFFF;
+      font-family: var(--font-body-ar);
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 26px -10px rgba(31, 168, 85, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .whatsapp-btn:hover,
+    .whatsapp-btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px -8px rgba(31, 168, 85, 0.7);
+      outline: none;
+    }
+
+    .whatsapp-btn svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE SCALING (TABLET & DESKTOP)
+       ========================================================================== */
+    @media (min-width: 390px) {
+      .countdown-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 540px) {
+      .curtain-brand__ar { font-size: 1.2rem; }
+      .laptop-stage { max-width: 380px; }
+      .laptop-3d,
+      .laptop-lid,
+      .laptop-base {
+        width: 340px;
+        height: 224px;
+      }
+      .unlock-prompt { margin-top: 98px; }
+
+      .bug-rail { left: 22px; }
+
+      .invitation-shell {
+        max-width: 660px;
+        padding: 36px 32px 28px 64px;
+      }
+
+      #reesha-signature.reesha-footer {
+        max-width: 660px;
+        padding-left: 64px;
+        padding-right: 32px;
+      }
+
+      .invitation-card {
+        padding: 40px 36px 44px;
+      }
+
+      .hero-title { font-size: 2.25rem; }
+
+      .event-actions-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .rsvp-radio-group {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .metric-card {
+        padding: 18px 12px;
+      }
+
+      .metric-card__value {
+        font-size: 1.32rem;
+      }
+
+      .metric-card__label {
+        font-size: 0.84rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .bug-rail { left: 38px; }
+      .invitation-shell {
+        max-width: 720px;
+        padding: 48px 40px 32px 40px;
+      }
+
+      #reesha-signature.reesha-footer {
+        max-width: 720px;
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+    }
+
+    /* ==========================================================================
+       9. ACCESSIBILITY: PREFERS-REDUCED-MOTION
+       ========================================================================== */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      html {
+        scroll-behavior: auto;
+      }
+      .seal-pulse-ring,
+      .terminal-cursor {
+        animation: none !important;
+      }
+      .paper-layer-back,
+      .paper-layer-mid {
+        transform: none;
+      }
     }
   </style>
 </head>
-<body class="locked">
-  <div class="ambient-code" id="ambient-code" aria-hidden="true"></div>
+<body class="curtain-locked">
 
-  <main class="site-shell" id="main-scene">
-    <section class="page-section" id="hero" aria-labelledby="hero-title">
-      <div class="section-inner">
-        <div class="terminal-window" aria-label="حالة النظام">
-          <div class="terminal-bar" dir="ltr">
-            <span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span>
-            <span style="margin-left: 8px">~/graduation/defense</span>
+  <!-- Global SVG Paper-Grain Filter Definition & Overlay -->
+  <div class="paper-grain-overlay" aria-hidden="true">
+    <svg class="paper-grain-svg" xmlns="http://www.w3.org/2000/svg">
+      <filter id="reesha-paper-grain">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.78"
+          numOctaves="4"
+          stitchTiles="stitch"
+          result="noise"
+        />
+        <feColorMatrix type="saturate" values="0" in="noise" result="monoNoise" />
+        <feComponentTransfer in="monoNoise" result="softNoise">
+          <feFuncA type="linear" slope="0.85" />
+        </feComponentTransfer>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#reesha-paper-grain)" />
+    </svg>
+  </div>
+
+  <!-- Subtle Tech-Luxury Grid Backdrop -->
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <!-- Floating Ambient Code Stream (Activated Post-Reveal) -->
+  <div id="ambient-code-stream" class="ambient-code-stream" aria-hidden="true">
+    <span class="ambient-snippet" style="top:12%; right:8%;">const future = await build();</span>
+    <span class="ambient-snippet ambient-snippet--lilac" style="top:28%; left:10%;">git commit -m "made it";</span>
+    <span class="ambient-snippet ambient-snippet--gold" style="top:46%; right:6%;">export const classOf2026 = true;</span>
+    <span class="ambient-snippet" style="top:65%; left:12%;">while (learning) { innovate(); }</span>
+    <span class="ambient-snippet ambient-snippet--lilac" style="top:82%; right:11%;">return successCode(200);</span>
+  </div>
+
+  <!-- ========================================================================
+       3D LAPTOP PRE-REVEAL CURTAIN
+       ======================================================================== -->
+  <section
+    id="curtain-overlay"
+    class="curtain-overlay"
+    aria-label="شاشة فتح الدعوة التفاعلية"
+  >
+    <!-- Inline SVG Gold & Turquoise Corner PCB Circuit Traces -->
+    <svg class="pcb-corner pcb-corner--tr" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M124 8H68L48 28H18" stroke="#C9A25D" stroke-width="1.3" stroke-opacity="0.7" />
+      <path d="M120 22H82L64 40H36" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.75" />
+      <path d="M108 8V52L88 72V102" stroke="#C9A25D" stroke-width="1.1" stroke-opacity="0.48" />
+      <circle cx="18" cy="28" r="3.5" fill="#080E1E" stroke="#C9A25D" stroke-width="1.5" />
+      <circle cx="36" cy="40" r="3" fill="#00E5FF" />
+      <circle cx="88" cy="102" r="3.5" fill="#080E1E" stroke="#00E5FF" stroke-width="1.4" />
+      <rect x="116" y="4" width="7" height="7" rx="1.5" fill="#C9A25D" />
+    </svg>
+
+    <svg class="pcb-corner pcb-corner--tl" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M124 8H68L48 28H18" stroke="#C9A25D" stroke-width="1.3" stroke-opacity="0.7" />
+      <path d="M120 22H82L64 40H36" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.75" />
+      <path d="M108 8V52L88 72V102" stroke="#C9A25D" stroke-width="1.1" stroke-opacity="0.48" />
+      <circle cx="18" cy="28" r="3.5" fill="#080E1E" stroke="#C9A25D" stroke-width="1.5" />
+      <circle cx="36" cy="40" r="3" fill="#00E5FF" />
+      <circle cx="88" cy="102" r="3.5" fill="#080E1E" stroke="#00E5FF" stroke-width="1.4" />
+      <rect x="116" y="4" width="7" height="7" rx="1.5" fill="#C9A25D" />
+    </svg>
+
+    <svg class="pcb-corner pcb-corner--br" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M124 8H68L48 28H18" stroke="#C9A25D" stroke-width="1.3" stroke-opacity="0.7" />
+      <path d="M120 22H82L64 40H36" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.75" />
+      <path d="M108 8V52L88 72V102" stroke="#C9A25D" stroke-width="1.1" stroke-opacity="0.48" />
+      <circle cx="18" cy="28" r="3.5" fill="#080E1E" stroke="#C9A25D" stroke-width="1.5" />
+      <circle cx="36" cy="40" r="3" fill="#00E5FF" />
+      <circle cx="88" cy="102" r="3.5" fill="#080E1E" stroke="#00E5FF" stroke-width="1.4" />
+      <rect x="116" y="4" width="7" height="7" rx="1.5" fill="#C9A25D" />
+    </svg>
+
+    <svg class="pcb-corner pcb-corner--bl" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M124 8H68L48 28H18" stroke="#C9A25D" stroke-width="1.3" stroke-opacity="0.7" />
+      <path d="M120 22H82L64 40H36" stroke="#00E5FF" stroke-width="1.2" stroke-opacity="0.75" />
+      <path d="M108 8V52L88 72V102" stroke="#C9A25D" stroke-width="1.1" stroke-opacity="0.48" />
+      <circle cx="18" cy="28" r="3.5" fill="#080E1E" stroke="#C9A25D" stroke-width="1.5" />
+      <circle cx="36" cy="40" r="3" fill="#00E5FF" />
+      <circle cx="88" cy="102" r="3.5" fill="#080E1E" stroke="#00E5FF" stroke-width="1.4" />
+      <rect x="116" y="4" width="7" height="7" rx="1.5" fill="#C9A25D" />
+    </svg>
+
+    <!-- Brand Identity Header -->
+    <div class="curtain-brand">
+      
+      <span class="curtain-brand__ar">
+       
+    </div>
+
+    <!-- Interactive 3D Laptop -->
+    <div
+      id="laptop-stage"
+      class="laptop-stage"
+      role="button"
+      tabindex="0"
+      aria-label="اضغط لفتح الدعوة"
+    >
+      <div class="laptop-ambient-glow" aria-hidden="true"></div>
+
+      <div id="laptop-3d" class="laptop-3d">
+        <!-- Lower Backlit Keyboard Base -->
+        <div class="laptop-base" aria-hidden="true">
+          <svg class="laptop-base-svg" viewBox="0 0 340 224" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="kb-glow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.45" />
+                <stop offset="50%" stop-color="#8B7BFF" stop-opacity="0.3" />
+                <stop offset="100%" stop-color="#C9A25D" stop-opacity="0.45" />
+              </linearGradient>
+            </defs>
+            <!-- Speaker Grilles -->
+            <rect x="16" y="20" width="16" height="96" rx="4" fill="#080E1E" stroke="#C9A25D" stroke-opacity="0.25" stroke-width="0.8" />
+            <rect x="308" y="20" width="16" height="96" rx="4" fill="#080E1E" stroke="#C9A25D" stroke-opacity="0.25" stroke-width="0.8" />
+
+            <!-- Keyboard Recess -->
+            <rect x="42" y="18" width="256" height="104" rx="6" fill="#070C19" stroke="url(#kb-glow)" stroke-width="1.2" />
+
+            <!-- Keyboard Key Rows (Precision Backlit Matrix) -->
+            <g stroke="#00E5FF" stroke-opacity="0.4" stroke-width="0.85" fill="#0E1730">
+              <!-- Row 1 -->
+              <rect x="50" y="26" width="16" height="11" rx="2" /><rect x="70" y="26" width="16" height="11" rx="2" />
+              <rect x="90" y="26" width="16" height="11" rx="2" /><rect x="110" y="26" width="16" height="11" rx="2" />
+              <rect x="130" y="26" width="16" height="11" rx="2" /><rect x="150" y="26" width="16" height="11" rx="2" />
+              <rect x="170" y="26" width="16" height="11" rx="2" /><rect x="190" y="26" width="16" height="11" rx="2" />
+              <rect x="210" y="26" width="16" height="11" rx="2" /><rect x="230" y="26" width="16" height="11" rx="2" />
+              <rect x="250" y="26" width="16" height="11" rx="2" /><rect x="270" y="26" width="20" height="11" rx="2" />
+              <!-- Row 2 -->
+              <rect x="50" y="42" width="22" height="14" rx="2" /><rect x="76" y="42" width="16" height="14" rx="2" />
+              <rect x="96" y="42" width="16" height="14" rx="2" /><rect x="116" y="42" width="16" height="14" rx="2" />
+              <rect x="136" y="42" width="16" height="14" rx="2" /><rect x="156" y="42" width="16" height="14" rx="2" />
+              <rect x="176" y="42" width="16" height="14" rx="2" /><rect x="196" y="42" width="16" height="14" rx="2" />
+              <rect x="216" y="42" width="16" height="14" rx="2" /><rect x="236" y="42" width="16" height="14" rx="2" />
+              <rect x="256" y="42" width="34" height="14" rx="2" />
+              <!-- Row 3 -->
+              <rect x="50" y="61" width="28" height="14" rx="2" /><rect x="82" y="61" width="16" height="14" rx="2" />
+              <rect x="102" y="61" width="16" height="14" rx="2" /><rect x="122" y="61" width="16" height="14" rx="2" />
+              <rect x="142" y="61" width="16" height="14" rx="2" /><rect x="162" y="61" width="16" height="14" rx="2" />
+              <rect x="182" y="61" width="16" height="14" rx="2" /><rect x="202" y="61" width="16" height="14" rx="2" />
+              <rect x="222" y="61" width="16" height="14" rx="2" /><rect x="242" y="61" width="16" height="14" rx="2" />
+              <rect x="262" y="61" width="28" height="14" rx="2" stroke="#C9A25D" stroke-opacity="0.6" />
+              <!-- Row 4 -->
+              <rect x="50" y="80" width="34" height="14" rx="2" /><rect x="88" y="80" width="16" height="14" rx="2" />
+              <rect x="108" y="80" width="16" height="14" rx="2" /><rect x="128" y="80" width="16" height="14" rx="2" />
+              <rect x="148" y="80" width="16" height="14" rx="2" /><rect x="168" y="80" width="16" height="14" rx="2" />
+              <rect x="188" y="80" width="16" height="14" rx="2" /><rect x="208" y="80" width="16" height="14" rx="2" />
+              <rect x="228" y="80" width="16" height="14" rx="2" /><rect x="248" y="80" width="42" height="14" rx="2" />
+              <!-- Spacebar Row -->
+              <rect x="50" y="99" width="22" height="14" rx="2" /><rect x="76" y="99" width="22" height="14" rx="2" />
+              <rect x="102" y="99" width="112" height="14" rx="3" stroke="#00E5FF" stroke-opacity="0.65" />
+              <rect x="218" y="99" width="22" height="14" rx="2" /><rect x="244" y="99" width="22" height="14" rx="2" />
+              <rect x="270" y="99" width="20" height="14" rx="2" />
+            </g>
+
+            <!-- Precision Glass Trackpad -->
+            <rect x="112" y="134" width="116" height="72" rx="8" fill="#0B1328" stroke="#C9A25D" stroke-opacity="0.45" stroke-width="1.1" />
+            <line x1="150" y1="170" x2="190" y2="170" stroke="#00E5FF" stroke-opacity="0.25" stroke-width="1" />
+          </svg>
+        </div>
+
+        <!-- Metallic Hinge -->
+        <div class="laptop-hinge" aria-hidden="true"></div>
+
+        <!-- Articulated 3D Laptop Lid (transform-origin: bottom; closed at -112deg) -->
+        <div id="laptop-lid" class="laptop-lid">
+          <!-- Inner Screen Face -->
+          <div class="laptop-screen-face" aria-hidden="true">
+            <div class="laptop-screen-bezel">
+              <div class="screen-mini-bar">
+                <div class="screen-mini-dots">
+                  <span style="background:#FF5F56"></span>
+                  <span style="background:#FFBD2E"></span>
+                  <span style="background:#27C93F"></span>
+                </div>
+                <span style="font-family:var(--font-mono);font-size:0.55rem;color:#C9A25D;">defense.sh</span>
+              </div>
+              <div class="screen-mini-code">
+                <div>$ sudo ./launch-invitation</div>
+                <div style="color:#E8CFA0;">&gt; Authenticating seal [S]... OK</div>
+                <div style="color:#8B7BFF;">&gt; Loading thesis module...</div>
+              </div>
+              <div class="screen-mini-title">كود النجاح • ٢٠٢٦</div>
+            </div>
           </div>
-          <div id="terminal-text" class="terminal-text" aria-live="polite"></div>
+
+          <!-- Outer Metallic Lid Shell + Monogram Wax-Circuit Seal ("S") -->
+          <div class="laptop-outer-shell">
+            <!-- Delicate PCB Etching on Laptop Lid -->
+            <svg class="outer-shell-pcb" viewBox="0 0 340 224" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20 22H78L108 52H132" stroke="#C9A25D" stroke-opacity="0.42" stroke-width="1.1" />
+              <path d="M320 22H262L232 52H208" stroke="#C9A25D" stroke-opacity="0.42" stroke-width="1.1" />
+              <path d="M20 202H78L108 172H132" stroke="#00E5FF" stroke-opacity="0.38" stroke-width="1.1" />
+              <path d="M320 202H262L232 172H208" stroke="#00E5FF" stroke-opacity="0.38" stroke-width="1.1" />
+              <circle cx="20" cy="22" r="2.5" fill="#C9A25D" />
+              <circle cx="320" cy="22" r="2.5" fill="#C9A25D" />
+              <circle cx="20" cy="202" r="2.5" fill="#00E5FF" />
+              <circle cx="320" cy="202" r="2.5" fill="#00E5FF" />
+              <rect x="12" y="12" width="316" height="200" rx="10" stroke="#C9A25D" stroke-opacity="0.22" stroke-dasharray="4 4" />
+            </svg>
+
+            <!-- Glowing Metallic-Gold & Turquoise Wax-Circuit Seal ("S") — >=80x80px -->
+            <div id="seal-hit-area" class="seal-hit-area">
+              <div id="seal-pulse-ring" class="seal-pulse-ring"></div>
+              <svg class="seal-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="seal-gold-grad" x1="14" y1="12" x2="96" y2="98" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#F6E5BE" />
+                    <stop offset="35%" stop-color="#C9A25D" />
+                    <stop offset="70%" stop-color="#8F6D32" />
+                    <stop offset="100%" stop-color="#E8CFA0" />
+                  </linearGradient>
+                  <radialGradient id="seal-core-grad" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#192952" />
+                    <stop offset="70%" stop-color="#0B1328" />
+                    <stop offset="100%" stop-color="#060A16" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Outer Scalloped Wax-Seal Silhouette -->
+                <path
+                  d="M55 5 L62 11 L71 8 L75 16 L84 16 L86 25 L94 28 L93 37 L100 43 L96 51 L101 59 L94 66 L96 75 L88 79 L87 88 L78 90 L74 98 L65 96 L59 103 L51 98 L43 103 L37 96 L28 98 L24 90 L15 88 L14 79 L6 75 L8 66 L1 59 L6 51 L2 43 L9 37 L8 28 L16 25 L18 16 L27 16 L31 8 L40 11 L47 5 Z"
+                  fill="url(#seal-gold-grad)"
+                  stroke="#080E1E"
+                  stroke-width="1.2"
+                />
+
+                <!-- Inner Recessed Dark Navy Circuit Core -->
+                <circle cx="51" cy="54" r="35" fill="url(#seal-core-grad)" stroke="#00E5FF" stroke-width="1.3" stroke-opacity="0.75" />
+
+                <!-- Precision Circuit Pads Around Ring -->
+                <circle cx="51" cy="19" r="2.2" fill="#00E5FF" />
+                <circle cx="51" cy="89" r="2.2" fill="#00E5FF" />
+                <circle cx="16" cy="54" r="2.2" fill="#E8CFA0" />
+                <circle cx="86" cy="54" r="2.2" fill="#E8CFA0" />
+
+                <circle cx="51" cy="54" r="29" stroke="#C9A25D" stroke-width="0.9" stroke-dasharray="3 3" stroke-opacity="0.7" />
+
+                <!-- Luxury Monogram "S" -->
+                <text
+                  x="51"
+                  y="65"
+                  text-anchor="middle"
+                  font-family="'Cinzel', serif"
+                  font-weight="700"
+                  font-size="34"
+                  fill="url(#seal-gold-grad)"
+                  stroke="#00E5FF"
+                  stroke-width="0.45"
+                >S</text>
+              </svg>
+            </div>
+          </div>
         </div>
-        <p class="eyebrow" style="margin-top: 40px">Information Technology Engineering</p>
-        <h1 class="hero-title" id="hero-title">حفل إطلاق مشروع التخرج:<br><span>كود النجاح يبدأ هنا</span></h1>
-        <div class="hero-bottom">
-          <span>CLASS OF 2026 <span style="color:var(--cyan)">/</span> FINAL BUILD</span>
-          <a class="scroll-cue" href="#details">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7"/></svg>
-            <span>تابعوا الرحلة</span>
-          </a>
+      </div>
+
+      <!-- Prompt below 3D Laptop -->
+      
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FIXED LEFT VERTICAL SCROLL-BUG PROGRESS RAIL
+       ======================================================================== -->
+  <aside id="bug-rail" class="bug-rail" aria-hidden="true">
+    <div class="bug-rail__node"></div>
+    <div class="bug-rail__track">
+      <div id="bug-rail-fill" class="bug-rail__fill"></div>
+      <!-- Custom Inline SVG Glowing Turquoise Code Bug -->
+      <svg
+        id="scroll-bug"
+        class="scroll-bug"
+        viewBox="0 0 36 38"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <!-- Antennae -->
+        <path d="M14 9 L10 3" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M22 9 L26 3" stroke="#00E5FF" stroke-width="1.5" stroke-linecap="round" />
+        <circle cx="10" cy="3" r="1.5" fill="#E8CFA0" />
+        <circle cx="26" cy="3" r="1.5" fill="#E8CFA0" />
+
+        <!-- Circuit Legs -->
+        <path d="M10 15 L4 12" stroke="#C9A25D" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M9 21 L3 21" stroke="#00E5FF" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M10 27 L5 31" stroke="#C9A25D" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M26 15 L32 12" stroke="#C9A25D" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M27 21 L33 21" stroke="#00E5FF" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M26 27 L31 31" stroke="#C9A25D" stroke-width="1.4" stroke-linecap="round" />
+
+        <!-- Head -->
+        <path d="M12 13 C12 8.5, 24 8.5, 24 13 Z" fill="#C9A25D" stroke="#080E1E" stroke-width="0.9" />
+        <!-- Carapace / Wings -->
+        <ellipse cx="18" cy="22.5" rx="9" ry="10.5" fill="#0E1730" stroke="#00E5FF" stroke-width="1.5" />
+        <line x1="18" y1="12" x2="18" y2="33" stroke="#C9A25D" stroke-width="1.2" />
+        <!-- Glowing Code Dots -->
+        <circle cx="14.5" cy="19.5" r="1.6" fill="#00E5FF" />
+        <circle cx="21.5" cy="19.5" r="1.6" fill="#00E5FF" />
+        <circle cx="14.5" cy="25.5" r="1.3" fill="#8B7BFF" />
+        <circle cx="21.5" cy="25.5" r="1.3" fill="#8B7BFF" />
+      </svg>
+    </div>
+    <div class="bug-rail__node bug-rail__node--end"></div>
+  </aside>
+
+  <!-- ========================================================================
+       MAIN INVITATION SHELL
+       ======================================================================== -->
+  <main id="invitation-shell" class="invitation-shell">
+
+    <!-- Luxury Brand Header -->
+    <header class="stationery-topbar">
+      <div class="brand-lockup">
+        <!-- Custom Inline SVG Feather + Circuit Nib Logo -->
+        <svg class="brand-lockup__mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M26 4C18 5 11 12 7 24L13 21C19 19 25 13 26 4Z" fill="#0E1730" stroke="#C9A25D" stroke-width="1.4" />
+          <path d="M6 26L19 13" stroke="#00E5FF" stroke-width="1.3" stroke-linecap="round" />
+          <circle cx="20" cy="12" r="2" fill="#00E5FF" />
+        </svg>
+        <div class="brand-lockup__text">
+          <span class="brand-lockup__latin">REESHA</span>
+          <span class="brand-lockup__ar">ريشة</span>
         </div>
+      </div>
+      <span class="edition-tag">CS • 2026</span>
+    </header>
+
+    <!-- Sleek macOS / Linux Terminal Header -->
+    <section class="terminal-header-card" aria-label="حالة تهيئة الدعوة">
+      <div class="terminal-chrome">
+        <div class="terminal-dots" aria-hidden="true">
+          <span class="terminal-dot terminal-dot--close"></span>
+          <span class="terminal-dot terminal-dot--min"></span>
+          <span class="terminal-dot terminal-dot--max"></span>
+        </div>
+        <span class="terminal-path">~/reesha/code-of-success — bash</span>
+      </div>
+      <div class="terminal-body">
+        <pre class="terminal-output-wrap"><span id="terminal-typed"></span><span class="terminal-cursor" aria-hidden="true"></span></pre>
+        <div id="terminal-guest-line" class="terminal-guest-line" role="status"></div>
       </div>
     </section>
 
-    <section class="page-section" id="details" aria-labelledby="details-title">
-      <div class="section-inner">
-        <p class="eyebrow">A Moment Worth Sharing</p>
-        <h2 class="section-heading" id="details-title">حضوركم هو أجمل نجاح</h2>
-        <p class="welcome-copy">إلى من شاركوني رحلة الشغف والسهر... يسعدني حضوركم لحظة جني ثمار سنوات الدراسة ومناقشة مشروع تخرجي في كلية الهندسة المعلوماتية.</p>
+    <!-- Overlapping Asymmetric Paper-Cut Card Stack -->
+    <div class="card-stack-wrapper">
+      <!-- Back Gold-Stitched Offset Sheet -->
+      <div class="paper-layer-back" aria-hidden="true"></div>
+      <!-- Mid Cyan-Stitched Offset Sheet -->
+      <div class="paper-layer-mid" aria-hidden="true"></div>
 
-        <div class="details-card glass">
-          <div class="details-top">
-            <h3>تفاصيل المناقشة</h3>
-            <span>EVENT.CONFIG</span>
+      <!-- Primary Midnight-Navy Stationery Card -->
+      <article class="invitation-card">
+        <!-- Internal Tactile Paper Texture -->
+        <svg class="invitation-card__grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="100%" height="100%" filter="url(#reesha-paper-grain)" />
+        </svg>
+
+        <!-- Inline SVG Corner Circuit Ornaments -->
+        <svg class="card-corner-svg card-corner-svg--tr" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M58 6H24L12 18V42" stroke="#C9A25D" stroke-width="1.3" />
+          <path d="M54 14H30L20 24V48" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.7" />
+          <circle cx="12" cy="42" r="2.5" fill="#C9A25D" />
+          <circle cx="20" cy="48" r="2" fill="#00E5FF" />
+        </svg>
+
+        <svg class="card-corner-svg card-corner-svg--bl" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M58 6H24L12 18V42" stroke="#C9A25D" stroke-width="1.3" />
+          <path d="M54 14H30L20 24V48" stroke="#00E5FF" stroke-width="1" stroke-opacity="0.7" />
+          <circle cx="12" cy="42" r="2.5" fill="#C9A25D" />
+          <circle cx="20" cy="48" r="2" fill="#00E5FF" />
+        </svg>
+
+        <!-- Tactile Cotton-Ivory Stationery Crest Ribbon -->
+        <div class="ivory-crest-ribbon">
+          <span class="ivory-crest-ribbon__sub">INFORMATICS &amp; SOFTWARE ENGINEERING</span>
+          <h2 class="ivory-crest-ribbon__title">دعوة مناقشة رسالة التخرج</h2>
+        </div>
+
+        <!-- Hero Section -->
+        <header class="hero-skeleton">
+          <!-- Custom Inline SVG Graduation Cap + Circuit Node Emblem -->
+          <svg class="hero-emblem-svg" viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="44" cy="44" r="39" stroke="#C9A25D" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="4 4" />
+            <circle cx="44" cy="44" r="32" stroke="#00E5FF" stroke-opacity="0.3" stroke-width="1" />
+            <!-- Mortarboard -->
+            <path d="M44 20 L74 34 L44 48 L14 34 Z" fill="#131F40" stroke="#E8CFA0" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M26 40 V54 C26 59 34 63 44 63 C54 63 62 59 62 54 V40" fill="#080E1E" stroke="#C9A25D" stroke-width="1.5" />
+            <!-- Tassel as Circuit Trace -->
+            <path d="M70 36 V54 L66 60" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="66" cy="61" r="2.5" fill="#00E5FF" />
+            <circle cx="44" cy="34" r="2.5" fill="#C9A25D" />
+          </svg>
+
+          <span class="hero-code-badge">CLASS OF 2026 / FINAL BUILD</span>
+          <h1 class="hero-title">حفل إطلاق مشروع التخرج: كود النجاح يبدأ هنا</h1>
+          <p class="hero-subtitle">
+            إلى من شاركوني رحلة الشغف والسهر... يسعدني حضوركم لحظة جني ثمار سنوات الدراسة ومناقشة مشروع تخرجي في كلية الهندسة المعلوماتية.
+          </p>
+
+          <!-- Gold Circuit Divider -->
+          <svg class="gold-circuit-divider" viewBox="0 0 300 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="10" y1="11" x2="112" y2="11" stroke="#C9A25D" stroke-opacity="0.45" stroke-width="1" />
+            <line x1="188" y1="11" x2="290" y2="11" stroke="#C9A25D" stroke-opacity="0.45" stroke-width="1" />
+            <circle cx="112" cy="11" r="2.5" fill="#00E5FF" />
+            <circle cx="188" cy="11" r="2.5" fill="#00E5FF" />
+            <polygon points="150,3 158,11 150,19 142,11" fill="#0E1730" stroke="#E8CFA0" stroke-width="1.3" />
+          </svg>
+        </header>
+
+        <!-- ================================================================
+             STAGE 2: EVENT.CONFIG, ACTIONS, COUNTDOWN, METRICS & RSVP
+             ================================================================ -->
+        <section class="event-config-section" aria-label="تفاصيل موعد ومكان المناقشة">
+          <div class="section-kicker">
+            <h3 class="section-kicker__ar">تفاصيل الحدث</h3>
+            <span class="section-kicker__mono">EVENT.CONFIG</span>
           </div>
-          <div class="detail-grid">
-            <div class="detail-item">
-              <span class="detail-label">Project</span>
-              <div class="detail-value">مشروع التخرج في الهندسة المعلوماتية</div>
-            </div>
-            <div class="detail-item">
-              <span class="detail-label">Location</span>
-              <div class="detail-value">قاعة المناقشات، كلية الهندسة المعلوماتية<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Faculty+of+Informatics+Engineering" target="_blank" rel="noopener noreferrer">عرض الموقع على الخريطة ↗</a></div>
-            </div>
-            <div class="detail-item">
-              <span class="detail-label">Date</span>
-              <div class="detail-value" dir="rtl">الأحد، 15 تشرين الثاني 2026</div>
-            </div>
-            <div class="detail-item">
-              <span class="detail-label">Time</span>
-              <div class="detail-value" dir="rtl">الساعة 10:00 صباحاً</div>
+
+          <div class="event-config-card">
+            <ul class="event-config-list">
+              <!-- Project -->
+              <li class="event-config-item">
+                <div class="event-config-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 7L3 12L8 17" stroke="#00E5FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M16 7L21 12L16 17" stroke="#00E5FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M14 5L10 19" stroke="#E8CFA0" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="event-config-copy">
+                  <span class="event-config-label">PROJECT_NAME</span>
+                  <span class="event-config-value">مشروع التخرج في الهندسة المعلوماتية</span>
+                </div>
+              </li>
+
+              <!-- Date -->
+              <li class="event-config-item">
+                <div class="event-config-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3.5" y="5.5" width="17" height="15" rx="3" stroke="#C9A25D" stroke-width="1.6" />
+                    <path d="M3.5 10H20.5" stroke="#00E5FF" stroke-width="1.4" />
+                    <path d="M8 3.5V7M16 3.5V7" stroke="#E8CFA0" stroke-width="1.6" stroke-linecap="round" />
+                    <circle cx="12" cy="15" r="1.8" fill="#00E5FF" />
+                  </svg>
+                </div>
+                <div class="event-config-copy">
+                  <span class="event-config-label">RELEASE_DATE</span>
+                  <span class="event-config-value">الأحد، 15 تشرين الثاني 2026</span>
+                </div>
+              </li>
+
+              <!-- Time -->
+              <li class="event-config-item">
+                <div class="event-config-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="8.5" stroke="#C9A25D" stroke-width="1.6" />
+                    <path d="M12 7.5V12L15.2 14" stroke="#00E5FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="12" cy="12" r="1.2" fill="#E8CFA0" />
+                  </svg>
+                </div>
+                <div class="event-config-copy">
+                  <span class="event-config-label">START_TIME</span>
+                  <span class="event-config-value">الساعة 10:00 صباحاً</span>
+                </div>
+              </li>
+
+              <!-- Location -->
+              <li class="event-config-item">
+                <div class="event-config-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21C12 21 18.5 15.2 18.5 10.2C18.5 6.5 15.6 3.5 12 3.5C8.4 3.5 5.5 6.5 5.5 10.2C5.5 15.2 12 21 12 21Z" stroke="#C9A25D" stroke-width="1.6" />
+                    <circle cx="12" cy="10" r="2.5" stroke="#00E5FF" stroke-width="1.6" />
+                  </svg>
+                </div>
+                <div class="event-config-copy">
+                  <span class="event-config-label">SERVER_LOCATION</span>
+                  <span class="event-config-value">قاعة المناقشات، كلية الهندسة المعلوماتية</span>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Action Buttons -->
+            <div class="event-actions-grid">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Faculty+of+Informatics+Engineering"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="luxury-btn luxury-btn--gold"
+              >
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 21C12 21 18.5 15.2 18.5 10.2C18.5 6.5 15.6 3.5 12 3.5C8.4 3.5 5.5 6.5 5.5 10.2C5.5 15.2 12 21 12 21Z" stroke="#080E1E" stroke-width="1.8" />
+                  <circle cx="12" cy="10" r="2.4" fill="#080E1E" />
+                </svg>
+                <span>عرض الموقع على الخريطة</span>
+              </a>
+
+              <button
+                type="button"
+                id="add-to-calendar-btn"
+                class="luxury-btn luxury-btn--cyan"
+              >
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="3.5" y="5.5" width="17" height="15" rx="3" stroke="#00E5FF" stroke-width="1.6" />
+                  <path d="M8 3.5V7M16 3.5V7M3.5 10H20.5" stroke="#E8CFA0" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M12 13V17.5M9.75 15.25H14.25" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span>إضافة إلى التقويم</span>
+              </button>
             </div>
           </div>
-          <p class="details-note">يسعدني أن تشاركوني هذه اللحظة المميزة.</p>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="page-section" id="celebration" aria-labelledby="celebration-title">
-      <div class="section-inner">
-        <div class="metrics-header">
-          <p class="eyebrow">The Final Countdown</p>
-          <h2 class="section-heading" id="celebration-title">اقتربت لحظة الحصاد</h2>
-          <p>العد التنازلي حتى بداية المناقشة</p>
-        </div>
-        <div class="countdown" role="timer" aria-label="الوقت المتبقي حتى المناقشة">
-          <div class="time-unit"><span class="time-number" id="days">00</span><span class="time-label">DAYS</span></div>
-          <div class="time-unit"><span class="time-number" id="hours">00</span><span class="time-label">HOURS</span></div>
-          <div class="time-unit"><span class="time-number" id="mins">00</span><span class="time-label">MINS</span></div>
-          <div class="time-unit"><span class="time-number" id="secs">00</span><span class="time-label">SECS</span></div>
-        </div>
+        <!-- Live Countdown Section -->
+        <section class="countdown-section" aria-label="العد التنازلي ليوم المناقشة">
+          <div class="section-kicker">
+            <h3 class="section-kicker__ar">العد التنازلي للإطلاق</h3>
+            <span class="section-kicker__mono">T-MINUS // LAUNCH</span>
+          </div>
 
-        <div class="stats" aria-label="محطات من رحلة المشروع">
-          <div class="stat"><span class="stat-icon" aria-hidden="true">&lt;/&gt;</span><span class="stat-value">+1,200</span><span class="stat-label">ساعة برمجة</span></div>
-          <div class="stat"><span class="stat-icon" aria-hidden="true">[ 01 ]</span><span class="stat-value">+450</span><span class="stat-label">فنجان قهوة</span></div>
-          <div class="stat"><span class="stat-icon" aria-hidden="true">{ ∞ }</span><span class="stat-value">∞</span><span class="stat-label">خطأ تم إصلاحه</span></div>
-        </div>
+          <div class="countdown-grid">
+            <div class="countdown-cell">
+              <span id="cd-days" class="countdown-num">00</span>
+              <span class="countdown-unit-en">DAYS</span>
+              <span class="countdown-unit-ar">يوم</span>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-hours" class="countdown-num">00</span>
+              <span class="countdown-unit-en">HOURS</span>
+              <span class="countdown-unit-ar">ساعة</span>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-mins" class="countdown-num">00</span>
+              <span class="countdown-unit-en">MINS</span>
+              <span class="countdown-unit-ar">دقيقة</span>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-secs" class="countdown-num">00</span>
+              <span class="countdown-unit-en">SECS</span>
+              <span class="countdown-unit-ar">ثانية</span>
+            </div>
+          </div>
+        </section>
 
-        <div class="rsvp-wrap">
-          <button class="rsvp-button" id="rsvp-btn" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
-            <span>Run Code / تأكيد الحضور</span>
-          </button>
-        </div>
-      </div>
-    </section>
-    <footer class="site-footer">MADE WITH ♥ &amp; TOO MUCH COFFEE</footer>
+        <!-- Engineering Journey Milestone Metrics -->
+        <section class="metrics-section" aria-label="إحصائيات رحلة البرمجة">
+          <div class="section-kicker">
+            <h3 class="section-kicker__ar">حصاد الرحلة الهندسية</h3>
+            <span class="section-kicker__mono">BUILD.METRICS</span>
+          </div>
+
+          <div class="metrics-grid">
+            <!-- +1,200 Coding Hours -->
+            <div class="metric-card">
+              <svg class="metric-card__icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="3" y="5" width="26" height="22" rx="4" fill="#080E1E" stroke="#C9A25D" stroke-width="1.4" />
+                <path d="M10 13L7 16L10 19" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M22 13L25 16L22 19" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M17.5 11.5L14.5 20.5" stroke="#E8CFA0" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span class="metric-card__value">+1,200</span>
+              <span class="metric-card__label">ساعة برمجة</span>
+            </div>
+
+            <!-- +450 Coffee Cups -->
+            <div class="metric-card">
+              <svg class="metric-card__icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M7 13H21V20C21 23.3 18.3 26 15 26H13C9.7 26 7 23.3 7 20V13Z" fill="#080E1E" stroke="#C9A25D" stroke-width="1.4" />
+                <path d="M21 15H23.5C24.9 15 26 16.1 26 17.5C26 18.9 24.9 20 23.5 20H21" stroke="#E8CFA0" stroke-width="1.4" />
+                <path d="M11 9.5C11 7.8 12.5 7.8 12.5 6" stroke="#00E5FF" stroke-width="1.4" stroke-linecap="round" />
+                <path d="M16 9.5C16 7.8 17.5 7.8 17.5 6" stroke="#8B7BFF" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+              <span class="metric-card__value">+450</span>
+              <span class="metric-card__label">فنجان قهوة</span>
+            </div>
+
+            <!-- ∞ Bugs Fixed -->
+            <div class="metric-card">
+              <svg class="metric-card__icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="16" cy="17" r="7" fill="#080E1E" stroke="#00E5FF" stroke-width="1.4" />
+                <path d="M13 10.5C13 8.5 19 8.5 19 10.5" stroke="#C9A25D" stroke-width="1.5" />
+                <path d="M9 14L5.5 12M9 18H5M9 21.5L6 24M23 14L26.5 12M23 18H27M23 21.5L26 24" stroke="#E8CFA0" stroke-width="1.3" stroke-linecap="round" />
+                <path d="M13.2 17.2L15.2 19.2L19 15.2" stroke="#00E5FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="metric-card__value">∞</span>
+              <span class="metric-card__label">خطأ تم إصلاحه</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Interactive "Run Code" RSVP Form -->
+        <section class="rsvp-section" aria-label="تأكيد الحضور التفاعلي">
+          <div class="section-kicker">
+            <h3 class="section-kicker__ar">تأكيد الحضور</h3>
+            <span class="section-kicker__mono">RSVP.EXECUTE()</span>
+          </div>
+
+          <div class="rsvp-card">
+            <form id="rsvp-form" class="rsvp-form" novalidate>
+              <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+              <div>
+                <label class="rsvp-field-label" for="guest-name-input">
+                  <span>الاسم الكريم</span>
+                  <code>const guestName = ...</code>
+                </label>
+                <input
+                  id="guest-name-input"
+                  name="guestName"
+                  type="text"
+                  class="rsvp-input"
+                  placeholder="أدخل اسمك هنا..."
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div>
+                <span class="rsvp-field-label">
+                  <span>حالة الحضور</span>
+                  <code>status: boolean</code>
+                </span>
+                <div class="rsvp-radio-group">
+                  <label class="rsvp-radio-option">
+                    <input type="radio" name="attendance" value="سأتشرف بالحضور" checked />
+                    <span class="rsvp-radio-pill">
+                      <span>سأتشرف بالحضور</span>
+                      <span class="rsvp-radio-dot" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                  <label class="rsvp-radio-option">
+                    <input type="radio" name="attendance" value="أعتذر مع أطيب التمنيات" />
+                    <span class="rsvp-radio-pill">
+                      <span>أعتذر مع أطيب التمنيات</span>
+                      <span class="rsvp-radio-dot" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <button type="submit" id="rsvp-submit-btn" class="rsvp-submit-btn">
+                <span class="rsvp-submit-btn__mono">Run Code</span>
+                <span>/ تأكيد الحضور</span>
+              </button>
+            </form>
+            <script>
+              (function(){
+                var form = document.getElementById('rsvp-form');
+                if (!form) return;
+                form.addEventListener('submit', function (e) {
+                  var honey = form.querySelector('input[name="_honey"]');
+                  if (honey && honey.value.trim() !== '') { e.preventDefault(); return false; }
+                  var now = Date.now();
+                  var last = parseInt(localStorage.getItem('reesha_form_submit_' + form.id) || '0', 10);
+                  if (now - last < 60000) {
+                    e.preventDefault();
+                    var err = document.getElementById('rsvpErrorMsg') || document.querySelector('.rsvp-error-msg');
+                    if (err) { err.textContent = 'يرجى الانتظار دقيقة واحدة قبل الإرسال مرة أخرى.'; }
+                    return false;
+                  }
+                  localStorage.setItem('reesha_form_submit_' + form.id, String(now));
+                });
+              })();
+            </script>
+
+            <!-- Keepsake Pass Rendered After Submit -->
+            <div id="keepsake-pass" class="keepsake-pass" aria-live="polite">
+              <div class="build-status-badge">Build Succeeded ✓</div>
+
+              <div class="keepsake-ticket">
+                <span class="keepsake-ticket__label">REESHA • DIGITAL KEEPSAKE PASS</span>
+                <h4 id="pass-guest-name" class="keepsake-ticket__name"></h4>
+                <span id="pass-guest-status" class="keepsake-ticket__status"></span>
+                <p id="pass-meta" class="keepsake-ticket__meta"></p>
+              </div>
+
+              <a
+                id="whatsapp-confirm-link"
+                href="https://wa.me/971500000000"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="whatsapp-btn"
+              >
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 3.2C7.1 3.2 3.2 7.1 3.2 12C3.2 13.7 3.7 15.3 4.5 16.7L3.4 20.6L7.4 19.5C8.8 20.3 10.3 20.8 12 20.8C16.9 20.8 20.8 16.9 20.8 12C20.8 7.1 16.9 3.2 12 3.2Z" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M9.4 9.2C9.2 8.7 8.9 8.7 8.6 8.7H8C7.7 8.7 7.3 8.9 7.1 9.2C6.8 9.6 6.4 10.3 6.4 11.4C6.4 12.6 7.3 13.8 7.4 14C7.5 14.2 9.1 16.6 11.6 17.6C13.7 18.4 14.1 18.2 14.6 18.2C15.1 18.1 16 17.5 16.2 16.9C16.4 16.3 16.4 15.8 16.3 15.7C16.2 15.6 16 15.5 15.6 15.3C15.2 15.1 13.6 14.3 13.3 14.2C13 14.1 12.8 14.1 12.6 14.4C12.4 14.7 11.8 15.4 11.6 15.6C11.4 15.8 11.2 15.8 10.9 15.7C10.5 15.5 9.4 15.1 8.2 14C7.3 13.2 6.7 12.2 6.5 11.9C6.4 11.6 6.5 11.4 6.7 11.2C6.9 11 7.1 10.7 7.3 10.5C7.5 10.3 7.5 10.1 7.6 9.9C7.7 9.7 7.7 9.5 7.6 9.3L9.4 9.2Z" fill="#FFFFFF" />
+                </svg>
+                <span>إرسال التأكيد عبر واتساب</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </div>
+
   </main>
 
-  <div class="bug-rail" aria-hidden="true"></div>
-  <div class="scroll-bug" id="scroll-bug" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 7 5 5m11 2 3-2M7 10h10v7a5 5 0 0 1-10 0v-7Zm5 7v2m-5-7H4m13 0h3"/><circle cx="10" cy="13" r=".7" fill="currentColor"/><circle cx="14" cy="13" r=".7" fill="currentColor"/></svg>
-  </div>
-
-  <div class="intro-overlay" id="laptop-scene" role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
-    <div class="laptop" id="laptop">
-      <div class="laptop-lid" id="laptop-lid"><span class="glow-s">S</span></div>
-      <div class="laptop-base"></div>
-    </div>
-    <p class="unlock" aria-hidden="true">&gt; Tap to Unlock</p>
-  </div>
-
+  <!-- ========================================================================
+       STAGE 1, 2 & 3 GSAP CHOREOGRAPHY & INTERACTIVE ORCHESTRATION
+       ======================================================================== -->
   <script>
-    gsap.registerPlugin(TextPlugin, ScrollTrigger);
-
-    const intro = document.getElementById('laptop-scene');
-    const site = document.getElementById('main-scene');
-    const targetDate = new Date(2026, 10, 15, 10, 0, 0).getTime();
-    let hasUnlocked = false;
-
-    function unlockInvitation() {
-      if (hasUnlocked) return;
-      hasUnlocked = true;
-      gsap.timeline({ defaults: { ease: 'power3.inOut' } })
-        .to('.glow-s', { textShadow: '0 0 55px #00f0ff, 0 0 115px #00f0ff', duration: .3 })
-        .to('#laptop-lid', { rotateX: -112, duration: .8 }, '+=.05')
-        .to('#laptop', { scale: 1.7, y: -25, duration: .85 }, '<')
-        .to(intro, { opacity: 0, duration: .65, onComplete: () => {
-          intro.hidden = true;
-          document.body.classList.remove('locked');
-          site.classList.add('is-open');
-          gsap.fromTo('#hero .section-inner', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'power2.out' });
-          gsap.to('#terminal-text', { duration: 2.1, text: '&gt; Initializing Defense...\n&gt; Target Unlocked', ease: 'none', delay: .2 });
-          ScrollTrigger.refresh();
-        } }, '-=.25');
+    if (typeof gsap !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger, TextPlugin);
     }
 
-    intro.addEventListener('click', unlockInvitation);
-    intro.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        unlockInvitation();
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof gsap === 'undefined') return;
+
+      gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const curtainOverlay = document.getElementById('curtain-overlay');
+      const laptopStage = document.getElementById('laptop-stage');
+      const laptop3d = document.getElementById('laptop-3d');
+      const laptopLid = document.getElementById('laptop-lid');
+      const sealHitArea = document.getElementById('seal-hit-area');
+      const sealPulseRing = document.getElementById('seal-pulse-ring');
+      const invitationShell = document.getElementById('invitation-shell');
+      const terminalTyped = document.getElementById('terminal-typed');
+      const terminalGuestLine = document.getElementById('terminal-guest-line');
+      const bugRail = document.getElementById('bug-rail');
+      const scrollBug = document.getElementById('scroll-bug');
+      const bugRailFill = document.getElementById('bug-rail-fill');
+      const ambientCodeStream = document.getElementById('ambient-code-stream');
+
+      let isUnlocked = false;
+      let choreographyInitialized = false;
+
+      // --------------------------------------------------------------------
+      // 1. Dynamic Guest Personalization (?to=...)
+      // --------------------------------------------------------------------
+      const urlParams = new URLSearchParams(window.location.search);
+      const rawGuestName = urlParams.get('to');
+      const guestName = rawGuestName ? ((rawGuestName.trim()).replace(/[<>]/g, '').slice(0, 60)) : '';
+      const guestNameInput = document.getElementById('guest-name-input');
+
+      if (guestName) {
+        terminalGuestLine.textContent = `// Welcome Guest: ${guestName} — أهلاً بضيفنا الكريم`;
+        terminalGuestLine.classList.add('is-visible');
+        if (guestNameInput) {
+          guestNameInput.value = guestName;
+        }
       }
-    });
 
-    ScrollTrigger.create({
-      trigger: document.body,
-      start: 'top top',
-      end: 'bottom bottom',
-      scrub: true,
-      onUpdate: (self) => {
-        const travel = Math.max(0, window.innerHeight * .68);
-        gsap.set('#scroll-bug', { y: self.progress * travel });
-        document.documentElement.style.setProperty('--scroll-progress', self.progress);
-      }
-    });
-
-    gsap.utils.toArray('.page-section').forEach((section) => {
-      const content = section.querySelector('.section-inner');
-      if (section.id === 'hero') return;
-      gsap.from(content, {
-        y: 34,
-        opacity: 0,
-        duration: .9,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: section, start: 'top 76%', once: true }
-      });
-    });
-
-    const ambientContainer = document.getElementById('ambient-code');
-    const codeLines = [
-      'const future = await build();',
-      'while (dreaming) { keepGoing(); }',
-      'console.log("Target unlocked");',
-      'git commit -m "made it";',
-      'return { knowledge, coffee };',
-      'if (challenge) solve(challenge);'
-    ];
-    function createAmbientLine() {
-      if (!site.classList.contains('is-open')) return;
-      const line = document.createElement('span');
-      line.className = 'ambient-line';
-      line.style.left = `${Math.random() * 76 + 4}vw`;
-      line.style.top = `${Math.random() * 84 + 6}vh`;
-      ambientContainer.appendChild(line);
-      gsap.to(line, {
-        duration: 2.5,
-        text: codeLines[Math.floor(Math.random() * codeLines.length)],
-        opacity: .8,
-        y: -16,
-        ease: 'none',
-        onComplete: () => gsap.to(line, { opacity: 0, duration: .8, onComplete: () => line.remove() })
-      });
-    }
-    window.setInterval(createAmbientLine, 1650);
-
-    document.addEventListener('click', (event) => {
-      if (!site.classList.contains('is-open') || event.target.closest('button, a')) return;
-      const symbols = ['{}', '</>', '==', '01', '*'];
-      for (let index = 0; index < 5; index += 1) {
-        const particle = document.createElement('span');
-        particle.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-        particle.style.cssText = `position:fixed;left:${event.clientX}px;top:${event.clientY}px;z-index:30;pointer-events:none;color:#00f0ff;font:600 14px 'DM Mono',monospace;text-shadow:0 0 12px #00f0ff`;
-        document.body.appendChild(particle);
-        gsap.to(particle, {
-          x: (Math.random() - .5) * 150,
-          y: (Math.random() - .5) * 150,
-          opacity: 0,
-          scale: 1.5,
-          rotation: (Math.random() - .5) * 70,
-          duration: .8 + Math.random() * .7,
-          ease: 'power2.out',
-          onComplete: () => particle.remove()
+      // --------------------------------------------------------------------
+      // 2. Ambient 3D Laptop Idle Float (Stage 1)
+      // --------------------------------------------------------------------
+      let idleFloatTween = null;
+      if (!prefersReducedMotion) {
+        idleFloatTween = gsap.to(laptop3d, {
+          y: -7,
+          duration: 2.4,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut'
         });
       }
-    });
 
-    const rsvpButton = document.getElementById('rsvp-btn');
-    rsvpButton.addEventListener('click', () => {
-      if (rsvpButton.classList.contains('is-done')) return;
-      confetti({ particleCount: 130, spread: 72, origin: { y: .68 }, colors: ['#00f0ff', '#9c7bff', '#ffffff', '#75edc1'] });
-      rsvpButton.classList.add('is-done');
-      rsvpButton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>تم تأكيد الحضور بنجاح</span>';
-      rsvpButton.setAttribute('aria-label', 'تم تأكيد الحضور بنجاح');
-    });
+      // --------------------------------------------------------------------
+      // 3. Scroll-Bug Progress Rail & --scroll-progress (Stage 3 Scrub)
+      // --------------------------------------------------------------------
+      function initScrollBugRail() {
+        bugRail.classList.add('is-visible');
 
-    const countdownFields = {
-      days: document.getElementById('days'),
-      hours: document.getElementById('hours'),
-      mins: document.getElementById('mins'),
-      secs: document.getElementById('secs')
-    };
-    function updateCountdown() {
-      const remaining = Math.max(0, targetDate - Date.now());
-      const values = [
-        Math.floor(remaining / 86400000),
-        Math.floor((remaining % 86400000) / 3600000),
-        Math.floor((remaining % 3600000) / 60000),
-        Math.floor((remaining % 60000) / 1000)
-      ];
-      Object.values(countdownFields).forEach((field, index) => {
-        field.textContent = String(values[index]).padStart(2, '0');
+        ScrollTrigger.create({
+          trigger: document.body,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: true,
+          onUpdate: (self) => {
+            const progress = Math.min(1, Math.max(0, self.progress));
+            document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
+            const pct = progress * 100;
+            scrollBug.style.top = pct + '%';
+            bugRailFill.style.height = pct + '%';
+
+            if (!prefersReducedMotion) {
+              const wobble = Math.sin(progress * Math.PI * 10) * 6;
+              scrollBug.style.transform = `translate(-50%, -50%) rotate(${wobble}deg)`;
+            }
+          }
+        });
+      }
+
+      // --------------------------------------------------------------------
+      // 4. Floating Ambient Code Snippets (Stage 2)
+      // --------------------------------------------------------------------
+      function startAmbientCodeStream() {
+        ambientCodeStream.classList.add('is-active');
+        if (prefersReducedMotion) return;
+
+        const snippets = ambientCodeStream.querySelectorAll('.ambient-snippet');
+        snippets.forEach((el, idx) => {
+          gsap.to(el, {
+            y: idx % 2 === 0 ? -24 : 24,
+            x: idx % 2 === 0 ? 14 : -14,
+            opacity: 0.22,
+            duration: 4.5 + idx * 0.9,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut'
+          });
+        });
+      }
+
+      // --------------------------------------------------------------------
+      // 5. Stage 3 GSAP ScrollTrigger Staggered Choreography (start: "top 80%")
+      // --------------------------------------------------------------------
+      function initScrollChoreography() {
+        if (choreographyInitialized || prefersReducedMotion) return;
+        choreographyInitialized = true;
+
+        // Asymmetric Event Detail Items
+        gsap.from('.event-config-item', {
+          opacity: 0,
+          y: 22,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.event-config-card',
+            start: 'top 80%',
+            once: true
+          }
+        });
+
+        // Countdown Units
+        gsap.from('.countdown-cell', {
+          opacity: 0,
+          y: 22,
+          scale: 0.95,
+          duration: 0.55,
+          stagger: 0.09,
+          ease: 'back.out(1.3)',
+          scrollTrigger: {
+            trigger: '.countdown-grid',
+            start: 'top 80%',
+            once: true
+          }
+        });
+
+        // Engineering Milestone Stats
+        gsap.from('.metric-card', {
+          opacity: 0,
+          y: 24,
+          scale: 0.95,
+          duration: 0.6,
+          stagger: 0.12,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.metrics-grid',
+            start: 'top 80%',
+            once: true
+          }
+        });
+
+        // Interactive RSVP Card
+        gsap.from('.rsvp-card', {
+          opacity: 0,
+          y: 26,
+          duration: 0.65,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.rsvp-section',
+            start: 'top 80%',
+            once: true
+          }
+        });
+      }
+
+      // --------------------------------------------------------------------
+      // 6. Main 3D Laptop Unlock Sequence
+      // --------------------------------------------------------------------
+      function unlockInvitation() {
+        if (isUnlocked) return;
+        isUnlocked = true;
+
+        if (idleFloatTween) idleFloatTween.kill();
+
+        if (prefersReducedMotion) {
+          gsap.set(curtainOverlay, { opacity: 0, display: 'none' });
+          curtainOverlay.classList.add('is-hidden');
+          document.body.classList.remove('curtain-locked');
+
+          invitationShell.classList.add('is-revealed');
+          gsap.set(invitationShell, { opacity: 1 });
+          terminalTyped.textContent = '> Initializing Defense...\n> Target Unlocked';
+
+          startAmbientCodeStream();
+          initScrollBugRail();
+          ScrollTrigger.refresh();
+          return;
+        }
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            curtainOverlay.classList.add('is-hidden');
+            document.body.classList.remove('curtain-locked');
+            startAmbientCodeStream();
+            initScrollBugRail();
+            initScrollChoreography();
+            ScrollTrigger.refresh();
+          }
+        });
+
+        // Energize the "S" Monogram Seal & Glow
+        tl.to(sealHitArea, {
+          scale: 1.12,
+          filter: 'drop-shadow(0 0 24px rgba(0, 229, 255, 0.95))',
+          duration: 0.35,
+          ease: 'power2.out'
+        })
+        .to(sealPulseRing, {
+          scale: 1.55,
+          opacity: 0,
+          duration: 0.45,
+          ease: 'power2.out'
+        }, '<')
+
+        // Open the 3D Laptop Lid (from closed -112deg flush over 68deg base -> 8deg open)
+        .to(laptop3d, {
+          y: 0,
+          rotateX: 2,
+          duration: 0.5,
+          ease: 'power2.out'
+        }, '-=0.25')
+        .to(laptopLid, {
+          rotateX: 8,
+          duration: 0.95,
+          ease: 'power3.inOut'
+        }, '<')
+
+        // Refresh ScrollTrigger immediately after the 3D laptop lid finishes opening
+        .add(() => {
+          ScrollTrigger.refresh();
+        })
+
+        // Scale Smoothly into the Laptop Screen & Fade Curtain
+        .to(laptopStage, {
+          scale: 2.55,
+          y: 65,
+          opacity: 0,
+          duration: 0.72,
+          ease: 'power3.in'
+        }, '+=0.18')
+        .to(curtainOverlay, {
+          opacity: 0,
+          duration: 0.45,
+          ease: 'power2.out'
+        }, '-=0.32')
+
+        // Reveal Main Invitation Shell
+        .add(() => {
+          invitationShell.classList.add('is-revealed');
+          document.body.classList.remove('curtain-locked');
+          initScrollChoreography();
+          ScrollTrigger.refresh();
+        })
+        .fromTo(
+          invitationShell,
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' },
+          '-=0.2'
+        )
+
+        // Type Terminal Boot Message using GSAP TextPlugin
+        .to(terminalTyped, {
+          duration: 1.45,
+          text: {
+            value: '> Initializing Defense...\n> Target Unlocked',
+            delimiter: ''
+          },
+          ease: 'none'
+        }, '-=0.15')
+
+        .add(() => {
+          ScrollTrigger.refresh();
+        });
+      }
+
+      laptopStage.addEventListener('click', unlockInvitation);
+      laptopStage.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          unlockInvitation();
+        }
       });
+
+      // --------------------------------------------------------------------
+      // 7. Live Countdown Targeting November 15, 2026 10:00:00
+      // --------------------------------------------------------------------
+      const targetDate = new Date(2026, 10, 15, 10, 0, 0).getTime(); // Month is 0-indexed (10 = Nov)
+      const cdDays = document.getElementById('cd-days');
+      const cdHours = document.getElementById('cd-hours');
+      const cdMins = document.getElementById('cd-mins');
+      const cdSecs = document.getElementById('cd-secs');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetDate - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days).padStart(2, '0');
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMins.textContent = String(mins).padStart(2, '0');
+        cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // --------------------------------------------------------------------
+      // 8. Generate & Download Valid .ics Calendar File (Nov 15, 2026 10:00 AM)
+      // --------------------------------------------------------------------
+      const addToCalendarBtn = document.getElementById('add-to-calendar-btn');
+      addToCalendarBtn.addEventListener('click', () => {
+        const icsLines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//REESHA Digital Atelier//Code of Success 2026//AR',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'BEGIN:VEVENT',
+          'UID:reesha-defense-20261115@reesha.studio',
+          'DTSTAMP:20260101T000000Z',
+          'DTSTART:20261115T100000',
+          'DTEND:20261115T120000',
+          'SUMMARY:مناقشة مشروع التخرج: كود النجاح',
+          'LOCATION:قاعة المناقشات، كلية الهندسة المعلوماتية',
+          'DESCRIPTION:دعوة لحضور مناقشة مشروع التخرج في كلية الهندسة المعلوماتية — دفعة 2026',
+          'STATUS:CONFIRMED',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ];
+
+        const icsContent = icsLines.join('\r\n');
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'code-of-success-2026.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      // --------------------------------------------------------------------
+      // 9. Interactive "Run Code" RSVP + Confetti + Keepsake Pass + WhatsApp
+      // --------------------------------------------------------------------
+      const rsvpForm = document.getElementById('rsvp-form');
+      const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
+      const keepsakePass = document.getElementById('keepsake-pass');
+      const passGuestName = document.getElementById('pass-guest-name');
+      const passGuestStatus = document.getElementById('pass-guest-status');
+      const passMeta = document.getElementById('pass-meta');
+      const whatsappConfirmLink = document.getElementById('whatsapp-confirm-link');
+
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const enteredName = guestNameInput.value.trim();
+        if (!enteredName) {
+          guestNameInput.classList.add('is-error');
+          guestNameInput.focus();
+          if (!prefersReducedMotion) {
+            gsap.fromTo(
+              guestNameInput,
+              { x: -6 },
+              { x: 6, duration: 0.08, repeat: 3, yoyo: true, clearProps: 'x' }
+            );
+          }
+          return;
+        }
+
+        guestNameInput.classList.remove('is-error');
+        const selectedRadio = rsvpForm.querySelector('input[name="attendance"]:checked');
+        const attendanceStatus = selectedRadio ? selectedRadio.value : 'سأتشرف بالحضور';
+
+        rsvpSubmitBtn.disabled = true;
+        rsvpSubmitBtn.innerHTML = '<span class="rsvp-submit-btn__mono">Compiling...</span>';
+
+        const completeBuild = () => {
+          const passHash = 'RS-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+          passGuestName.textContent = enteredName;
+          passGuestStatus.textContent = attendanceStatus;
+          passMeta.textContent = `PASS_ID: ${passHash} • NOV 15, 2026 • 10:00 AM`;
+
+          const waMessage =
+            `مرحباً، معكم ${enteredName}.\n` +
+            `تأكيد الرد على دعوة مناقشة مشروع التخرج (كود النجاح): ${attendanceStatus}.\n` +
+            `رقم البطاقة: ${passHash}`;
+          whatsappConfirmLink.href = `https://wa.me/971500000000?text=${encodeURIComponent(waMessage)}`;
+
+          rsvpForm.style.display = 'none';
+          keepsakePass.classList.add('is-active');
+
+          if (!prefersReducedMotion) {
+            gsap.fromTo(
+              keepsakePass,
+              { opacity: 0, scale: 0.94, y: 12 },
+              { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'back.out(1.4)' }
+            );
+          }
+
+          if (typeof confetti === 'function') {
+            confetti({
+              particleCount: prefersReducedMotion ? 24 : 85,
+              spread: 72,
+              origin: { y: 0.68 },
+              colors: ['#00E5FF', '#8B7BFF', '#E8CFA0', '#FFFFFF']
+            });
+          }
+
+          ScrollTrigger.refresh();
+        };
+
+        setTimeout(completeBuild, prefersReducedMotion ? 80 : 420);
+      });
+
+      guestNameInput.addEventListener('input', () => {
+        if (guestNameInput.value.trim()) {
+          guestNameInput.classList.remove('is-error');
+        }
+      });
+
+      // --------------------------------------------------------------------
+      // 10. Background Tap Burst of Floating Code Symbols ({}, </>, 01, *)
+      // --------------------------------------------------------------------
+      const sparkSymbols = ['{}', '</>', '01', '*', '=>', ';'];
+
+      document.addEventListener('pointerdown', (e) => {
+        if (!isUnlocked || prefersReducedMotion) return;
+        if (e.target.closest('button, a, input, label, .curtain-overlay')) return;
+
+        const count = 6;
+        for (let i = 0; i < count; i++) {
+          const spark = document.createElement('span');
+          spark.className = 'tap-spark';
+          spark.textContent = sparkSymbols[Math.floor(Math.random() * sparkSymbols.length)];
+
+          const colors = ['#00E5FF', '#8B7BFF', '#E8CFA0', '#F7F4EC'];
+          spark.style.color = colors[i % colors.length];
+          spark.style.left = `${e.clientX}px`;
+          spark.style.top = `${e.clientY}px`;
+          document.body.appendChild(spark);
+
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+          const dist = 34 + Math.random() * 44;
+
+          gsap.fromTo(
+            spark,
+            { opacity: 1, scale: 0.7, x: 0, y: 0 },
+            {
+              opacity: 0,
+              scale: 1.25,
+              x: Math.cos(angle) * dist,
+              y: Math.sin(angle) * dist - 18,
+              rotation: (Math.random() - 0.5) * 50,
+              duration: 0.75 + Math.random() * 0.25,
+              ease: 'power2.out',
+              onComplete: () => spark.remove()
+            }
+          );
+        }
+      });
+    });
+  </script>
+
+  <!-- ========================================================================
+       VERBATIM REESHA SIGNATURE FOOTER
+       ======================================================================== -->
+  <style>
+    .reesha-footer {
+      --sig-gold-dark: #B88B4A;
+      --sig-gold-mid: #E2BE79;
+      --sig-gold-light: #FFF0CC;
+      --sig-text-muted: #C9B182;
+
+      width: 100%;
+      padding: 36px 16px 28px;
+      margin-top: 40px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-top: 1px solid rgba(226, 190, 121, 0.25);
     }
-    updateCountdown();
-    window.setInterval(updateCountdown, 1000);
+
+    .reesha-signature-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      opacity: 0.92;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .reesha-signature-link:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .reesha-svg-logo {
+      width: 145px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .reesha-credit-note {
+      margin-top: 6px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 11px;
+      color: var(--sig-text-muted);
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+    }
+  </style>
+
+  <footer class="reesha-footer" id="reesha-signature">
+      <a href="https://instagram.com/reesha_invitations10" target="_blank" rel="noopener noreferrer" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+      
+      <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#B88B4A" />
+            <stop offset="35%" stop-color="#E2BE79" />
+            <stop offset="65%" stop-color="#FFF0CC" />
+            <stop offset="100%" stop-color="#9E7234" />
+          </linearGradient>
+        </defs>
+
+        <g fill="none" stroke="url(#reeshaMetallic)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="74" y="48" width="92" height="58" rx="3" />
+          <polyline points="74,48 120,20 166,48" />
+          <line x1="74" y1="48" x2="103" y2="75" />
+          <line x1="166" y1="48" x2="137" y2="75" />
+          <line x1="74" y1="106" x2="102" y2="81" />
+          <line x1="166" y1="106" x2="138" y2="81" />
+        </g>
+
+        <g direction="ltr">
+          <text x="115" y="92" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold">S</text>
+          <text x="127" y="96" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" opacity="0.92">R</text>
+        </g>
+
+        <g fill="none" stroke="url(#reeshaMetallic)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 138 56 C 147 34, 166 18, 187 11 C 183 27, 173 42, 158 51 C 150 56, 143 57, 138 56 Z" stroke-width="2" fill="rgba(226, 190, 121, 0.14)" />
+          <path d="M 131 66 Q 158 38 187 11" stroke-width="1.8" />
+          <line x1="154" y1="36" x2="163" y2="38" stroke-width="1.3" />
+          <line x1="163" y1="27" x2="173" y2="29" stroke-width="1.3" />
+          <line x1="147" y1="45" x2="155" y2="47" stroke-width="1.3" />
+        </g>
+
+        <text x="120" y="150" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Amiri', serif" font-size="36" font-weight="700">ريشة</text>
+
+        <text x="120" y="176" direction="ltr" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="600" letter-spacing="5">REESHA</text>
+
+        <text x="120" y="196" direction="ltr" text-anchor="middle" fill="#C9B182" font-family="'Tajawal', sans-serif" font-size="9.5" letter-spacing="1">DIGITAL INVITATIONS • للدعوات الرقمية</text>
+      </svg>
+
+      <span class="reesha-credit-note">صُمّم بكل حب وإتقان • By Salam</span>
+    </a>
+  </footer>
+
+  <script>
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.from("#reesha-signature", {
+      opacity: 0,
+      y: 20,
+      duration: 1,
+      ease: "power2.out",
+      scrollTrigger: {
+        trigger: "#reesha-signature",
+        start: "top 95%"
+      }
+    });
+  }
   </script>
 </body>
 </html>
