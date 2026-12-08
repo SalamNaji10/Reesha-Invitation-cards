@@ -300,6 +300,25 @@
   </style>
 </head>
 <body>
+  <div id="preloader" style="position:fixed;inset:0;z-index:10000;background:#02040a;"></div>
+  <script>
+    (function(){
+      var preloader = document.getElementById('preloader');
+      var done = false;
+      function hide(){
+        if (done) { return; }
+        done = true;
+        preloader.style.opacity = '0';
+        setTimeout(function(){ preloader.style.display = 'none'; }, 300);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', hide);
+      } else {
+        hide();
+      }
+      setTimeout(hide, 1500);
+    })();
+  </script>
 
   <!-- Canvas النجوم والشهب وانفجارات النقر -->
   <canvas id="spaceCanvas"></canvas>
@@ -370,8 +389,8 @@
 
   </div>
 
-  <video id="hiddenVideo" preload="auto" src="music.mp4"></video>
-  <audio id="clickSound" preload="auto" src="click.mp3"></audio>
+  <video id="hiddenVideo" preload="none" src="music.mp4"></video>
+  <audio id="clickSound" preload="none" src="click.mp3"></audio>
 
   <script>
     /* ==========================================
@@ -468,12 +487,18 @@
       });
     }
 
-    // إطلاق شهب عابرة في الخلفية أوتوماتيكياً بانتظام
-    setInterval(() => {
-      if (Math.random() < 0.65) {
-        addShootingStar();
-      }
-    }, 1800);
+    // Auto Low-Data Mode: skip continuous particle animations on slow connections
+    const effType = navigator.connection?.effectiveType;
+    const isLowData = effType === '2g' || effType === 'slow-2g' || effType === '3g';
+
+    if (!isLowData) {
+      // إطلاق شهب عابرة في الخلفية أوتوماتيكياً بانتظام
+      setInterval(() => {
+        if (Math.random() < 0.65) {
+          addShootingStar();
+        }
+      }, 1800);
+    }
 
     function drawScene() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -563,8 +588,13 @@
       addShootingStar(e.clientX, e.clientY);
     });
 
-    resizeCanvas();
-    drawScene();
+    if (!isLowData) {
+      resizeCanvas();
+      drawScene();
+    } else {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
 
     /* ==========================================
        2. البرمجة والتفاعلات والأصوات

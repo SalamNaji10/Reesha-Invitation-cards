@@ -1606,7 +1606,7 @@
   <!-- ========================================================================
        HIDDEN AUDIO/VIDEO SOURCE (ضع ملفك باسم music.mp3 أو music.mp4 في نفس المجلد)
        ======================================================================== -->
-  <video id="custom-bg-music" loop playsinline preload="auto" style="display:none;">
+  <video id="custom-bg-music" loop playsinline preload="none" style="display:none;">
     <source src="music.mp3" type="audio/mpeg">
     <source src="نور_القلوب.mp4" type="video/mp4">
   </video>
@@ -2163,7 +2163,7 @@
     <div class="video-modal-card">
       <h3>اكتمل تسجيل فيديو الدعوة</h3>
       <p>يمكنك معاينة الفيديو أدناه أو حفظه مباشرة على جهازك</p>
-      <video id="recorded-preview-video" controls playsinline></video>
+      <video id="recorded-preview-video" controls playsinline preload="none"></video>
       <div class="export-buttons-grid">
         <a id="download-recorded-video-link" class="btn-luxury btn-burgundy" download="Royal-Wedding-Invitation.webm" data-sfx="click">
           <i data-lucide="download"></i>
@@ -2200,14 +2200,14 @@
   <!-- ========================================================================
        MANDATORY CDN STACK
        ======================================================================== -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous" defer></script>
 
   <script>
     (function () {
@@ -2784,6 +2784,8 @@
 
           function start() {
             if (running || !canvas || !ctx) return;
+            const effType = navigator.connection?.effectiveType;
+            if (effType === '2g' || effType === 'slow-2g' || effType === '3g') return;
             resize();
             const targetCount = window.innerWidth < 640 ? 17 : 26;
             petals = Array.from({ length: targetCount }, () => createPetal(true));

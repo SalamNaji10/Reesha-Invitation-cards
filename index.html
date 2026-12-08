@@ -4311,36 +4311,18 @@
       }
 
       function runPreloaderAnimation() {
-        if (typeof window.gsap !== "undefined" && preloader && preloaderContent) {
-          if (typeof window.ScrollTrigger !== "undefined") {
-            window.gsap.registerPlugin(window.ScrollTrigger);
-          }
-
-          const tl = window.gsap.timeline({
-            onComplete: unlockScrollAndHidePreloader
-          });
-
-          tl.fromTo(
-            preloaderContent,
-            { opacity: 0, scale: 0.95 },
-            { opacity: 1, scale: 1, duration: 1.2, ease: "power3.out" }
-          ).to(preloader, {
-            yPercent: -100,
-            opacity: 0,
-            duration: 0.7,
-            delay: 0.25,
-            ease: "power3.inOut"
-          });
-        } else {
-          if (preloaderContent) {
-            preloaderContent.style.opacity = "1";
-            preloaderContent.style.transform = "scale(1)";
-          }
-          setTimeout(unlockScrollAndHidePreloader, 1200);
+        // Hide curtain immediately on DOMContentLoaded; never wait for
+        // window.onload, web fonts, or all images. Max 1200ms timeout.
+        if (preloader) {
+          preloader.classList.add("is-hidden");
+          preloader.setAttribute("aria-hidden", "true");
+          preloader.style.display = "none";
+          preloader.style.pointerEvents = "none";
         }
+        document.body.classList.remove("preloader-active");
 
-        // Zero-freeze failsafe: force-hide the splash overlay after 1800ms
-        // so the site can never remain stuck on the logo screen.
+        // Zero-freeze failsafe: force-hide after 1200ms max so the site
+        // can never remain stuck on the logo screen.
         setTimeout(function () {
           if (preloader) {
             preloader.classList.add("is-hidden");
@@ -4349,7 +4331,7 @@
             preloader.style.pointerEvents = "none";
           }
           document.body.classList.remove("preloader-active");
-        }, 1800);
+        }, 1200);
       }
 
       /* ----------------------------------------------------------------------
