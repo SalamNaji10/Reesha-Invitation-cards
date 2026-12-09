@@ -1,0 +1,3392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#C8A5E6" />
+  <title>دعوة خطوبة | ليان &amp; كريم</title>
+
+  <!-- Non-blocking Asynchronous Google Fonts with Immediate Arabic System Fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700&family=Tajawal:wght@300;400;500;700&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700&family=Tajawal:wght@300;400;500;700&display=swap"
+    />
+  </noscript>
+
+  <!-- Deferred GSAP 3 & ScrollTrigger -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --font-arabic-serif: 'Amiri', 'Traditional Arabic', 'Geeza Pro', Georgia, serif;
+      --font-arabic-sans: 'Tajawal', 'Traditional Arabic', 'Geeza Pro', Tahoma, sans-serif;
+      --font-latin-display: 'Cinzel', Georgia, serif;
+
+      --paper-cotton: #FAF7FC;
+      --royal-purple: #4A1D6E;
+      --soft-violet: #7B4397;
+      --lilac-mid: #C8A2C8;
+      --lilac-soft: #E9D8F4;
+      --lilac-tint: #EADCF5;
+      --qr-bg-lilac: #F5ECFA;
+      --burgundy: #72112B;
+      --burgundy-deep: #450516;
+      --gold-metallic: #D4AF37;
+      --plum-shadow: #1E0830;
+
+      --curtain-light: #D8BFEF;
+      --curtain-deep: #B892DC;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--font-arabic-sans);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(233, 216, 244, 0.9) 0%, transparent 48%),
+        radial-gradient(circle at 84% 88%, rgba(200, 162, 200, 0.55) 0%, transparent 52%),
+        linear-gradient(165deg, #F3ECF9 0%, #E7D9F2 50%, #DFCCE9 100%);
+      color: var(--royal-purple);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    body.curtain-locked {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    /* Align REESHA footer width cleanly with #invitation-card */
+    #reesha-signature {
+      max-width: 540px;
+      margin-inline: auto;
+    }
+
+    /* =====================================================================
+       1. PURE TEXT-FREE PRE-REVEAL SILK-PAPER CURTAIN GATE
+       ===================================================================== */
+    #pre-reveal-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-color: var(--curtain-light);
+      /* Soft, tactile purple/lilac silk-paper pleats (#D8BFEF to #B892DC) */
+      background-image:
+        radial-gradient(circle at 50% 44%, rgba(244, 232, 255, 0.68) 0%, rgba(216, 191, 239, 0.25) 42%, rgba(164, 120, 206, 0.45) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.14) 0px,
+          rgba(216, 191, 239, 0.35) 18px,
+          rgba(184, 146, 220, 0.42) 38px,
+          rgba(160, 118, 200, 0.24) 56px,
+          rgba(232, 212, 248, 0.28) 76px
+        ),
+        linear-gradient(180deg, #D8BFEF 0%, #CCA8E9 52%, #B892DC 100%);
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      will-change: opacity;
+    }
+
+    #pre-reveal-curtain::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 50%, transparent 45%, rgba(74, 29, 110, 0.18) 100%);
+    }
+
+    #pre-reveal-curtain.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Interactive Bouquet Trigger — ONLY element on curtain */
+    #bouquet-trigger {
+      position: relative;
+      z-index: 2;
+      width: min(88vw, 355px);
+      max-height: 82dvh;
+      aspect-ratio: 360 / 450;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+      outline: none;
+      filter: drop-shadow(0 24px 36px rgba(48, 13, 79, 0.28));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+
+    #bouquet-trigger:hover {
+      transform: translateY(-3px) scale(1.015);
+      filter: drop-shadow(0 28px 42px rgba(48, 13, 79, 0.34));
+    }
+
+    #bouquet-trigger:active {
+      transform: scale(0.985);
+    }
+
+    #bouquet-trigger:focus-visible {
+      outline: 2px solid rgba(250, 247, 252, 0.85);
+      outline-offset: 8px;
+      border-radius: 28px;
+    }
+
+    #bouquet-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    /* CSS Continuous Breathing Fallback & Initial Smoothness */
+    @keyframes petalBreatheOuter {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+      }
+      50% {
+        transform: scale(1.048, 1.055) rotate(2.4deg);
+      }
+    }
+
+    @keyframes petalBreatheMid {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+      }
+      50% {
+        transform: scale(1.036, 1.044) rotate(-2deg);
+      }
+    }
+
+    @keyframes petalBreatheInner {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+      }
+      50% {
+        transform: scale(1.022, 1.026) rotate(1.4deg);
+      }
+    }
+
+    @keyframes bouquetFloatIdle {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-4px);
+      }
+    }
+
+    #bouquet-whole.css-breathing {
+      animation: bouquetFloatIdle 5.6s ease-in-out infinite;
+      transform-origin: 180px 260px;
+    }
+
+    #bouquet-whole.css-breathing [data-petal-layer="outer"] {
+      animation: petalBreatheOuter 4.6s ease-in-out infinite;
+    }
+
+    #bouquet-whole.css-breathing [data-petal-layer="mid"] {
+      animation: petalBreatheMid 4.6s ease-in-out 0.35s infinite;
+    }
+
+    #bouquet-whole.css-breathing [data-petal-layer="inner"] {
+      animation: petalBreatheInner 4.6s ease-in-out 0.65s infinite;
+    }
+
+    /* CSS Fallback Ribbon Untie Animation */
+    #bouquet-svg.fallback-untie #ribbon-knot {
+      transition: transform 0.6s ease, opacity 0.6s ease;
+      transform-origin: 180px 266px;
+      transform: scale(0.4) rotate(180deg);
+      opacity: 0;
+    }
+
+    #bouquet-svg.fallback-untie #ribbon-bow-left {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      transform-origin: 175px 266px;
+      transform: translate(-55px, -30px) rotate(-65deg) scale(0.5);
+      opacity: 0;
+    }
+
+    #bouquet-svg.fallback-untie #ribbon-bow-right {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      transform-origin: 185px 266px;
+      transform: translate(55px, -30px) rotate(65deg) scale(0.5);
+      opacity: 0;
+    }
+
+    #bouquet-svg.fallback-untie #ribbon-tails-group,
+    #bouquet-svg.fallback-untie #ribbon-wrap-band {
+      transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s ease;
+      transform-origin: 180px 266px;
+      transform: translateY(-45px) rotate(140deg) scale(1.15);
+      opacity: 0;
+    }
+
+    /* Luminous Top-to-Bottom Star Wipe Canvas */
+    #star-wipe-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    #star-wipe-canvas.is-active {
+      opacity: 1;
+    }
+
+    /* =====================================================================
+       2. MANDATORY RE-CLOSE INVITATION BUTTON (ONLY VISIBLE AFTER OPEN)
+       ===================================================================== */
+    #close-invitation-btn {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      inset-inline-start: 14px;
+      z-index: 800;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(123, 67, 151, 0.32);
+      background: rgba(250, 247, 252, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--royal-purple);
+      font-family: var(--font-arabic-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow:
+        0 6px 20px rgba(74, 29, 110, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease,
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    #close-invitation-btn.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #close-invitation-btn:hover {
+      background: #FFFFFF;
+      box-shadow:
+        0 10px 24px rgba(74, 29, 110, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    #close-invitation-btn:active {
+      transform: scale(0.97);
+    }
+
+    #close-invitation-btn:focus-visible {
+      outline: 2px solid var(--royal-purple);
+      outline-offset: 3px;
+    }
+
+    /* =====================================================================
+       3. TACTILE COTTON PAPER STAGE & FOUR-CORNER BOTANICAL FRAMES
+       ===================================================================== */
+    #invitation-stage {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      padding: 76px 14px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+
+    #invitation-stage.is-revealed {
+      opacity: 1;
+    }
+
+    #invitation-card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      min-height: calc(100dvh - 124px);
+      background-color: var(--paper-cotton);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(233, 216, 244, 0.35) 0%, transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(233, 216, 244, 0.28) 0%, transparent 55%),
+        linear-gradient(180deg, #FCF9FE 0%, #FAF7FC 52%, #F6EFFA 100%);
+      border-radius: 18px;
+      border: 1px solid rgba(200, 162, 200, 0.45);
+      /* Inner Stitched Dashed Border */
+      outline: 1.5px dashed rgba(123, 67, 151, 0.35);
+      outline-offset: -10px;
+      /* Layered Paper-Cut Elevation Shadows */
+      box-shadow:
+        0 2px 6px rgba(74, 29, 110, 0.05),
+        0 10px 24px rgba(74, 29, 110, 0.09),
+        0 26px 56px rgba(30, 8, 48, 0.13),
+        inset 0 0 36px rgba(200, 162, 200, 0.12);
+      overflow: hidden;
+      padding: 68px 26px 76px;
+    }
+
+    /* Realistic SVG Cotton-Paper Grain Overlay */
+    .cotton-grain-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.055;
+      mix-blend-mode: multiply;
+    }
+
+    /* Delicate Gold Hairline Frame Inside Stitched Outline */
+    .card-inner-gold-frame {
+      position: absolute;
+      inset: 17px;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Four-Corner Botanical Rosebud, Lilac Sprig & Leaf Frames */
+    .corner-botanical {
+      position: absolute;
+      width: 128px;
+      height: 128px;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.94;
+    }
+
+    .corner-top-right {
+      top: 0;
+      right: 0;
+    }
+
+    .corner-top-left {
+      top: 0;
+      left: 0;
+      transform: scaleX(-1);
+    }
+
+    .corner-bottom-right {
+      bottom: 0;
+      right: 0;
+      transform: scaleY(-1);
+    }
+
+    .corner-bottom-left {
+      bottom: 0;
+      left: 0;
+      transform: scale(-1, -1);
+    }
+
+    .invitation-content-slot {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+    }
+
+    /* =====================================================================
+       4. STAGE 2 INNER INVITATION SECTIONS & INTERACTIVE MODULES
+       ===================================================================== */
+    .inv-section {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .inv-section:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Personalized Greeting Pill */
+    .guest-greeting-banner {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(234, 220, 245, 0.65), rgba(250, 247, 252, 0.9));
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 4px 12px rgba(74, 29, 110, 0.06);
+      margin-bottom: 18px;
+      font-size: 0.94rem;
+      color: var(--soft-violet);
+    }
+
+    .guest-greeting-name {
+      font-family: var(--font-arabic-serif);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--royal-purple);
+    }
+
+    /* Poetic Arabic Verse */
+    .poetic-verse {
+      font-family: var(--font-arabic-serif);
+      font-size: 1.15rem;
+      line-height: 2;
+      color: var(--royal-purple);
+      max-width: 400px;
+      margin: 0 auto 14px;
+    }
+
+    .poetic-subtitle {
+      font-size: 0.95rem;
+      color: var(--soft-violet);
+      max-width: 370px;
+      margin: 0 auto;
+    }
+
+    /* Gold Filigree Divider */
+    .gold-filigree-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .gold-filigree-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-metallic), transparent);
+    }
+
+    /* Bride & Groom Ornate Calligraphy */
+    .couple-hero {
+      padding: 6px 0 4px;
+    }
+
+    .couple-kicker {
+      font-family: var(--font-latin-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-metallic);
+      margin-bottom: 6px;
+    }
+
+    .couple-names {
+      font-family: var(--font-arabic-serif);
+      font-size: clamp(2.25rem, 9vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--royal-purple);
+      text-shadow: 0 2px 10px rgba(200, 162, 200, 0.35);
+    }
+
+    .couple-amp {
+      display: inline-block;
+      margin: 0 6px;
+      font-family: var(--font-latin-display);
+      font-size: 0.75em;
+      color: var(--gold-metallic);
+      font-weight: 600;
+      vertical-align: middle;
+    }
+
+    .event-datetime-line {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 16px;
+      border-radius: 8px;
+      background: rgba(233, 216, 244, 0.36);
+      border-inline: 2px solid rgba(212, 175, 55, 0.5);
+      font-family: var(--font-arabic-serif);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    /* Venue Paper Card */
+    .tactile-subcard {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(245, 236, 250, 0.6) 100%);
+      border: 1px solid rgba(200, 162, 200, 0.55);
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow:
+        0 4px 14px rgba(74, 29, 110, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .section-heading {
+      font-family: var(--font-arabic-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--royal-purple);
+      margin-bottom: 14px;
+    }
+
+    .venue-details-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+      text-align: start;
+    }
+
+    .venue-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(250, 247, 252, 0.88);
+      border: 1px solid rgba(123, 67, 151, 0.16);
+    }
+
+    .venue-icon-svg {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+    }
+
+    .venue-row-title {
+      font-family: var(--font-arabic-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--royal-purple);
+      line-height: 1.35;
+    }
+
+    .venue-row-sub {
+      font-size: 0.86rem;
+      color: var(--soft-violet);
+    }
+
+    /* Touch-Friendly Luxury Buttons (min-height: 48px) */
+    .luxury-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: linear-gradient(135deg, var(--royal-purple) 0%, #63278F 100%);
+      color: #FAF7FC;
+      font-family: var(--font-arabic-sans);
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(74, 29, 110, 0.2);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .luxury-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(74, 29, 110, 0.26);
+      filter: brightness(1.06);
+    }
+
+    .luxury-btn:active {
+      transform: scale(0.985);
+    }
+
+    .luxury-btn:focus-visible {
+      outline: 2px solid var(--royal-purple);
+      outline-offset: 3px;
+    }
+
+    .luxury-btn--burgundy {
+      background: linear-gradient(135deg, var(--burgundy) 0%, #92193A 100%);
+      box-shadow: 0 8px 20px rgba(114, 17, 43, 0.25);
+    }
+
+    .luxury-btn--outline {
+      background: linear-gradient(135deg, rgba(250, 247, 252, 0.96) 0%, rgba(234, 220, 245, 0.72) 100%);
+      color: var(--royal-purple);
+      border: 1px solid rgba(123, 67, 151, 0.45);
+      box-shadow: 0 4px 14px rgba(74, 29, 110, 0.1);
+    }
+
+    /* =====================================================================
+       REESHA-INSPIRED PAPER CALENDAR CARD (MAY 2027)
+       ===================================================================== */
+    .calendar-paper-card {
+      position: relative;
+      background: #FCF9FE;
+      border: 1px solid rgba(200, 162, 200, 0.65);
+      border-radius: 16px;
+      padding: 20px 16px;
+      box-shadow:
+        0 8px 22px rgba(74, 29, 110, 0.08),
+        inset 0 0 0 4px rgba(234, 220, 245, 0.32);
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed rgba(123, 67, 151, 0.3);
+    }
+
+    .calendar-month-ar {
+      font-family: var(--font-arabic-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--royal-purple);
+    }
+
+    .calendar-month-en {
+      font-family: var(--font-latin-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--gold-metallic);
+      font-weight: 600;
+    }
+
+    .calendar-weekdays,
+    .calendar-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .calendar-weekdays {
+      margin-bottom: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--soft-violet);
+    }
+
+    .cal-day {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--royal-purple);
+      border-radius: 50%;
+    }
+
+    .cal-day--muted {
+      opacity: 0.3;
+    }
+
+    .cal-day--ring {
+      width: 48px;
+      height: 48px;
+      font-family: var(--font-arabic-serif);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--burgundy);
+    }
+
+    .cal-ring-svg {
+      position: absolute;
+      inset: -3px;
+      width: 54px;
+      height: 54px;
+      pointer-events: none;
+    }
+
+    .cal-day-num {
+      position: relative;
+      z-index: 2;
+      margin-top: 5px;
+    }
+
+    .calendar-action-wrap {
+      margin-top: 16px;
+    }
+
+    /* =====================================================================
+       RSVP FORM & MINIATURE KEEPSAKE PASS WITH PURPLE/LILAC QR & STAMP
+       ===================================================================== */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: start;
+      margin-bottom: 22px;
+    }
+
+    .form-field-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--royal-purple);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(123, 67, 151, 0.35);
+      background: #FAF7FC;
+      color: var(--royal-purple);
+      font-family: var(--font-arabic-sans);
+      font-size: 0.96rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--royal-purple);
+      box-shadow: 0 0 0 3px rgba(200, 162, 200, 0.38);
+    }
+
+    .rsvp-feedback {
+      min-height: 22px;
+      font-size: 0.86rem;
+      text-align: center;
+      color: var(--burgundy);
+      font-weight: 500;
+    }
+
+    /* Miniature Tactile Keepsake Pass Card */
+    .keepsake-wrapper {
+      position: relative;
+      margin-top: 10px;
+    }
+
+    #keepsake-pass-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(233, 216, 244, 0.45), transparent 55%),
+        linear-gradient(160deg, #FCF9FE 0%, #F4EBF9 100%);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      outline: 1px dashed rgba(123, 67, 151, 0.36);
+      outline-offset: -7px;
+      padding: 20px 16px;
+      box-shadow:
+        0 10px 26px rgba(74, 29, 110, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      text-align: center;
+      transition: box-shadow 0.4s ease;
+    }
+
+    #keepsake-pass-card.is-stamped {
+      box-shadow:
+        0 14px 32px rgba(114, 17, 43, 0.16),
+        inset 0 0 24px rgba(212, 175, 55, 0.12);
+    }
+
+    .pass-top-label {
+      font-family: var(--font-latin-display);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      color: var(--gold-metallic);
+      margin-bottom: 4px;
+    }
+
+    .pass-couple {
+      font-family: var(--font-arabic-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--royal-purple);
+      line-height: 1.3;
+    }
+
+    .pass-guest-box {
+      margin: 10px auto;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(250, 247, 252, 0.85);
+      border: 1px solid rgba(200, 162, 200, 0.55);
+    }
+
+    .pass-guest-label {
+      font-size: 0.76rem;
+      color: var(--soft-violet);
+    }
+
+    .pass-guest-name {
+      font-family: var(--font-arabic-serif);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--royal-purple);
+      word-break: break-word;
+    }
+
+    .pass-guest-count {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    .pass-meta {
+      font-size: 0.83rem;
+      color: var(--soft-violet);
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    /* Strictly Purple & Lilac QR Code Container */
+    .qr-frame {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--qr-bg-lilac);
+      border: 1px solid rgba(74, 29, 110, 0.22);
+      box-shadow: 0 4px 12px rgba(74, 29, 110, 0.08);
+    }
+
+    #qr-canvas {
+      display: block;
+      width: 132px;
+      height: 132px;
+      border-radius: 6px;
+    }
+
+    .qr-caption {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: var(--royal-purple);
+      font-weight: 600;
+    }
+
+    /* 3D Royal Wax/Ink Confirmation Stamp */
+    #royal-stamp-overlay {
+      position: absolute;
+      bottom: 14px;
+      inset-inline-end: 14px;
+      width: 112px;
+      height: 112px;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-260px) scale(2.1) rotate(-25deg);
+      filter: drop-shadow(0 6px 12px rgba(69, 5, 22, 0.35));
+    }
+
+    #royal-stamp-overlay.is-visible-fallback {
+      opacity: 0.94;
+      transform: translateY(0) scale(1) rotate(-11deg);
+      transition: transform 0.65s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .download-pass-wrap {
+      margin-top: 16px;
+    }
+
+    /* Graceful Scaling for Larger Screens */
+    @media (min-width: 600px) {
+      #invitation-stage {
+        padding: 88px 24px 28px;
+      }
+
+      #invitation-card {
+        padding: 84px 48px 92px;
+        border-radius: 22px;
+      }
+
+      .corner-botanical {
+        width: 156px;
+        height: 156px;
+      }
+
+      .cal-day {
+        width: 42px;
+        height: 42px;
+      }
+
+      .cal-day--ring {
+        width: 54px;
+        height: 54px;
+      }
+
+      .cal-ring-svg {
+        width: 60px;
+        height: 60px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      #bouquet-trigger {
+        width: 390px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #bouquet-whole.css-breathing,
+      #bouquet-whole.css-breathing [data-petal-layer] {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="curtain-locked">
+
+  <!-- =======================================================================
+       INLINE SVG <defs>: HAND-DRAWN ORGANIC ICONS & COTTON PAPER NOISE
+       ======================================================================= -->
+  <svg aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden;">
+    <defs>
+      <!-- Realistic Cotton-Paper Grain Filter -->
+      <filter id="cottonPaperFilter" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="saturate" values="0" in="noise" result="grayNoise" />
+        <feComponentTransfer in="grayNoise">
+          <feFuncR type="linear" slope="1.2" intercept="-0.1" />
+          <feFuncG type="linear" slope="1.2" intercept="-0.1" />
+          <feFuncB type="linear" slope="1.2" intercept="-0.1" />
+        </feComponentTransfer>
+      </filter>
+
+      <!-- Custom Hand-Drawn Organic Location Pin Icon (#4A1D6E stroke, #EADCF5 fill, gold accent) -->
+      <symbol id="icon-organic-pin" viewBox="0 0 36 36">
+        <path
+          d="M18.3,4.2 C24.8,4.0 29.4,8.9 29.1,15.3 C28.8,21.5 22.9,27.1 18.5,32.2 C18.1,32.7 17.4,32.6 17.0,32.1 C12.6,26.8 6.8,21.6 6.9,15.0 C7.0,8.6 12.1,4.4 18.3,4.2 Z"
+          fill="#EADCF5"
+          stroke="#4A1D6E"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M11.1,8.5 C13.5,6.4 17.2,5.6 20.6,6.3"
+          fill="none"
+          stroke="#D4AF37"
+          stroke-width="1.2"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="18.1"
+          cy="14.7"
+          r="4.2"
+          fill="#FAF7FC"
+          stroke="#4A1D6E"
+          stroke-width="1.75"
+        />
+        <circle cx="18.1" cy="14.7" r="1.25" fill="#D4AF37" />
+      </symbol>
+
+      <!-- Custom Hand-Drawn Organic Slightly-Tilted Oval Clock Icon with Right-Angle (L) Hands -->
+      <symbol id="icon-organic-clock" viewBox="0 0 36 36">
+        <g transform="rotate(-7 18 18)">
+          <path
+            d="M18.4,5.1 C25.6,4.8 31.1,10.2 30.8,17.8 C30.5,25.6 24.9,31.1 17.6,30.9 C10.4,30.7 5.2,25.2 5.4,17.6 C5.6,10.3 11.4,5.4 18.4,5.1 Z"
+            fill="#EADCF5"
+            stroke="#4A1D6E"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M9.6,11.2 C11.9,8.4 15.6,7.1 19.3,7.4"
+            fill="none"
+            stroke="#D4AF37"
+            stroke-width="1.25"
+            stroke-linecap="round"
+          />
+          <path
+            d="M18.0,10.8 L18.0,18.2 L24.5,18.2"
+            fill="none"
+            stroke="#4A1D6E"
+            stroke-width="1.95"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <circle cx="18.0" cy="18.2" r="1.6" fill="#D4AF37" stroke="#4A1D6E" stroke-width="1" />
+        </g>
+      </symbol>
+
+      <!-- Reusable Corner Botanical Ornament Symbol (Rosebud, Lilac Sprigs & Serrated Leaves) -->
+      <symbol id="corner-botanical-ornament" viewBox="0 0 150 150">
+        <defs>
+          <linearGradient id="cLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#1F3B28" />
+            <stop offset="55%" stop-color="#355E42" />
+            <stop offset="100%" stop-color="#568263" />
+          </linearGradient>
+          <linearGradient id="cBudGrad" x1="15%" y1="90%" x2="85%" y2="10%">
+            <stop offset="0%" stop-color="#38105C" />
+            <stop offset="52%" stop-color="#7B3FA3" />
+            <stop offset="100%" stop-color="#DFC4F5" />
+          </linearGradient>
+          <radialGradient id="cLilacGrad" cx="35%" cy="35%" r="70%">
+            <stop offset="0%" stop-color="#F5EBFC" />
+            <stop offset="60%" stop-color="#C8A2C8" />
+            <stop offset="100%" stop-color="#7B4397" />
+          </radialGradient>
+        </defs>
+
+        <path d="M138,14 C112,18 82,25 56,42 C36,55 24,78 16,112" fill="none" stroke="#355E42" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M126,18 C102,32 82,50 68,72" fill="none" stroke="#568263" stroke-width="1.1" stroke-linecap="round" />
+        <path d="M98,24 C86,16 66,14 48,18" fill="none" stroke="#568263" stroke-width="1.05" stroke-linecap="round" />
+
+        <path
+          d="M116,22 C106,12 94,10 84,15 L88,18 L82,21 L86,24 C95,28 106,27 116,22 Z"
+          fill="url(#cLeafGrad)"
+          stroke="#1F3B28"
+          stroke-width="0.6"
+        />
+        <path d="M114,22 Q99,20 86,20" fill="none" stroke="#7AA689" stroke-width="0.6" opacity="0.7" />
+
+        <path
+          d="M78,34 C66,28 55,34 49,44 L54,45 L51,50 L57,50 C67,49 74,42 78,34 Z"
+          fill="url(#cLeafGrad)"
+          stroke="#1F3B28"
+          stroke-width="0.6"
+        />
+        <path d="M76,35 Q64,41 53,46" fill="none" stroke="#7AA689" stroke-width="0.6" opacity="0.7" />
+
+        <path
+          d="M36,64 C24,62 15,72 13,84 L18,82 L18,88 L23,85 C31,80 35,72 36,64 Z"
+          fill="url(#cLeafGrad)"
+          stroke="#1F3B28"
+          stroke-width="0.6"
+        />
+        <path d="M35,65 Q25,74 17,83" fill="none" stroke="#7AA689" stroke-width="0.6" opacity="0.7" />
+
+        <g transform="translate(115, 31) rotate(32)">
+          <path d="M0,12 C-8,7 -10,-6 -2,-15 C1,-17 3,-15 5,-14 C10,-6 8,7 0,12 Z" fill="#2B0B47" />
+          <path d="M-1,11 C-9,5 -9,-8 0,-17 C6,-12 9,2 2,11 Z" fill="url(#cBudGrad)" stroke="#EAD6FA" stroke-width="0.45" />
+          <path d="M-4,8 C-5,-1 -2,-10 3,-14 C5,-7 4,4 -1,9 Z" fill="#5D2296" />
+          <path d="M-2,10 C-6,6 -7,1 -5,-3 C-2,2 1,5 4,0 C6,4 4,8 0,11 Z" fill="#2A4D36" />
+        </g>
+
+        <g transform="translate(51, 20) rotate(-65) scale(0.82)">
+          <path d="M0,12 C-8,7 -10,-6 -2,-15 C1,-17 3,-15 5,-14 C10,-6 8,7 0,12 Z" fill="#2B0B47" />
+          <path d="M-1,11 C-9,5 -9,-8 0,-17 C6,-12 9,2 2,11 Z" fill="url(#cBudGrad)" stroke="#EAD6FA" stroke-width="0.45" />
+          <path d="M-3,10 C-6,6 -7,1 -5,-3 C-2,2 1,5 4,0 C6,4 4,8 0,11 Z" fill="#355E42" />
+        </g>
+
+        <g transform="translate(68, 69)">
+          <path d="M0,-6 C3,-4 3,-1 0,0 C-3,-1 -3,-4 0,-6 Z M6,0 C4,3 1,3 0,0 C1,-3 4,-3 6,0 Z M0,6 C-3,4 -3,1 0,0 C3,1 3,4 0,6 Z M-6,0 C-4,-3 -1,-3 0,0 C-1,3 -4,3 -6,0 Z" fill="url(#cLilacGrad)" stroke="#7B4397" stroke-width="0.35" />
+          <circle cx="0" cy="0" r="1.2" fill="#D4AF37" />
+        </g>
+        <g transform="translate(80, 56) scale(0.85)">
+          <path d="M0,-6 C3,-4 3,-1 0,0 C-3,-1 -3,-4 0,-6 Z M6,0 C4,3 1,3 0,0 C1,-3 4,-3 6,0 Z M0,6 C-3,4 -3,1 0,0 C3,1 3,4 0,6 Z M-6,0 C-4,-3 -1,-3 0,0 C-1,3 -4,3 -6,0 Z" fill="url(#cLilacGrad)" stroke="#7B4397" stroke-width="0.35" />
+          <circle cx="0" cy="0" r="1.2" fill="#D4AF37" />
+        </g>
+        <g transform="translate(58, 81) scale(0.75)">
+          <path d="M0,-6 C3,-4 3,-1 0,0 C-3,-1 -3,-4 0,-6 Z M6,0 C4,3 1,3 0,0 C1,-3 4,-3 6,0 Z M0,6 C-3,4 -3,1 0,0 C3,1 3,4 0,6 Z M-6,0 C-4,-3 -1,-3 0,0 C-1,3 -4,3 -6,0 Z" fill="url(#cLilacGrad)" stroke="#7B4397" stroke-width="0.35" />
+          <circle cx="0" cy="0" r="1.2" fill="#D4AF37" />
+        </g>
+        <g transform="translate(18, 108) scale(0.85)">
+          <path d="M0,-6 C3,-4 3,-1 0,0 C-3,-1 -3,-4 0,-6 Z M6,0 C4,3 1,3 0,0 C1,-3 4,-3 6,0 Z M0,6 C-3,4 -3,1 0,0 C3,1 3,4 0,6 Z M-6,0 C-4,-3 -1,-3 0,0 C-1,3 -4,3 -6,0 Z" fill="url(#cLilacGrad)" stroke="#7B4397" stroke-width="0.35" />
+          <circle cx="0" cy="0" r="1.2" fill="#D4AF37" />
+        </g>
+
+        <circle cx="94" cy="43" r="1.5" fill="#D4AF37" opacity="0.7" />
+        <circle cx="38" cy="45" r="1.2" fill="#D4AF37" opacity="0.6" />
+        <circle cx="31" cy="96" r="1.4" fill="#D4AF37" opacity="0.65" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =======================================================================
+       LUMINOUS STAR-WIPE OVERLAY CANVAS
+       ======================================================================= -->
+  <canvas id="star-wipe-canvas" aria-hidden="true"></canvas>
+
+  <!-- =======================================================================
+       STAGE 1: PURE TEXT-FREE PRE-REVEAL CURTAIN GATE
+       (Strictly ZERO text, badges, titles, arrows, or buttons)
+       ======================================================================= -->
+  <div id="pre-reveal-curtain">
+    <div
+      id="bouquet-trigger"
+      role="button"
+      tabindex="0"
+      aria-label="افتح الدعوة"
+    >
+      <svg
+        id="bouquet-svg"
+        viewBox="0 0 360 450"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <filter id="petalShadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#1A052B" flood-opacity="0.45" />
+          </filter>
+
+          <filter id="ribbonShadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#22020B" flood-opacity="0.45" />
+          </filter>
+
+          <filter id="pollenGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="1.4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <linearGradient id="petalVelvetInner" x1="50%" y1="100%" x2="50%" y2="0%">
+            <stop offset="0%" stop-color="#1E0830" />
+            <stop offset="42%" stop-color="#38105C" />
+            <stop offset="78%" stop-color="#5D2296" />
+            <stop offset="100%" stop-color="#9A5BC9" />
+          </linearGradient>
+
+          <linearGradient id="petalVelvetMid" x1="45%" y1="100%" x2="55%" y2="0%">
+            <stop offset="0%" stop-color="#24093B" />
+            <stop offset="32%" stop-color="#4A1778" />
+            <stop offset="70%" stop-color="#7B3FA3" />
+            <stop offset="92%" stop-color="#C59EE8" />
+            <stop offset="100%" stop-color="#EAD6FA" />
+          </linearGradient>
+
+          <radialGradient id="petalVelvetOuter" cx="50%" cy="82%" r="78%" fx="50%" fy="88%">
+            <stop offset="0%" stop-color="#1E0830" />
+            <stop offset="28%" stop-color="#38105C" />
+            <stop offset="62%" stop-color="#6A2DA3" />
+            <stop offset="86%" stop-color="#B98CE0" />
+            <stop offset="100%" stop-color="#EAD6FA" />
+          </radialGradient>
+
+          <linearGradient id="petalRimSheen" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stop-color="#C59EE8" stop-opacity="0.2" />
+            <stop offset="50%" stop-color="#F4E6FF" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#C59EE8" stop-opacity="0.2" />
+          </linearGradient>
+
+          <linearGradient id="leafEmerald" x1="10%" y1="90%" x2="90%" y2="10%">
+            <stop offset="0%" stop-color="#1F3B28" />
+            <stop offset="52%" stop-color="#355E42" />
+            <stop offset="100%" stop-color="#568263" />
+          </linearGradient>
+
+          <linearGradient id="leafSage" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#284A33" />
+            <stop offset="55%" stop-color="#416E4F" />
+            <stop offset="100%" stop-color="#6D9B7B" />
+          </linearGradient>
+
+          <linearGradient id="stemWoody" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1E3826" />
+            <stop offset="48%" stop-color="#3E684B" />
+            <stop offset="100%" stop-color="#25442E" />
+          </linearGradient>
+
+          <linearGradient id="satinLoopLeft" x1="0%" y1="15%" x2="100%" y2="85%">
+            <stop offset="0%" stop-color="#450516" />
+            <stop offset="30%" stop-color="#7A0E29" />
+            <stop offset="54%" stop-color="#B8254A" />
+            <stop offset="76%" stop-color="#7A0E29" />
+            <stop offset="100%" stop-color="#450516" />
+          </linearGradient>
+
+          <linearGradient id="satinLoopRight" x1="100%" y1="15%" x2="0%" y2="85%">
+            <stop offset="0%" stop-color="#450516" />
+            <stop offset="28%" stop-color="#7A0E29" />
+            <stop offset="52%" stop-color="#B8254A" />
+            <stop offset="76%" stop-color="#7A0E29" />
+            <stop offset="100%" stop-color="#450516" />
+          </linearGradient>
+
+          <linearGradient id="satinTailGrad" x1="0%" y1="0%" x2="100%" y2="95%">
+            <stop offset="0%" stop-color="#450516" />
+            <stop offset="24%" stop-color="#7A0E29" />
+            <stop offset="48%" stop-color="#B8254A" />
+            <stop offset="72%" stop-color="#7A0E29" />
+            <stop offset="100%" stop-color="#3A0311" />
+          </linearGradient>
+
+          <radialGradient id="satinKnotGrad" cx="38%" cy="32%" r="72%">
+            <stop offset="0%" stop-color="#D1385F" />
+            <stop offset="35%" stop-color="#8C1232" />
+            <stop offset="80%" stop-color="#58071D" />
+            <stop offset="100%" stop-color="#360210" />
+          </radialGradient>
+
+          <g id="serrated-rose-leaf">
+            <path
+              d="M0,0 C-10,-8 -20,-18 -23,-30 L-19,-32 L-23,-38 L-18,-41 L-21,-48 L-15,-51 L-17,-58 L-10,-60 L-10,-68 L0,-76 L10,-68 L10,-60 L17,-58 L15,-51 L21,-48 L18,-41 L23,-38 L19,-32 L23,-30 C20,-18 10,-8 0,0 Z"
+              fill="url(#leafEmerald)"
+              stroke="#172E1F"
+              stroke-width="0.9"
+            />
+            <path d="M0,0 L0,-73" fill="none" stroke="#6E997B" stroke-width="1.25" stroke-linecap="round" opacity="0.75" />
+            <path
+              d="M0,-14 Q-10,-20 -17,-27 M0,-26 Q-10,-32 -18,-38 M0,-39 Q-9,-45 -16,-50 M0,-52 Q-7,-57 -12,-62 M0,-14 Q10,-20 17,-27 M0,-26 Q10,-32 18,-38 M0,-39 Q9,-45 16,-50 M0,-52 Q7,-57 12,-62"
+              fill="none"
+              stroke="#6E997B"
+              stroke-width="0.7"
+              stroke-linecap="round"
+              opacity="0.55"
+            />
+          </g>
+
+          <path
+            id="petal-outer-wide"
+            d="M-7,-8 C-32,-19 -40,-53 -18,-65 C-8,-69 -2,-64 5,-67 C18,-70 40,-50 32,-23 C25,-12 14,-8 6,-8 Z"
+          />
+          <path
+            id="petal-outer-wide-rim"
+            d="M-28,-46 C-24,-59 -13,-67 -2,-64 C5,-62 12,-68 21,-61 C28,-55 32,-43 31,-32"
+          />
+
+          <path
+            id="petal-outer-ruffle"
+            d="M-6,-7 C-27,-17 -34,-47 -15,-57 C-6,-61 -1,-56 4,-59 C15,-62 34,-45 27,-21 C21,-11 12,-7 5,-7 Z"
+          />
+          <path
+            id="petal-outer-ruffle-rim"
+            d="M-24,-40 C-20,-52 -10,-59 -1,-56 C5,-55 11,-60 19,-54 C25,-48 27,-37 26,-28"
+          />
+
+          <path
+            id="petal-mid-cup"
+            d="M-5,-5 C-22,-15 -26,-39 -10,-46 C-4,-49 -1,-45 3,-47 C13,-50 26,-35 20,-17 C15,-9 9,-6 4,-6 Z"
+          />
+          <path
+            id="petal-mid-cup-rim"
+            d="M-19,-32 C-15,-43 -7,-48 0,-46 C5,-45 10,-49 16,-43 C20,-38 22,-29 20,-21"
+          />
+
+          <path
+            id="petal-mid-swirl"
+            d="M-4,-4 C-16,-13 -19,-30 -5,-35 C0,-37 4,-34 9,-32 C18,-28 16,-12 5,-4 C2,-3 -1,-3 -4,-4 Z"
+          />
+
+          <path
+            id="petal-inner-cup"
+            d="M-3,-2 C-10,-8 -9,-21 0,-23 C9,-21 11,-9 4,-2 C1,-1 -1,-1 -3,-2 Z"
+          />
+
+          <g id="golden-stamens-cluster" filter="url(#pollenGlow)">
+            <g stroke="#FFC107" stroke-width="0.65" stroke-linecap="round" fill="none" opacity="0.92">
+              <path d="M0,0 Q-3,-6 -5,-9" />
+              <path d="M0,0 Q2,-7 4,-10" />
+              <path d="M0,0 Q6,-4 9,-6" />
+              <path d="M0,0 Q8,1 10,3" />
+              <path d="M0,0 Q5,6 7,9" />
+              <path d="M0,0 Q0,8 -1,10" />
+              <path d="M0,0 Q-6,5 -9,7" />
+              <path d="M0,0 Q-8,0 -10,-2" />
+              <path d="M0,0 Q-5,-3 -7,-5" />
+              <path d="M0,0 Q4,-2 6,-3" />
+              <path d="M0,0 Q2,5 3,7" />
+              <path d="M0,0 Q-3,3 -4,6" />
+            </g>
+            <g fill="#FFE082">
+              <ellipse cx="-5.2" cy="-9.2" rx="1.2" ry="0.8" transform="rotate(-25 -5.2 -9.2)" />
+              <ellipse cx="4.2" cy="-10.2" rx="1.2" ry="0.8" transform="rotate(20 4.2 -10.2)" />
+              <ellipse cx="9.2" cy="-6.2" rx="1.15" ry="0.8" transform="rotate(48 9.2 -6.2)" />
+              <ellipse cx="10.2" cy="3.1" rx="1.2" ry="0.8" transform="rotate(82 10.2 3.1)" />
+              <ellipse cx="7.1" cy="9.2" rx="1.15" ry="0.8" transform="rotate(125 7.1 9.2)" />
+              <ellipse cx="-1.1" cy="10.3" rx="1.2" ry="0.8" transform="rotate(175 -1.1 10.3)" />
+              <ellipse cx="-9.1" cy="7.2" rx="1.15" ry="0.8" transform="rotate(-135 -9.1 7.2)" />
+              <ellipse cx="-10.2" cy="-2.1" rx="1.2" ry="0.8" transform="rotate(-85 -10.2 -2.1)" />
+            </g>
+            <g fill="#FFC107">
+              <circle cx="-7.1" cy="-5.1" r="0.95" />
+              <circle cx="6.2" cy="-3.1" r="0.95" />
+              <circle cx="3.1" cy="7.2" r="0.95" />
+              <circle cx="-4.2" cy="6.1" r="0.95" />
+              <circle cx="0.2" cy="-5.8" r="0.85" />
+              <circle cx="-2.4" cy="1.8" r="0.8" />
+              <circle cx="3.0" cy="1.2" r="0.8" />
+            </g>
+          </g>
+        </defs>
+
+        <g id="bouquet-whole" class="css-breathing">
+          <g id="bouquet-stems" stroke-linecap="round">
+            <path d="M178,168 C178,225 180,290 176,415" fill="none" stroke="url(#stemWoody)" stroke-width="8.5" />
+            <path d="M124,205 C144,244 166,278 192,402" fill="none" stroke="url(#stemWoody)" stroke-width="7.2" />
+            <path d="M232,208 C210,245 190,280 162,404" fill="none" stroke="url(#stemWoody)" stroke-width="7.2" />
+            <path d="M114,145 C135,195 158,255 170,382" fill="none" stroke="url(#stemWoody)" stroke-width="5.6" />
+            <path d="M242,142 C222,195 198,255 186,386" fill="none" stroke="url(#stemWoody)" stroke-width="5.6" />
+            <path d="M176,295 L168,290 L176,304 Z" fill="#2A4C34" />
+            <path d="M184,340 L192,335 L184,348 Z" fill="#2A4C34" />
+            <path d="M167,355 L159,351 L166,363 Z" fill="#2A4C34" />
+          </g>
+
+          <g id="bouquet-leaves-back">
+            <use href="#serrated-rose-leaf" transform="translate(152, 134) rotate(-32) scale(1.08)" />
+            <use href="#serrated-rose-leaf" transform="translate(206, 132) rotate(36) scale(1.04)" />
+            <use href="#serrated-rose-leaf" transform="translate(104, 178) rotate(-66) scale(1.12)" />
+            <use href="#serrated-rose-leaf" transform="translate(254, 178) rotate(68) scale(1.1)" />
+            <use href="#serrated-rose-leaf" transform="translate(115, 224) rotate(-118) scale(1.05)" />
+            <use href="#serrated-rose-leaf" transform="translate(245, 224) rotate(118) scale(1.06)" />
+            <use href="#serrated-rose-leaf" transform="translate(148, 250) rotate(-142) scale(0.92)" />
+            <use href="#serrated-rose-leaf" transform="translate(212, 250) rotate(142) scale(0.92)" />
+            <g transform="translate(86, 138) rotate(-48) scale(0.86)">
+              <path
+                d="M0,0 C-10,-8 -20,-18 -23,-30 L-19,-32 L-23,-38 L-18,-41 L-21,-48 L-15,-51 L-17,-58 L-10,-60 L-10,-68 L0,-76 L10,-68 L10,-60 L17,-58 L15,-51 L21,-48 L18,-41 L23,-38 L19,-32 L23,-30 C20,-18 10,-8 0,0 Z"
+                fill="url(#leafSage)"
+                stroke="#1F3B28"
+                stroke-width="0.9"
+              />
+              <path d="M0,0 L0,-72" fill="none" stroke="#8FBC9C" stroke-width="1.1" opacity="0.7" />
+            </g>
+            <g transform="translate(274, 138) rotate(50) scale(0.84)">
+              <path
+                d="M0,0 C-10,-8 -20,-18 -23,-30 L-19,-32 L-23,-38 L-18,-41 L-21,-48 L-15,-51 L-17,-58 L-10,-60 L-10,-68 L0,-76 L10,-68 L10,-60 L17,-58 L15,-51 L21,-48 L18,-41 L23,-38 L19,-32 L23,-30 C20,-18 10,-8 0,0 Z"
+                fill="url(#leafSage)"
+                stroke="#1F3B28"
+                stroke-width="0.9"
+              />
+              <path d="M0,0 L0,-72" fill="none" stroke="#8FBC9C" stroke-width="1.1" opacity="0.7" />
+            </g>
+          </g>
+
+          <!-- SEMI-OPEN SIDE BUD 4 (Upper Left - 18 Fibonacci Petals) -->
+          <g id="rose-bud-left" transform="translate(104, 122) rotate(-32) scale(0.64, 0.74)">
+            <g class="rose-layer-outer" filter="url(#petalShadow)">
+              <g transform="rotate(210) translate(0,-20) scale(0.94)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(72.5) translate(0,-19) scale(0.92)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(295) translate(0,-18) scale(0.88)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(157.5) translate(0,-17) scale(0.85)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(20) translate(0,-16) scale(0.82)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+            </g>
+            <g class="rose-layer-mid" filter="url(#petalShadow)">
+              <g transform="rotate(242.5) translate(0,-14) scale(0.78)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(105) translate(0,-13) scale(0.74)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(327.5) translate(0,-12) scale(0.70)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(190) translate(0,-10) scale(0.66)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(52.5) translate(0,-9) scale(0.62)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+              <g transform="rotate(275) translate(0,-8) scale(0.58)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+            </g>
+            <g class="rose-layer-inner" filter="url(#petalShadow)">
+              <g transform="rotate(137.5) translate(0,-7) scale(0.54)"><use href="#petal-mid-swirl" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(0) translate(0,-6) scale(0.50)"><use href="#petal-mid-swirl" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(222.5) translate(0,-5) scale(0.46)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(85) translate(0,-4) scale(0.42)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(307.5) translate(0,-3) scale(0.38)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(170) translate(0,-2) scale(0.34)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="#1E0830" style="transform-origin:0 0" /></g>
+              <g transform="rotate(32.5) translate(0,-1) scale(0.30)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="#1E0830" style="transform-origin:0 0" /></g>
+            </g>
+            <path d="M-16,46 C-12,30 -4,24 0,34 C4,24 12,30 16,46 C7,38 -7,38 -16,46 Z" fill="#2A4D36" stroke="#182E20" stroke-width="0.8" />
+          </g>
+
+          <!-- SEMI-OPEN SIDE BUD 5 (Upper Right - 18 Fibonacci Petals) -->
+          <g id="rose-bud-right" transform="translate(256, 122) rotate(34) scale(0.66, 0.75)">
+            <g class="rose-layer-outer" filter="url(#petalShadow)">
+              <g transform="rotate(210) translate(0,-20) scale(0.94)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(72.5) translate(0,-19) scale(0.92)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(295) translate(0,-18) scale(0.88)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(157.5) translate(0,-17) scale(0.85)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(20) translate(0,-16) scale(0.82)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+            </g>
+            <g class="rose-layer-mid" filter="url(#petalShadow)">
+              <g transform="rotate(242.5) translate(0,-14) scale(0.78)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(105) translate(0,-13) scale(0.74)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(327.5) translate(0,-12) scale(0.70)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(190) translate(0,-10) scale(0.66)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(52.5) translate(0,-9) scale(0.62)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+              <g transform="rotate(275) translate(0,-8) scale(0.58)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+            </g>
+            <g class="rose-layer-inner" filter="url(#petalShadow)">
+              <g transform="rotate(137.5) translate(0,-7) scale(0.54)"><use href="#petal-mid-swirl" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(0) translate(0,-6) scale(0.50)"><use href="#petal-mid-swirl" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(222.5) translate(0,-5) scale(0.46)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(85) translate(0,-4) scale(0.42)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(307.5) translate(0,-3) scale(0.38)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(170) translate(0,-2) scale(0.34)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="#1E0830" style="transform-origin:0 0" /></g>
+              <g transform="rotate(32.5) translate(0,-1) scale(0.30)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="#1E0830" style="transform-origin:0 0" /></g>
+            </g>
+            <path d="M-16,46 C-12,30 -4,24 0,34 C4,24 12,30 16,46 C7,38 -7,38 -16,46 Z" fill="#2A4D36" stroke="#182E20" stroke-width="0.8" />
+          </g>
+
+          <!-- HERO ROSE 2 (Lower Left Full Bloom - 20 Fibonacci Petals) -->
+          <g id="rose-hero-left" transform="translate(122, 188) rotate(-24) scale(0.88, 0.83)">
+            <g class="rose-layer-outer" filter="url(#petalShadow)">
+              <g transform="rotate(92.5) translate(0,-29) scale(1.10)"><use href="#petal-outer-wide" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-wide-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.2" style="transform-origin:0 0" /></g>
+              <g transform="rotate(315) translate(0,-28) scale(1.08)"><use href="#petal-outer-wide" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-wide-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.2" style="transform-origin:0 0" /></g>
+              <g transform="rotate(177.5) translate(0,-27) scale(1.05)"><use href="#petal-outer-wide" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-wide-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.15" style="transform-origin:0 0" /></g>
+              <g transform="rotate(40) translate(0,-25) scale(1.02)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(262.5) translate(0,-24) scale(0.98)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(125) translate(0,-23) scale(0.95)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+            </g>
+            <g class="rose-layer-mid" filter="url(#petalShadow)">
+              <g transform="rotate(347.5) translate(0,-21) scale(0.91)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.5" style="transform-origin:0 0" /><use href="#petal-mid-cup-rim" data-petal-layer="mid" fill="none" stroke="url(#petalRimSheen)" stroke-width="1" style="transform-origin:0 0" /></g>
+              <g transform="rotate(210) translate(0,-19) scale(0.87)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.5" style="transform-origin:0 0" /><use href="#petal-mid-cup-rim" data-petal-layer="mid" fill="none" stroke="url(#petalRimSheen)" stroke-width="1" style="transform-origin:0 0" /></g>
+              <g transform="rotate(72.5) translate(0,-18) scale(0.83)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(295) translate(0,-16) scale(0.79)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(157.5) translate(0,-15) scale(0.75)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(20) translate(0,-13) scale(0.70)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+              <g transform="rotate(242.5) translate(0,-12) scale(0.66)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+              <g transform="rotate(105) translate(0,-10) scale(0.62)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+            </g>
+            <use href="#golden-stamens-cluster" transform="scale(0.95)" />
+            <g class="rose-layer-inner" filter="url(#petalShadow)">
+              <g transform="rotate(327.5) translate(0,-8) scale(0.56)"><use href="#petal-mid-swirl" data-petal-layer="inner" fill="url(#petalVelvetInner)" stroke="#B98CE0" stroke-width="0.35" style="transform-origin:0 0" /></g>
+              <g transform="rotate(190) translate(0,-7) scale(0.51)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" stroke="#9A5BC9" stroke-width="0.35" style="transform-origin:0 0" /></g>
+              <g transform="rotate(52.5) translate(0,-5.5) scale(0.46)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(275) translate(0,-4.5) scale(0.42)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(137.5) translate(0,-3.5) scale(0.37)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="#2A0947" style="transform-origin:0 0" /></g>
+              <g transform="rotate(0) translate(0,-2) scale(0.32)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="#1E0830" style="transform-origin:0 0" /></g>
+            </g>
+          </g>
+
+          <!-- HERO ROSE 3 (Lower Right Full Bloom - 20 Fibonacci Petals) -->
+          <g id="rose-hero-right" transform="translate(236, 189) rotate(22) scale(0.89, 0.84)">
+            <g class="rose-layer-outer" filter="url(#petalShadow)">
+              <g transform="rotate(92.5) translate(0,-29) scale(1.10)"><use href="#petal-outer-wide" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-wide-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.2" style="transform-origin:0 0" /></g>
+              <g transform="rotate(315) translate(0,-28) scale(1.08)"><use href="#petal-outer-wide" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-wide-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.2" style="transform-origin:0 0" /></g>
+              <g transform="rotate(177.5) translate(0,-27) scale(1.05)"><use href="#petal-outer-wide" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-wide-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.15" style="transform-origin:0 0" /></g>
+              <g transform="rotate(40) translate(0,-25) scale(1.02)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(262.5) translate(0,-24) scale(0.98)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(125) translate(0,-23) scale(0.95)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+            </g>
+            <g class="rose-layer-mid" filter="url(#petalShadow)">
+              <g transform="rotate(347.5) translate(0,-21) scale(0.91)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.5" style="transform-origin:0 0" /><use href="#petal-mid-cup-rim" data-petal-layer="mid" fill="none" stroke="url(#petalRimSheen)" stroke-width="1" style="transform-origin:0 0" /></g>
+              <g transform="rotate(210) translate(0,-19) scale(0.87)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.5" style="transform-origin:0 0" /><use href="#petal-mid-cup-rim" data-petal-layer="mid" fill="none" stroke="url(#petalRimSheen)" stroke-width="1" style="transform-origin:0 0" /></g>
+              <g transform="rotate(72.5) translate(0,-18) scale(0.83)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(295) translate(0,-16) scale(0.79)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(157.5) translate(0,-15) scale(0.75)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(20) translate(0,-13) scale(0.70)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+              <g transform="rotate(242.5) translate(0,-12) scale(0.66)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+              <g transform="rotate(105) translate(0,-10) scale(0.62)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+            </g>
+            <use href="#golden-stamens-cluster" transform="scale(0.95)" />
+            <g class="rose-layer-inner" filter="url(#petalShadow)">
+              <g transform="rotate(327.5) translate(0,-8) scale(0.56)"><use href="#petal-mid-swirl" data-petal-layer="inner" fill="url(#petalVelvetInner)" stroke="#B98CE0" stroke-width="0.35" style="transform-origin:0 0" /></g>
+              <g transform="rotate(190) translate(0,-7) scale(0.51)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" stroke="#9A5BC9" stroke-width="0.35" style="transform-origin:0 0" /></g>
+              <g transform="rotate(52.5) translate(0,-5.5) scale(0.46)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(275) translate(0,-4.5) scale(0.42)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(137.5) translate(0,-3.5) scale(0.37)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="#2A0947" style="transform-origin:0 0" /></g>
+              <g transform="rotate(0) translate(0,-2) scale(0.32)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="#1E0830" style="transform-origin:0 0" /></g>
+            </g>
+          </g>
+
+          <!-- HERO ROSE 1 (Center-Top Queen Rose - 22 Fibonacci Petals) -->
+          <g id="rose-hero-center" transform="translate(179, 134) rotate(-6) scale(1.03, 0.96)">
+            <g class="rose-layer-outer" filter="url(#petalShadow)">
+              <g transform="rotate(7.5) translate(0,-33) scale(1.16)"><use href="#petal-outer-wide" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-wide-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.3" style="transform-origin:0 0" /></g>
+              <g transform="rotate(230) translate(0,-32) scale(1.14)"><use href="#petal-outer-wide" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-wide-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.3" style="transform-origin:0 0" /></g>
+              <g transform="rotate(92.5) translate(0,-31) scale(1.12)"><use href="#petal-outer-wide" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-wide-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.25" style="transform-origin:0 0" /></g>
+              <g transform="rotate(315) translate(0,-30) scale(1.09)"><use href="#petal-outer-wide" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-wide-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.25" style="transform-origin:0 0" /></g>
+              <g transform="rotate(177.5) translate(0,-28.5) scale(1.06)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-ruffle-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.2" style="transform-origin:0 0" /></g>
+              <g transform="rotate(40) translate(0,-27) scale(1.04)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.55" style="transform-origin:0 0" /><use href="#petal-outer-ruffle-rim" data-petal-layer="outer" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.2" style="transform-origin:0 0" /></g>
+              <g transform="rotate(262.5) translate(0,-25.5) scale(1.01)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+              <g transform="rotate(125) translate(0,-24) scale(0.98)"><use href="#petal-outer-ruffle" data-petal-layer="outer" fill="url(#petalVelvetOuter)" stroke="#EAD6FA" stroke-width="0.5" style="transform-origin:0 0" /></g>
+            </g>
+            <g class="rose-layer-mid" filter="url(#petalShadow)">
+              <g transform="rotate(347.5) translate(0,-22.5) scale(0.94)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.5" style="transform-origin:0 0" /><use href="#petal-mid-cup-rim" data-petal-layer="mid" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.05" style="transform-origin:0 0" /></g>
+              <g transform="rotate(210) translate(0,-21) scale(0.90)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.5" style="transform-origin:0 0" /><use href="#petal-mid-cup-rim" data-petal-layer="mid" fill="none" stroke="url(#petalRimSheen)" stroke-width="1.05" style="transform-origin:0 0" /></g>
+              <g transform="rotate(72.5) translate(0,-19.5) scale(0.86)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.5" style="transform-origin:0 0" /><use href="#petal-mid-cup-rim" data-petal-layer="mid" fill="none" stroke="url(#petalRimSheen)" stroke-width="1" style="transform-origin:0 0" /></g>
+              <g transform="rotate(295) translate(0,-18) scale(0.82)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(157.5) translate(0,-16.5) scale(0.77)"><use href="#petal-mid-cup" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(20) translate(0,-15) scale(0.72)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.45" style="transform-origin:0 0" /></g>
+              <g transform="rotate(242.5) translate(0,-13.5) scale(0.67)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+              <g transform="rotate(105) translate(0,-12) scale(0.62)"><use href="#petal-mid-swirl" data-petal-layer="mid" fill="url(#petalVelvetMid)" stroke="#C59EE8" stroke-width="0.4" style="transform-origin:0 0" /></g>
+            </g>
+            <use href="#golden-stamens-cluster" transform="scale(1.06)" />
+            <g class="rose-layer-inner" filter="url(#petalShadow)">
+              <g transform="rotate(327.5) translate(0,-10.5) scale(0.56)"><use href="#petal-mid-swirl" data-petal-layer="inner" fill="url(#petalVelvetInner)" stroke="#B98CE0" stroke-width="0.38" style="transform-origin:0 0" /></g>
+              <g transform="rotate(190) translate(0,-9) scale(0.52)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" stroke="#9A5BC9" stroke-width="0.35" style="transform-origin:0 0" /></g>
+              <g transform="rotate(52.5) translate(0,-7.5) scale(0.48)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(275) translate(0,-6) scale(0.44)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="url(#petalVelvetInner)" style="transform-origin:0 0" /></g>
+              <g transform="rotate(137.5) translate(0,-4.5) scale(0.39)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="#2A0947" style="transform-origin:0 0" /></g>
+              <g transform="rotate(0) translate(0,-3) scale(0.34)"><use href="#petal-inner-cup" data-petal-layer="inner" fill="#1E0830" style="transform-origin:0 0" /></g>
+            </g>
+          </g>
+
+          <g id="bouquet-leaves-front">
+            <use href="#serrated-rose-leaf" transform="translate(154, 240) rotate(-138) scale(0.68)" />
+            <use href="#serrated-rose-leaf" transform="translate(206, 240) rotate(138) scale(0.68)" />
+          </g>
+
+          <!-- REALISTIC PLEATED BURGUNDY SATIN RIBBON -->
+          <g id="ribbon-assembly" filter="url(#ribbonShadow)">
+            <g id="ribbon-tails-group">
+              <g id="ribbon-tail-left">
+                <path
+                  d="M174,274 C162,315 142,356 116,396 L133,389 L142,408 C163,365 174,322 180,278 Z"
+                  fill="url(#satinTailGrad)"
+                />
+                <path d="M176,278 C163,318 145,358 128,392" fill="none" stroke="#450516" stroke-width="1.3" opacity="0.65" />
+                <path d="M178,278 C166,320 149,362 137,396" fill="none" stroke="#D1385F" stroke-width="1.4" opacity="0.45" />
+              </g>
+
+              <g id="ribbon-tail-right">
+                <path
+                  d="M186,274 C198,315 218,358 244,398 L227,391 L218,410 C197,367 186,322 180,278 Z"
+                  fill="url(#satinTailGrad)"
+                />
+                <path d="M184,278 C197,318 215,358 232,394" fill="none" stroke="#450516" stroke-width="1.3" opacity="0.65" />
+                <path d="M182,278 C194,320 211,362 223,398" fill="none" stroke="#D1385F" stroke-width="1.4" opacity="0.45" />
+              </g>
+            </g>
+
+            <g id="ribbon-wrap-band">
+              <path
+                d="M148,257 C168,263 192,263 212,257 L209,281 C190,287 170,287 151,281 Z"
+                fill="url(#satinTailGrad)"
+                stroke="#3A0311"
+                stroke-width="0.7"
+              />
+              <path d="M150,264 Q180,271 210,264" fill="none" stroke="#450516" stroke-width="1.2" opacity="0.7" />
+              <path d="M150,270 Q180,277 210,270" fill="none" stroke="#C93257" stroke-width="1.3" opacity="0.55" />
+              <path d="M151,275 Q180,282 209,275" fill="none" stroke="#450516" stroke-width="1.2" opacity="0.65" />
+            </g>
+
+            <g id="ribbon-bow-left">
+              <path
+                d="M174,268 C142,240 105,232 98,252 C92,270 118,289 174,274 Z"
+                fill="#450516"
+              />
+              <path
+                d="M174,266 C144,242 104,236 96,258 C90,277 122,294 174,274 Z"
+                fill="url(#satinLoopLeft)"
+                stroke="#450516"
+                stroke-width="0.6"
+              />
+              <path d="M168,268 C140,252 112,249 103,262" fill="none" stroke="#D1385F" stroke-width="1.6" opacity="0.5" stroke-linecap="round" />
+              <path d="M170,271 C143,268 118,271 106,275" fill="none" stroke="#3D0312" stroke-width="1.4" opacity="0.7" stroke-linecap="round" />
+            </g>
+
+            <g id="ribbon-bow-right">
+              <path
+                d="M186,268 C218,240 255,232 262,252 C268,270 242,289 186,274 Z"
+                fill="#450516"
+              />
+              <path
+                d="M186,266 C216,242 256,236 264,258 C270,277 238,294 186,274 Z"
+                fill="url(#satinLoopRight)"
+                stroke="#450516"
+                stroke-width="0.6"
+              />
+              <path d="M192,268 C220,252 248,249 257,262" fill="none" stroke="#D1385F" stroke-width="1.6" opacity="0.5" stroke-linecap="round" />
+              <path d="M190,271 C217,268 242,271 254,275" fill="none" stroke="#3D0312" stroke-width="1.4" opacity="0.7" stroke-linecap="round" />
+            </g>
+
+            <g id="ribbon-knot">
+              <path
+                d="M169,257 C176,254 184,254 191,257 C194,264 194,273 191,280 C184,283 176,283 169,280 C166,273 166,264 169,257 Z"
+                fill="url(#satinKnotGrad)"
+                stroke="#3A0311"
+                stroke-width="0.7"
+              />
+              <path d="M172,262 Q180,266 188,262" fill="none" stroke="#DF4B70" stroke-width="1.1" opacity="0.55" stroke-linecap="round" />
+              <path d="M171,272 Q180,269 189,272" fill="none" stroke="#360210" stroke-width="1.2" opacity="0.7" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MANDATORY FLOATING RE-CLOSE INVITATION BUTTON (ONLY AFTER OPEN)
+       ======================================================================= -->
+  <button
+    id="close-invitation-btn"
+    type="button"
+    aria-hidden="true"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M12 4.5C9.4 4.5 7.4 6.5 7.4 9.1C7.4 11.7 9.5 13.7 12 13.7C14.5 13.7 16.6 11.7 16.6 9.1C16.6 6.5 14.6 4.5 12 4.5Z"
+        fill="#EADCF5"
+        stroke="#4A1D6E"
+        stroke-width="1.5"
+      />
+      <path
+        d="M12 6.8C10.7 6.8 9.7 7.8 9.7 9.1C9.7 10.4 10.7 11.4 12 11.4C13.3 11.4 14.3 10.4 14.3 9.1"
+        stroke="#72112B"
+        stroke-width="1.4"
+        stroke-linecap="round"
+      />
+      <path
+        d="M12 13.8V19.8M12 16.4C10.2 15.8 8.8 16.2 8 17.5M12 17.6C13.8 17 15.2 17.4 16 18.7"
+        stroke="#4A1D6E"
+        stroke-width="1.5"
+        stroke-linecap="round"
+      />
+    </svg>
+    <span>إغلاق الدعوة</span>
+  </button>
+
+  <!-- =======================================================================
+       TACTILE COTTON PAPER INVITATION STAGE (UNVEILED AFTER CURTAIN OPENS)
+       ======================================================================= -->
+  <main id="invitation-stage" aria-hidden="true">
+    <article id="invitation-card">
+      <!-- Realistic Cotton-Paper Grain SVG Filter Surface -->
+      <svg class="cotton-grain-overlay" aria-hidden="true" preserveAspectRatio="none">
+        <rect width="100%" height="100%" filter="url(#cottonPaperFilter)" />
+      </svg>
+
+      <!-- Subtle Gold Inner Hairline Frame -->
+      <div class="card-inner-gold-frame" aria-hidden="true"></div>
+
+      <!-- Four-Corner Botanical Frames (Rosebuds, Lilac Sprigs & Serrated Leaves) -->
+      <svg class="corner-botanical corner-top-right" viewBox="0 0 150 150" aria-hidden="true">
+        <use href="#corner-botanical-ornament" />
+      </svg>
+      <svg class="corner-botanical corner-top-left" viewBox="0 0 150 150" aria-hidden="true">
+        <use href="#corner-botanical-ornament" />
+      </svg>
+      <svg class="corner-botanical corner-bottom-right" viewBox="0 0 150 150" aria-hidden="true">
+        <use href="#corner-botanical-ornament" />
+      </svg>
+      <svg class="corner-botanical corner-bottom-left" viewBox="0 0 150 150" aria-hidden="true">
+        <use href="#corner-botanical-ornament" />
+      </svg>
+
+      <!-- Central Paper Content Area -->
+      <div class="invitation-content-slot">
+        <!-- SECTION 1: PERSONALIZED GREETING, POETIC VERSE & COUPLE HERO -->
+        <section class="inv-section reveal-block">
+          <div class="guest-greeting-banner">
+            <span>دعوة خاصة إلى</span>
+            <span id="greeting-guest-name" class="guest-greeting-name">ضيفنا الكريم</span>
+          </div>
+
+          <p class="poetic-verse">
+            تزدانُ ليالي العمرِ حين يجمعُ الحبُّ قلبَينِ على المودّةِ والوئام،<br />
+            وبحضوركم تكتملُ بهجةُ خطوبتنا ويُضيءُ الأنسُ أرجاءَ المكان
+          </p>
+          <p class="poetic-subtitle">
+            تتشرف عائلتا العروسين بدعوتكم لمشاركتنا فرحة خطوبة
+          </p>
+
+          <div class="gold-filigree-divider" aria-hidden="true">
+            <span class="gold-filigree-line"></span>
+            <svg width="46" height="18" viewBox="0 0 46 18" fill="none">
+              <path d="M23 2C25 6 29 8 33 9C29 10 25 12 23 16C21 12 17 10 13 9C17 8 21 6 23 2Z" fill="#EADCF5" stroke="#D4AF37" stroke-width="1.2" />
+              <circle cx="6" cy="9" r="2" fill="#D4AF37" />
+              <circle cx="40" cy="9" r="2" fill="#D4AF37" />
+            </svg>
+            <span class="gold-filigree-line"></span>
+          </div>
+
+          <div class="couple-hero">
+            <div class="couple-kicker">Engagement Celebration</div>
+            <h1 class="couple-names">
+              ليان <span class="couple-amp">&amp;</span> كريم
+            </h1>
+            <div class="event-datetime-line">
+              الجمعة 7 مايو 2027 — الساعة 7:00 مساءً
+            </div>
+          </div>
+
+          <div class="gold-filigree-divider" aria-hidden="true">
+            <span class="gold-filigree-line"></span>
+            <svg width="26" height="14" viewBox="0 0 26 14" fill="none">
+              <path d="M13 1L16 7L13 13L10 7L13 1Z" fill="#D4AF37" />
+              <circle cx="4" cy="7" r="1.5" fill="#7B4397" />
+              <circle cx="22" cy="7" r="1.5" fill="#7B4397" />
+            </svg>
+            <span class="gold-filigree-line"></span>
+          </div>
+        </section>
+
+        <!-- SECTION 2: VENUE CARD WITH CUSTOM ORGANIC HAND-DRAWN ICONS -->
+        <section class="inv-section reveal-block">
+          <div class="tactile-subcard">
+            <h2 class="section-heading">تفاصيل الحفل والمكان</h2>
+
+            <div class="venue-details-grid">
+              <div class="venue-row">
+                <svg class="venue-icon-svg" aria-hidden="true">
+                  <use href="#icon-organic-clock" />
+                </svg>
+                <div>
+                  <div class="venue-row-title">الجمعة 7 مايو 2027 — الساعة 7:00 مساءً</div>
+                  <div class="venue-row-sub">يُرجى الحضور قبل الموعد بربع ساعة للاستقبال</div>
+                </div>
+              </div>
+
+              <div class="venue-row">
+                <svg class="venue-icon-svg" aria-hidden="true">
+                  <use href="#icon-organic-pin" />
+                </svg>
+                <div>
+                  <div class="venue-row-title">صالة أولد هاوس — دمشق</div>
+                  <div class="venue-row-sub">باب بيلّا، دمشق</div>
+                </div>
+              </div>
+            </div>
+
+            <a
+              class="luxury-btn"
+              href="https://www.google.com/maps/search/?api=1&query=%D8%B5%D8%A7%D9%84%D8%A9+%D8%A3%D9%88%D9%84%D8%AF+%D9%87%D8%A7%D9%88%D8%B3+%D8%A8%D8%A7%D8%A8+%D8%A8%D9%8A%D9%84%D9%91%D8%A7+%D8%AF%D9%85%D8%B4%D9%82"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="20" height="20" viewBox="0 0 36 36" aria-hidden="true">
+                <use href="#icon-organic-pin" />
+              </svg>
+              <span>الموقع على الخريطة</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- SECTION 3: REESHA-INSPIRED PAPER CALENDAR (MAY 2027) + DIAMOND RING -->
+        <section class="inv-section reveal-block">
+          <div class="calendar-paper-card">
+            <div class="calendar-header">
+              <span class="calendar-month-ar">مايو 2027</span>
+              <span class="calendar-month-en">MAY 2027</span>
+            </div>
+
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>السبت</span>
+              <span>الأحد</span>
+              <span>الإثنين</span>
+              <span>الثلاثاء</span>
+              <span>الأربعاء</span>
+              <span>الخميس</span>
+              <span>الجمعة</span>
+            </div>
+
+            <div class="calendar-days-grid" role="group" aria-label="تقويم شهر مايو 2027">
+              <span class="cal-day">1</span>
+              <span class="cal-day">2</span>
+              <span class="cal-day">3</span>
+              <span class="cal-day">4</span>
+              <span class="cal-day">5</span>
+              <span class="cal-day">6</span>
+              <span class="cal-day cal-day--ring" aria-label="الجمعة 7 مايو 2027 - يوم الخطوبة">
+                <svg class="cal-ring-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="goldRingBand" x1="10%" y1="15%" x2="90%" y2="85%">
+                      <stop offset="0%" stop-color="#B0841E" />
+                      <stop offset="32%" stop-color="#F7E29C" />
+                      <stop offset="58%" stop-color="#D4AF37" />
+                      <stop offset="85%" stop-color="#FFE89E" />
+                      <stop offset="100%" stop-color="#9A7014" />
+                    </linearGradient>
+                    <linearGradient id="diamondFacet" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="48%" stop-color="#EAD6FA" />
+                      <stop offset="100%" stop-color="#B98CE0" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="32" cy="36" r="19" fill="rgba(234, 220, 245, 0.45)" />
+                  <circle cx="32" cy="36" r="18.5" stroke="url(#goldRingBand)" stroke-width="3.2" />
+                  <circle cx="32" cy="36" r="16.4" stroke="#FFF4CE" stroke-width="0.6" opacity="0.7" />
+                  <path d="M27.5 17.5L29 20.5H35L36.5 17.5" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" />
+                  <polygon points="32,5 39,11 35.5,17.5 28.5,17.5 25,11" fill="url(#diamondFacet)" stroke="#7B4397" stroke-width="0.9" stroke-linejoin="round" />
+                  <polyline points="25,11 39,11 32,17.5 25,11" fill="none" stroke="#FFFFFF" stroke-width="0.75" opacity="0.85" />
+                  <line x1="32" y1="5" x2="32" y2="17.5" stroke="#FFFFFF" stroke-width="0.7" opacity="0.85" />
+                  <path d="M32 1V3.2M21 7.5L22.8 8.8M43 7.5L41.2 8.8" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+                <span class="cal-day-num">7</span>
+              </span>
+
+              <span class="cal-day">8</span>
+              <span class="cal-day">9</span>
+              <span class="cal-day">10</span>
+              <span class="cal-day">11</span>
+              <span class="cal-day">12</span>
+              <span class="cal-day">13</span>
+              <span class="cal-day">14</span>
+
+              <span class="cal-day">15</span>
+              <span class="cal-day">16</span>
+              <span class="cal-day">17</span>
+              <span class="cal-day">18</span>
+              <span class="cal-day">19</span>
+              <span class="cal-day">20</span>
+              <span class="cal-day">21</span>
+
+              <span class="cal-day">22</span>
+              <span class="cal-day">23</span>
+              <span class="cal-day">24</span>
+              <span class="cal-day">25</span>
+              <span class="cal-day">26</span>
+              <span class="cal-day">27</span>
+              <span class="cal-day">28</span>
+
+              <span class="cal-day">29</span>
+              <span class="cal-day">30</span>
+              <span class="cal-day">31</span>
+              <span class="cal-day cal-day--muted">1</span>
+              <span class="cal-day cal-day--muted">2</span>
+              <span class="cal-day cal-day--muted">3</span>
+              <span class="cal-day cal-day--muted">4</span>
+            </div>
+
+            <div class="calendar-action-wrap">
+              <button id="add-to-calendar-btn" type="button" class="luxury-btn luxury-btn--outline">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="4.5" width="18" height="16.5" rx="3" stroke="#4A1D6E" stroke-width="1.6" fill="#EADCF5" />
+                  <path d="M8 2.8V6.2M16 2.8V6.2M3 9.5H21" stroke="#4A1D6E" stroke-width="1.6" stroke-linecap="round" />
+                  <circle cx="12" cy="14.5" r="2.2" fill="#D4AF37" />
+                </svg>
+                <span>أضف الموعد إلى تقويمك</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: RSVP FORM, KEEPSAKE PASS, PURPLE/LILAC QR & STAMP -->
+        <section class="inv-section reveal-block">
+          <div class="tactile-subcard">
+            <h2 class="section-heading">تأكيد الحضور وبطاقة الدعوة</h2>
+
+            <form id="rsvp-form" class="rsvp-form" novalidate>
+              <input
+                type="text"
+                name="_honey"
+                id="rsvp-honey"
+                tabindex="-1"
+                autocomplete="off"
+                style="position: absolute; left: -9999px; opacity: 0;"
+                aria-hidden="true"
+              />
+
+              <div>
+                <label class="form-field-label" for="guest-name-input">اسم الضيف الكريم</label>
+                <input
+                  id="guest-name-input"
+                  class="form-control"
+                  type="text"
+                  maxlength="60"
+                  placeholder="أدخل اسمك ليظهر على بطاقة الدعوة"
+                  autocomplete="name"
+                />
+              </div>
+
+              <div>
+                <label class="form-field-label" for="guest-count-select">عدد الحضور</label>
+                <select id="guest-count-select" class="form-control">
+                  <option value="1">شخص واحد (1)</option>
+                  <option value="2" selected>شخصان (2)</option>
+                  <option value="3">3 أشخاص</option>
+                  <option value="4">4 أشخاص</option>
+                  <option value="5">5 أشخاص</option>
+                </select>
+              </div>
+
+              <button id="rsvp-submit-btn" type="submit" class="luxury-btn luxury-btn--burgundy">
+                <span>تأكيد الحضور بكل سرور</span>
+              </button>
+
+              <div id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite"></div>
+            </form>
+
+            <div class="keepsake-wrapper">
+              <div id="keepsake-pass-card">
+                <div class="pass-top-label">VIP ENGAGEMENT PASS</div>
+                <div class="pass-couple">ليان &amp; كريم</div>
+
+                <div class="pass-guest-box">
+                  <div class="pass-guest-label">بطاقة دعوة خاصة باسم</div>
+                  <div id="pass-guest-name" class="pass-guest-name">ضيفنا الكريم</div>
+                  <div id="pass-guest-count" class="pass-guest-count">عدد المدعوين: 2</div>
+                </div>
+
+                <div class="pass-meta">
+                  الجمعة 7 مايو 2027 — الساعة 7:00 مساءً<br />
+                  صالة أولد هاوس — باب بيلّا، دمشق
+                </div>
+
+                <div class="qr-frame">
+                  <canvas id="qr-canvas" width="264" height="264" aria-label="رمز الاستجابة السريعة لبطاقة الدعوة"></canvas>
+                  <span class="qr-caption">رمز الدخول الشخصي</span>
+                </div>
+
+                <div id="royal-stamp-overlay" aria-hidden="true">
+                  <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <radialGradient id="waxBodyGrad" cx="35%" cy="32%" r="72%">
+                        <stop offset="0%" stop-color="#A61D42" />
+                        <stop offset="52%" stop-color="#72112B" />
+                        <stop offset="100%" stop-color="#420515" />
+                      </radialGradient>
+                      <linearGradient id="stampGoldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#FFE699" />
+                        <stop offset="50%" stop-color="#D4AF37" />
+                        <stop offset="100%" stop-color="#9B7315" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M70,6 C82,5 91,11 101,15 C112,19 122,29 126,40 C131,51 135,61 134,72 C133,84 128,95 122,104 C115,115 104,124 93,128 C81,133 70,136 58,133 C46,130 35,124 27,115 C17,106 11,94 8,82 C5,69 6,56 12,44 C17,32 26,21 38,15 C49,9 59,7 70,6 Z"
+                      fill="url(#waxBodyGrad)"
+                      stroke="#450516"
+                      stroke-width="2"
+                    />
+                    <circle cx="70" cy="70" r="53" fill="none" stroke="url(#stampGoldRing)" stroke-width="2.2" />
+                    <circle cx="70" cy="70" r="47" fill="none" stroke="url(#stampGoldRing)" stroke-width="1" stroke-dasharray="3 2.5" />
+                    <text
+                      x="70"
+                      y="58"
+                      text-anchor="middle"
+                      fill="#FFE699"
+                      font-family="Amiri, 'Traditional Arabic', serif"
+                      font-size="14.5"
+                      font-weight="700"
+                    >تم تأكيد الحضور</text>
+                    <line x1="34" y1="70" x2="106" y2="70" stroke="url(#stampGoldRing)" stroke-width="1.1" />
+                    <text
+                      x="70"
+                      y="91"
+                      text-anchor="middle"
+                      fill="#F7E29C"
+                      font-family="Amiri, 'Traditional Arabic', serif"
+                      font-size="14"
+                      font-weight="700"
+                    >ليلة العمر</text>
+                    <circle cx="70" cy="31" r="2.3" fill="#FFE699" />
+                    <circle cx="70" cy="109" r="2.3" fill="#FFE699" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="download-pass-wrap">
+                <button id="download-card-btn" type="button" class="luxury-btn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 3.5V15.2M12 15.2L7.5 10.7M12 15.2L16.5 10.7" stroke="#FAF7FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M4 17.5V19.2C4 20.1 4.7 20.8 5.6 20.8H18.4C19.3 20.8 20 20.1 20 19.2V17.5" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                  <span>تحميل بطاقة الدعوة كصورة</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <!-- =======================================================================
+       STAGE 1 & STAGE 3: BREATHING, STAR WIPE, SCROLLTRIGGER & SAFE RE-CLOSE
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      var curtain = document.getElementById('pre-reveal-curtain');
+      var trigger = document.getElementById('bouquet-trigger');
+      var bouquetSvg = document.getElementById('bouquet-svg');
+      var bouquetWhole = document.getElementById('bouquet-whole');
+      var ribbonAssembly = document.getElementById('ribbon-assembly');
+      var ribbonKnot = document.getElementById('ribbon-knot');
+      var ribbonBowLeft = document.getElementById('ribbon-bow-left');
+      var ribbonBowRight = document.getElementById('ribbon-bow-right');
+      var ribbonWrapBand = document.getElementById('ribbon-wrap-band');
+      var ribbonTailsGroup = document.getElementById('ribbon-tails-group');
+      var starCanvas = document.getElementById('star-wipe-canvas');
+      var stage = document.getElementById('invitation-stage');
+      var closeBtn = document.getElementById('close-invitation-btn');
+
+      var isOpened = false;
+      var isTransitioning = false;
+      var breathingTimeline = null;
+      var openTimeline = null;
+      var closeTimeline = null;
+      var safetyTimer = null;
+      var starAnimationFrame = null;
+      var scrollRevealInitialized = false;
+
+      function prefersReducedMotion() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+
+      function initScrollRevealAnimations() {
+        if (prefersReducedMotion()) return;
+        if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return;
+
+        window.gsap.registerPlugin(window.ScrollTrigger);
+
+        if (!scrollRevealInitialized) {
+          scrollRevealInitialized = true;
+
+          var revealBlocks = document.querySelectorAll('.reveal-block');
+          revealBlocks.forEach(function (block, idx) {
+            window.gsap.from(block, {
+              y: 26,
+              opacity: 0,
+              duration: 0.78,
+              delay: idx === 0 ? 0.08 : 0,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: block,
+                start: 'top 90%',
+                once: true
+              }
+            });
+          });
+
+          var calendarCard = document.querySelector('.calendar-paper-card');
+          if (calendarCard) {
+            window.gsap.from(calendarCard, {
+              y: 22,
+              scale: 0.975,
+              duration: 0.75,
+              ease: 'power2.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: calendarCard,
+                start: 'top 86%',
+                once: true
+              }
+            });
+          }
+
+          var diamondRingDay = document.querySelector('.cal-day--ring');
+          if (diamondRingDay) {
+            window.gsap.from(diamondRingDay, {
+              scale: 0.68,
+              rotation: -14,
+              duration: 0.85,
+              ease: 'back.out(1.7)',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: diamondRingDay,
+                start: 'top 88%',
+                once: true
+              }
+            });
+          }
+
+          var keepsakePass = document.getElementById('keepsake-pass-card');
+          if (keepsakePass) {
+            window.gsap.from(keepsakePass, {
+              y: 24,
+              opacity: 0,
+              duration: 0.8,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: keepsakePass,
+                start: 'top 90%',
+                once: true
+              }
+            });
+          }
+        }
+
+        window.ScrollTrigger.refresh();
+      }
+
+      function refreshScrollTriggerSafely() {
+        if (typeof window.ScrollTrigger !== 'undefined') {
+          window.ScrollTrigger.refresh();
+        }
+      }
+
+      function startBreathingMotion() {
+        if (prefersReducedMotion()) {
+          return;
+        }
+
+        if (typeof window.gsap !== 'undefined') {
+          bouquetWhole.classList.remove('css-breathing');
+          if (breathingTimeline) {
+            breathingTimeline.kill();
+          }
+
+          var outerPetals = bouquetSvg.querySelectorAll('[data-petal-layer="outer"]');
+          var midPetals = bouquetSvg.querySelectorAll('[data-petal-layer="mid"]');
+          var innerPetals = bouquetSvg.querySelectorAll('[data-petal-layer="inner"]');
+
+          breathingTimeline = window.gsap.timeline({ repeat: -1, yoyo: true });
+
+          breathingTimeline
+            .to(bouquetWhole, {
+              y: -5,
+              duration: 2.8,
+              ease: 'sine.inOut'
+            }, 0)
+            .to(outerPetals, {
+              scale: 1.055,
+              rotation: 2.6,
+              duration: 2.5,
+              stagger: { each: 0.015, from: 'center' },
+              ease: 'sine.inOut'
+            }, 0)
+            .to(midPetals, {
+              scale: 1.042,
+              rotation: -2.1,
+              duration: 2.5,
+              stagger: { each: 0.015, from: 'center' },
+              ease: 'sine.inOut'
+            }, 0.12)
+            .to(innerPetals, {
+              scale: 1.024,
+              rotation: 1.4,
+              duration: 2.4,
+              ease: 'sine.inOut'
+            }, 0.25);
+        } else {
+          bouquetWhole.classList.add('css-breathing');
+        }
+      }
+
+      function stopBreathingMotion() {
+        if (breathingTimeline) {
+          breathingTimeline.kill();
+          breathingTimeline = null;
+        }
+        bouquetWhole.classList.remove('css-breathing');
+      }
+
+      function runStarWipeEffect(onMidpoint) {
+        if (!starCanvas || !starCanvas.getContext) {
+          if (typeof onMidpoint === 'function') onMidpoint();
+          return;
+        }
+
+        if (starAnimationFrame) {
+          cancelAnimationFrame(starAnimationFrame);
+          starAnimationFrame = null;
+        }
+
+        var ctx = starCanvas.getContext('2d');
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var width = window.innerWidth;
+        var height = window.innerHeight;
+        starCanvas.width = Math.floor(width * dpr);
+        starCanvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        starCanvas.classList.add('is-active');
+
+        var palette = ['#D4AF37', '#FFE082', '#EAD6FA', '#C59EE8', '#FFF8E7'];
+        var stars = [];
+        var rect = trigger.getBoundingClientRect();
+        var burstOriginX = rect.left + rect.width * 0.5;
+        var burstOriginY = rect.top + rect.height * 0.6;
+
+        for (var i = 0; i < 36; i++) {
+          var angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.25;
+          var speed = 2.2 + Math.random() * 5.2;
+          stars.push({
+            type: 'burst',
+            x: burstOriginX + (Math.random() - 0.5) * 20,
+            y: burstOriginY + (Math.random() - 0.5) * 16,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.4,
+            size: 3.5 + Math.random() * 6.5,
+            rot: Math.random() * Math.PI,
+            vRot: (Math.random() - 0.5) * 0.14,
+            color: palette[i % palette.length],
+            alpha: 1,
+            twinklePhase: Math.random() * Math.PI * 2
+          });
+        }
+
+        for (var j = 0; j < 72; j++) {
+          stars.push({
+            type: 'wipe',
+            x: Math.random() * width,
+            y: -30 - Math.random() * 240,
+            vx: (Math.random() - 0.5) * 0.9,
+            vy: 6.5 + Math.random() * 6.5,
+            size: 4 + Math.random() * 8.5,
+            rot: Math.random() * Math.PI,
+            vRot: (Math.random() - 0.5) * 0.08,
+            color: palette[j % palette.length],
+            alpha: 0.95,
+            twinklePhase: Math.random() * Math.PI * 2
+          });
+        }
+
+        function drawSparkleStar(x, y, size, rot, color, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+          ctx.fillStyle = color;
+          ctx.shadowColor = color;
+          ctx.shadowBlur = size * 1.8;
+
+          ctx.beginPath();
+          var outer = size;
+          var inner = size * 0.24;
+          for (var p = 0; p < 8; p++) {
+            var r = p % 2 === 0 ? outer : inner;
+            var a = (p * Math.PI) / 4;
+            var px = Math.cos(a) * r;
+            var py = Math.sin(a) * r;
+            if (p === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        var startTime = performance.now();
+        var totalDuration = 1650;
+        var midpointFired = false;
+
+        function tick(now) {
+          var elapsed = now - startTime;
+          var progress = Math.min(1, elapsed / totalDuration);
+
+          ctx.clearRect(0, 0, width, height);
+
+          var wipeY = -height * 0.25 + progress * (height * 1.5);
+          var bandGrad = ctx.createLinearGradient(0, wipeY - 140, 0, wipeY + 140);
+          bandGrad.addColorStop(0, 'rgba(234, 214, 250, 0)');
+          bandGrad.addColorStop(0.45, 'rgba(234, 214, 250, 0.28)');
+          bandGrad.addColorStop(0.52, 'rgba(255, 224, 130, 0.36)');
+          bandGrad.addColorStop(1, 'rgba(234, 214, 250, 0)');
+          ctx.fillStyle = bandGrad;
+          ctx.fillRect(0, wipeY - 140, width, 280);
+
+          if (!midpointFired && progress >= 0.44) {
+            midpointFired = true;
+            if (typeof onMidpoint === 'function') onMidpoint();
+          }
+
+          for (var k = 0; k < stars.length; k++) {
+            var s = stars[k];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.rot += s.vRot;
+            s.twinklePhase += 0.22;
+
+            if (s.type === 'burst') {
+              s.vy += 0.08;
+              s.vx *= 0.985;
+              s.alpha = Math.max(0, 1 - progress * 1.25);
+            } else {
+              s.alpha = progress > 0.72 ? Math.max(0, 1 - (progress - 0.72) / 0.28) : 0.95;
+            }
+
+            var twinkleScale = 0.68 + 0.32 * Math.sin(s.twinklePhase);
+            drawSparkleStar(s.x, s.y, s.size * twinkleScale, s.rot, s.color, s.alpha);
+          }
+
+          if (progress < 1) {
+            starAnimationFrame = requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, width, height);
+            starCanvas.classList.remove('is-active');
+            starAnimationFrame = null;
+          }
+        }
+
+        starAnimationFrame = requestAnimationFrame(tick);
+      }
+
+      function clearSafetyTimer() {
+        if (safetyTimer) {
+          clearTimeout(safetyTimer);
+          safetyTimer = null;
+        }
+      }
+
+      function finalizeOpenState() {
+        clearSafetyTimer();
+        curtain.classList.add('is-hidden');
+        curtain.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('curtain-locked');
+
+        stage.classList.add('is-revealed');
+        stage.removeAttribute('aria-hidden');
+
+        closeBtn.classList.add('is-visible');
+        closeBtn.setAttribute('aria-hidden', 'false');
+
+        isOpened = true;
+        isTransitioning = false;
+
+        initScrollRevealAnimations();
+        refreshScrollTriggerSafely();
+      }
+
+      function resetBouquetAndRibbonTransforms() {
+        bouquetSvg.classList.remove('fallback-untie');
+
+        if (typeof window.gsap !== 'undefined') {
+          window.gsap.set([bouquetWhole, ribbonAssembly, ribbonKnot, ribbonBowLeft, ribbonBowRight, ribbonWrapBand, ribbonTailsGroup], {
+            clearProps: 'all'
+          });
+          var petals = bouquetSvg.querySelectorAll('[data-petal-layer]');
+          window.gsap.set(petals, { clearProps: 'transform' });
+        }
+      }
+
+      function finalizeCloseState() {
+        clearSafetyTimer();
+        resetBouquetAndRibbonTransforms();
+
+        curtain.classList.remove('is-hidden');
+        curtain.removeAttribute('aria-hidden');
+        document.body.classList.add('curtain-locked');
+
+        stage.classList.remove('is-revealed');
+        stage.setAttribute('aria-hidden', 'true');
+
+        closeBtn.classList.remove('is-visible');
+        closeBtn.setAttribute('aria-hidden', 'true');
+
+        isOpened = false;
+        isTransitioning = false;
+        startBreathingMotion();
+        refreshScrollTriggerSafely();
+      }
+
+      function openInvitation() {
+        if (isOpened || isTransitioning) return;
+        isTransitioning = true;
+        clearSafetyTimer();
+        stopBreathingMotion();
+
+        safetyTimer = setTimeout(function () {
+          if (!isOpened) {
+            finalizeOpenState();
+          }
+        }, 4000);
+
+        if (typeof window.gsap !== 'undefined') {
+          if (openTimeline) openTimeline.kill();
+          openTimeline = window.gsap.timeline();
+
+          openTimeline
+            .to(ribbonKnot, {
+              scale: 0.45,
+              rotation: 160,
+              opacity: 0,
+              transformOrigin: '180px 268px',
+              duration: 0.45,
+              ease: 'power2.in'
+            }, 0)
+            .to(ribbonBowLeft, {
+              x: -44,
+              y: -26,
+              rotation: -52,
+              scale: 0.65,
+              opacity: 0,
+              transformOrigin: '174px 268px',
+              duration: 0.72,
+              ease: 'power2.out'
+            }, 0.08)
+            .to(ribbonBowRight, {
+              x: 44,
+              y: -26,
+              rotation: 52,
+              scale: 0.65,
+              opacity: 0,
+              transformOrigin: '186px 268px',
+              duration: 0.72,
+              ease: 'power2.out'
+            }, 0.08)
+            .to([ribbonWrapBand, ribbonTailsGroup], {
+              y: -75,
+              rotation: 195,
+              scale: 1.18,
+              opacity: 0,
+              transformOrigin: '180px 268px',
+              duration: 0.95,
+              ease: 'power2.inOut'
+            }, 0.12)
+            .to(bouquetWhole, {
+              scale: 1.07,
+              duration: 0.85,
+              transformOrigin: '180px 200px',
+              ease: 'sine.out'
+            }, 0.15)
+            .add(function () {
+              runStarWipeEffect(function () {
+                curtain.classList.add('is-hidden');
+                stage.classList.add('is-revealed');
+                window.gsap.to(curtain, {
+                  opacity: 0,
+                  duration: 0.75,
+                  ease: 'power2.out',
+                  onComplete: finalizeOpenState
+                });
+              });
+            }, 0.55);
+        } else {
+          bouquetSvg.classList.add('fallback-untie');
+          setTimeout(function () {
+            runStarWipeEffect(function () {
+              finalizeOpenState();
+            });
+          }, 520);
+        }
+      }
+
+      function closeInvitation() {
+        if (!isOpened || isTransitioning) return;
+        isTransitioning = true;
+        clearSafetyTimer();
+
+        closeBtn.classList.remove('is-visible');
+        closeBtn.setAttribute('aria-hidden', 'true');
+
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          window.scrollTo(0, 0);
+        }
+
+        safetyTimer = setTimeout(function () {
+          if (isOpened || isTransitioning) {
+            finalizeCloseState();
+          }
+        }, 4000);
+
+        setTimeout(function () {
+          resetBouquetAndRibbonTransforms();
+          curtain.classList.remove('is-hidden');
+
+          if (typeof window.gsap !== 'undefined') {
+            if (closeTimeline) closeTimeline.kill();
+            window.gsap.set(curtain, { opacity: 0, visibility: 'visible' });
+            window.gsap.set(bouquetWhole, { scale: 0.94, opacity: 0.85 });
+
+            closeTimeline = window.gsap.timeline({
+              onComplete: finalizeCloseState
+            });
+
+            closeTimeline
+              .to(curtain, {
+                opacity: 1,
+                duration: 0.7,
+                ease: 'power2.inOut'
+              }, 0)
+              .to(bouquetWhole, {
+                scale: 1,
+                opacity: 1,
+                duration: 0.75,
+                ease: 'back.out(1.4)'
+              }, 0.15);
+          } else {
+            curtain.style.opacity = '';
+            setTimeout(finalizeCloseState, 820);
+          }
+        }, 280);
+      }
+
+      trigger.addEventListener('click', openInvitation);
+      trigger.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openInvitation();
+        }
+      });
+
+      closeBtn.addEventListener('click', closeInvitation);
+
+      startBreathingMotion();
+      window.addEventListener('load', function () {
+        if (!isOpened && !isTransitioning && typeof window.gsap !== 'undefined') {
+          startBreathingMotion();
+        }
+      });
+    })();
+  </script>
+
+  <!-- =======================================================================
+       STAGE 2 INTERACTIVE ENGINE: SANITIZATION, ICS, PURPLE/LILAC QR,
+       ROYAL STAMP, LAZY CONFETTI & HIGH-DPI CARD PNG EXPORT
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      var DEFAULT_GUEST = 'ضيفنا الكريم';
+      var COOLDOWN_KEY = 'lk_rsvp_last_ts';
+      var COOLDOWN_MS = 60000;
+
+      var greetingNameEl = document.getElementById('greeting-guest-name');
+      var guestInputEl = document.getElementById('guest-name-input');
+      var guestCountEl = document.getElementById('guest-count-select');
+      var passGuestNameEl = document.getElementById('pass-guest-name');
+      var passGuestCountEl = document.getElementById('pass-guest-count');
+      var rsvpForm = document.getElementById('rsvp-form');
+      var honeyInput = document.getElementById('rsvp-honey');
+      var rsvpFeedback = document.getElementById('rsvp-feedback');
+      var keepsakePassCard = document.getElementById('keepsake-pass-card');
+      var stampOverlay = document.getElementById('royal-stamp-overlay');
+      var qrCanvas = document.getElementById('qr-canvas');
+      var addCalBtn = document.getElementById('add-to-calendar-btn');
+      var downloadCardBtn = document.getElementById('download-card-btn');
+
+      var isConfirmed = false;
+      var confettiLoading = false;
+
+      function sanitizeGuestName(raw) {
+        if (typeof raw !== 'string') return '';
+        return raw.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 60);
+      }
+
+      function getCurrentDisplayGuest() {
+        var clean = sanitizeGuestName(guestInputEl.value);
+        return clean || DEFAULT_GUEST;
+      }
+
+      var QRGenerator = (function () {
+        var EXP = new Array(256);
+        var LOG = new Array(256);
+        (function initGF() {
+          var v = 1;
+          for (var i = 0; i < 256; i++) {
+            EXP[i] = v;
+            LOG[v] = i;
+            v = (v << 1) ^ (v & 128 ? 0x11d : 0);
+          }
+          LOG[0] = 0;
+        })();
+
+        function gfMul(a, b) {
+          if (a === 0 || b === 0) return 0;
+          return EXP[(LOG[a] + LOG[b]) % 255];
+        }
+
+        function rsGeneratorPoly(ecLen) {
+          var poly = [1];
+          for (var i = 0; i < ecLen; i++) {
+            var next = new Array(poly.length + 1).fill(0);
+            var factor = EXP[i];
+            for (var j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], factor);
+            }
+            poly = next;
+          }
+          return poly;
+        }
+
+        function rsComputeEC(data, ecLen) {
+          var gen = rsGeneratorPoly(ecLen);
+          var res = new Array(ecLen).fill(0);
+          for (var i = 0; i < data.length; i++) {
+            var factor = data[i] ^ res[0];
+            res.shift();
+            res.push(0);
+            if (factor !== 0) {
+              for (var j = 0; j < ecLen; j++) {
+                res[j] ^= gfMul(gen[j + 1], factor);
+              }
+            }
+          }
+          return res;
+        }
+
+        var SPECS = {
+          1: { dataCap: 19, ec: 7, align: [] },
+          2: { dataCap: 34, ec: 10, align: [6, 18] },
+          3: { dataCap: 55, ec: 15, align: [6, 22] },
+          4: { dataCap: 80, ec: 20, align: [6, 26] },
+          5: { dataCap: 108, ec: 26, align: [6, 30] }
+        };
+
+        function encodeUTF8Bytes(str) {
+          if (typeof TextEncoder !== 'undefined') {
+            return Array.from(new TextEncoder().encode(str));
+          }
+          var utf8 = unescape(encodeURIComponent(str));
+          var arr = [];
+          for (var i = 0; i < utf8.length; i++) arr.push(utf8.charCodeAt(i));
+          return arr;
+        }
+
+        function buildMatrix(text) {
+          var bytes = encodeUTF8Bytes(text);
+          var ver = 1;
+          for (ver = 1; ver <= 5; ver++) {
+            if (bytes.length + 2 <= SPECS[ver].dataCap) break;
+          }
+          if (ver > 5) {
+            bytes = bytes.slice(0, SPECS[5].dataCap - 2);
+            ver = 5;
+          }
+
+          var spec = SPECS[ver];
+          var bits = [];
+          function pushBits(val, len) {
+            for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+          }
+
+          pushBits(4, 4);
+          pushBits(bytes.length, 8);
+          for (var i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+
+          var maxBits = spec.dataCap * 8;
+          var termLen = Math.min(4, maxBits - bits.length);
+          pushBits(0, termLen);
+          while (bits.length % 8 !== 0) bits.push(0);
+
+          var padBytes = [0xec, 0x11];
+          var padIdx = 0;
+          while (bits.length < maxBits) {
+            pushBits(padBytes[padIdx % 2], 8);
+            padIdx++;
+          }
+
+          var dataCW = [];
+          for (var b = 0; b < bits.length; b += 8) {
+            var byteVal = 0;
+            for (var k = 0; k < 8; k++) byteVal = (byteVal << 1) | bits[b + k];
+            dataCW.push(byteVal);
+          }
+
+          var ecCW = rsComputeEC(dataCW, spec.ec);
+          var allCW = dataCW.concat(ecCW);
+
+          var size = 17 + ver * 4;
+          var matrix = Array.from({ length: size }, function () { return new Array(size).fill(null); });
+          var reserved = Array.from({ length: size }, function () { return new Array(size).fill(false); });
+
+          function setModule(r, c, val, isRes) {
+            if (r < 0 || r >= size || c < 0 || c >= size) return;
+            matrix[r][c] = val;
+            if (isRes) reserved[r][c] = true;
+          }
+
+          function placeFinder(r0, c0) {
+            for (var r = -1; r <= 7; r++) {
+              for (var c = -1; c <= 7; c++) {
+                var rr = r0 + r;
+                var cc = c0 + c;
+                if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                var inBorder = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                var dark = inBorder && (
+                  r === 0 || r === 6 || c === 0 || c === 6 ||
+                  (r >= 2 && r <= 4 && c >= 2 && c <= 4)
+                );
+                setModule(rr, cc, dark ? 1 : 0, true);
+              }
+            }
+          }
+
+          placeFinder(0, 0);
+          placeFinder(0, size - 7);
+          placeFinder(size - 7, 0);
+
+          if (spec.align.length >= 2) {
+            var pos = spec.align;
+            for (var ai = 0; ai < pos.length; ai++) {
+              for (var aj = 0; aj < pos.length; aj++) {
+                if ((ai === 0 && aj === 0) || (ai === 0 && aj === pos.length - 1) || (ai === pos.length - 1 && aj === 0)) continue;
+                var cr = pos[ai];
+                var cc = pos[aj];
+                for (var dr = -2; dr <= 2; dr++) {
+                  for (var dc = -2; dc <= 2; dc++) {
+                    var isDark = Math.max(Math.abs(dr), Math.abs(dc)) === 2 || (dr === 0 && dc === 0);
+                    setModule(cr + dr, cc + dc, isDark ? 1 : 0, true);
+                  }
+                }
+              }
+            }
+          }
+
+          for (var t = 8; t < size - 8; t++) {
+            setModule(6, t, t % 2 === 0 ? 1 : 0, true);
+            setModule(t, 6, t % 2 === 0 ? 1 : 0, true);
+          }
+
+          setModule(4 * ver + 9, 8, 1, true);
+
+          for (var f = 0; f < 9; f++) {
+            if (f !== 6) {
+              reserved[8][f] = true;
+              reserved[f][8] = true;
+            }
+          }
+          for (var f2 = 0; f2 < 8; f2++) {
+            reserved[8][size - 1 - f2] = true;
+            if (f2 < 7) reserved[size - 1 - f2][8] = true;
+          }
+
+          var bitIdx = 0;
+          var totalBits = allCW.length * 8;
+          var dirUp = true;
+          for (var col = size - 1; col > 0; col -= 2) {
+            if (col === 6) col--;
+            for (var step = 0; step < size; step++) {
+              var row = dirUp ? size - 1 - step : step;
+              for (var dc2 = 0; dc2 < 2; dc2++) {
+                var c2 = col - dc2;
+                if (!reserved[row][c2]) {
+                  var bit = 0;
+                  if (bitIdx < totalBits) {
+                    var cw = allCW[bitIdx >> 3];
+                    bit = (cw >> (7 - (bitIdx & 7))) & 1;
+                    bitIdx++;
+                  }
+                  matrix[row][c2] = bit;
+                }
+              }
+            }
+            dirUp = !dirUp;
+          }
+
+          var formatStr = '111011111000100';
+          for (var mr = 0; mr < size; mr++) {
+            for (var mc = 0; mc < size; mc++) {
+              if (!reserved[mr][mc] && (mr + mc) % 2 === 0) {
+                matrix[mr][mc] ^= 1;
+              }
+            }
+          }
+
+          var fBits = formatStr.split('').map(Number);
+          var cCoords = [0, 1, 2, 3, 4, 5, 7, 8];
+          for (var fi = 0; fi < 8; fi++) {
+            matrix[8][cCoords[fi]] = fBits[fi];
+          }
+          var rCoords = [7, 5, 4, 3, 2, 1, 0];
+          for (var fj = 0; fj < 7; fj++) {
+            matrix[rCoords[fj]][8] = fBits[8 + fj];
+          }
+          for (var fk = 0; fk < 7; fk++) {
+            matrix[size - 1 - fk][8] = fBits[fk];
+          }
+          for (var fl = 0; fl < 8; fl++) {
+            matrix[8][size - 8 + fl] = fBits[7 + fl];
+          }
+
+          return matrix;
+        }
+
+        function renderToCanvas(canvas, text) {
+          if (!canvas || !canvas.getContext) return;
+          var matrix = buildMatrix(text);
+          var n = matrix.length;
+          var ctx = canvas.getContext('2d');
+          var w = canvas.width;
+          var quiet = 3;
+          var cell = w / (n + quiet * 2);
+
+          ctx.fillStyle = '#F5ECFA';
+          ctx.fillRect(0, 0, w, w);
+
+          for (var r = 0; r < n; r++) {
+            for (var c = 0; c < n; c++) {
+              if (matrix[r][c] === 1) {
+                var isFinder =
+                  (r < 7 && c < 7) ||
+                  (r < 7 && c >= n - 7) ||
+                  (r >= n - 7 && c < 7);
+                ctx.fillStyle = isFinder ? '#4A1D6E' : '#5B2884';
+                var x = (c + quiet) * cell;
+                var y = (r + quiet) * cell;
+                var rad = cell * 0.22;
+                ctx.beginPath();
+                ctx.roundRect
+                  ? ctx.roundRect(x, y, cell + 0.35, cell + 0.35, rad)
+                  : ctx.rect(x, y, cell + 0.35, cell + 0.35);
+                ctx.fill();
+              }
+            }
+          }
+        }
+
+        return { renderToCanvas: renderToCanvas };
+      })();
+
+      function syncGuestAndQR() {
+        var displayName = getCurrentDisplayGuest();
+        greetingNameEl.textContent = displayName;
+        passGuestNameEl.textContent = displayName;
+
+        var countVal = guestCountEl.value || '2';
+        passGuestCountEl.textContent = 'عدد المدعوين: ' + countVal;
+
+        var qrPayload = 'LK-2027-05-07|' + displayName + '|G:' + countVal;
+        QRGenerator.renderToCanvas(qrCanvas, qrPayload);
+      }
+
+      (function initFromQueryParam() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var toParam = sanitizeGuestName(params.get('to') || '');
+          if (toParam) {
+            guestInputEl.value = toParam;
+          }
+        } catch (err) {
+          // Ignore malformed URLSearchParams
+        }
+        syncGuestAndQR();
+      })();
+
+      guestInputEl.addEventListener('input', syncGuestAndQR);
+      guestCountEl.addEventListener('change', syncGuestAndQR);
+
+      addCalBtn.addEventListener('click', function () {
+        var guestName = getCurrentDisplayGuest();
+        var icsLines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//LayanAndKarim//Engagement2027//AR',
+          'CALSCALE:GREGORIAN',
+          'METHOD:PUBLISH',
+          'BEGIN:VEVENT',
+          'UID:layan-karim-20270507@engagement.local',
+          'DTSTAMP:20270101T120000Z',
+          'DTSTART:20270507T160000Z',
+          'DTEND:20270507T200000Z',
+          'SUMMARY:حفل خطوبة ليان وكريم',
+          'DESCRIPTION:دعوة خاصة إلى ' + guestName + ' لحضور حفل خطوبة ليان وكريم الساعة 7:00 مساءً',
+          'LOCATION:صالة أولد هاوس - باب بيلّا، دمشق',
+          'STATUS:CONFIRMED',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ];
+
+        var blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var link = document.createElement('a');
+        link.href = url;
+        link.download = 'Layan-Karim-Engagement-2027.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      });
+
+      function fireLuxuryConfetti() {
+        var colors = ['#4A1D6E', '#7B4397', '#C8A2C8', '#EAD6FA', '#D4AF37', '#FFE082'];
+
+        function triggerBurst() {
+          if (typeof window.confetti !== 'function') return;
+          try {
+            window.confetti({
+              particleCount: 75,
+              spread: 75,
+              origin: { y: 0.65 },
+              colors: colors
+            });
+            setTimeout(function () {
+              window.confetti({
+                particleCount: 45,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0.1, y: 0.7 },
+                colors: colors
+              });
+              window.confetti({
+                particleCount: 45,
+                angle: 120,
+                spread: 55,
+                origin: { x: 0.9, y: 0.7 },
+                colors: colors
+              });
+            }, 220);
+          } catch (e) {
+            // Silent failure if confetti throws
+          }
+        }
+
+        if (typeof window.confetti === 'function') {
+          triggerBurst();
+          return;
+        }
+
+        if (confettiLoading) return;
+        confettiLoading = true;
+
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js';
+        script.async = true;
+        script.onload = function () {
+          confettiLoading = false;
+          triggerBurst();
+        };
+        script.onerror = function () {
+          confettiLoading = false;
+        };
+        document.head.appendChild(script);
+      }
+
+      function triggerRoyalStampDrop() {
+        keepsakePassCard.classList.add('is-stamped');
+
+        if (typeof window.gsap !== 'undefined') {
+          window.gsap.killTweensOf(stampOverlay);
+          window.gsap.set(stampOverlay, {
+            opacity: 0,
+            y: -window.innerHeight * 0.72,
+            scale: 2.35,
+            rotation: -28
+          });
+
+          var tl = window.gsap.timeline();
+          tl.to(stampOverlay, {
+            opacity: 0.96,
+            y: 0,
+            scale: 0.94,
+            rotation: -11,
+            duration: 0.55,
+            ease: 'power3.in'
+          })
+          .to(stampOverlay, {
+            scale: 1.04,
+            duration: 0.14,
+            ease: 'power1.out'
+          })
+          .to(stampOverlay, {
+            scale: 1,
+            duration: 0.24,
+            ease: 'elastic.out(1.2, 0.5)'
+          })
+          .fromTo(keepsakePassCard,
+            { scale: 0.985 },
+            { scale: 1, duration: 0.35, ease: 'elastic.out(1, 0.45)' },
+            0.52
+          );
+        } else {
+          stampOverlay.classList.add('is-visible-fallback');
+        }
+      }
+
+      rsvpForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (honeyInput && honeyInput.value.trim() !== '') {
+          return;
+        }
+
+        var now = Date.now();
+        try {
+          var lastTs = parseInt(localStorage.getItem(COOLDOWN_KEY) || '0', 10);
+          if (lastTs && now - lastTs < COOLDOWN_MS) {
+            var remaining = Math.ceil((COOLDOWN_MS - (now - lastTs)) / 1000);
+            rsvpFeedback.textContent = 'تم استلام تأكيدكم مسبقاً. يمكنكم التحديث بعد ' + remaining + ' ثانية.';
+            return;
+          }
+          localStorage.setItem(COOLDOWN_KEY, String(now));
+        } catch (err) {
+          // Proceed cleanly if localStorage is blocked
+        }
+
+        syncGuestAndQR();
+        isConfirmed = true;
+        rsvpFeedback.textContent = 'شكراً لتأكيد حضوركم، نسعد بلقائكم في ليلة العمر!';
+
+        triggerRoyalStampDrop();
+        fireLuxuryConfetti();
+      });
+
+      function drawCornerFloralOnCanvas(ctx, x, y, sx, sy) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(sx, sy);
+
+        ctx.strokeStyle = '#355E42';
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(14, 14);
+        ctx.quadraticCurveTo(92, 24, 152, 84);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(22, 18);
+        ctx.quadraticCurveTo(56, 78, 42, 144);
+        ctx.stroke();
+
+        function leaf(lx, ly, rot, sc) {
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.rotate(rot);
+          ctx.scale(sc, sc);
+          ctx.fillStyle = '#355E42';
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(-18, -14, -14, -38);
+          ctx.lineTo(0, -52);
+          ctx.lineTo(14, -38);
+          ctx.quadraticCurveTo(18, -14, 0, 0);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        leaf(54, 34, 2.2, 0.85);
+        leaf(92, 54, 2.5, 0.78);
+        leaf(34, 88, 3.3, 0.82);
+
+        ctx.save();
+        ctx.translate(42, 42);
+        ctx.rotate(-0.6);
+        var grad = ctx.createRadialGradient(0, -4, 4, 0, 0, 26);
+        grad.addColorStop(0, '#EAD6FA');
+        grad.addColorStop(0.55, '#7B3FA3');
+        grad.addColorStop(1, '#38105C');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, 20, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#EAD6FA';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, 11, 0.3, Math.PI * 1.6);
+        ctx.stroke();
+        ctx.restore();
+
+        function lilac(fx, fy, r) {
+          ctx.save();
+          ctx.translate(fx, fy);
+          ctx.fillStyle = '#C8A2C8';
+          for (var a = 0; a < 4; a++) {
+            ctx.rotate(Math.PI / 2);
+            ctx.beginPath();
+            ctx.ellipse(0, -r, r * 0.65, r, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#D4AF37';
+          ctx.beginPath();
+          ctx.arc(0, 0, r * 0.42, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        lilac(116, 68, 7);
+        lilac(138, 84, 5.5);
+        lilac(48, 128, 6.5);
+
+        ctx.restore();
+      }
+
+      function drawStampOnExportCanvas(ctx, cx, cy) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(-0.18);
+
+        var wax = ctx.createRadialGradient(-14, -14, 10, 0, 0, 74);
+        wax.addColorStop(0, '#A61D42');
+        wax.addColorStop(0.6, '#72112B');
+        wax.addColorStop(1, '#420515');
+        ctx.fillStyle = wax;
+        ctx.beginPath();
+        ctx.arc(0, 0, 72, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, 61, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(0, 0, 54, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#FFE699';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 20px Amiri, "Traditional Arabic", serif';
+        ctx.fillText('تم تأكيد الحضور', 0, -10);
+
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-42, 4);
+        ctx.lineTo(42, 4);
+        ctx.stroke();
+
+        ctx.font = 'bold 19px Amiri, "Traditional Arabic", serif';
+        ctx.fillText('ليلة العمر', 0, 31);
+        ctx.restore();
+      }
+
+      downloadCardBtn.addEventListener('click', function () {
+        var readyPromise = (document.fonts && document.fonts.ready)
+          ? Promise.race([document.fonts.ready, new Promise(function (res) { setTimeout(res, 600); })])
+          : Promise.resolve();
+
+        readyPromise.then(function () {
+          var W = 1080;
+          var H = 1520;
+          var canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          var ctx = canvas.getContext('2d');
+
+          var bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+          bgGrad.addColorStop(0, '#FCF9FE');
+          bgGrad.addColorStop(0.55, '#FAF7FC');
+          bgGrad.addColorStop(1, '#F3EAF8');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
+
+          var aura = ctx.createRadialGradient(W / 2, H * 0.34, 40, W / 2, H * 0.34, 540);
+          aura.addColorStop(0, 'rgba(233, 216, 244, 0.42)');
+          aura.addColorStop(1, 'rgba(233, 216, 244, 0)');
+          ctx.fillStyle = aura;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(123, 67, 151, 0.42)';
+          ctx.lineWidth = 3;
+          ctx.setLineDash([12, 9]);
+          ctx.strokeRect(36, 36, W - 72, H - 72);
+          ctx.restore();
+
+          ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(52, 52, W - 104, H - 104);
+
+          drawCornerFloralOnCanvas(ctx, 20, 20, 1.35, 1.35);
+          drawCornerFloralOnCanvas(ctx, W - 20, 20, -1.35, 1.35);
+          drawCornerFloralOnCanvas(ctx, 20, H - 20, 1.35, -1.35);
+          drawCornerFloralOnCanvas(ctx, W - 20, H - 20, -1.35, -1.35);
+
+          ctx.textAlign = 'center';
+          ctx.direction = 'rtl';
+
+          ctx.fillStyle = '#D4AF37';
+          ctx.font = '600 22px Cinzel, Georgia, serif';
+          ctx.fillText('ENGAGEMENT INVITATION', W / 2, 170);
+
+          ctx.fillStyle = '#4A1D6E';
+          ctx.font = '36px Amiri, "Traditional Arabic", serif';
+          ctx.fillText('تكتمل فرحتنا بحضوركم، وتزدان ليلتنا بنور لقائكم', W / 2, 245);
+
+          ctx.fillStyle = '#4A1D6E';
+          ctx.font = 'bold 112px Amiri, "Traditional Arabic", serif';
+          ctx.fillText('ليان  &  كريم', W / 2, 395);
+
+          var divGrad = ctx.createLinearGradient(220, 445, W - 220, 445);
+          divGrad.addColorStop(0, 'rgba(212,175,55,0)');
+          divGrad.addColorStop(0.5, '#D4AF37');
+          divGrad.addColorStop(1, 'rgba(212,175,55,0)');
+          ctx.strokeStyle = divGrad;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(220, 445);
+          ctx.lineTo(W - 220, 445);
+          ctx.stroke();
+
+          var guestName = getCurrentDisplayGuest();
+          var guestCount = guestCountEl.value || '2';
+
+          ctx.fillStyle = 'rgba(234, 220, 245, 0.45)';
+          ctx.strokeStyle = 'rgba(123, 67, 151, 0.35)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(140, 490, W - 280, 185, 22) : ctx.rect(140, 490, W - 280, 185);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#7B4397';
+          ctx.font = '30px Tajawal, Tahoma, sans-serif';
+          ctx.fillText('دعوة خاصة إلى', W / 2, 545);
+
+          ctx.fillStyle = '#4A1D6E';
+          ctx.font = 'bold 52px Amiri, "Traditional Arabic", serif';
+          ctx.fillText(guestName, W / 2, 612);
+
+          ctx.fillStyle = '#72112B';
+          ctx.font = '600 26px Tajawal, Tahoma, sans-serif';
+          ctx.fillText('عدد المدعوين: ' + guestCount, W / 2, 655);
+
+          ctx.fillStyle = '#72112B';
+          ctx.font = 'bold 38px Amiri, "Traditional Arabic", serif';
+          ctx.fillText('الجمعة 7 مايو 2027 — الساعة 7:00 مساءً', W / 2, 765);
+
+          ctx.fillStyle = '#4A1D6E';
+          ctx.font = 'bold 36px Amiri, "Traditional Arabic", serif';
+          ctx.fillText('صالة أولد هاوس — باب بيلّا، دمشق', W / 2, 830);
+
+          ctx.fillStyle = '#F5ECFA';
+          ctx.strokeStyle = 'rgba(74, 29, 110, 0.32)';
+          ctx.lineWidth = 2.5;
+          var qrBoxSize = 330;
+          var qrBoxX = (W - qrBoxSize) / 2;
+          var qrBoxY = 910;
+          ctx.beginPath();
+          ctx.roundRect ? ctx.roundRect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize + 44, 24) : ctx.rect(qrBoxX, qrBoxY, qrBoxSize, qrBoxSize + 44);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.drawImage(qrCanvas, qrBoxX + 20, qrBoxY + 18, qrBoxSize - 40, qrBoxSize - 40);
+
+          ctx.fillStyle = '#4A1D6E';
+          ctx.font = '600 24px Tajawal, Tahoma, sans-serif';
+          ctx.fillText('رمز الدخول الشخصي', W / 2, qrBoxY + qrBoxSize + 24);
+
+          if (isConfirmed) {
+            drawStampOnExportCanvas(ctx, W - 210, 1215);
+          }
+
+          ctx.fillStyle = '#7B4397';
+          ctx.font = '26px Amiri, "Traditional Arabic", serif';
+          ctx.fillText('بحضوركم تكتمل فرحتنا', W / 2, 1390);
+
+          var pngUrl = canvas.toDataURL('image/png');
+          var link = document.createElement('a');
+          link.href = pngUrl;
+          link.download = 'Layan-Karim-Invitation.png';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+        });
+      });
+    })();
+  </script>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel:wght@600&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  .reesha-footer {
+    --sig-gold-dark: #8E6533;
+    --sig-gold-mid: #C9A25D;
+    --sig-gold-light: #E8CFA0;
+    --sig-text-muted: #9A7B56;
+
+    width: 100%;
+    padding: 36px 16px 28px;
+    margin-top: 40px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid rgba(201, 162, 93, 0.22);
+  }
+
+  .reesha-signature-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    opacity: 0.88;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .reesha-signature-link:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+
+  .reesha-svg-logo {
+    width: 145px;
+    height: auto;
+    overflow: visible;
+  }
+
+  .reesha-credit-note {
+    margin-top: 6px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 11px;
+    color: var(--sig-text-muted);
+    letter-spacing: 0.5px;
+    opacity: 0.85;
+  }
+</style>
+
+<footer class="reesha-footer" id="reesha-signature">
+    <a href="https://instagram.com/reesha_invitations10" target="_blank" rel="noopener noreferrer" class="reesha-signature-link" aria-label="ريشة للدعوات الرقمية">
+    
+    <svg class="reesha-svg-logo" viewBox="0 0 240 215" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+                <linearGradient id="reeshaMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#8E6533" />
+          <stop offset="35%" stop-color="#C9A25D" />
+          <stop offset="65%" stop-color="#E6C994" />
+          <stop offset="100%" stop-color="#7A5226" />
+        </linearGradient>
+      </defs>
+
+            <g fill="none" stroke="url(#reeshaMetallic)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="74" y="48" width="92" height="58" rx="3" />
+                <polyline points="74,48 120,20 166,48" />
+                <line x1="74" y1="48" x2="103" y2="75" />
+        <line x1="166" y1="48" x2="137" y2="75" />
+        <line x1="74" y1="106" x2="102" y2="81" />
+        <line x1="166" y1="106" x2="138" y2="81" />
+      </g>
+
+            <g direction="ltr">
+        <text x="115" y="92" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="bold">S</text>
+        <text x="127" y="96" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="bold" opacity="0.92">R</text>
+      </g>
+
+            <g fill="none" stroke="url(#reeshaMetallic)" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 138 56 C 147 34, 166 18, 187 11 C 183 27, 173 42, 158 51 C 150 56, 143 57, 138 56 Z" stroke-width="2" fill="rgba(201, 162, 93, 0.12)" />
+                <path d="M 131 66 Q 158 38 187 11" stroke-width="1.8" />
+                <line x1="154" y1="36" x2="163" y2="38" stroke-width="1.3" />
+        <line x1="163" y1="27" x2="173" y2="29" stroke-width="1.3" />
+        <line x1="147" y1="45" x2="155" y2="47" stroke-width="1.3" />
+      </g>
+
+            <text x="120" y="150" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Amiri', serif" font-size="36" font-weight="700">ريشة</text>
+
+            <text x="120" y="176" direction="ltr" text-anchor="middle" fill="url(#reeshaMetallic)" font-family="'Cinzel', Georgia, serif" font-size="14" font-weight="600" letter-spacing="5">REESHA</text>
+
+            <text x="120" y="196" direction="ltr" text-anchor="middle" fill="#9A7B56" font-family="'Tajawal', sans-serif" font-size="9.5" letter-spacing="1">DIGITAL INVITATIONS • للدعوات الرقمية</text>
+    </svg>
+
+    <span class="reesha-credit-note">صُمّم بكل حب وإتقان • By Salam</span>
+  </a>
+</footer>
+
+<script>
+if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+  gsap.from("#reesha-signature", {
+    opacity: 0,
+    y: 20,
+    duration: 1,
+    ease: "power2.out",
+    scrollTrigger: {
+      trigger: "#reesha-signature",
+      start: "top 95%"
+    }
+  });
+}
+</script>
+</body>
+</html>

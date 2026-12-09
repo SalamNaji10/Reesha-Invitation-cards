@@ -4689,6 +4689,17 @@
         motif: 'twin-rings'
       },
       {
+        id: 'e3',
+        title: 'قالب e3: دعوة خطوبة ملكية — ليان وكريم',
+        description: 'بوابة ستارة حريرية ليلكية مع باقة ورد جوري بنفسجي تفاعلية، تقويم بخاتم ألماس، بطاقة دخول شخصية مع رمز QR وختم تأكيد الحضور.',
+        category: 'engagement',
+        categoryLabel: 'دعوة خطوبة',
+        path: 'e3/index.html',
+        monogram: 'SR',
+        accent: 'burgundy',
+        motif: 'royal-curtain'
+      },
+      {
         id: 'g1',
         title: 'قالب g1: تخرج مميز',
         description: 'إطلالة احتفالية مشرقة لتخليد لحظة التخرج والنجاح الأكاديمي.',
@@ -5058,6 +5069,25 @@ item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
             motifGraphic = `
               <path d="M77 112 V92 A15 15 0 0 1 107 92 V112 Z" fill="none" class="reesha-svg-gold-stroke" stroke-width="1.6" />
               <circle cx="92" cy="94" r="5" class="reesha-svg-gold-fill" />
+            `;
+            break;
+          case 'royal-curtain':
+            motifGraphic = `
+              <!-- ستارة حريرية مزدوجة -->
+              <path d="M64 44 Q90 44 90 148 Q90 148 64 148 Z" fill="#D8BFEF" opacity="0.96" />
+              <path d="M90 44 Q116 44 116 148 Q116 148 90 148 Z" fill="#D8BFEF" opacity="0.78" />
+              <path d="M72 44 Q74 82 72 148 M78 44 Q80 82 78 148 M98 44 Q96 82 98 148 M104 44 Q102 82 104 148" stroke="#4A1D6E" stroke-width="1.1" opacity="0.5" stroke-linecap="round" />
+              <!-- خاتم الألماس الذهبي -->
+              <circle cx="90" cy="64" r="10" fill="#FAF7FC" stroke="#D4AF37" stroke-width="2.2" />
+              <circle cx="90" cy="64" r="4" fill="#D4AF37" />
+              <!-- باقة ورد جوري بنفسجي -->
+              <ellipse cx="76" cy="130" rx="13" ry="8" fill="#72112B" opacity="0.92" transform="rotate(-20 76 130)" />
+              <ellipse cx="104" cy="130" rx="13" ry="8" fill="#D8BFEF" opacity="0.92" transform="rotate(20 104 130)" />
+              <circle cx="90" cy="124" r="10" fill="#72112B" opacity="0.88" />
+              <circle cx="90" cy="120" r="4.5" fill="#FAF7FC" />
+              <!-- ومضات ذهبية -->
+              <path d="M60 92 L64 92 L62 88 L62 84 L66 84 L64 88 L68 88 L66 92 L70 92 L68 96 L64 96 L62 92 Z" fill="#D4AF37" />
+              <path d="M116 102 L120 102 L118 98 L118 94 L122 94 L120 98 L124 98 L122 102 L126 102 L124 106 L120 106 L118 102 Z" fill="#D4AF37" opacity="0.9" />
             `;
             break;
           default:
