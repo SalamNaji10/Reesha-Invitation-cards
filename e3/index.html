@@ -2124,9 +2124,13 @@
 
         var AudioCtor = window.AudioContext || window.webkitAudioContext;
         var ctx = null;
-        var filterNode = null;
+        var warmFilter = null;
         var masterGain = null;
+        var delayNode = null;
+        var echoFilter = null;
+        var feedbackGain = null;
         var suspendTimer = null;
+        var frameId = null;
         var isPlaying = false;
         var isUserMuted = false;
         var isReduced = false;
@@ -2134,22 +2138,33 @@
         var started = false;
         var seqIndex = 0;
         var noteCursor = 0;
-        var frameId = null;
+        var padChordIndex = 0;
+        var padNextTime = 0;
 
-        var BEAT_SEC = 1.12;
-        var FADE_SEC = 1.2;
-        var OUTPUT_GAIN = 0.045;
+        var BEAT_SEC = 0.45;
         var LOOKAHEAD_SEC = 0.2;
+        var MASTER_TARGET = 0.055;
+        var FADE_IN_SEC = 1.4;
+        var FADE_OUT_SEC = 0.6;
+
+        var PAD_CHORD_SEC = 3.6;
+        var PAD_ATTACK_SEC = 1.1;
+        var PAD_RELEASE_SEC = 1.8;
+        var PAD_VOICE_GAIN = 0.013;
+
+        var HARP_ATTACK_SEC = 0.035;
+        var HARP_DECAY_SEC = 2.1;
 
         var MELODY = [
-          { f: 349.23, b: 1 },
-          { f: 440.00, b: 1 },
-          { f: 523.25, b: 1 },
-          { f: 659.25, b: 1 },
-          { f: 587.33, b: 1 },
-          { f: 523.25, b: 1 },
-          { f: 440.00, b: 1 },
-          { f: 392.00, b: 1 }
+          369.99, 440.00, 587.33, 739.99, 659.25, 587.33, 493.88, 587.33,
+          493.88, 587.33, 783.99, 739.99, 659.25, 587.33, 554.37, 659.25
+        ];
+
+        var PAD_CHORDS = [
+          [146.83, 220.00, 293.66, 329.63, 369.99],
+          [123.47, 220.00, 246.94, 293.66, 369.99],
+          [98.00, 196.00, 246.94, 293.66, 369.99],
+          [110.00, 220.00, 277.18, 329.63, 369.99]
         ];
 
         function boot() {
@@ -2165,51 +2180,112 @@
             ctx = null;
             return null;
           }
-          filterNode = ctx.createBiquadFilter();
-          filterNode.type = 'lowpass';
-          filterNode.frequency.value = 760;
-          filterNode.Q.value = 1;
+
+          warmFilter = ctx.createBiquadFilter();
+          warmFilter.type = 'lowpass';
+          warmFilter.frequency.value = 1150;
+          warmFilter.Q.value = 0.7;
 
           masterGain = ctx.createGain();
           masterGain.gain.value = 0;
 
-          var outputGain = ctx.createGain();
-          outputGain.gain.value = OUTPUT_GAIN;
+          delayNode = ctx.createDelay(0.36);
+          delayNode.delayTime.value = 0.36;
 
-          filterNode.connect(masterGain);
-          masterGain.connect(outputGain);
-          outputGain.connect(ctx.destination);
+          echoFilter = ctx.createBiquadFilter();
+          echoFilter.type = 'lowpass';
+          echoFilter.frequency.value = 850;
+
+          feedbackGain = ctx.createGain();
+          feedbackGain.gain.value = 0.30;
+
+          warmFilter.connect(masterGain);
+          warmFilter.connect(delayNode);
+          delayNode.connect(echoFilter);
+          echoFilter.connect(feedbackGain);
+          feedbackGain.connect(masterGain);
+          feedbackGain.connect(delayNode);
+
+          masterGain.connect(ctx.destination);
           return ctx;
         }
-        function playNote(frequency, when, duration) {
+
+        function playHarpNote(frequency, when) {
           if (!ctx) {
             return;
           }
           var t = Math.max(when, ctx.currentTime + 0.02);
-          var stopAt = t + duration;
-          var attack = 0.05;
+          var stopAt = t + HARP_ATTACK_SEC + HARP_DECAY_SEC + 0.05;
 
           var env = ctx.createGain();
           env.gain.setValueAtTime(0, t);
-          env.gain.linearRampToValueAtTime(1, t + attack);
-          env.gain.exponentialRampToValueAtTime(0.001, stopAt);
-          env.connect(filterNode);
+          env.gain.linearRampToValueAtTime(1, t + HARP_ATTACK_SEC);
+          env.gain.exponentialRampToValueAtTime(0.001, t + HARP_ATTACK_SEC + HARP_DECAY_SEC);
 
-          var oscSine = ctx.createOscillator();
-          oscSine.type = 'sine';
-          oscSine.frequency.setValueAtTime(frequency, t);
+          var noteFilter = ctx.createBiquadFilter();
+          noteFilter.type = 'lowpass';
+          noteFilter.Q.value = 1;
+          noteFilter.frequency.setValueAtTime(1400, t);
+          noteFilter.frequency.exponentialRampToValueAtTime(480, t + HARP_ATTACK_SEC + HARP_DECAY_SEC);
 
-          var oscTriangle = ctx.createOscillator();
-          oscTriangle.type = 'triangle';
-          oscTriangle.frequency.setValueAtTime(frequency * 0.997, t);
+          env.connect(noteFilter);
+          noteFilter.connect(warmFilter);
 
-          oscSine.connect(env);
-          oscTriangle.connect(env);
+          var osc = ctx.createOscillator();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(frequency, t);
 
-          oscSine.start(t);
-          oscTriangle.start(t);
-          oscSine.stop(stopAt + 0.1);
-          oscTriangle.stop(stopAt + 0.1);
+          var harmOsc = ctx.createOscillator();
+          harmOsc.type = 'sine';
+          harmOsc.frequency.setValueAtTime(frequency * 2, t);
+
+          var harmGain = ctx.createGain();
+          harmGain.gain.value = 0.15;
+
+          osc.connect(env);
+          harmOsc.connect(harmGain);
+          harmGain.connect(env);
+
+          osc.start(t);
+          harmOsc.start(t);
+          osc.stop(stopAt);
+          harmOsc.stop(stopAt);
+        }
+
+        function playPadChord(chordIndex, when) {
+          if (!ctx) {
+            return;
+          }
+          var t = Math.max(when, ctx.currentTime + 0.02);
+          var chord = PAD_CHORDS[chordIndex];
+          var releaseStart = t + PAD_CHORD_SEC;
+          var stopAt = releaseStart + PAD_RELEASE_SEC + 0.05;
+
+          for (var i = 0; i < chord.length; i++) {
+            var freq = chord[i];
+            var env = ctx.createGain();
+            env.gain.setValueAtTime(0, t);
+            env.gain.linearRampToValueAtTime(PAD_VOICE_GAIN, t + PAD_ATTACK_SEC);
+            env.gain.setValueAtTime(PAD_VOICE_GAIN, releaseStart);
+            env.gain.exponentialRampToValueAtTime(0.001, stopAt);
+            env.connect(warmFilter);
+
+            var oscSine = ctx.createOscillator();
+            oscSine.type = 'sine';
+            oscSine.frequency.setValueAtTime(freq, t);
+
+            var oscTri = ctx.createOscillator();
+            oscTri.type = 'triangle';
+            oscTri.frequency.setValueAtTime(freq * 0.997, t);
+
+            oscSine.connect(env);
+            oscTri.connect(env);
+
+            oscSine.start(t);
+            oscTri.start(t);
+            oscSine.stop(stopAt);
+            oscTri.stop(stopAt);
+          }
         }
 
         function scheduler() {
@@ -2217,12 +2293,19 @@
             return;
           }
           var now = ctx.currentTime;
+
           while (noteCursor <= now + LOOKAHEAD_SEC) {
-            var note = MELODY[seqIndex];
-            playNote(note.f, noteCursor, BEAT_SEC * 0.9);
+            playHarpNote(MELODY[seqIndex], noteCursor);
             seqIndex = (seqIndex + 1) % MELODY.length;
-            noteCursor += BEAT_SEC * note.b;
+            noteCursor += BEAT_SEC;
           }
+
+          if (now >= padNextTime - 0.01) {
+            playPadChord(padChordIndex, padNextTime);
+            padChordIndex = (padChordIndex + 1) % PAD_CHORDS.length;
+            padNextTime += PAD_CHORD_SEC;
+          }
+
           frameId = window.requestAnimationFrame(scheduler);
         }
 
@@ -2256,12 +2339,14 @@
           reducedLocked = true;
           seqIndex = 0;
           noteCursor = ctx.currentTime + 0.05;
+          padChordIndex = 0;
+          padNextTime = ctx.currentTime + 0.1;
           if (frameId === null) {
             scheduler();
           }
           masterGain.gain.cancelScheduledValues(ctx.currentTime);
           masterGain.gain.setValueAtTime(masterGain.gain.value, ctx.currentTime);
-          masterGain.gain.linearRampToValueAtTime(OUTPUT_GAIN, ctx.currentTime + FADE_SEC);
+          masterGain.gain.linearRampToValueAtTime(MASTER_TARGET, ctx.currentTime + FADE_IN_SEC);
           notify();
         }
 
@@ -2274,7 +2359,7 @@
           if (ctx && masterGain) {
             masterGain.gain.cancelScheduledValues(ctx.currentTime);
             masterGain.gain.setValueAtTime(masterGain.gain.value, ctx.currentTime);
-            masterGain.gain.linearRampToValueAtTime(0, ctx.currentTime + FADE_SEC);
+            masterGain.gain.linearRampToValueAtTime(0, ctx.currentTime + FADE_OUT_SEC);
           }
           suspendTimer = setTimeout(function () {
             try {
@@ -2282,7 +2367,7 @@
                 ctx.suspend();
               }
             } catch (err) {}
-          }, (FADE_SEC + 0.25) * 1000);
+          }, (FADE_OUT_SEC + 0.25) * 1000);
           notify();
         }
 
@@ -2327,7 +2412,8 @@
           pause: pause,
           toggle: toggle,
           isActive: isActive,
-          setReducedMotion: setReducedMotion
+          setReducedMotion: setReducedMotion,
+          onStateChange: null
         };
       })();
 
