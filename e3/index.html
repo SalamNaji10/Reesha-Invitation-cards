@@ -278,10 +278,6 @@
        2. MANDATORY RE-CLOSE INVITATION BUTTON (ONLY VISIBLE AFTER OPEN)
        ===================================================================== */
     #close-invitation-btn {
-      position: fixed;
-      top: max(14px, env(safe-area-inset-top));
-      inset-inline-start: 14px;
-      z-index: 800;
       min-height: 48px;
       padding: 10px 18px;
       border-radius: 999px;
@@ -334,6 +330,74 @@
     #close-invitation-btn:focus-visible {
       outline: 2px solid var(--royal-purple);
       outline-offset: 3px;
+    }
+
+    /* =====================================================================
+       2.5. TOP-START FLOATING ACTIONS CONTAINER (RE-CLOSE + MUSIC TOGGLE)
+       ===================================================================== */
+    #top-start-floats {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      inset-inline-start: 14px;
+      z-index: 810;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #music-toggle-btn {
+      min-height: 48px;
+      min-width: 48px;
+      border-radius: 999px;
+      border: 1px solid rgba(123, 67, 151, 0.32);
+      background: rgba(250, 247, 252, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #4A1D6E;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        0 6px 20px rgba(74, 29, 110, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition:
+        opacity 0.5s ease,
+        visibility 0.5s ease,
+        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+      padding: 0;
+    }
+
+    #music-toggle-btn.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #music-toggle-btn:hover {
+      background: #FFFFFF;
+    }
+
+    #music-toggle-btn:active {
+      transform: scale(0.97);
+    }
+
+    #music-toggle-btn:focus-visible {
+      outline: 2px solid var(--royal-purple);
+      outline-offset: 3px;
+    }
+
+    #music-toggle-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
     }
 
     /* =====================================================================
@@ -1634,8 +1698,9 @@
   </div>
 
   <!-- =======================================================================
-       MANDATORY FLOATING RE-CLOSE INVITATION BUTTON (ONLY AFTER OPEN)
+       TOP-START FLOATING ACTIONS: RE-CLOSE INVITATION + AMBIENT MUSIC TOGGLE
        ======================================================================= -->
+  <div id="top-start-floats">
   <button
     id="close-invitation-btn"
     type="button"
@@ -1663,6 +1728,45 @@
     </svg>
     <span>إغلاق الدعوة</span>
   </button>
+    <button
+      id="music-toggle-btn"
+      type="button"
+      aria-label="تشغيل الموسيقى"
+      aria-pressed="false"
+      aria-hidden="true"
+    >
+      <svg
+        class="music-svg-on"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        style="display: none;"
+      >
+        <circle cx="9" cy="17" r="2" />
+        <path d="M9 15V4" />
+        <path d="M9 4L5 6" />
+      </svg>
+      <svg
+        class="music-svg-off"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="9" cy="17" r="2" />
+        <path d="M9 15V4" />
+        <path d="M9 4L5 6" />
+        <path d="M22 2L2 22" />
+      </svg>
+    </button>
+  </div>
 
   <!-- =======================================================================
        TACTILE COTTON PAPER INVITATION STAGE (UNVEILED AFTER CURTAIN OPENS)
@@ -2015,6 +2119,217 @@
   <script>
     (function () {
       'use strict';
+      window.ReeshaAmbientAudio = (function () {
+        'use strict';
+
+        var AudioCtor = window.AudioContext || window.webkitAudioContext;
+        var ctx = null;
+        var filterNode = null;
+        var masterGain = null;
+        var suspendTimer = null;
+        var isPlaying = false;
+        var isUserMuted = false;
+        var isReduced = false;
+        var reducedLocked = false;
+        var started = false;
+        var seqIndex = 0;
+        var noteCursor = 0;
+        var frameId = null;
+
+        var BEAT_SEC = 1.12;
+        var FADE_SEC = 1.2;
+        var OUTPUT_GAIN = 0.045;
+        var LOOKAHEAD_SEC = 0.2;
+
+        var MELODY = [
+          { f: 349.23, b: 1 },
+          { f: 440.00, b: 1 },
+          { f: 523.25, b: 1 },
+          { f: 659.25, b: 1 },
+          { f: 587.33, b: 1 },
+          { f: 523.25, b: 1 },
+          { f: 440.00, b: 1 },
+          { f: 392.00, b: 1 }
+        ];
+
+        function boot() {
+          if (ctx) {
+            return ctx;
+          }
+          if (!AudioCtor) {
+            return null;
+          }
+          try {
+            ctx = new AudioCtor();
+          } catch (err) {
+            ctx = null;
+            return null;
+          }
+          filterNode = ctx.createBiquadFilter();
+          filterNode.type = 'lowpass';
+          filterNode.frequency.value = 760;
+          filterNode.Q.value = 1;
+
+          masterGain = ctx.createGain();
+          masterGain.gain.value = 0;
+
+          var outputGain = ctx.createGain();
+          outputGain.gain.value = OUTPUT_GAIN;
+
+          filterNode.connect(masterGain);
+          masterGain.connect(outputGain);
+          outputGain.connect(ctx.destination);
+          return ctx;
+        }
+        function playNote(frequency, when, duration) {
+          if (!ctx) {
+            return;
+          }
+          var t = Math.max(when, ctx.currentTime + 0.02);
+          var stopAt = t + duration;
+          var attack = 0.05;
+
+          var env = ctx.createGain();
+          env.gain.setValueAtTime(0, t);
+          env.gain.linearRampToValueAtTime(1, t + attack);
+          env.gain.exponentialRampToValueAtTime(0.001, stopAt);
+          env.connect(filterNode);
+
+          var oscSine = ctx.createOscillator();
+          oscSine.type = 'sine';
+          oscSine.frequency.setValueAtTime(frequency, t);
+
+          var oscTriangle = ctx.createOscillator();
+          oscTriangle.type = 'triangle';
+          oscTriangle.frequency.setValueAtTime(frequency * 0.997, t);
+
+          oscSine.connect(env);
+          oscTriangle.connect(env);
+
+          oscSine.start(t);
+          oscTriangle.start(t);
+          oscSine.stop(stopAt + 0.1);
+          oscTriangle.stop(stopAt + 0.1);
+        }
+
+        function scheduler() {
+          if (!ctx) {
+            return;
+          }
+          var now = ctx.currentTime;
+          while (noteCursor <= now + LOOKAHEAD_SEC) {
+            var note = MELODY[seqIndex];
+            playNote(note.f, noteCursor, BEAT_SEC * 0.9);
+            seqIndex = (seqIndex + 1) % MELODY.length;
+            noteCursor += BEAT_SEC * note.b;
+          }
+          frameId = window.requestAnimationFrame(scheduler);
+        }
+
+        function notify() {
+          var cb = window.ReeshaAmbientAudio.onStateChange;
+          if (typeof cb === 'function') {
+            cb(isPlaying && !isUserMuted);
+          }
+        }
+
+        function start() {
+          boot();
+          if (!ctx) {
+            return;
+          }
+          if (isReduced && !reducedLocked) {
+            return;
+          }
+          try {
+            if (ctx.state === 'suspended') {
+              ctx.resume();
+            }
+          } catch (err) {}
+          if (suspendTimer) {
+            clearTimeout(suspendTimer);
+            suspendTimer = null;
+          }
+          isPlaying = true;
+          isUserMuted = false;
+          started = true;
+          reducedLocked = true;
+          seqIndex = 0;
+          noteCursor = ctx.currentTime + 0.05;
+          if (frameId === null) {
+            scheduler();
+          }
+          masterGain.gain.cancelScheduledValues(ctx.currentTime);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, ctx.currentTime);
+          masterGain.gain.linearRampToValueAtTime(OUTPUT_GAIN, ctx.currentTime + FADE_SEC);
+          notify();
+        }
+
+        function pause() {
+          isPlaying = false;
+          if (frameId !== null) {
+            window.cancelAnimationFrame(frameId);
+            frameId = null;
+          }
+          if (ctx && masterGain) {
+            masterGain.gain.cancelScheduledValues(ctx.currentTime);
+            masterGain.gain.setValueAtTime(masterGain.gain.value, ctx.currentTime);
+            masterGain.gain.linearRampToValueAtTime(0, ctx.currentTime + FADE_SEC);
+          }
+          suspendTimer = setTimeout(function () {
+            try {
+              if (ctx && ctx.state !== 'closed') {
+                ctx.suspend();
+              }
+            } catch (err) {}
+          }, (FADE_SEC + 0.25) * 1000);
+          notify();
+        }
+
+        function toggle() {
+          if (isPlaying && !isUserMuted) {
+            isUserMuted = true;
+            pause();
+          } else {
+            reducedLocked = true;
+            start();
+          }
+        }
+
+        function isActive() {
+          return isPlaying && !isUserMuted;
+        }
+
+        function setReducedMotion(reduced) {
+          isReduced = reduced;
+          if (isReduced && !started) {
+            isUserMuted = true;
+            pause();
+            notify();
+          }
+        }
+
+        function updateReducedMotion() {
+          var reduced = false;
+          if (window.matchMedia) {
+            reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          }
+          setReducedMotion(reduced);
+        }
+
+        updateReducedMotion();
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener) {
+          window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', updateReducedMotion);
+        }
+
+        return {
+          start: start,
+          pause: pause,
+          toggle: toggle,
+          isActive: isActive,
+          setReducedMotion: setReducedMotion
+        };
+      })();
 
       var curtain = document.getElementById('pre-reveal-curtain');
       var trigger = document.getElementById('bouquet-trigger');
@@ -2029,6 +2344,7 @@
       var starCanvas = document.getElementById('star-wipe-canvas');
       var stage = document.getElementById('invitation-stage');
       var closeBtn = document.getElementById('close-invitation-btn');
+      var musicBtn = document.getElementById('music-toggle-btn');
 
       var isOpened = false;
       var isTransitioning = false;
@@ -2041,6 +2357,21 @@
 
       function prefersReducedMotion() {
         return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+
+      function syncMusicUI() {
+        if (!musicBtn) {
+          return;
+        }
+        var active = window.ReeshaAmbientAudio.isActive();
+        var onIcon = musicBtn.querySelector('.music-svg-on');
+        var offIcon = musicBtn.querySelector('.music-svg-off');
+        if (onIcon && offIcon) {
+          onIcon.style.display = active ? 'block' : 'none';
+          offIcon.style.display = active ? 'none' : 'block';
+        }
+        musicBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        musicBtn.setAttribute('aria-label', active ? 'إيقاف الموسيقى' : 'تشغيل الموسيقى');
       }
 
       function initScrollRevealAnimations() {
@@ -2342,6 +2673,8 @@
 
         closeBtn.classList.add('is-visible');
         closeBtn.setAttribute('aria-hidden', 'false');
+        musicBtn.classList.add('is-visible');
+        musicBtn.setAttribute('aria-hidden', 'false');
 
         isOpened = true;
         isTransitioning = false;
@@ -2375,6 +2708,8 @@
 
         closeBtn.classList.remove('is-visible');
         closeBtn.setAttribute('aria-hidden', 'true');
+        musicBtn.classList.remove('is-visible');
+        musicBtn.setAttribute('aria-hidden', 'true');
 
         isOpened = false;
         isTransitioning = false;
@@ -2462,6 +2797,7 @@
             });
           }, 520);
         }
+        window.ReeshaAmbientAudio.start();
       }
 
       function closeInvitation() {
@@ -2469,6 +2805,7 @@
         isTransitioning = true;
         clearSafetyTimer();
 
+        window.ReeshaAmbientAudio.pause();
         closeBtn.classList.remove('is-visible');
         closeBtn.setAttribute('aria-hidden', 'true');
 
@@ -2525,6 +2862,22 @@
       });
 
       closeBtn.addEventListener('click', closeInvitation);
+
+      window.ReeshaAmbientAudio.onStateChange = syncMusicUI;
+
+      if (musicBtn) {
+        musicBtn.addEventListener('click', function () {
+          window.ReeshaAmbientAudio.toggle();
+        });
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          window.ReeshaAmbientAudio.pause();
+        }
+      });
+
+      syncMusicUI();
 
       startBreathingMotion();
       window.addEventListener('load', function () {
