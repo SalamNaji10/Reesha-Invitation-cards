@@ -127,11 +127,60 @@
       justify-content: center;
       overflow: hidden;
       perspective: 1200px;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .curtain-overlay.is-hidden {
+      opacity: 0;
       pointer-events: none;
       visibility: hidden;
+    }
+
+    /* Re-close invitation button — hidden while the curtain is closed */
+    #close-invitation-btn {
+      position: fixed;
+      top: clamp(16px, 4vh, 26px);
+      left: 50%;
+      transform: translateX(-50%);
+      min-height: 48px;
+      padding: 10px 22px;
+      z-index: -1;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      border: 1.5px solid var(--gold-champagne);
+      border-radius: 26px 6px 26px 6px;
+      background: var(--navy-velvet);
+      color: var(--gold-champagne);
+      font-family: var(--font-sans-ar);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #close-invitation-btn.is-visible {
+      z-index: 110;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #close-invitation-btn:hover {
+      border-color: var(--gold-antique);
+      color: #FFF2D6;
+    }
+
+    #close-invitation-btn:focus-visible {
+      outline: 2px solid var(--gold-champagne);
+      outline-offset: 3px;
     }
 
     /* Deep Navy Velvet Curtain Panels (Parallax Layers) */
@@ -263,11 +312,12 @@
       position: relative;
       width: 100%;
       height: 150px;
+      min-height: 48px;
       z-index: 10;
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
+      pointer-events: auto;
     }
 
     .satin-ribbon-half {
@@ -1600,6 +1650,15 @@
     </div>
   </section>
 
+  <button
+    id="close-invitation-btn"
+    type="button"
+    class="close-invitation-btn"
+    aria-label="إغلاق الدعوة وإعادة الستار الكحلية والشريط البيج"
+  >
+    إغلاق الدعوة
+  </button>
+
   <!-- ============================================================
        BACKGROUND AUDIO & FLOATING 48x48px AUDIO TOGGLE BUTTON
        ============================================================ -->
@@ -2079,6 +2138,7 @@
 
         const ribbonRight = document.getElementById('ribbonRight');
         const ribbonLeft = document.getElementById('ribbonLeft');
+        const ribbonAssembly = document.getElementById('ribbonAssembly');
         const waxSealBtn = document.getElementById('waxSealBtn');
 
         const storybookCard = document.getElementById('storybookCard');
@@ -2118,19 +2178,6 @@
         // Skip continuous motion loops on slow connections (2g / slow-2g / 3g)
         const isLowData = navigator.connection && /^(2g|slow-2g|3g)$/.test(navigator.connection.effectiveType);
 
-        // Auto-hide curtain on DOMContentLoaded; never wait for window.onload,
-        // web fonts, or media. Guaranteed to run within 1500ms on slow networks.
-        function hideCurtain() {
-          curtain.classList.add('is-hidden');
-          document.body.classList.remove('curtain-locked');
-          storybookCard.style.opacity = '1';
-          storybookCard.style.transform = 'none';
-          audioToggleBtn.classList.add('is-visible');
-          floaterTweens.forEach(function (t) { t.kill(); });
-          if (window.ScrollTrigger) { ScrollTrigger.refresh(); }
-          initScrollChoreography();
-        }
-        hideCurtain();
 
         // ============================================================
         // STAGE 1: 12 FLOATING ORNAMENTS SINE-WAVE MOTION
@@ -2643,8 +2690,14 @@
           isRevealed = true;
           waxSealBtn.disabled = true;
 
-          // Start audio immediately within user gesture call stack
-          startBackgroundAudio();
+          // Fade in ambient music within the user gesture call stack
+          if (audioEl) {
+            audioEl.volume = 0;
+            audioEl.play().catch(function () {});
+            if (window.gsap) {
+              gsap.to(audioEl, { volume: 0.45, duration: 1.7, ease: 'power2.inOut' });
+            }
+          }
 
           // Reduced-motion immediate reveal path
           if (prefersReducedMotion || !window.gsap) {
@@ -2653,6 +2706,7 @@
             storybookCard.style.opacity = '1';
             storybookCard.style.transform = 'none';
             audioToggleBtn.classList.add('is-visible');
+            if (closeBtn) closeBtn.classList.add('is-visible');
             if (window.ScrollTrigger) ScrollTrigger.refresh();
             return;
           }
@@ -2663,6 +2717,7 @@
               curtain.classList.add('is-hidden');
               document.body.classList.remove('curtain-locked');
               audioToggleBtn.classList.add('is-visible');
+              if (closeBtn) closeBtn.classList.add('is-visible');
               gsap.fromTo(
                 audioToggleBtn,
                 { scale: 0.7, opacity: 0 },
@@ -2731,7 +2786,68 @@
           }, '-=0.65');
         }
 
+        const closeBtn = document.getElementById('close-invitation-btn');
+
+        function closeInvitation() {
+          if (!isRevealed || !closeBtn) return;
+          isRevealed = false;
+          waxSealBtn.disabled = false;
+          closeBtn.classList.remove('is-visible');
+
+          // Fade out ambient music, then pause
+          if (audioEl) {
+            if (window.gsap) {
+              gsap.to(audioEl, {
+                volume: 0,
+                duration: 0.8,
+                ease: 'power2.inOut',
+                onComplete: function () { audioEl.pause(); }
+              });
+            } else {
+              audioEl.pause();
+            }
+          }
+
+          if (window.gsap) {
+            // Smoothly restore the closed curtain and ribbon
+            gsap.timeline({
+              onComplete: function () {
+                document.body.classList.add('curtain-locked');
+                audioToggleBtn.classList.remove('is-visible');
+                if (window.ScrollTrigger) { ScrollTrigger.refresh(); }
+              }
+            })
+              .set(curtain, { opacity: 1, visibility: 'visible', pointerEvents: 'auto' })
+              .add(function () { curtain.classList.remove('is-hidden'); })
+              .to([curtainBrandCue, curtainFloaters], {
+                opacity: 1, y: 0, duration: 0.45, ease: 'power2.out'
+              })
+              .to([ribbonRight, ribbonLeft], {
+                xPercent: 0, opacity: 1, duration: 0.6, ease: 'power3.inOut'
+              })
+              .to([curtainRight, curtainLeft], {
+                xPercent: 0, rotationY: 0, duration: 1.0, ease: 'power4.inOut'
+              }, '-=0.5')
+              .to(storybookCard, {
+                opacity: 0, y: 28, duration: 0.5, ease: 'power2.in'
+              }, '-=0.6');
+          } else {
+            curtain.classList.remove('is-hidden');
+            document.body.classList.add('curtain-locked');
+            audioToggleBtn.classList.remove('is-visible');
+            storybookCard.style.opacity = '0';
+            storybookCard.style.transform = 'translateY(28px)';
+            ribbonRight.style.transform = 'none';
+            ribbonLeft.style.transform = 'none';
+            curtainRight.style.transform = 'none';
+            curtainLeft.style.transform = 'none';
+            if (window.ScrollTrigger) { ScrollTrigger.refresh(); }
+          }
+        }
+
+        closeBtn.addEventListener('click', closeInvitation);
         waxSealBtn.addEventListener('click', revealInvitation);
+        ribbonAssembly.addEventListener('click', revealInvitation);
       });
     })();
   </script>

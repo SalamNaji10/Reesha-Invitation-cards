@@ -588,13 +588,8 @@
       addShootingStar(e.clientX, e.clientY);
     });
 
-    if (!isLowData) {
-      resizeCanvas();
-      drawScene();
-    } else {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
+    resizeCanvas();
+    drawScene();
 
     /* ==========================================
        2. البرمجة والتفاعلات والأصوات

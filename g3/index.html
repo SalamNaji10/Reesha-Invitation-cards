@@ -14,10 +14,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&display=swap" rel="stylesheet" />
 
   <!-- Verified CDN Libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js" defer></script>
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
   <script src="https://unpkg.com/lucide@latest" defer></script>
 
@@ -199,8 +199,18 @@
     }
 
     .folded-cover-stage.is-hidden {
-      pointer-events: none;
-      visibility: hidden;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    /* Keep every other cover layer/pseudo out of the knot's hit-test path */
+    #foldedCoverStage > *,
+    #foldedCoverStage::before,
+    #foldedCoverStage::after {
+      pointer-events: none !important;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .paper-flap {
@@ -212,6 +222,7 @@
       backface-visibility: hidden;
       transform-style: preserve-3d;
       will-change: transform;
+      pointer-events: none;
     }
 
     /* Underlying Left Flap: Shorter & Offset */
@@ -253,6 +264,7 @@
       flex-direction: column;
       justify-content: space-between;
       color: var(--ink-news);
+      pointer-events: none;
     }
 
     .cover-masthead-bar {
@@ -327,7 +339,7 @@
       width: 100vw;
       height: 150px;
       transform: translateY(-50%);
-      z-index: 30;
+      z-index: 999 !important;
       pointer-events: none;
       display: flex;
       align-items: center;
@@ -350,17 +362,20 @@
 
     .twine-knot-handle {
       position: relative;
-      z-index: 35;
+      z-index: 1000 !important;
       width: 196px;
       height: 146px;
-      cursor: grab;
-      pointer-events: auto;
+      min-width: 48px;
+      min-height: 48px;
+      cursor: pointer;
+      pointer-events: auto !important;
+      user-select: none;
+      -webkit-user-select: none;
       display: flex;
       align-items: center;
       justify-content: center;
       filter: drop-shadow(0 10px 10px rgba(30, 22, 16, 0.44));
       touch-action: none;
-      user-select: none;
     }
 
     .twine-knot-handle:active {
@@ -1085,6 +1100,39 @@
         max-width: 90vw;
       }
     }
+  /* Guarantee the jute knot handle is the top interactive cover layer */
+  #foldedCoverStage #twineAssembly {
+    position: relative;
+    z-index: 500 !important;
+  }
+  #foldedCoverStage #twineKnotHandle {
+    position: relative;
+    z-index: 1000 !important;
+    pointer-events: auto !important;
+    cursor: pointer;
+  }
+  /* Decorative cover layers stay non-interactive so the knot handle wins every hit test */
+  #foldedCoverStage .paper-flap,
+  #foldedCoverStage .cover-print,
+  #foldedCoverStage .twine-horizontal-cord,
+  #foldedCoverStage .twine-horizontal-cord *,
+  #foldedCoverStage #twineKnotHandle svg,
+  #foldedCoverStage #twineKnotHandle svg *,
+  #foldedCoverStage #twineKnotHandle::before,
+  #foldedCoverStage #twineKnotHandle::after,
+  #foldedCoverStage .paper-flap::before,
+  #foldedCoverStage .paper-flap::after,
+  #foldedCoverStage .cover-print::before,
+  #foldedCoverStage .cover-print::after {
+    pointer-events: none !important;
+    user-select: none;
+  }
+  #foldedCoverStage.is-hidden,
+  .folded-cover-stage.is-hidden {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
   </style>
 </head>
 <body class="cover-locked">
@@ -1668,7 +1716,9 @@
         window.lucide.createIcons();
       }
 
-      gsap.registerPlugin(ScrollTrigger, Draggable);
+      if (typeof gsap !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger, Draggable);
+      }
 
       /* ----------------------------------------------------------------------
          1. URL GUEST PERSONALIZATION (?to=...)
@@ -2035,87 +2085,138 @@
       let isNewspaperOpen = false;
       let isAnimatingTransition = false;
 
+      /* Direct click/tap trigger for the string knot (#twineKnotHandle).
+         Works with or without GSAP Draggable (Draggable code stays guarded by
+         `typeof Draggable !== "undefined"`). Wired after DOMContentLoaded. */
+      function bindKnotHandleClick() {
+        if (!twineKnotHandle) return;
+        twineKnotHandle.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openNewspaperSequence();
+        }, { passive: false });
+        twineKnotHandle.addEventListener("touchend", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openNewspaperSequence();
+        }, { passive: false });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindKnotHandleClick);
+      } else {
+        bindKnotHandleClick();
+      }
+
       function openNewspaperSequence() {
         if (isNewspaperOpen || isAnimatingTransition) return;
         isAnimatingTransition = true;
 
-        requestGyroPermissionOnGesture();
-        playPaperRustle();
-        startBackgroundAudio();
-
-        const tl = gsap.timeline({
-          onComplete: () => {
-            isNewspaperOpen = true;
-            isAnimatingTransition = false;
-            foldedCoverStage.classList.add("is-hidden");
-            document.body.classList.remove("cover-locked");
-            lenis.start();
+        if (typeof gsap === "undefined") {
+          // Vanilla JS + CSS fallback if GSAP is delayed or missing
+          foldedCoverStage?.classList.add("is-hidden");
+          document.body.classList.remove("cover-locked");
+          isNewspaperOpen = true;
+          isAnimatingTransition = false;
+          startBackgroundAudio();
+          lenis.start();
+          if (typeof ScrollTrigger !== "undefined" && ScrollTrigger.refresh) {
             ScrollTrigger.refresh();
           }
-        });
+          return;
+        }
 
-        tl.to(twinePromptBtn, { opacity: 0, y: 12, duration: 0.28, ease: "power2.out" }, 0)
-          .to(knotLoopLeft, { x: -26, y: -10, rotation: -22, transformOrigin: "center center", duration: 0.45, ease: "power2.out" }, 0)
-          .to(knotLoopRight, { x: 26, y: -10, rotation: 22, transformOrigin: "center center", duration: 0.45, ease: "power2.out" }, 0)
-          .to(knotTailLeft, { x: -16, y: 18, rotation: 14, duration: 0.45, ease: "power2.out" }, 0)
-          .to(knotTailRight, { x: 16, y: 18, rotation: -14, duration: 0.45, ease: "power2.out" }, 0)
-          .to(knotCenter, { scaleY: 0.55, opacity: 0.4, transformOrigin: "center center", duration: 0.38, ease: "power2.out" }, 0.08)
-          .to(twineAssembly, { y: window.innerHeight * 0.55, opacity: 0, duration: 0.65, ease: "power3.inOut" }, 0.32)
-          .to(flapRight, {
-            rotateY: 112,
-            rotateX: 4,
-            xPercent: 18,
-            opacity: 0,
-            duration: 1.05,
-            ease: "power3.inOut"
-          }, 0.48)
-          .to(flapLeft, {
-            rotateY: -108,
-            rotateX: -3,
-            xPercent: -18,
-            opacity: 0,
-            duration: 1.05,
-            ease: "power3.inOut"
-          }, 0.64)
-          .to(foldedCoverStage, {
-            backgroundColor: "rgba(190, 179, 161, 0)",
-            duration: 0.6,
-            ease: "power2.out"
-          }, 1.0);
+        try { requestGyroPermissionOnGesture(); } catch (e) {}
+        try { playPaperRustle(); } catch (e) {}
+        try { startBackgroundAudio(); } catch (e) {}
+
+        try {
+          const tl = gsap.timeline({
+            onComplete: () => {
+              isNewspaperOpen = true;
+              isAnimatingTransition = false;
+              foldedCoverStage.classList.add("is-hidden");
+              document.body.classList.remove("cover-locked");
+              lenis.start();
+              ScrollTrigger.refresh();
+            }
+          });
+
+          tl.to(twinePromptBtn, { opacity: 0, y: 12, duration: 0.28, ease: "power2.out" }, 0)
+            .to(knotLoopLeft, { x: -26, y: -10, rotation: -22, transformOrigin: "center center", duration: 0.45, ease: "power2.out" }, 0)
+            .to(knotLoopRight, { x: 26, y: -10, rotation: 22, transformOrigin: "center center", duration: 0.45, ease: "power2.out" }, 0)
+            .to(knotTailLeft, { x: -16, y: 18, rotation: 14, duration: 0.45, ease: "power2.out" }, 0)
+            .to(knotTailRight, { x: 16, y: 18, rotation: -14, duration: 0.45, ease: "power2.out" }, 0)
+            .to(knotCenter, { scaleY: 0.55, opacity: 0.4, transformOrigin: "center center", duration: 0.38, ease: "power2.out" }, 0.08)
+            .to(twineAssembly, { y: window.innerHeight * 0.55, opacity: 0, duration: 0.65, ease: "power3.inOut" }, 0.32)
+            .to(flapRight, {
+              rotateY: 112,
+              rotateX: 4,
+              xPercent: 18,
+              opacity: 0,
+              duration: 1.05,
+              ease: "power3.inOut"
+            }, 0.48)
+            .to(flapLeft, {
+              rotateY: -108,
+              rotateX: -3,
+              xPercent: -18,
+              opacity: 0,
+              duration: 1.05,
+              ease: "power3.inOut"
+            }, 0.64)
+            .to(foldedCoverStage, {
+              backgroundColor: "rgba(190, 179, 161, 0)",
+              duration: 0.6,
+              ease: "power2.out"
+            }, 1.0);
+        } catch (err) {
+          // GSAP threw or is delayed/broken: guarantee the cover hides and the
+          // newspaper scroll unlocks so the invitation is never stuck closed.
+          foldedCoverStage?.classList.add("is-hidden");
+          document.body.classList.remove("cover-locked");
+          isNewspaperOpen = true;
+          isAnimatingTransition = false;
+          lenis.start();
+          if (typeof ScrollTrigger !== "undefined" && ScrollTrigger.refresh) {
+            ScrollTrigger.refresh();
+          }
+        }
       }
 
       let draggedDistance = 0;
-      Draggable.create(twineKnotHandle, {
-        type: "x,y",
-        inertia: false,
-        onDragStart: function () {
-          draggedDistance = 0;
-          ensureAudioContext();
-        },
-        onDrag: function () {
-          draggedDistance = Math.hypot(this.x, this.y);
-          const progress = Math.min(1, draggedDistance / 70);
-          gsap.set(knotLoopLeft, { x: -progress * 18, rotation: -progress * 14 });
-          gsap.set(knotLoopRight, { x: progress * 18, rotation: progress * 14 });
-          if (draggedDistance > 46) {
-            this.endDrag();
+      if (typeof Draggable !== "undefined") {
+        Draggable.create(twineKnotHandle, {
+          type: "x,y",
+          inertia: false,
+          onDragStart: function () {
+            draggedDistance = 0;
+            ensureAudioContext();
+          },
+          onDrag: function () {
+            draggedDistance = Math.hypot(this.x, this.y);
+            const progress = Math.min(1, draggedDistance / 70);
+            gsap.set(knotLoopLeft, { x: -progress * 18, rotation: -progress * 14 });
+            gsap.set(knotLoopRight, { x: progress * 18, rotation: progress * 14 });
+            if (draggedDistance >= 25) {
+              this.endDrag();
+              openNewspaperSequence();
+            }
+          },
+          onDragEnd: function () {
+            if (!isNewspaperOpen && !isAnimatingTransition) {
+              if (draggedDistance >= 25) {
+                openNewspaperSequence();
+              } else {
+                gsap.to(twineKnotHandle, { x: 0, y: 0, duration: 0.35, ease: "power2.out" });
+                gsap.to([knotLoopLeft, knotLoopRight], { x: 0, rotation: 0, duration: 0.35, ease: "power2.out" });
+              }
+            }
+          },
+          onClick: function () {
             openNewspaperSequence();
           }
-        },
-        onDragEnd: function () {
-          if (!isNewspaperOpen && !isAnimatingTransition) {
-            if (draggedDistance > 22) {
-              openNewspaperSequence();
-            } else {
-              gsap.to(twineKnotHandle, { x: 0, y: 0, duration: 0.35, ease: "power2.out" });
-              gsap.to([knotLoopLeft, knotLoopRight], { x: 0, rotation: 0, duration: 0.35, ease: "power2.out" });
-            }
-          }
-        },
-        onClick: function () {
-          openNewspaperSequence();
-        }
-      });
+        });
+      }
 
       twinePromptBtn.addEventListener("click", openNewspaperSequence);
       twineKnotHandle.addEventListener("keydown", (e) => {

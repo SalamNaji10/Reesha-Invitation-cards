@@ -29,6 +29,7 @@
   />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <link rel="stylesheet" href="feather-journey.css" />
   <style>
     /* ==========================================================================
        1. DUAL THEME DESIGN TOKENS (LIGHT & DARK)
@@ -904,6 +905,9 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
+      position: relative;
+      z-index: 10;
+      pointer-events: auto;
       transition:
         transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.28s ease,
@@ -1309,6 +1313,10 @@
       .reesha-hero__stage {
         padding-top: 2.6rem;
       }
+    }
+
+    #rsh-fj-root {
+      scroll-margin-top: 90px;
     }
 
     /* ==========================================================================
@@ -3316,7 +3324,7 @@
       <nav class="navbar-nav" aria-label="التنقل الرئيسي">
         <ul class="nav-list">
           <li><a href="#hero" class="nav-link is-active" data-scroll-target="#hero">الرئيسية</a></li>
-          <li><a href="#gallery" class="nav-link" data-scroll-target="#gallery">معرض القوالب</a></li>
+          <li><a href="#rsh-fj-root" class="nav-link" data-scroll-target="#rsh-fj-root">معرض القوالب</a></li>
           <li><a href="#features" class="nav-link" data-scroll-target="#features">المميزات</a></li>
           <li><a href="#steps" class="nav-link" data-scroll-target="#steps">خطوات الطلب</a></li>
           <li><a href="#order" class="nav-link" data-scroll-target="#order">اطلب دعوتك</a></li>
@@ -3402,7 +3410,7 @@
       <nav aria-label="روابط التنقل للموبايل">
         <ul class="drawer-nav-list">
           <li><a href="#hero" class="drawer-nav-link is-active" data-scroll-target="#hero">الرئيسية</a></li>
-          <li><a href="#gallery" class="drawer-nav-link" data-scroll-target="#gallery">معرض القوالب</a></li>
+          <li><a href="#rsh-fj-root" class="drawer-nav-link" data-scroll-target="#rsh-fj-root">معرض القوالب</a></li>
           <li><a href="#features" class="drawer-nav-link" data-scroll-target="#features">المميزات</a></li>
           <li><a href="#steps" class="drawer-nav-link" data-scroll-target="#steps">خطوات الطلب</a></li>
           <li><a href="#order" class="drawer-nav-link" data-scroll-target="#order">اطلب دعوتك</a></li>
@@ -3482,7 +3490,7 @@
               type="button"
               id="hero-explore-btn"
               class="reesha-hero__btn reesha-hero__btn--primary"
-              data-scroll-target="#gallery"
+              data-scroll-target="#rsh-fj-root"
             >
               <span>استكشف القوالب</span>
               <svg class="reesha-hero__btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -3670,58 +3678,7 @@
     </section>
     <!-- [END SECTION 2: HERO] -->
 
-    <!-- [START SECTION 3: GALLERY] -->
-    <section id="gallery" class="reesha-gallery" aria-labelledby="reesha-gallery-heading">
-      <div class="reesha-gallery__decor-top" aria-hidden="true"></div>
-
-      <div class="reesha-gallery__container">
-        <header class="reesha-gallery__header">
-          <span class="reesha-gallery__eyebrow">
-            <span class="reesha-gallery__eyebrow-line" aria-hidden="true"></span>
-            <span>تصاميمنا الحصرية</span>
-            <span class="reesha-gallery__eyebrow-line" aria-hidden="true"></span>
-          </span>
-
-          <h2 id="reesha-gallery-heading" class="reesha-gallery__title">
-            معرض القوالب التفاعلية
-          </h2>
-
-          <p class="reesha-gallery__subtitle">
-            مجموعة مختارة من الدعوات الرقمية الفاخرة المصممة بدقة عالية لتعكس رقي مناسباتكم من اللحظة الأولى.
-          </p>
-        </header>
-
-        <nav class="reesha-gallery__filters" aria-label="تصفية القوالب حسب المناسبة">
-          <button type="button" class="reesha-gallery__filter-btn is-active" data-filter="all" aria-pressed="true">
-            الكل
-          </button>
-          <button type="button" class="reesha-gallery__filter-btn" data-filter="wedding" aria-pressed="false">
-            زفاف
-          </button>
-          <button type="button" class="reesha-gallery__filter-btn" data-filter="engagement" aria-pressed="false">
-            خطوبة
-          </button>
-          <button type="button" class="reesha-gallery__filter-btn" data-filter="graduation" aria-pressed="false">
-            تخرج
-          </button>
-          <button type="button" class="reesha-gallery__filter-btn" data-filter="birthday" aria-pressed="false">
-            عيد ميلاد
-          </button>
-          <button type="button" class="reesha-gallery__filter-btn" data-filter="newborn" aria-pressed="false">
-            استقبال مولود
-          </button>
-          <button type="button" class="reesha-gallery__filter-btn" data-filter="greeting" aria-pressed="false">
-            تهنئة
-          </button>
-        </nav>
-
-        <div id="reesha-gallery-grid" class="reesha-gallery__grid" aria-live="polite"></div>
-
-        <div id="reesha-gallery-empty" class="reesha-gallery__empty" hidden>
-          <p>لا توجد قوالب متاحة في هذا التصنيف حالياً.</p>
-        </div>
-      </div>
-    </section>
+        <div id="rsh-fj-root" class="rsh-fj-root" dir="rtl" data-rsh-fj-tab="wedding"></div>
 
     <div
       id="reesha-preview-modal"
@@ -3736,24 +3693,24 @@
       <div class="reesha-modal__dialog">
         <header class="reesha-modal__toolbar">
           <div class="reesha-modal__title-wrap">
-            <span class="reesha-modal__badge" aria-hidden="true">معاينة حية</span>
-            <h3 id="reesha-modal-title" class="reesha-modal__title">معاينة القالب</h3>
+            <span class="reesha-modal__badge" aria-hidden="true">مشاهدة مبشارة</span>
+            <h3 id="reesha-modal-title" class="reesha-modal__title">معاينة الدعوة</h3>
           </div>
 
           <div class="reesha-modal__controls">
-            <div class="reesha-modal__switcher" role="group" aria-label="تبديل حجم شاشة المعاينة">
+            <div class="reesha-modal__switcher" role="group" aria-label="تبديل بين عرض الجوال وسطح المكتب">
               <button
                 type="button"
                 class="reesha-modal__view-btn is-active"
                 data-viewport="mobile"
                 aria-pressed="true"
-                title="عرض الجوال (360 بكسل)"
+                title="عرض الجوال (360) بكسل"
               >
                 <svg class="reesha-modal__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <rect x="7" y="2.5" width="10" height="19" rx="2.2" stroke="currentColor" stroke-width="1.7" />
                   <line x1="10.5" y1="18" x2="13.5" y2="18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
                 </svg>
-                <span class="reesha-modal__btn-label">جوال</span>
+                <span class="reesha-modal__btn-label">الجوال</span>
               </button>
 
               <button
@@ -3761,13 +3718,13 @@
                 class="reesha-modal__view-btn"
                 data-viewport="desktop"
                 aria-pressed="false"
-                title="عرض سطح المكتب (كامل العرض)"
+                title="عرض سطح المكتب (مساحة واسعة)"
               >
                 <svg class="reesha-modal__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <rect x="2.5" y="4" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.7" />
                   <path d="M8.5 20H15.5M12 17V20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
                 </svg>
-                <span class="reesha-modal__btn-label">كمبيوتر</span>
+                <span class="reesha-modal__btn-label">سطح المكتب</span>
               </button>
             </div>
 
@@ -3778,7 +3735,7 @@
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>فتح في تبويب مستقل</span>
+              <span>افتح المعاينة في نافذة جديدة</span>
               <svg class="reesha-modal__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M14 4H20V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M10 14L20 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
@@ -3808,13 +3765,13 @@
             <div class="reesha-modal__iframe-wrap">
               <div id="reesha-modal-loader" class="reesha-modal__loader" aria-hidden="true">
                 <span class="reesha-modal__spinner"></span>
-                <span>جارٍ تحميل المعاينة الحية...</span>
+                <span>جاري تحميل المعاينة...</span>
               </div>
               <iframe
                 id="reesha-preview-iframe"
                 class="reesha-modal__iframe"
                 src="about:blank"
-                title="معاينة حية للقالب التفاعلي"
+                title="معاينة التصميم داخل النافذة"
                 loading="lazy"
                 sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               ></iframe>
@@ -3827,12 +3784,12 @@
         </div>
 
         <div class="reesha-modal__bottom-bar" aria-hidden="true">
-          <div class="reesha-modal__nav-group" aria-label="تنقل بين القوالب">
+          <div class="reesha-modal__nav-group" aria-label="إغلاق نافذة المعاينة">
             <button
               type="button"
               class="reesha-modal__nav-arrow"
               data-modal-nav="prev"
-              aria-label="القالب السابق"
+              aria-label="إغلاق نافذة المعاينة"
             >
               <
             </button>
@@ -3840,7 +3797,7 @@
               type="button"
               class="reesha-modal__nav-arrow"
               data-modal-nav="next"
-              aria-label="القالب التالي"
+              aria-label="إغلاق نافذة المعاينة"
             >
               >
             </button>
@@ -3849,17 +3806,15 @@
             type="button"
             class="reesha-modal__cta-pill"
             data-modal-cta
-            aria-label="معاينة حية للقالب الحالي"
+            aria-label="إغلاق نافذة المعاينة"
           >
-            <span>معاينة حية</span>
-            <span aria-hidden="true">↗</span>
+            <span>افتح المعاينة في نافذة جديدة</span>
+            <span aria-hidden="true">?</span>
           </button>
         </div>
 
       </div>
     </div>
-    <!-- [END SECTION 3: GALLERY] -->
-
     <!-- [START SECTION 4: FEATURES & STEPS] -->
     <section id="features" class="reesha-features" aria-labelledby="features-heading">
       <div class="reesha-features__divider reesha-features__divider--top" aria-hidden="true">
@@ -4174,7 +4129,7 @@
         <div class="reesha-main-footer__top">
           <nav class="reesha-main-footer__nav" aria-label="روابط التذييل السريعة">
             <a href="#hero" class="reesha-main-footer__nav-link" data-scroll-target="#hero">الرئيسية</a>
-            <a href="#gallery" class="reesha-main-footer__nav-link" data-scroll-target="#gallery">معرض القوالب</a>
+            <a href="#rsh-fj-root" class="reesha-main-footer__nav-link" data-scroll-target="#rsh-fj-root">معرض القوالب</a>
             <a href="#features" class="reesha-main-footer__nav-link" data-scroll-target="#features">المميزات</a>
             <a href="#steps" class="reesha-main-footer__nav-link" data-scroll-target="#steps">خطوات الطلب</a>
             <a href="#order" class="reesha-main-footer__nav-link" data-scroll-target="#order">اطلب دعوتك</a>
@@ -4425,7 +4380,7 @@
          4. UNIFIED SMOOTH ANCHOR SCROLLING & ACTIVE LINK STATE
          ---------------------------------------------------------------------- */
       const siteHeader = document.getElementById("site-header");
-      const SECTION_SELECTORS = new Set(["#hero", "#gallery", "#features", "#steps", "#order"]);
+      const SECTION_SELECTORS = new Set(["#hero", "#rsh-fj-root", "#features", "#steps", "#order"]);
 
       function smoothScrollToTarget(selector) {
         const targetEl = document.querySelector(selector);
@@ -4791,10 +4746,10 @@
       },
       {
         id: 'c1',
-        title: 'قالب c1: تهنئة ومناسبات',
-        description: 'بطاقة تهنئة تفاعلية مصممة للأعياد والمناسبات السعيدة.',
+        title: 'قالب c1: توديع عزوبية',
+        description: 'بطاقة دعوة تفاعلية فاخرة مصممة خصيصاً لحفلات توديع العزوبية بأسلوب عصري وأنيق.',
         category: 'greeting',
-        categoryLabel: 'تهنئة',
+        categoryLabel: 'توديع عزوبية',
         path: 'c1/index.html',
         monogram: 'SR',
         accent: 'burgundy',
@@ -4894,7 +4849,7 @@ item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
           accentColor: '#C9A25D',
         },
         greeting: {
-          label: 'تهنئة',
+          label: 'توديع عزوبية',
           motif: 'royal-seal',
           glowColor: '#C9A25D',
           accentColor: '#C9A25D',
@@ -5881,5 +5836,8 @@ item.title = item.title.replace(/^قالب\s*[a-zA-Z]+\d+\s*:\s*/i, '').trim();
     })();
   </script>
 
+<script src="feather-journey.js" defer></script>
 </body>
 </html>
+
+
