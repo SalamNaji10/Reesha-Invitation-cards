@@ -4210,27 +4210,34 @@
       }
 
       function runPreloaderAnimation() {
-        // Hide curtain immediately on DOMContentLoaded; never wait for
-        // window.onload, web fonts, or all images. Max 1200ms timeout.
-        if (preloader) {
-          preloader.classList.add("is-hidden");
-          preloader.setAttribute("aria-hidden", "true");
-          preloader.style.display = "none";
-          preloader.style.pointerEvents = "none";
-        }
-        document.body.classList.remove("preloader-active");
+        if (!preloader) return;
 
-        // Zero-freeze failsafe: force-hide after 1200ms max so the site
-        // can never remain stuck on the logo screen.
-        setTimeout(function () {
-          if (preloader) {
+        // إظهار شاشة اللوغو عند فتح الموقع
+        preloader.classList.remove("is-hidden");
+        preloader.removeAttribute("aria-hidden");
+        preloader.style.display = "flex";
+        preloader.style.opacity = "1";
+        preloader.style.pointerEvents = "auto";
+
+        function fadeOutAndClose() {
+          if (!preloader || preloader.classList.contains("is-hidden")) return;
+          preloader.style.transition = "opacity 0.6s ease";
+          preloader.style.opacity = "0";
+          preloader.style.pointerEvents = "none";
+          document.body.classList.remove("preloader-active");
+
+          setTimeout(function () {
             preloader.classList.add("is-hidden");
             preloader.setAttribute("aria-hidden", "true");
             preloader.style.display = "none";
-            preloader.style.pointerEvents = "none";
-          }
-          document.body.classList.remove("preloader-active");
-        }, 1200);
+          }, 620);
+        }
+
+        // الانتظار 2.2 ثانية ليكتمل ظهور وحركة لوغو ريشة ثم الدخول للموقع
+        setTimeout(fadeOutAndClose, 2200);
+
+        // مؤقت أمان أقصى 3.5 ثوانٍ لضمان عدم التجمّد على الإنترنت البطيء
+        setTimeout(fadeOutAndClose, 3500);
       }
 
       /* ----------------------------------------------------------------------
