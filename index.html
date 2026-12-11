@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8" />
@@ -1143,10 +1143,16 @@
       top: 53%;
       left: 50%;
       z-index: 6;
-      width: clamp(66px, 16vw, 86px);
-      height: clamp(66px, 16vw, 86px);
-      border-radius: 50%;
+      width: auto;
+      height: auto;
+      min-width: 48px;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: transparent;
+      border: none;
+      padding: 0;
       cursor: pointer;
       transform: translate(-50%, -50%) translateZ(22px) scale(1);
       transition:
@@ -1167,36 +1173,20 @@
       outline-offset: 4px;
     }
 
-    .reesha-hero__seal-svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .reesha-hero__seal-monogram {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Cinzel', 'Georgia', serif;
-      font-weight: 700;
-      font-size: clamp(1.35rem, 3.2vw, 1.75rem);
-      line-height: 1;
-      color: var(--accent-burgundy);
-      text-shadow:
-        0 1px 0 var(--gold-light),
-        0 -1px 1px var(--gold-dark);
-      pointer-events: none;
+    .wax-seal-img {
+      width: 145px;
+      height: auto;
+      object-fit: contain;
+      display: block;
       user-select: none;
-      direction: ltr;
+      filter: drop-shadow(0 6px 12px rgba(45, 24, 16, 0.38));
     }
 
-    .reesha-hero__seal-s {
-      transform: translate(2px, -2px);
-    }
-
-    .reesha-hero__seal-r {
-      transform: translate(-3px, 3px);
+    @media (max-width: 360px) {
+      .wax-seal-img {
+        width: 120px;
+        height: auto;
+      }
     }
 
     .reesha-hero__envelope.is-open .reesha-hero__flap {
@@ -3605,64 +3595,13 @@
                     class="reesha-hero__seal"
                     aria-label="اضغط على الختم الشمعي لفتح أو إغلاق الدعوة"
                   >
-                    <svg class="reesha-hero__seal-svg" viewBox="0 0 120 120" aria-hidden="true">
-                      <defs>
-                        <radialGradient id="reeshaWaxOuter" cx="35%" cy="30%" r="70%">
-                          <stop offset="0%" stop-color="var(--gold-light)" />
-                          <stop offset="48%" stop-color="var(--gold-primary)" />
-                          <stop offset="88%" stop-color="var(--gold-dark)" />
-                          <stop offset="100%" stop-color="var(--gold-dark)" />
-                        </radialGradient>
-                        <radialGradient id="reeshaWaxInner" cx="65%" cy="70%" r="70%">
-                          <stop offset="0%" stop-color="var(--gold-light)" />
-                          <stop offset="55%" stop-color="var(--gold-primary)" />
-                          <stop offset="100%" stop-color="var(--gold-dark)" />
-                        </radialGradient>
-                        <linearGradient id="reeshaWaxRim" x1="0%" y1="0%" x2="100%" y2="100%">
-                          <stop offset="0%" stop-color="var(--gold-light)" />
-                          <stop offset="50%" stop-color="var(--gold-dark)" />
-                          <stop offset="100%" stop-color="var(--gold-light)" />
-                        </linearGradient>
-                      </defs>
-
-                      <path
-                        d="M60,6 C71,6 79,11 88,15 C97,19 107,26 111,36 C115,46 114,57 113,67 C112,78 108,90 99,98 C90,106 78,112 66,113 C54,114 42,113 31,107 C20,101 12,90 9,78 C6,66 7,53 10,41 C13,29 21,18 32,12 C42,7 51,6 60,6 Z"
-                        fill="url(#reeshaWaxOuter)"
-                        stroke="url(#reeshaWaxRim)"
-                        stroke-width="1.4"
-                      />
-
-                      <circle
-                        cx="60"
-                        cy="60"
-                        r="39"
-                        fill="url(#reeshaWaxInner)"
-                        stroke="var(--gold-dark)"
-                        stroke-width="1.6"
-                        opacity="0.92"
-                      />
-                      <circle
-                        cx="60"
-                        cy="60"
-                        r="34"
-                        fill="none"
-                        stroke="var(--gold-light)"
-                        stroke-width="0.9"
-                        opacity="0.7"
-                      />
-
-                      <path
-                        d="M28,45 A36,36 0 0,1 74,26"
-                        fill="none"
-                        stroke="var(--gold-light)"
-                        stroke-width="2.2"
-                        stroke-linecap="round"
-                        opacity="0.55"
-                      />
-                    </svg>
-                    <span class="reesha-hero__seal-monogram" aria-hidden="true">
-                      <span class="reesha-hero__seal-s">S</span><span class="reesha-hero__seal-r">R</span>
-                    </span>
+                    <img
+                      src="srcandle.png"
+                      alt="ختم ريشة الشمعي"
+                      class="wax-seal-img"
+                      decoding="async"
+                      aria-hidden="true"
+                    >
                   </button>
                 </div>
               </div>
